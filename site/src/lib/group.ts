@@ -44,6 +44,8 @@ export function rowDate(e: PublishedEvent, today: string, withDay = false): RowD
     const last = formatDay(lastIso);
     const closes = (line: string): RowDate => ({ line, datetime: lastIso });
     if (isOnNow(e, today)) return closes(`Closes ${last}`);
+    // A run read after it opened has no start: no time, and nothing before its last day to name.
+    if (e.start === undefined) return closes(e.daysLine !== undefined ? `${e.daysLine}, through ${last}` : withDay ? `Through ${last}` : `Closes ${last}`);
     const time = isDateOnly(start) ? undefined : formatTime(start);
     if (withDay) return { line: `${formatDay(firstDay(e)!)}${time ? `, ${time}` : ""}–${last}`, datetime: start };
     if (e.recurrence !== "limited-run") return time ? { line: throughLine(e), datetime: start } : closes(throughLine(e));
@@ -65,9 +67,9 @@ function byTimeThenTitle(a: PublishedEvent, b: PublishedEvent): number {
   return timeOfDay(a).localeCompare(timeOfDay(b)) || a.title.localeCompare(b.title);
 }
 
-/** "" for a date-only start, else the start from its time on; the same zone's wall times compare as strings. */
+/** "" for a date-only start or none (a run read after it opened), else the start from its time on; the same zone's wall times compare as strings. */
 function timeOfDay(e: PublishedEvent): string {
-  return isDateOnly(e.start!) ? "" : e.start!.slice(11);
+  return e.start === undefined || isDateOnly(e.start) ? "" : e.start.slice(11);
 }
 
 /**
