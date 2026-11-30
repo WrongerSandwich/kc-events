@@ -165,3 +165,36 @@ describe("a run whose span outlasts its last listed weekday", () => {
     expect(rowWhen(event({ start: "2026-10-17" }), "2026-10-05")).toBe("Sat Oct 17");
   });
 });
+
+/**
+ * GloWild on the 2026-11-30 run: a run read after it opened (no start, #323) that plays Wednesdays through Sundays. On
+ * the Monday it was listed under Wednesday, where the day's sort read a start it does not have and the build failed.
+ */
+const glowild = event({ id: "glowild", title: "GloWild", dontMiss: true, recurrence: "limited-run", start: undefined, end: "2026-12-27", days: [3, 4, 5, 6, 0], daysLine: "Wed–Sun" });
+const MON30 = "2026-11-30";
+const WED2 = "2026-12-02";
+
+describe("a run read after it opened that plays only some weekdays", () => {
+  it("is listed under its next playing day on a day it does not play, among that day's timed rows", () => {
+    const show = event({ id: "show", start: "2026-12-02T19:00:00-06:00" });
+    const groups = groupResults([show, glowild], { ...DEFAULT_FILTERS, when: EVERY_DATE }, MON30, new Set()).map((g) => [g.key, g.events.map((e) => e.id)]);
+    expect(groups).toEqual([[WED2, ["glowild", "show"]]]);
+    expect(groupResults([glowild], { ...DEFAULT_FILTERS, when: EVERY_DATE }, WED2, new Set()).map((g) => g.key)).toEqual(["on-now"]);
+    expect(groupResults([show, glowild], { ...DEFAULT_FILTERS, when: EVERY_DATE, sort: "venue" }, MON30, new Set()).flatMap((g) => g.events).length).toBe(2);
+  });
+
+  it("says its days and its closing day wherever it is dated, and never a start", () => {
+    expect(rowDate(glowild, MON30).line).toBe("Wed–Sun, through Sun Dec 27");
+    expect(rowDate(glowild, MON30, true).line).not.toMatch(/undefined|Invalid/);
+    expect(longDateLine(glowild, MON30)).toBe("Wed–Sun each week, through Sunday, December 27");
+    expect(dateTile(glowild, MON30)).toMatchObject({ top: "Closes", day: "27", month: "Dec", detail: "Wed–Sun" });
+    expect(closingLine(glowild, MON30)).toBe("Wed–Sun each week, closes Sun Dec 27");
+    expect(rowWhen(glowild, MON30)).not.toMatch(/undefined|Invalid/);
+    expect(anchorDate(glowild, MON30)).toBe(WED2);
+  });
+
+  it("goes in a calendar from its own page on the next day it plays", () => {
+    const ics = toIcs([glowild], { siteName: "KC Events", stamp: "2026-11-30T11:30:00Z", visitFrom: MON30 }).replace(/\r\n[ \t]/g, "");
+    expect(ics).toContain("DTSTART;VALUE=DATE:20261202\r\nDTEND;VALUE=DATE:20261203\r\n");
+  });
+});
