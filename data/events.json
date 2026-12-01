@@ -6344,7 +6344,7 @@
       "lastChanged": "2026-10-12T06:17:05-05:00",
       "lastJudged": "2026-10-10T19:55:27-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -11765,7 +11765,7 @@
       "lastChanged": "2026-11-12T06:17:06-06:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 12,
       "lead": {
@@ -11792,7 +11792,7 @@
       "lastChanged": "2026-10-05T10:48:03-05:00",
       "lastJudged": "2026-10-03T17:01:07-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
@@ -11821,7 +11821,7 @@
       "lastChanged": "2026-10-05T10:48:03-05:00",
       "lastJudged": "2026-10-03T17:01:07-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
@@ -11850,7 +11850,7 @@
       "lastChanged": "2026-10-11T09:50:49-05:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "not-public",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 1,
       "lead": {
@@ -11879,7 +11879,7 @@
       "lastChanged": "2026-10-11T09:50:49-05:00",
       "lastJudged": "2026-10-09T20:23:42-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 1,
       "lead": {
@@ -11935,7 +11935,7 @@
       "lastChanged": "2026-10-19T06:17:06-05:00",
       "lastJudged": "2026-10-11T09:50:49-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
@@ -11964,7 +11964,7 @@
       "lastChanged": "2026-10-19T06:17:06-05:00",
       "lastJudged": "2026-10-13T22:13:36-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -11992,7 +11992,7 @@
       "lastChanged": "2026-10-19T06:17:06-05:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 6,
       "lead": {
@@ -12020,7 +12020,7 @@
       "lastChanged": "2026-10-23T12:32:11-05:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 8,
       "lead": {
@@ -12048,7 +12048,7 @@
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-10-03T17:01:07-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 9,
       "lead": {
@@ -12076,7 +12076,7 @@
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-10-03T17:01:07-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 9,
       "lead": {
@@ -12104,7 +12104,7 @@
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 9,
       "lead": {
@@ -21173,7 +21173,7 @@
       "lastChanged": "2026-10-10T12:46:13-05:00",
       "lastJudged": "2026-10-09T20:23:42-05:00",
       "status": "expired",
-      "expiryReason": "index-page",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -21508,7 +21508,7 @@
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 9,
       "lead": {
@@ -24681,7 +24681,7 @@
       "lastChanged": "2026-10-10T12:46:13-05:00",
       "lastJudged": "2026-10-09T20:23:42-05:00",
       "status": "expired",
-      "expiryReason": "index-page",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -25695,7 +25695,7 @@
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 10,
       "lead": {
@@ -25723,7 +25723,7 @@
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 10,
       "lead": {
@@ -25752,7 +25752,7 @@
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 11,
       "lead": {
@@ -25780,7 +25780,7 @@
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-10-07T20:43:52-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 11,
       "lead": {
@@ -25809,7 +25809,7 @@
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 1,
       "consecutiveOutages": 11,
       "lead": {
@@ -25837,7 +25837,7 @@
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 13,
       "lead": {
@@ -25874,7 +25874,7 @@
       "lastJudged": "2026-11-09T06:17:06-06:00",
       "judgedWith": "c0f3b3a71334",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -25913,7 +25913,7 @@
       "lastJudged": "2026-11-09T06:17:06-06:00",
       "judgedWith": "c0f3b3a71334",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -31205,7 +31205,7 @@
       "lastChanged": "2026-10-11T09:50:49-05:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "past",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 1,
       "lead": {
@@ -33382,7 +33382,7 @@
       "lastChanged": "2026-10-10T19:55:27-05:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "index-page",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -33409,7 +33409,7 @@
       "lastChanged": "2026-10-10T19:55:27-05:00",
       "lastJudged": "2026-10-10T12:46:13-05:00",
       "status": "expired",
-      "expiryReason": "index-page",
+      "expiryReason": "opted-out",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {

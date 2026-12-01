@@ -609,7 +609,7 @@ ${markdownList(report.keptOnStoredCitation.map((e) => `${e.title}: ${e.primaryUr
 
 ${markdownList(report.cancellationsFromElsewhere.map((c) => `${c.reportedBy} says ${c.title} (${c.primaryUrl}) is cancelled; the event was left as it was`))}
 
-## Skipped: expired as a promotion, not public or outside the geography
+## Skipped: expired as a promotion, not public, outside the geography or opted out
 
 ${markdownList(report.skippedAsExpired.map((e) => `${e.title}: ${e.primaryUrl} (expired as ${e.reason}; left so)`))}
 

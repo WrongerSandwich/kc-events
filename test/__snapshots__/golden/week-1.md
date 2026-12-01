@@ -140,7 +140,7 @@ _None._
 
 _None._
 
-## Skipped: expired as a promotion, not public or outside the geography
+## Skipped: expired as a promotion, not public, outside the geography or opted out
 
 _None._
 

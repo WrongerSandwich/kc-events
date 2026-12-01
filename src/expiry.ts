@@ -13,6 +13,7 @@
 import type { RunConfig } from "./config.js";
 import type { Event, ExpiryReason } from "./dataset.js";
 import { isIndexPage } from "./discovery.js";
+import { samePage } from "./hosts.js";
 import { calendarDate } from "./identity.js";
 import { skipReason } from "./skip.js";
 import { optedOutVenue, outsidePlace } from "./taxonomy.js";
@@ -74,12 +75,15 @@ export function expireOutside(event: Event, config: RunConfig): Event {
 }
 
 /**
- * Expires an event at a venue that asked not to be listed (ADR 0018): whatever source listed it, and whatever its
- * status. A held one is no longer held, since the run also expires here after the last hold is placed. An event
- * already expired keeps its reason.
+ * Expires an event at a venue that asked not to be listed (ADR 0018), or read from one of its listing pages (`pages`,
+ * from optedOutPages), whatever source listed it and whatever its status: one already expired for another reason is
+ * expired as opted-out instead, so the site, which never reads the registry, leaves it out as well. A duplicate keeps
+ * its reason, since the record it was folded into decides where its URL goes. A held one is no longer held, since the
+ * run also expires here after the last hold is placed.
  */
-export function expireOptedOut(event: Event, config: RunConfig): Event {
-  if (event.status === "expired" || !optedOutVenue(event.venue, config)) return event;
+export function expireOptedOut(event: Event, config: RunConfig, pages: readonly string[] = []): Event {
+  if (event.expiryReason === "opted-out" || event.expiryReason === "duplicate") return event;
+  if (!optedOutVenue(event.venue, config) && !pages.some((page) => samePage(page, event.primaryUrl))) return event;
   const { heldForPromotion: _released, ...unheld } = event;
   return expire(unheld, "opted-out");
 }

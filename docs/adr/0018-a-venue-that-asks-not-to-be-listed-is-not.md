@@ -11,6 +11,8 @@ The site lists events from venues' own public pages and from community calendars
 
 A venue is matched as event identity matches venues (`sameVenue`): its name in any case and punctuation, a longer name containing it at word boundaries ("Midwest Trust Center at Johnson County Community College"), and the names `venueAliases` files under it (Yardley Hall, Polsky Theatre). An event at the venue on another organisation's page, say a touring company's calendar naming Yardley Hall, is dropped too: the venue asked, and the line is drawn at the venue rather than at who printed the listing.
 
+Amended 2026-12-01 (#335, after review): a record read from the opted-out venue's own listing pages (its registry source's `urls` and `listedAt`) is the venue's whatever venue the page gave it, since the center's calendar gave some shows "Johnson County Community College" and one a school's office. The run expires such a record as `opted-out`, even one already expired for another reason (a duplicate keeps its reason; the record it was folded into decides it), and the site's loader drops every record expired as `opted-out` along with every record at the venue, so a site that never reads the registry leaves them out too.
+
 The source itself is `status: excluded` with the reason, so its page is not fetched and discovery follows no lead on its host.
 
 The three events live on 2026-12-01 were expired as `opted-out` by hand in the commit that made the change, so the site dropped them at that deploy rather than at the next run; no run report counts them, and that commit is the record.

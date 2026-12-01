@@ -36,6 +36,16 @@ export function optedOutVenue(venue: string | null | undefined, config: RunConfi
 }
 
 /**
+ * The listing pages of a registry source that is a venue that asked not to be listed (ADR 0018): a record read from
+ * one is that venue's whatever venue the page gave it ("Johnson County Community College" on the center's calendar).
+ */
+export function optedOutPages(registry: Registry, config: RunConfig): string[] {
+  return registry.sources
+    .filter((s) => optedOutVenue(s.name, config))
+    .flatMap((s) => [...s.urls, ...(s.listedAt === undefined ? [] : [s.listedAt])]);
+}
+
+/**
  * The controlled neighborhood list: every region's neighborhoods, then the catch-all. A registry
  * source naming a neighborhood no region lists is a config error, not a new neighborhood.
  */

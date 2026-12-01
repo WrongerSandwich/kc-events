@@ -329,12 +329,14 @@ describe("venue page lifetime", () => {
           activeEvent({ id: "evt_00000000000a", venue: "Midwest Trust Center at Johnson County Community College", description: "Gone." }),
           expired("evt_00000000000b", "Yardley Hall", 10, "past", { description: "Gone too." }),
           expired("evt_00000000000e", "Yardley Hall", 12, "duplicate", { duplicateOf: "evt_00000000000a" }),
+          // Read from the venue's own calendar under another venue name: the run expired it as opted-out (#335).
+          expired("evt_00000000000f", "Johnson County Community College", 10, "opted-out", { description: "Gone as well." }),
         ],
-        [expired("evt_00000000000c", "Midwest Trust Center", 100)],
+        [expired("evt_00000000000c", "Midwest Trust Center", 100), expired("evt_00000000000d", "Johnson County Community College", 100, "opted-out")],
         config,
       );
       const p = loadPublished(paths);
-      const gone = ["evt_00000000000a", "evt_00000000000b", "evt_00000000000c", "evt_00000000000e"];
+      const gone = ["evt_00000000000a", "evt_00000000000b", "evt_00000000000c", "evt_00000000000d", "evt_00000000000e", "evt_00000000000f"];
       expect(p.events.map((e) => e.id)).toEqual(["evt_000000000001"]);
       expect(p.ended.map((e) => e.id)).toEqual([]);
       expect(Object.keys(p.redirects).filter((id) => gone.includes(id))).toEqual([]);

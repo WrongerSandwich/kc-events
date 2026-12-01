@@ -4,7 +4,7 @@ import { emptyDataset, parseDataset, type Dataset, type Event } from "../src/dat
 import { expireOptedOut } from "../src/expiry.js";
 import type { CompletionResult } from "../src/ports.js";
 import { renderReportMarkdown } from "../src/report.js";
-import { optedOutVenue } from "../src/taxonomy.js";
+import { optedOutPages, optedOutVenue } from "../src/taxonomy.js";
 import { testConfig } from "./fakes/config.js";
 import { candidateAt, knuckleheads, PAGE, reply, source, WEEK_1, WEEK_2 } from "./fakes/fixtures.js";
 import type { CannedPage } from "./fakes/ports.js";
@@ -74,6 +74,33 @@ describe("venues that asked not to be listed (ADR 0018)", () => {
 
     expect(midweek.dataset.events[0]).toMatchObject({ status: "expired", expiryReason: "opted-out" });
     expect(midweek.report.reverification.pagesRead).toBe(0);
+  });
+
+  it("a record read from the venue's own listing is the venue's, whatever venue the page gave it", async () => {
+    const center = source("Midwest Trust Center", { listedAt: "https://www.jccc.edu/midwest-trust-center/events/" });
+    expect(optedOutPages({ sources: [knuckleheads, center] }, optedOut)).toEqual([...center.urls, center.listedAt]);
+    expect(optedOutPages({ sources: [knuckleheads, center] }, testConfig())).toEqual([]);
+    const stored = await storedAs({});
+    const fromCenter = (id: string, primaryUrl: string, rest: Partial<Event>) => ({ ...stored.events[0]!, id, primaryUrl, venue: "Johnson County Community College", ...rest });
+    const dataset = {
+      ...stored,
+      events: [
+        ...stored.events,
+        fromCenter("evt_0000000000c1", center.listedAt!, { status: "expired", expiryReason: "past" }),
+        fromCenter("evt_0000000000c2", center.urls[0]!, { title: "Japan Festival", status: "unverified" }),
+        fromCenter("evt_0000000000c3", center.listedAt!, { status: "expired", expiryReason: "duplicate", duplicateOf: stored.events[0]!.id }),
+      ],
+    } as Dataset;
+
+    const second = await runWith(WEEK_2, dataset, { sources: [knuckleheads, other, center], pages: { [calendar]: FORBIDDEN, [other.urls[0]!]: PAGE, [center.urls[0]!]: PAGE }, completions: [reply(), reply()], config: optedOut });
+
+    const byId = new Map(second.dataset.events.map((e) => [e.id, e]));
+    expect(byId.get("evt_0000000000c1")).toMatchObject({ status: "expired", expiryReason: "opted-out" });
+    expect(byId.get("evt_0000000000c2")).toMatchObject({ status: "expired", expiryReason: "opted-out" });
+    // A duplicate keeps its reason and where it points; the record it was folded into decides it.
+    expect(byId.get("evt_0000000000c3")).toMatchObject({ expiryReason: "duplicate" });
+    expect(byId.get(stored.events[0]!.id)?.expiryReason).not.toBe("opted-out");
+    expect(parseDataset(second.dataset)).toEqual(second.dataset);
   });
 
   it("a page listing an event expired as opted-out does not bring it back, and the record is named", async () => {

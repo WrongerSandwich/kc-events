@@ -91,7 +91,7 @@ import { likelyDuplicatePairs } from "./likely-duplicates.js";
 import { awayGame, SKIP_REASONS, skipReason, type SkipReason } from "./skip.js";
 import { deriveRecurrence } from "./recurrence.js";
 import { capSpend, SpendCapReached, type CappedModel } from "./spend.js";
-import { neighborhoodList, optedOutVenue, outsidePlace, placeStored } from "./taxonomy.js";
+import { neighborhoodList, optedOutPages, optedOutVenue, outsidePlace, placeStored } from "./taxonomy.js";
 import { hasTime, horizonEnd, shiftDate, toLocalDate, toLocalIso } from "./time.js";
 import { venueNeighborhoods, type VenueRow } from "./venues.js";
 
@@ -170,7 +170,8 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // An event stored in a place the config puts outside the geography (ADR 0015), or at a venue that asked not to be
   // listed (ADR 0018), expires before the merge, so no sighting refreshes it first and the merge passes over any that
   // names it. Registry sightings merge first: an event both lanes found keeps its registry lead.
-  const inside = dataset.events.map((e) => expireOptedOut(expireOutside(e, config), config));
+  const optedOut = optedOutPages(registry, config);
+  const inside = dataset.events.map((e) => expireOptedOut(expireOutside(e, config), config, optedOut));
   const merged = mergeSightings(inside, [...extraction.sightings, ...discovery.sightings], extractionContext);
   // Past events, events citing an index page as their primary page, and promotions or non-public events
   // stored before the skip (#81) expire before re-verification, so nothing is fetched to check a date
@@ -219,7 +220,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // neighborhoods are on the list (the table's parse checks), so the off-list placement leaves them be and reports
   // only what the table did not place.
   // A venue the own-page pass gave (#267) may be one that asked not to be listed (ADR 0018).
-  const mappedVenues = placeMappedVenues(refolded.events.map((e) => expireOptedOut(e, config)), neighborhoods, config, venues);
+  const mappedVenues = placeMappedVenues(refolded.events.map((e) => expireOptedOut(e, config, optedOut)), neighborhoods, config, venues);
   const placed = placeOffList(mappedVenues.events, neighborhoods, config, registry);
   // Made unverified by an uncitable re-reading and still so: a verified reading later this run brought it back, and a past one expired.
   const madeUncitable = new Set([...merged.uncitable, ...reverified.uncitable]);

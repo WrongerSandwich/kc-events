@@ -256,11 +256,13 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
   const parsed = parseDataset(JSON.parse(readFileSync(opts.datasetPath, "utf8")), config);
   // A venue that asked not to be listed (ADR 0018) has nothing on the site, whatever a record's status: no event, ended
   // page, redirect, venue page or change line. The job expires an active one at its next run; until then it warns here.
+  // One expired as opted-out is the venue's whatever venue it names: the job read it from the venue's own listing.
   const optedOut = parsed.events.filter((e) => e.status === "active" && optedOutVenue(e.venue, config));
   if (optedOut.length > 0) {
     console.warn(`site: ${optedOut.length} active event${optedOut.length === 1 ? " is" : "s are"} at a venue research.config.yaml says asked not to be listed and were not published; the next run expires them: ${tally(optedOut.map((e) => e.venue!))}`);
   }
-  const dataset = { ...parsed, events: parsed.events.filter((e) => !optedOutVenue(e.venue, config)) };
+  const atOptedOut = (e: Event) => e.expiryReason === "opted-out" || optedOutVenue(e.venue, config);
+  const dataset = { ...parsed, events: parsed.events.filter((e) => !atOptedOut(e)) };
   if (dataset.lastSuccessfulRun === null) throw new Error("the dataset records no successful run; nothing to publish");
   const runDay = localDate(dataset.lastSuccessfulRun);
   // `SITE_TODAY=last-run` builds as of the run's own day: what the site tests build with, so they never depend on real today.
@@ -324,7 +326,7 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     venueAliases: config.venueAliases,
   });
 
-  const archived = readArchive(opts.archiveDir ?? join(dirname(opts.datasetPath), "archive"), config).filter((e) => !optedOutVenue(e.venue, config));
+  const archived = readArchive(opts.archiveDir ?? join(dirname(opts.datasetPath), "archive"), config).filter((e) => !atOptedOut(e));
   const records = [...dataset.events, ...archived];
   const past = pastEvents(records, config, today);
   const endedPast = past.filter((p) => p.daysAgo <= ENDED_PAGE_DAYS);
