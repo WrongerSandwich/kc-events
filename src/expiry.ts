@@ -5,7 +5,8 @@
  * duplicate (another record is the same event and was seen first; see foldDuplicates in run),
  * promotion or not-public (what extraction skips now, stored before it did; see skip), stale
  * (no reading ever verified it and no page has listed it for four runs; see ageUnsighted), or
- * outside-geography (it is stored in a place the config puts outside the geography, ADR 0015). A
+ * outside-geography (it is stored in a place the config puts outside the geography, ADR 0015), or
+ * opted-out (it is at a venue that asked not to be listed, ADR 0018). A
  * postponement is a date change, not this. An outage never expires an event; enough of them in a
  * row make it unverified.
  */
@@ -14,7 +15,7 @@ import type { Event, ExpiryReason } from "./dataset.js";
 import { isIndexPage } from "./discovery.js";
 import { calendarDate } from "./identity.js";
 import { skipReason } from "./skip.js";
-import { outsidePlace } from "./taxonomy.js";
+import { optedOutVenue, outsidePlace } from "./taxonomy.js";
 import { shiftDate } from "./time.js";
 
 /** Consecutive strikes after which an event expires. */
@@ -70,6 +71,17 @@ export function expireIndexCited(event: Event, config: RunConfig): Event {
  */
 export function expireOutside(event: Event, config: RunConfig): Event {
   return event.status !== "expired" && outsidePlace(event.neighborhood, config) ? expire(event, "outside-geography") : event;
+}
+
+/**
+ * Expires an event at a venue that asked not to be listed (ADR 0018): whatever source listed it, and whatever its
+ * status. A held one is no longer held, since the run also expires here after the last hold is placed. An event
+ * already expired keeps its reason.
+ */
+export function expireOptedOut(event: Event, config: RunConfig): Event {
+  if (event.status === "expired" || !optedOutVenue(event.venue, config)) return event;
+  const { heldForPromotion: _released, ...unheld } = event;
+  return expire(unheld, "opted-out");
 }
 
 /**

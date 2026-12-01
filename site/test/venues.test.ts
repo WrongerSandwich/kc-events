@@ -298,7 +298,7 @@ describe("venue page lifetime", () => {
   });
 
   it("makes no page for a venue whose records expired for any other reason", () => {
-    for (const reason of ["duplicate", "promotion", "index-page", "outside-geography", "two-strike", "cancelled", "not-public", "stale"]) {
+    for (const reason of ["duplicate", "promotion", "index-page", "outside-geography", "opted-out", "two-strike", "cancelled", "not-public", "stale"]) {
       expect(slugs(withArchive([activeEvent()], [expired("evt_00000000000a", "Knuckleheads", 10, reason)])), reason).not.toContain("knuckleheads");
     }
   });
@@ -317,6 +317,33 @@ describe("venue page lifetime", () => {
     const config = `${configYaml}outsidePlaces: [Lawrence]\n`;
     const paths = withArchive([activeEvent()], [expired("evt_00000000000a", "Liberty Hall", 10, "past", { neighborhood: "Lawrence" })], config);
     expect(slugs(paths)).not.toContain("liberty-hall");
+  });
+
+  it("publishes nothing at a venue that asked not to be listed, by any of its names: no event, ended page, redirect or venue page (ADR 0018)", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const config = `${configYaml}optedOutVenues: [Midwest Trust Center]\nvenueAliases:\n  Midwest Trust Center: [Yardley Hall]\n`;
+      const paths = withArchive(
+        [
+          activeEvent(),
+          activeEvent({ id: "evt_00000000000a", venue: "Midwest Trust Center at Johnson County Community College", description: "Gone." }),
+          expired("evt_00000000000b", "Yardley Hall", 10, "past", { description: "Gone too." }),
+          expired("evt_00000000000e", "Yardley Hall", 12, "duplicate", { duplicateOf: "evt_00000000000a" }),
+        ],
+        [expired("evt_00000000000c", "Midwest Trust Center", 100)],
+        config,
+      );
+      const p = loadPublished(paths);
+      const gone = ["evt_00000000000a", "evt_00000000000b", "evt_00000000000c", "evt_00000000000e"];
+      expect(p.events.map((e) => e.id)).toEqual(["evt_000000000001"]);
+      expect(p.ended.map((e) => e.id)).toEqual([]);
+      expect(Object.keys(p.redirects).filter((id) => gone.includes(id))).toEqual([]);
+      expect(Object.keys(p.descriptions).filter((id) => gone.includes(id))).toEqual([]);
+      expect(p.venues.map((v) => v.slug)).toEqual(["recordbar"]);
+      expect(warn.mock.calls.map((c) => String(c[0])).some((m) => m.includes("1 active event") && m.includes("asked not to be listed"))).toBe(true);
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it("places a kept venue where most of its records within the year are, the most recent breaking a tie", () => {

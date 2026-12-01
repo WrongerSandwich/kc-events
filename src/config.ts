@@ -176,6 +176,12 @@ export const configSchema = z
    * never moved to the catch-all. No region may list one, and none is the catch-all.
    */
   outsidePlaces: z.array(z.string().min(1)).default([]),
+  /**
+   * Venues that asked not to be listed (ADR 0018): a reading at one, matched as event identity matches venues (aliases
+   * included), is dropped whatever source lists it, a stored event at one is expired as `opted-out`, and the site
+   * publishes nothing at one, ended pages, redirects and venue pages included.
+   */
+  optedOutVenues: z.array(z.string().min(1)).default([]),
 })
   .superRefine((config, ctx) => {
     for (const place of config.outsidePlaces) {

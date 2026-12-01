@@ -157,7 +157,9 @@ sources:
     kind: music
     neighborhood: Overland Park
     checkHints: Performing arts center at Johnson County Community College, Overland Park; Yardley Hall and Polsky Theatre.
-    status: active
+    status: excluded
+    reason: The center asked on 2026-12-01 not to be listed on the site at all (#335), so its events are dropped from every source, the Arts Council's calendar included (optedOutVenues in the config, ADR 0018).
+    notes: Asked through PerformanceHalls@jccc.edu on 2026-11-24 to allow the job past the college's bot protection (#58); Janell Rinne, Marketing Coordinator, Performing Arts, answered on 2026-12-01 that the center does not wish to be included.
 
   - name: Social Symphony of Kansas City
     urls: [https://socialsymphonykc.org/events/]

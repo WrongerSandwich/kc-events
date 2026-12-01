@@ -46666,7 +46666,7 @@
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -46680,7 +46680,8 @@
           "page": "https://artsjoco.org/acjc/calendar-of-events?a-winter-s-evening-with-ryanhood&event_id=97356",
           "quote": "Tickets start at $25."
         }
-      }
+      },
+      "expiryReason": "opted-out"
     },
     {
       "id": "evt_9642266b35c1",
@@ -46742,7 +46743,7 @@
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -46756,7 +46757,8 @@
           "page": "https://artsjoco.org/acjc/calendar-of-events?owen-cox-dance-group-presents-the-nutcracker-and-the-mouse-king&event_id=97359",
           "quote": "Public performance tickets start at $25."
         }
-      }
+      },
+      "expiryReason": "opted-out"
     },
     {
       "id": "evt_89ddea18aded",
@@ -62447,7 +62449,7 @@
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62461,7 +62463,8 @@
           "page": "https://artsjoco.org/acjc/calendar-of-events?skerryvore&event_id=97376",
           "quote": "Tickets start at $25."
         }
-      }
+      },
+      "expiryReason": "opted-out"
     },
     {
       "id": "evt_62350d6c026a",

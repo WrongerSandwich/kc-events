@@ -22,6 +22,7 @@ Started 2026-10-16T22:15:00-05:00, finished 2026-10-16T22:15:00-05:00. Horizon 8
 | Held for promotion | 0 |
 | Released for promotion | 0 |
 | Dropped: outside geography | 0 |
+| Dropped: venue asked not to be listed | 0 |
 | Skipped as promotion | 0 |
 | Skipped as not public | 0 |
 | Dropped: a field past its length cap | 0 |
@@ -38,6 +39,7 @@ Started 2026-10-16T22:15:00-05:00, finished 2026-10-16T22:15:00-05:00. Horizon 8
 | Expired: not-public | 0 |
 | Expired: stale | 0 |
 | Expired: outside-geography | 0 |
+| Expired: opted-out | 0 |
 | Archived: expired more than 8 weeks back | 0 |
 | Identity churn: title or primary page changed | 0 |
 

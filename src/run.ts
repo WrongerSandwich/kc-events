@@ -3,7 +3,7 @@ import { EXPIRY_REASONS, ownPageAllowed, type Dataset, type Event, type ExpiryRe
 import { buildOwnPageRequest, LISTING_LINE_LENGTH, readOwnPageReply, readTicketPageReply, type Quoted } from "./own-page.js";
 import { splitArchived } from "./archive.js";
 import { runChanges } from "./changes.js";
-import { ageUnsighted, expire, expireIndexCited, expireOutside, expirePast, expireSkipped, hiddenSinceVerified, isPast, outage, startsAfterHorizon, startsAfterListing, strike } from "./expiry.js";
+import { ageUnsighted, expire, expireIndexCited, expireOptedOut, expireOutside, expirePast, expireSkipped, hiddenSinceVerified, isPast, outage, startsAfterHorizon, startsAfterListing, strike } from "./expiry.js";
 import {
   afterHorizonOf,
   buildExtractionRequest,
@@ -91,7 +91,7 @@ import { likelyDuplicatePairs } from "./likely-duplicates.js";
 import { awayGame, SKIP_REASONS, skipReason, type SkipReason } from "./skip.js";
 import { deriveRecurrence } from "./recurrence.js";
 import { capSpend, SpendCapReached, type CappedModel } from "./spend.js";
-import { neighborhoodList, outsidePlace, placeStored } from "./taxonomy.js";
+import { neighborhoodList, optedOutVenue, outsidePlace, placeStored } from "./taxonomy.js";
 import { hasTime, horizonEnd, shiftDate, toLocalDate, toLocalIso } from "./time.js";
 import { venueNeighborhoods, type VenueRow } from "./venues.js";
 
@@ -167,10 +167,10 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // Discovery runs after the registry lane, so a page the registry already read is not read again.
   const discovery = await discover({ ...ports, model }, extractionContext, registry, registryLane.attempts.tried, suggested);
   if (!lane.runs) discovery.report.notRun = lane.notRun;
-  // An event stored in a place the config puts outside the geography expires before the merge (ADR 0015), so no
-  // sighting refreshes it first and the merge passes over any that names it. Registry sightings merge first: an
-  // event both lanes found keeps its registry lead.
-  const inside = dataset.events.map((e) => expireOutside(e, config));
+  // An event stored in a place the config puts outside the geography (ADR 0015), or at a venue that asked not to be
+  // listed (ADR 0018), expires before the merge, so no sighting refreshes it first and the merge passes over any that
+  // names it. Registry sightings merge first: an event both lanes found keeps its registry lead.
+  const inside = dataset.events.map((e) => expireOptedOut(expireOutside(e, config), config));
   const merged = mergeSightings(inside, [...extraction.sightings, ...discovery.sightings], extractionContext);
   // Past events, events citing an index page as their primary page, and promotions or non-public events
   // stored before the skip (#81) expire before re-verification, so nothing is fetched to check a date
@@ -218,7 +218,8 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // rest from its page, and one no page placed this run is placed from what is stored. The table goes first: its
   // neighborhoods are on the list (the table's parse checks), so the off-list placement leaves them be and reports
   // only what the table did not place.
-  const mappedVenues = placeMappedVenues(refolded.events, neighborhoods, config, venues);
+  // A venue the own-page pass gave (#267) may be one that asked not to be listed (ADR 0018).
+  const mappedVenues = placeMappedVenues(refolded.events.map((e) => expireOptedOut(e, config)), neighborhoods, config, venues);
   const placed = placeOffList(mappedVenues.events, neighborhoods, config, registry);
   // Made unverified by an uncitable re-reading and still so: a verified reading later this run brought it back, and a past one expired.
   const madeUncitable = new Set([...merged.uncitable, ...reverified.uncitable]);
@@ -803,6 +804,7 @@ function widestYield(yields: PageYield[]): PageYield {
 
 const noTally = (): CandidateTally => ({
   outsideGeography: 0,
+  optedOut: 0,
   skippedPromotion: 0,
   skippedNotPublic: 0,
   overCap: 0,
@@ -924,6 +926,10 @@ export async function extractPage(
       tally.outsideGeography++;
       continue;
     }
+    if (optedOutVenue(candidate.venue, context.config)) {
+      tally.optedOut++;
+      continue;
+    }
     const capped = overCap(candidate);
     if (capped) {
       tally.overCap++;
@@ -1039,6 +1045,12 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     if (known.status === "expired" && known.expiryReason === "outside-geography") {
       tally.outsideGeography++;
       skippedAsExpired.set(known.id, { ...titleAndUrl(known), reason: "outside-geography" });
+      continue;
+    }
+    // Expired as at a venue that asked not to be listed is the venue's call (ADR 0018); no page listing it again overturns it.
+    if (known.status === "expired" && known.expiryReason === "opted-out") {
+      tally.optedOut++;
+      skippedAsExpired.set(known.id, { ...titleAndUrl(known), reason: "opted-out" });
       continue;
     }
     if (cancelled && !cancellationReaches(event, known, rule)) continue;

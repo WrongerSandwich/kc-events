@@ -4,7 +4,7 @@
  * else falls to the list's escape hatch.
  */
 import { ELSEWHERE_IN_THE_METRO, type RunConfig } from "./config.js";
-import { normalizeName } from "./identity.js";
+import { normalizeName, sameVenue } from "./identity.js";
 import type { Registry } from "./registry.js";
 
 /** The list's own spelling of a value, or undefined when it is not on the list. */
@@ -27,6 +27,12 @@ export function regionOf(neighborhood: string, config: RunConfig): string | unde
 /** Whether a place, as a page or a stored event names it, is one the config puts outside the geography (ADR 0015). */
 export function outsidePlace(place: string | null, config: RunConfig): boolean {
   return fromList(place, config.outsidePlaces) !== undefined;
+}
+
+/** Whether a venue, as a page or a stored event names it, is one that asked not to be listed (ADR 0018). */
+export function optedOutVenue(venue: string | null | undefined, config: RunConfig): boolean {
+  if (venue === null || venue === undefined) return false;
+  return config.optedOutVenues.some((name) => sameVenue(venue, name, config.venueAliases));
 }
 
 /**

@@ -59,6 +59,8 @@ export interface CandidateTally {
    * record expired as `outside-geography`.
    */
   outsideGeography: number;
+  /** Dropped because their venue asked not to be listed (ADR 0018); or a sighting of a record expired as `opted-out`. */
+  optedOut: number;
   /** Skipped because their title is a promotion's: a business's standing night, a watch party (#81); or a sighting of a record expired as one (#216). */
   skippedPromotion: number;
   /** Skipped because they are not open to the public: a graduation, a board meeting, an online session (#81); or a sighting of a record expired as such (#216). */
@@ -257,11 +259,11 @@ export interface RunReport {
    */
   cancellationsFromElsewhere: (EventRef & { reportedBy: string })[];
   /**
-   * Records expired as a promotion or as not public (#216), or as outside the geography (ADR 0015), that a page
+   * Records expired as a promotion or as not public (#216), as outside the geography (ADR 0015), or as opted-out (ADR 0018), that a page
    * listed again this run, each once: left expired, the sightings counted under the skips or with the readings
    * dropped as outside, named here so a wrong call, or a wrong match, can be undone by hand.
    */
-  skippedAsExpired: (EventRef & { reason: SkipReason | "outside-geography" })[];
+  skippedAsExpired: (EventRef & { reason: SkipReason | "outside-geography" | "opted-out" })[];
   /** Events whose title or primary page changed this run, as they are now and as they were (#82): a flap shows here the week it happens. */
   identityChurn: (EventRef & { was: EventRef })[];
   /**
@@ -347,6 +349,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
     heldForPromotion: countSince,
     releasedForPromotion: countSince,
     outsideGeography: count,
+    optedOut: countSince,
     skippedPromotion: countSince,
     skippedNotPublic: countSince,
     overCap: countSince,
@@ -446,7 +449,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
   uncitableReadings: listSince(eventRef),
   keptOnStoredCitation: listSince(eventRef.extend({ failedQuote: z.string() })),
   cancellationsFromElsewhere: listSince(eventRef.extend({ reportedBy: z.string() })),
-  skippedAsExpired: listSince(eventRef.extend({ reason: z.enum([...SKIP_REASONS, "outside-geography"]) })),
+  skippedAsExpired: listSince(eventRef.extend({ reason: z.enum([...SKIP_REASONS, "outside-geography", "opted-out"]) })),
   identityChurn: listSince(eventRef.extend({ was: eventRef })),
   kindChanges: listSince(eventRef.extend({ was: z.string(), now: z.string() })),
   likelyDuplicates: listSince(z.strictObject({ a: likelyDuplicateRecord, b: likelyDuplicateRecord })),
@@ -495,6 +498,7 @@ Started ${report.startedAt}, finished ${report.finishedAt}. ${
 | Held for promotion | ${counts.heldForPromotion} |
 | Released for promotion | ${counts.releasedForPromotion} |
 | Dropped: outside geography | ${counts.outsideGeography} |
+| Dropped: venue asked not to be listed | ${counts.optedOut} |
 | Skipped as promotion | ${counts.skippedPromotion} |
 | Skipped as not public | ${counts.skippedNotPublic} |
 | Dropped: a field past its length cap | ${counts.overCap} |

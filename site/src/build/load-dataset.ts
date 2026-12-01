@@ -9,7 +9,7 @@ import { PRODUCT, USER_AGENT } from "../../../src/adapters/identity.ts";
 import { ELSEWHERE_IN_THE_METRO, parseConfig, type RunConfig } from "../../../src/config.ts";
 import { DATASET_SCHEMA_VERSION, parseArchive, parseDataset, WEEKDAYS, type Event, type PickReason as JobPickReason, type Weekday } from "../../../src/dataset.ts";
 import { genericVenueName, streetAddress, throughDuplicates, venueAndRoom } from "../../../src/identity.ts";
-import { outsidePlace, regionOf } from "../../../src/taxonomy.ts";
+import { optedOutVenue, outsidePlace, regionOf } from "../../../src/taxonomy.ts";
 import { toLocalDate } from "../../../src/time.ts";
 import { addDays, daysBetween, isDateOnly, isValidDate, localDate } from "../lib/dates";
 import { isPast, lastDay } from "../lib/events";
@@ -253,7 +253,14 @@ function pastRedirects(records: readonly Event[], past: readonly PastEvent[], pa
 export function loadPublished(opts: { datasetPath: string; configPath: string; venuesPath?: string; archiveDir?: string; today?: string }): Published {
   const config = parseConfig(parseYaml(readFileSync(opts.configPath, "utf8")));
   checkSchemaVersion(DATASET_SCHEMA_VERSION);
-  const dataset = parseDataset(JSON.parse(readFileSync(opts.datasetPath, "utf8")), config);
+  const parsed = parseDataset(JSON.parse(readFileSync(opts.datasetPath, "utf8")), config);
+  // A venue that asked not to be listed (ADR 0018) has nothing on the site, whatever a record's status: no event, ended
+  // page, redirect, venue page or change line. The job expires an active one at its next run; until then it warns here.
+  const optedOut = parsed.events.filter((e) => e.status === "active" && optedOutVenue(e.venue, config));
+  if (optedOut.length > 0) {
+    console.warn(`site: ${optedOut.length} active event${optedOut.length === 1 ? " is" : "s are"} at a venue research.config.yaml says asked not to be listed and were not published; the next run expires them: ${tally(optedOut.map((e) => e.venue!))}`);
+  }
+  const dataset = { ...parsed, events: parsed.events.filter((e) => !optedOutVenue(e.venue, config)) };
   if (dataset.lastSuccessfulRun === null) throw new Error("the dataset records no successful run; nothing to publish");
   const runDay = localDate(dataset.lastSuccessfulRun);
   // `SITE_TODAY=last-run` builds as of the run's own day: what the site tests build with, so they never depend on real today.
@@ -317,14 +324,15 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     venueAliases: config.venueAliases,
   });
 
-  const records = [...dataset.events, ...readArchive(opts.archiveDir ?? join(dirname(opts.datasetPath), "archive"), config)];
+  const archived = readArchive(opts.archiveDir ?? join(dirname(opts.datasetPath), "archive"), config).filter((e) => !optedOutVenue(e.venue, config));
+  const records = [...dataset.events, ...archived];
   const past = pastEvents(records, config, today);
   const endedPast = past.filter((p) => p.daysAgo <= ENDED_PAGE_DAYS);
   for (const { e } of endedPast) if (e.description !== undefined) descriptions[e.id] = e.description;
   const ended = endedPast.map(({ out }) => out);
   const pages = new Set([...events, ...ended].map((e) => e.id));
   const venues = buildVenues({
-    rows: readVenueTable(opts.venuesPath, config),
+    rows: readVenueTable(opts.venuesPath, config).filter((row) => !optedOutVenue(row.name, config)),
     events,
     recordVenues: records.flatMap((e) => (e.venue === undefined ? [] : [e.venue])),
     aliases: config.venueAliases,

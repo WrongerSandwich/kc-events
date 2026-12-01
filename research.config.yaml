@@ -121,6 +121,12 @@ outsidePlaces:
   - Lawrence, Kansas # the whole neighborhood the extractor gives is matched, in any case and punctuation, so each form it may give is its own line
   - Lawrence, KS
 
+# Venues that asked not to be listed (ADR 0018), matched as event identity matches venues, so venueAliases' rooms
+# count. A reading at one is dropped whatever source lists it, an event stored at one is expired as `opted-out`, and
+# the site publishes nothing at one: no event, ended page, redirect or venue page.
+optedOutVenues:
+  - Midwest Trust Center # asked 2026-12-01 (#335)
+
 # The discovery lane: web searches (Tavily, basic depth, one credit each; needs TAVILY_API_KEY) for
 # events outside the registry. One query per kind but "other", naming the place and the horizon's
 # months. Every result is a lead: a primary page is fetched and extracted under the same rules as a

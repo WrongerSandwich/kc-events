@@ -25,6 +25,7 @@ const full: RunReport = {
     heldForPromotion: 5,
     releasedForPromotion: 2,
     outsideGeography: 6,
+    optedOut: 2,
     skippedPromotion: 2,
     skippedNotPublic: 1,
     overCap: 1,
@@ -32,7 +33,7 @@ const full: RunReport = {
     quoteNotOnPage: 2,
     ownPageCorrected: 1,
     ownPageDropped: 0,
-    expired: { past: 12, "two-strike": 3, cancelled: 1, "index-page": 1, duplicate: 2, promotion: 1, "not-public": 1, stale: 1, "outside-geography": 0 },
+    expired: { past: 12, "two-strike": 3, cancelled: 1, "index-page": 1, duplicate: 2, promotion: 1, "not-public": 1, stale: 1, "outside-geography": 0, "opted-out": 0 },
     archived: 7,
   },
   spend: {
@@ -198,6 +199,7 @@ describe("the run report", () => {
       | Held for promotion | 5 |
       | Released for promotion | 2 |
       | Dropped: outside geography | 6 |
+      | Dropped: venue asked not to be listed | 2 |
       | Skipped as promotion | 2 |
       | Skipped as not public | 1 |
       | Dropped: a field past its length cap | 1 |
@@ -214,6 +216,7 @@ describe("the run report", () => {
       | Expired: not-public | 1 |
       | Expired: stale | 1 |
       | Expired: outside-geography | 0 |
+      | Expired: opted-out | 0 |
       | Archived: expired more than 8 weeks back | 7 |
       | Identity churn: title or primary page changed | 1 |
 
