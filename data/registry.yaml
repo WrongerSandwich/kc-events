@@ -61,6 +61,7 @@ sources:
     neighborhood: Crossroads
     checkHints: Lists every performance in Helzberg Hall and Muriel Kauffman Theatre, including the Symphony, Lyric Opera, KC Ballet and touring Broadway; the Symphony and KC Ballet are also their own sources. Each listing's last line names its hall. A last line that is not one of the halls ("Kpac Ga School") is a box-office label, not a place, so do not give it as the venue; the performance is at the Kauffman Center, so give "Kauffman Center for the Performing Arts" as the page names it.
     status: active
+    notes: The own pages are on tickets.kauffmancenter.org/overview/, which sent every reader through a Queue-it waiting room whose robots.txt refuses the job, so none was read until 2026-11-30. Asked 2026-11-24 (#58); Tim Hawks, the center's digital strategist, added an override for the job's user agent in Queue-it (said 2026-11-30). Checked 2026-12-01 with the job's fetcher, the /overview/ pages answer it 200 with no redirect while a browser's user agent is still sent to the queue; the 2026-11-30 run read 16 of them. A queue-it.net refusal in a report's Own pages section again means the override is gone, so ask him before anything else.
 
   - name: Kansas City Symphony
     urls: [https://www.kcsymphony.org/upcoming-events/]
