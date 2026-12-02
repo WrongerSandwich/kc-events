@@ -78,6 +78,16 @@ sources:
     checkHints: Club at 1520 Grand Blvd. Dates appear as day-month on the shows list.
     status: active
 
+  - name: In the Lowest Ferns
+    urls: [https://nomada-us.com/events/]
+    kind: music
+    neighborhood: West Bottoms
+    checkHints: NOMADA's listening room and club at 1105 Hickory St in the West Bottoms; every listing names the venue as IN THE LOWEST FERNS BY NOMADA. Each row gives a date, a title and a tag alone; each title links to its DICE page, the event's own page. Most rows are DJ nights; the rest are concerts, jazz, sound meditations, workshops and theater (a run of MACBETH, one row per performance).
+    fetch: browser
+    waitFor: article a[href*="dice.fm"]
+    status: active
+    notes: Added 2026-12-02. NOMADA's calendar is filled by script from its DICE listings (the plain page has none). DICE's own pages answer the job 200 under its user agent, plain and through the browser (checked 2026-12-02), though Cloudflare refuses a stock headless Chrome; the own-page read takes the time, price and description from them.
+
   - name: The Midland
     urls: [https://www.midlandkc.com/events]
     kind: music

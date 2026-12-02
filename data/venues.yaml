@@ -219,3 +219,9 @@
   lng: -94.608070
   url: https://1900bldg.com/
   neighborhood: Fairway
+# Added 2026-12-02 with its registry source; address from NOMADA's DICE venue listing, coordinates from Nominatim.
+- name: In the Lowest Ferns
+  address: 1105 Hickory St, Kansas City, MO 64101
+  lat: 39.101504
+  lng: -94.601311
+  url: https://nomada-us.com/projects/in-the-lowest-ferns/
