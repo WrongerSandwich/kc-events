@@ -56,6 +56,3908 @@
         "date": "September 26 — 27 and October 3 — 4, 2026\nFestival Hours: 8 am — 6 pm",
         "venue": "Louisburg Cider Mill & Country Store\n14730 K68 Highway\nLouisburg, Kansas, USA 66053"
       }
+    },
+    {
+      "id": "evt_60b1c3e6f502",
+      "title": "The Rite of Spring",
+      "start": "2026-10-04T14:00:00-05:00",
+      "venue": "Helzberg Hall",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.kauffmancenter.org/events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kauffman Center for the Performing Arts"
+      },
+      "evidence": {
+        "date": "October 4\n2 p.m.",
+        "venue": "Helzberg Hall"
+      }
+    },
+    {
+      "id": "evt_4fe8163bdaef",
+      "title": "My Hero Academia In Concert",
+      "start": "2026-10-06T19:30:00-05:00",
+      "venue": "Muriel Kauffman Theatre",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.kauffmancenter.org/events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kauffman Center for the Performing Arts"
+      },
+      "evidence": {
+        "date": "October 6\n7:30 p.m.",
+        "venue": "Muriel Kauffman Theatre"
+      }
+    },
+    {
+      "id": "evt_53c8a3f14a39",
+      "title": "Funk 'Em Up",
+      "start": "2026-10-03T19:00:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n03\n7:00 pm",
+        "venue": "recordBar\n1520 Grand Blvd\nKansas City, MO 64108"
+      }
+    },
+    {
+      "id": "evt_ca9f24608c60",
+      "title": "Stephen Day",
+      "start": "2026-10-06T19:00:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/mammoth-presents-stephen-day-the-self-titled-tour-06-oct",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n06\n7:00 pm",
+        "venue": "recordBar\n1520 Grand Blvd\nKansas City, MO 64108"
+      }
+    },
+    {
+      "id": "evt_5c79d61eec55",
+      "title": "Taking Back Sunday",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "The Midland",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.midlandkc.com/events",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Midland"
+      },
+      "evidence": {
+        "date": "Sun, Oct 4, 2026\nShow\n7:00 PM",
+        "venue": "The Midland\n1228 Main Street\nKansas City, Missouri 64105"
+      }
+    },
+    {
+      "id": "evt_e174a805f8ce",
+      "title": "Parcels",
+      "start": "2026-10-06T20:00:00-05:00",
+      "venue": "The Midland",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.midlandkc.com/events",
+      "eventUrl": "https://www.midlandkc.com/events/detail/1389773",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-06T22:25:10-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Midland"
+      },
+      "evidence": {
+        "date": "Tue, Oct 6, 2026\nShow\n8:00 PM",
+        "venue": "The Midland\n1228 Main Street\nKansas City, Missouri 64105"
+      }
+    },
+    {
+      "id": "evt_1fa1d936f081",
+      "title": "Hot Wheels Monster Trucks Live",
+      "start": "2026-10-03",
+      "end": "2026-10-04",
+      "venue": "T-Mobile Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.t-mobilecenter.com/events",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "T-Mobile Center"
+      },
+      "evidence": {
+        "date": "Oct 3 - 4",
+        "venue": "T-Mobile Center\n1407 Grand Boulevard / Kansas City,\nMO 64106"
+      }
+    },
+    {
+      "id": "evt_8c52311f434a",
+      "title": "Doja Cat",
+      "start": "2026-10-06",
+      "venue": "T-Mobile Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.t-mobilecenter.com/events",
+      "eventUrl": "https://www.t-mobilecenter.com/events/detail/doja-cat",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "T-Mobile Center"
+      },
+      "evidence": {
+        "date": "Oct 6",
+        "venue": "T-Mobile Center\n1407 Grand Boulevard / Kansas City,\nMO 64106"
+      }
+    },
+    {
+      "id": "evt_e0d918ddaffe",
+      "title": "VOCES8: Towards Paradise",
+      "start": "2026-10-03T19:00:00-05:00",
+      "venue": "Village Presbyterian Church",
+      "neighborhood": "Johnson County",
+      "primaryUrl": "https://chambermusic.org/concerts-events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "One night from an internationally touring British vocal ensemble, in a chamber music series that brings it to Kansas City only occasionally.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Friends of Chamber Music"
+      },
+      "evidence": {
+        "date": "7:00PM, Saturday, October 3, 2026",
+        "venue": "Village Presbyterian Church"
+      }
+    },
+    {
+      "id": "evt_2a620368f484",
+      "title": "Gretchaninoff: Passion Week",
+      "start": "2026-10-06",
+      "venue": "Village Presbyterian Church",
+      "neighborhood": "Prairie Village",
+      "primaryUrl": "https://www.kcchorale.org/concerts",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Chorale"
+      },
+      "evidence": {
+        "date": "Gretchaninoff: Passion Week Tue, Oct 06",
+        "venue": "Village Presbyterian Church"
+      }
+    },
+    {
+      "id": "evt_4bbc02807fe7",
+      "title": "Punk vs. Metal 5",
+      "start": "2026-10-03T18:00:00-05:00",
+      "venue": "The Bottleneck",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thebottlenecklive.com/events-default/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Bottleneck"
+      },
+      "evidence": {
+        "date": "October 3\nPunk vs. Metal 5\nWith Cat Fight, Hellevate, White Line Nightmares, Pit Hag, The Oddballs, and Sadobeast All Ages Doors at 5pm // Show at 6pm",
+        "venue": "Events from October 3 – October 13 – The Bottleneck"
+      }
+    },
+    {
+      "id": "evt_869cee6fd1d4",
+      "title": "Shiner",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "The Bottleneck",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thebottlenecklive.com/events-default/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Bottleneck"
+      },
+      "evidence": {
+        "date": "October 4\nShiner\nWith Criteria and The Casket Lottery All Ages Doors at 6pm // Show at 7pm",
+        "venue": "Events from October 3 – October 13 – The Bottleneck"
+      }
+    },
+    {
+      "id": "evt_fcfb81c14d92",
+      "title": "Silent Theory – The Redemption Tour",
+      "start": "2026-10-05T18:00:00-05:00",
+      "venue": "The Bottleneck",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thebottlenecklive.com/events-default/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Bottleneck"
+      },
+      "evidence": {
+        "date": "October 5\nAll Ages Doors at 5pm // Show at 6pm",
+        "venue": "The Bottleneck"
+      }
+    },
+    {
+      "id": "evt_1876a895c465",
+      "title": "Edgehill",
+      "start": "2026-10-06T19:00:00-05:00",
+      "venue": "The Bottleneck",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thebottlenecklive.com/events-default/",
+      "eventUrl": "https://thebottlenecklive.com/event/edgehill-the-moving-out-tour/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Bottleneck"
+      },
+      "evidence": {
+        "date": "October 2026\nOctober 6\nEdgehill – The Moving Out Tour\nWith Trophy Wife and Limestone All Ages Doors at 6pm // Show at 7pm",
+        "venue": "Events from October 6 – October 16 – The Bottleneck"
+      }
+    },
+    {
+      "id": "evt_297aeef613b0",
+      "title": "Son Venezuela",
+      "start": "2026-10-03T21:00:00-05:00",
+      "venue": "The Granada",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thegranada.com/events-default/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Granada"
+      },
+      "evidence": {
+        "date": "October 2026\nSat 3\nOctober 3\nAll Ages Doors at 8pm // Show at 9pm",
+        "venue": "Events from October 3 – November 4 – The Granada"
+      }
+    },
+    {
+      "id": "evt_54822bbcfe46",
+      "title": "THE ROSELINE* ALBUM RELEASE W/ Gracie Hughes & Her Band",
+      "start": "2026-10-03T18:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/the-roseline-album-release-w-gracie-hughes-her-band-6pm/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-12T06:17:05-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 3 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_d7d1c0a7e043",
+      "title": "Beneather // Bag of Teeth // Death Pig",
+      "start": "2026-10-03T22:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/beneather-bag-of-teeth-death-pig/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-12T06:17:05-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 3 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_5a3248313f36",
+      "title": "The Steppers // The Big Sky // Super Tremolo Brothers",
+      "start": "2026-10-04T18:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/the-steppers-the-big-sky-super-tremolo-brothers-6pm-early-show/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-12T06:17:05-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 4 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_2f39b3d92534",
+      "title": "PADDY O’TRIVIA HOSTED BY AVERY BROW",
+      "schedule": "Every Monday, 6:00 pm–9:00 pm",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "other",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 5 @ 6:00 pm – 9:00 pm\nOctober 12 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_9ec3a8dd550c",
+      "title": "KARAOKE JONES",
+      "schedule": "Every Monday, 10:00 pm–1:30 am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 5 @ 10:00 pm – 1:30 am\nOctober 12 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_d585ffa9c505",
+      "title": "Open Mic Hosted By Greg Pelligreen",
+      "schedule": "Every Tuesday, 6:00 pm–9:00 pm",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 6 @ 6:00 pm – 9:00 pm\nOctober 13 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_2c1959c886c9",
+      "title": "DJ Not-So-Silent-Bob",
+      "schedule": "Every Sunday, 10:00 pm–1:30 am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 11 @ 10:00 pm – 1:30 am\nOctober 18 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_d9af0502a8a1",
+      "title": "Pretty Yende, soprano",
+      "start": "2026-10-04",
+      "venue": "Lied Center of Kansas",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lied.ku.edu/events-all/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "An internationally prominent opera soprano in a one-night solo recital in Lawrence, a rare chance to hear her in a hall this size.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lied Center of Kansas"
+      },
+      "evidence": {
+        "date": "October 4, 2026",
+        "venue": "Lied Center of Kansas\n1600 Stewart Drive, Lawrence KS"
+      }
+    },
+    {
+      "id": "evt_ec2869d51407",
+      "title": "Skyward | Theatre & Dance for the Very Young",
+      "start": "2026-10-02T18:00:00-05:00",
+      "end": "2026-10-03T16:00:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 2 @ 6:00 pm\nOctober 3 @ 4:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_f14159b45d01",
+      "title": "Disney’s The Aristocats KIDS | Fall Kids Show",
+      "start": "2026-10-02T19:00:00-05:00",
+      "end": "2026-10-03T17:00:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 2 @ 7:00 pm\nOctober 3 @ 5:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_e3b7983cd0b3",
+      "title": "KU + LAC Artist in Residence Talks",
+      "start": "2026-10-05T18:00:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 5 @ 6:00 pm - 8:00 pm",
+        "venue": "940 New Hampshire St\nLawrence, Kansas 66044"
+      }
+    },
+    {
+      "id": "evt_5bedaf86654c",
+      "title": "Museum Highlights",
+      "start": "2026-10-04T14:00:00-05:00",
+      "venue": "Spencer Museum of Art, Loo Gallery",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://spencerart.ku.edu/exhibitions-and-events",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Spencer Museum of Art"
+      },
+      "evidence": {
+        "date": "October 4\nTour\nMuseum Highlights\n2:00–3:00PM",
+        "venue": "Spencer Museum of Art, Loo Gallery"
+      }
+    },
+    {
+      "id": "evt_7dba22ac7382",
+      "title": "Maz Jobrani",
+      "start": "2026-10-03T18:00:00-05:00",
+      "venue": "The Comedy Club of Kansas City",
+      "neighborhood": "South Kansas City",
+      "primaryUrl": "https://www.thecomedyclubkc.com/events",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Comedy Club of Kansas City"
+      },
+      "evidence": {
+        "date": "Sat, Oct 3, 2026\n6:00 PM\n8:45 PM",
+        "venue": "The Comedy Club of Kansas City\n1130 W 103rd St\nKansas City MO 64114"
+      }
+    },
+    {
+      "id": "evt_c80fca12c2ce",
+      "title": "Book Discussion: How It Feels to Be Alive by Megan O’Grady",
+      "start": "2026-10-03T10:30:00-05:00",
+      "venue": "Art Reference Library",
+      "neighborhood": "Plaza & Museum District",
+      "primaryUrl": "https://www.nelson-atkins.org/events/",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Nelson-Atkins Museum of Art"
+      },
+      "evidence": {
+        "date": "Sat, Oct 03 | 10:30 am – 11:30 am",
+        "venue": "Art Reference Library"
+      }
+    },
+    {
+      "id": "evt_acb348d1cbb4",
+      "title": "Poetry Open Mic Night",
+      "start": "2026-10-05T18:00:00-05:00",
+      "venue": "Lifted Spirits Distillery",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://kccrossroads.org/",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 2,
+      "lead": {
+        "lane": "registry",
+        "source": "Crossroads Arts District"
+      },
+      "evidence": {
+        "date": "Mon , October 5, 2026 at 6:00 pm",
+        "venue": "Lifted Spirits Distillery\n1734 Cherry St"
+      }
+    },
+    {
+      "id": "evt_d047be578f4e",
+      "title": "My Hero Academia In Concert",
+      "start": "2026-10-06T19:30:00-05:00",
+      "venue": "Kauffman Center for the Performing Arts",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kccrossroads.org/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Crossroads Arts District"
+      },
+      "evidence": {
+        "date": "Tue , October 6, 2026 at 7:30 pm",
+        "venue": "Kauffman Center for the Performing Arts\n1601 Broadway Blvd."
+      }
+    },
+    {
+      "id": "evt_134ee520da55",
+      "title": "This Might Hurt A Little",
+      "start": "2026-10-07T19:00:00-05:00",
+      "venue": "The Bird Comedy Theater",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://kccrossroads.org/",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Crossroads Arts District"
+      },
+      "evidence": {
+        "date": "Wed , October 7, 2026 at 7:00 pm",
+        "venue": "The Bird Comedy Theater\n103 W. 19th St."
+      }
+    },
+    {
+      "id": "evt_6a90c009fc4b",
+      "title": "Kansas City Musical Club - October Concert",
+      "start": "2026-10-05T12:00:00-05:00",
+      "venue": "Asbury United Methodist Church",
+      "neighborhood": "Prairie Village",
+      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Arts Council of Johnson County"
+      },
+      "evidence": {
+        "date": "Mon, Oct 05 @ 12:00 pm\nThe Kansas City Musical Club will host a concert Monday October 5th at 12pm in the sanctuary of Asbury United Methodist Church 5400 W. 75th St., Prairie Village, KS",
+        "venue": "Kansas City Musical Club at Asbury United Methodist Church, Prairie Village\nAsbury United Methodist Church 5400 W. 75th St., Prairie Village, KS"
+      }
+    },
+    {
+      "id": "evt_8e78abcadb00",
+      "title": "KC Chorale & Te Deum - Gretchaninoff: Passion Week (at Village Presbyterian)",
+      "start": "2026-10-06T19:30:00-05:00",
+      "venue": "Village Presbyterian Church",
+      "neighborhood": "Prairie Village",
+      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T10:11:38-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Arts Council of Johnson County"
+      },
+      "evidence": {
+        "date": "Tue, Oct 06 @ 7:30 pm",
+        "venue": "Te Deum at Village Presbyterian Church, Prairie Village"
+      }
+    },
+    {
+      "id": "evt_883c65077593",
+      "title": "Reinvest to Reinvigorate Neighborhoods",
+      "start": "2026-10-06T18:00:00-05:00",
+      "venue": "Plaza Branch",
+      "neighborhood": "Plaza & Museum District",
+      "primaryUrl": "https://kclibrary.org/events",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Public Library"
+      },
+      "evidence": {
+        "date": "Tuesday, October 6, 2026\n6:00pm",
+        "venue": "Plaza Branch"
+      }
+    },
+    {
+      "id": "evt_e07e966ee0f3",
+      "title": "John Green, Hollywood, Ending",
+      "start": "2026-10-06T19:00:00-05:00",
+      "venue": "Unity Temple on the Plaza",
+      "neighborhood": "Plaza & Museum District",
+      "primaryUrl": "https://rainydaybooks.com/events",
+      "eventUrl": "https://rainydaybooks.com/event/2026-10-06/john-green-hollywood-ending",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "A bestselling novelist's one-night Kansas City stop for a new book, in a hall rather than a bookstore.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Rainy Day Books"
+      },
+      "evidence": {
+        "date": "Date:\nTue, 10/6/2026\nTime:\n7:00pm - 8:00pm",
+        "venue": "Unity Temple on the Plaza\nSanctuary\n707 W 47th St\nKansas City , MO 64112"
+      }
+    },
+    {
+      "id": "evt_fa22c4c145dd",
+      "title": "Detoured: The Making of Bruce R. Watkins Drive",
+      "start": "2026-10-03",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026",
+        "venue": "Central Library | 5th Floor"
+      }
+    },
+    {
+      "id": "evt_ef58afc610ba",
+      "title": "A People’s History of Kansas City Soccer!",
+      "start": "2026-10-03",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026",
+        "venue": "Central Library | Guldner Gallery"
+      }
+    },
+    {
+      "id": "evt_933bd9ba9fd0",
+      "title": "Hell and High Water: The 1951 Kansas City Flood",
+      "start": "2026-10-03",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026",
+        "venue": "Central Library | Mountain Gallery"
+      }
+    },
+    {
+      "id": "evt_445c6c33e085",
+      "title": "Book Tasting Cafe Drop-in Activity",
+      "start": "2026-10-03T09:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n9:30 AM\n11:00 AM",
+        "venue": "Central Library | Vault Lobby"
+      }
+    },
+    {
+      "id": "evt_89c34a529098",
+      "title": "Finding the Story: Writing with Archives, Records, and Hidden History",
+      "start": "2026-10-03T09:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n9:30 AM\n10:00 AM",
+        "venue": "Central Library | Room 311"
+      }
+    },
+    {
+      "id": "evt_4b91ea93616e",
+      "title": "Writing Horror and the Supernatural",
+      "start": "2026-10-03T09:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n9:30 AM\n10:00 AM",
+        "venue": "Central Library | Room 312"
+      }
+    },
+    {
+      "id": "evt_00ba300c5e24",
+      "title": "Felt Bookmark Drop-in Workshop",
+      "start": "2026-10-03T09:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n9:30 AM\n11:00 AM",
+        "venue": "Central Library | Room 310"
+      }
+    },
+    {
+      "id": "evt_7ea2b165a2d9",
+      "title": "Live Art on Canvas",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n10:00 AM\n3:00 PM",
+        "venue": "Central Library | Sidewalk & Rooftop"
+      }
+    },
+    {
+      "id": "evt_02ecd396611b",
+      "title": "Storytime with Daniel Miyares",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n10:00 AM\n11:00 AM\n10-11 a.m., signing to follow at 11:15 a.m.",
+        "venue": "Central Library | Central Youth Services"
+      }
+    },
+    {
+      "id": "evt_860f6e24b7ac",
+      "title": "Tessa Bailey Talks with Sierra Simone about Broken Rival",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n10:00 AM\n12:30 PM",
+        "venue": "Central Library | Kirk Hall"
+      }
+    },
+    {
+      "id": "evt_104118ed0221",
+      "title": "Writing for the Senses",
+      "start": "2026-10-03T10:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n10:30 AM\n11:00 AM",
+        "venue": "Central Library | Room 311"
+      }
+    },
+    {
+      "id": "evt_228845d1f55e",
+      "title": "Join the Club: Boost (or Begin) Your Book Group",
+      "start": "2026-10-03T10:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n10:30 AM\n11:00 AM",
+        "venue": "Central Library | Room 312"
+      }
+    },
+    {
+      "id": "evt_8d6238a807ca",
+      "title": "Join the Street Parade",
+      "start": "2026-10-03T11:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:00 AM\n12:00 PM",
+        "venue": "Central Library"
+      }
+    },
+    {
+      "id": "evt_f6cc20835293",
+      "title": "D.I.Y. Postcard",
+      "start": "2026-10-03T11:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:00 AM\n3:00 PM",
+        "venue": "Central Library | 3North Bookstore Alley"
+      }
+    },
+    {
+      "id": "evt_4972309f0307",
+      "title": "Collaborative Coral Reef Sculpture",
+      "start": "2026-10-03T11:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:00 AM\n3:00 PM",
+        "venue": "Central Library | 3North Gallery"
+      }
+    },
+    {
+      "id": "evt_203723afaa0e",
+      "title": "Panel 1: Small Towns, Big Secrets",
+      "start": "2026-10-03T11:15:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:15 AM\n12:00 PM",
+        "venue": "Central Library | Helzberg"
+      }
+    },
+    {
+      "id": "evt_97668b7aac91",
+      "title": "Storytelling Game with Secrets",
+      "start": "2026-10-03T11:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:30 AM\n12:00 PM",
+        "venue": "Central Library | Room 310"
+      }
+    },
+    {
+      "id": "evt_2c553a987b88",
+      "title": "Zines for Everyone: A How-to, Drop-in Activity",
+      "start": "2026-10-03T11:30:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n11:30 AM\n1:00 PM",
+        "venue": "Central Library | Vault Lobby"
+      }
+    },
+    {
+      "id": "evt_c8483fa487b5",
+      "title": "Strike a Pose",
+      "start": "2026-10-03T12:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n12:00 PM\n3:00 PM",
+        "venue": "Central Library | Vault Level"
+      }
+    },
+    {
+      "id": "evt_1fba1c275f78",
+      "title": "Panel 2: The End of the World (But Make It Weird)",
+      "start": "2026-10-03T12:45:00-05:00",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n12:45 PM\n1:30 PM"
+      }
+    },
+    {
+      "id": "evt_d522bfccde56",
+      "title": "Explore Your Story with Daniel Miyares",
+      "start": "2026-10-03T13:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n1:00 PM\n2:00 PM",
+        "venue": "Central Library | Central Youth Services"
+      }
+    },
+    {
+      "id": "evt_1a835082d760",
+      "title": "Victoria Aveyard & Soman Chainani Live Podcast",
+      "start": "2026-10-03T14:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n2:00 PM\n3:00 PM",
+        "venue": "Central Library | Kirk Hall"
+      }
+    },
+    {
+      "id": "evt_844adaab19e0",
+      "title": "Storytime with Giselle Anatol: Celebrating Childhood Creativity and Promoting the Power of Stories",
+      "start": "2026-10-03T15:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/schedule",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Heartland Book Festival"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n3:00 PM\n3:30 PM",
+        "venue": "Central Library | Central Youth Services"
+      }
+    },
+    {
+      "id": "evt_2a494f2d2ad7",
+      "title": "Hands-on History (Oct. 2026)",
+      "start": "2026-10-07T10:00:00-05:00",
+      "venue": "National WWI Museum and Memorial",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.theworldwar.org/events",
+      "eventUrl": "https://www.theworldwar.org/events/hands-history-oct-2026",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-06T22:25:10-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "National WWI Museum and Memorial"
+      },
+      "evidence": {
+        "date": "Monday, Wednesday, Friday-Sunday | 10 a.m.-1 p.m.\nHands-on History (Oct. 2026)",
+        "venue": "National WWI Museum and Memorial\n2 Memorial Drive,\nKansas City, MO 64108 USA"
+      }
+    },
+    {
+      "id": "evt_7f548f9cd0d6",
+      "title": "Day in the Life: Western Front",
+      "start": "2026-10-04T10:00:00-05:00",
+      "venue": "National WWI Museum and Memorial",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.theworldwar.org/events",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "National WWI Museum and Memorial"
+      },
+      "evidence": {
+        "date": "Sunday, Oct. 4, 2026 | 10 a.m.-2 p.m.",
+        "venue": "National WWI Museum and Memorial\n2 Memorial Drive,\nKansas City, MO 64108 USA"
+      }
+    },
+    {
+      "id": "evt_3b8a5640a4bc",
+      "title": "Educator Professional Development: Equality and WWI",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "National WWI Museum and Memorial",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.theworldwar.org/events",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "National WWI Museum and Memorial"
+      },
+      "evidence": {
+        "date": "Sunday, Oct. 4, 2026 | 7 p.m.",
+        "venue": "National WWI Museum and Memorial\n2 Memorial Drive,\nKansas City, MO 64108 USA"
+      }
+    },
+    {
+      "id": "evt_cee585021559",
+      "title": "Kansas City Mavericks 2026-27 Season",
+      "schedule": "2026-27 season home games",
+      "venue": "Cable Dahmer Arena",
+      "neighborhood": "Independence",
+      "primaryUrl": "https://kcmavericks.com/",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Mavericks"
+      },
+      "evidence": {
+        "date": "Friday, October 16th, 2026\nSaturday, October 17th, 2026",
+        "venue": "Cable Dahmer Arena\n19100 E Valley View Pkwy\nIndependence,\nMO\n64055"
+      }
+    },
+    {
+      "id": "evt_c99f7a38e6e1",
+      "title": "SOCCER IN THE CITY: USA VS MEXICO",
+      "start": "2026-10-03T19:00:00-05:00",
+      "venue": "KC Live!",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Power & Light District"
+      },
+      "evidence": {
+        "date": "October 3, 2026\n7:00 PM",
+        "venue": "KC Live!"
+      }
+    },
+    {
+      "id": "evt_a9856930885e",
+      "title": "UFC 332 Watch Party",
+      "start": "2026-10-03T20:00:00-05:00",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Power & Light District"
+      },
+      "evidence": {
+        "date": "October 3, 2026\n8:00 PM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_3d365b5c36f8",
+      "title": "COCA-COLA GAME DAY: KANSAS CITY VS. LAS VEGAS",
+      "start": "2026-10-04T13:00:00-05:00",
+      "venue": "KC Live!",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Power & Light District"
+      },
+      "evidence": {
+        "date": "October 4, 2026\n1:00 PM",
+        "venue": "KC Live!"
+      }
+    },
+    {
+      "id": "evt_7770dcc9844e",
+      "title": "Boozy Book Fest 2026",
+      "start": "2026-10-03T16:00:00-05:00",
+      "venue": "Kansas City Convention Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcconvention.com/events/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Convention Center"
+      },
+      "evidence": {
+        "date": "October 3 @ 4:00 pm - 9:00 pm",
+        "venue": "Kansas City Convention Center"
+      }
+    },
+    {
+      "id": "evt_f39f9a058a2b",
+      "title": "World Series of Barbecue",
+      "start": "2026-09-30",
+      "end": "2026-10-04",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://americanroyal.com/calendar/",
+      "kind": "festivals/markets",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "American Royal"
+      },
+      "evidence": {
+        "date": "September 30 - October 4"
+      }
+    },
+    {
+      "id": "evt_a08b7bd6da47",
+      "title": "Barbecue Hall of Fame",
+      "start": "2026-10-03",
+      "venue": "Kansas Speedway",
+      "neighborhood": "Kansas City, Kansas",
+      "primaryUrl": "https://americanroyal.com/calendar/",
+      "kind": "food/drink",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "American Royal"
+      },
+      "evidence": {
+        "date": "October 3",
+        "venue": "Kansas Speedway\n400 Speedway Blvd., Kansas City, Kansas, United States"
+      }
+    },
+    {
+      "id": "evt_7c5ffa53d92b",
+      "title": "Walktober 2026: Gillham Park",
+      "description": "Part of a series of Sunday walks in October, this event features a different trail each week.",
+      "start": "2026-10-04T10:00:00-05:00",
+      "venue": "Gillham Park",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://kcparks.org/events/month/?place_types=parks&shortcode=550bcfbb",
+      "eventUrl": "https://kcparks.org/event/walktober-2026-gillham-park/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-10T19:55:27-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "KC Parks and Recreation"
+      },
+      "evidence": {
+        "date": "October 4 @ 10:00 am - 12:00 pm",
+        "venue": "Walktober 2026: Gillham Park"
+      }
+    },
+    {
+      "id": "evt_9d3c69433d8b",
+      "title": "Mobile Music Box Concert: MLK Park",
+      "start": "2026-10-06T18:00:00-05:00",
+      "venue": "Martin Luther King, Jr. Park",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://kcparks.org/events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 5,
+      "lead": {
+        "lane": "registry",
+        "source": "KC Parks and Recreation"
+      },
+      "evidence": {
+        "date": "October 6 @ 6:00 pm - 7:00 pm",
+        "venue": "Martin Luther King, Jr. Park\n4651 Woodland Ave., Kansas City, MO, United States"
+      }
+    },
+    {
+      "id": "evt_3b40d3a3e992",
+      "title": "Brush Creek Art Walk Awards Reception",
+      "start": "2026-10-06T18:00:00-05:00",
+      "venue": "The Anita B. Gorman Conservation Discovery Center",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://kcparks.org/events/",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 5,
+      "lead": {
+        "lane": "registry",
+        "source": "KC Parks and Recreation"
+      },
+      "evidence": {
+        "date": "October 6 @ 6:00 pm - 8:00 pm",
+        "venue": "The Anita B. Gorman Conservation Discovery Center\n4750 Troost Ave, Kansas City, MO, United States"
+      }
+    },
+    {
+      "id": "evt_0a46a8d47d24",
+      "title": "Homeschool Days",
+      "start": "2026-10-05",
+      "venue": "Kansas City Zoo & Aquarium",
+      "neighborhood": "Swope Park",
+      "primaryUrl": "https://kansascityzoo.org/events",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Zoo & Aquarium"
+      },
+      "evidence": {
+        "date": "October 2026\nHomeschool Days\nOctober 5",
+        "venue": "Kansas City Zoo & Aquarium\nLocation\n6800 Zoo Drive\nKansas City, MO 64132"
+      }
+    },
+    {
+      "id": "evt_95f39c59e925",
+      "title": "Introduction to Soil Health",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Powell Gardens",
+      "neighborhood": "Kingsville",
+      "primaryUrl": "https://powellgardens.org/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Powell Gardens"
+      },
+      "evidence": {
+        "date": "Join us October 3 (10 a.m. - 2 p.m.)",
+        "venue": "Powell Gardens\n1609 N.W. U.S. Highway 50\nKingsville, MO 64061"
+      }
+    },
+    {
+      "id": "evt_2f154f263099",
+      "title": "Five Finger Death Punch",
+      "start": "2026-10-03T18:45:00-05:00",
+      "venue": "Morton Amphitheater",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 3, 2026 Oct 03\nSaturday 06:45 PM Sat 6:45 PM",
+        "venue": "Venue\nMorton Amphitheater"
+      }
+    },
+    {
+      "id": "evt_1f85c9054185",
+      "title": "Warrant - Turn Up The Good Times Tour",
+      "start": "2026-10-03T19:30:00-05:00",
+      "venue": "VooDoo at Harrah's Kansas City",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 3, 2026 Oct 03\nSaturday 07:30 PM Sat 7:30 PM",
+        "venue": "Venue\nVooDoo at Harrah's Kansas City"
+      }
+    },
+    {
+      "id": "evt_961e9d78d195",
+      "title": "The Struts",
+      "start": "2026-10-03T20:30:00-05:00",
+      "venue": "Ameristar Casino and Hotel",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "The Struts Oct 3 · Sat, 8:30 PM",
+        "venue": "Ameristar Casino and Hotel - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_183d6044ba8a",
+      "title": "Taking Back Sunday",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "The Midland Theatre - MO",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 4, 2026 Oct 04\nSunday 07:00 PM Sun 7:00 PM",
+        "venue": "Venue\nThe Midland Theatre - MO"
+      }
+    },
+    {
+      "id": "evt_7acbe558f73c",
+      "title": "BECK: RIDE LONESOME TOUR",
+      "start": "2026-10-04",
+      "venue": "Uptown Theater",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "A headliner who usually plays arenas and festivals, here in a theater-sized room.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Oct 4\n2026",
+        "venue": "Uptown Theater - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_d617f3e61abb",
+      "title": "The Neo Trapsoul Tour",
+      "start": "2026-10-04T19:30:00-05:00",
+      "venue": "Morton Amphitheater",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 4, 2026 Oct 04\nSunday 07:30 PM Sun 7:30 PM",
+        "venue": "Venue\nMorton Amphitheater"
+      }
+    },
+    {
+      "id": "evt_677d034333e8",
+      "title": "Parcels",
+      "start": "2026-10-06T20:00:00-05:00",
+      "venue": "The Midland Theatre - MO",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 6, 2026 Oct 06\nTuesday 08:00 PM Tue 8:00 PM",
+        "venue": "Venue\nThe Midland Theatre - MO"
+      }
+    },
+    {
+      "id": "evt_c931ae95c327",
+      "title": "The Self Titled Tour",
+      "start": "2026-10-06T20:00:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 6, 2026 Oct 06\nTuesday 08:00 PM Tue 8:00 PM",
+        "venue": "Venue\nrecordBar"
+      }
+    },
+    {
+      "id": "evt_6c0ef3054014",
+      "title": "Earl Sweatshirt",
+      "start": "2026-10-07T20:00:00-05:00",
+      "venue": "The Truman - Kansas City",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nJ",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "Two of the most influential names in left-field rap share one bill, in a room much smaller than either could fill elsewhere.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 7, 2026 Oct 07\nWednesday 08:00 PM Wed 8:00 PM",
+        "venue": "Venue\nThe Truman - Kansas City"
+      }
+    },
+    {
+      "id": "evt_cf643b7ac0c5",
+      "title": "Mother Nature Reads",
+      "start": "2026-10-03T10:00:00-05:00",
+      "neighborhood": "Swope Park",
+      "primaryUrl": "https://kcparks.org/",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "03 Oct\nMother Nature Reads\n10:00 AM"
+      }
+    },
+    {
+      "id": "evt_3ed6638e0ebd",
+      "title": "Kansas City Current vs. Bay FC",
+      "start": "2026-10-03T17:30:00-05:00",
+      "venue": "CPKC Stadium",
+      "neighborhood": "Berkley Riverfront",
+      "primaryUrl": "https://www.ticketmaster.com/discover/kansas-city-mo?categoryId=KZFzniwnSyZfZ7v7nE",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "sports events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Saturday 05:30 PM Sat 5:30 PM ... 10/3/26, 5:30 PM",
+        "venue": "Venue\nCPKC Stadium"
+      }
+    },
+    {
+      "id": "evt_2023d4d16689",
+      "title": "Open Jam",
+      "schedule": "Thursday, 8:00 PM",
+      "venue": "The Bird Comedy Theater",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.eventbrite.com/b/mo--kansas-city/film-and-media/",
+      "kind": "comedy",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "film events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Thursday • 8:00 PM + 8 more",
+        "venue": "The Bird Comedy Theater"
+      }
+    },
+    {
+      "id": "evt_9953780292ab",
+      "title": "The Hunger / Fang Favorites",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "Stray Cat Film Center",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "film events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Sunday, October 4, 2026\n7:00 PM\n9:00 PM",
+        "venue": "Stray Cat Film Center"
+      }
+    },
+    {
+      "id": "evt_6c2ca2f22630",
+      "title": "Heartland Book Festival",
+      "start": "2026-10-03",
+      "venue": "Kansas City Public Library: Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.heartlandbookfest.org/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "The book festival runs one day a year, and it is free at the Central Library.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "talks and readings events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, Ticket",
+        "venue": "Kansas City Public Library: Central Library\nLocated at 14 W 10th Street in the heart of downtown Kansas City’s Library District"
+      }
+    },
+    {
+      "id": "evt_4610b99c454c",
+      "title": "Heartland Book Festival: Authors, Panels, Workshops & More",
+      "start": "2026-10-03T09:00:00-05:00",
+      "venue": "The Kansas City Public Library: Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.eventbrite.com/e/heartland-book-festival-october-3-authors-panels-workshops-more-tickets-1998493640276",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "talks and readings events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Saturday, October 3 • 9 AM - 4 PM",
+        "venue": "The Kansas City Public Library: Central Library\n14 West 10th Street\nKansas City, MO 64105"
+      }
+    },
+    {
+      "id": "evt_3f8b167d87c7",
+      "title": "Boozy Book Fest 2026",
+      "start": "2026-10-03T16:00:00-05:00",
+      "venue": "Bartle Exhibit Hall (A – E)",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcconvention.com/event/boozy-book-fest-2026/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "talks and readings events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "October 3 @ 4:00 pm - 9:00 pm",
+        "venue": "Venue:\nBartle Exhibit Hall (A – E)"
+      }
+    },
+    {
+      "id": "evt_006c79cc5f91",
+      "title": "Beetlejuice",
+      "start": "2026-10-02T19:30:00-05:00",
+      "end": "2026-10-04T21:30:00-05:00",
+      "venue": "Starlight Theatre",
+      "neighborhood": "Swope Park",
+      "primaryUrl": "https://kcparks.org/events/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "KC Parks and Recreation"
+      },
+      "evidence": {
+        "date": "October 2 @ 7:30 pm - October 4 @ 9:30 pm",
+        "venue": "Starlight Theatre\n4600 Starlight Rd., Kansas City, MO, United States"
+      }
+    },
+    {
+      "id": "evt_a8f2c18f5cac",
+      "title": "Bryson Tiller Presents: The Neo Trapsoul Tour",
+      "start": "2026-10-04T19:30:00-05:00",
+      "venue": "Morton Amphitheater",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Sun, 7:30 PM\nOct 4\n2026",
+        "venue": "Morton Amphitheater - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_c72165be0cf8",
+      "title": "Peter Antoniou",
+      "start": "2026-10-07T19:00:00-05:00",
+      "venue": "Funny Bone Comedy Club - Kansas City",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concertfix.com/concerts/kansas-city-mo+comedy",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-03T21:47:36-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "comedy events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Wed Oct 7, 2026\nTime:\n7:00 PM",
+        "venue": "Venue:\nFunny Bone Comedy Club - Kansas City"
+      }
+    },
+    {
+      "id": "evt_35e214fe1e80",
+      "title": "2026 Vintage Market Days of Kansas City",
+      "start": "2026-10-02T10:00:00-05:00",
+      "end": "2026-10-04T15:00:00-05:00",
+      "venue": "American Royal Association",
+      "neighborhood": "West Bottoms",
+      "primaryUrl": "https://www.eventbrite.com/e/2026-vintage-market-days-of-kansas-city-tickets-1997135943368",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "festivals and markets events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "📍Location: American Royal Association, 1701 American Royal Ct, Kansas City, MO 64102\nFriday, October 2: 10:00 AM – 4:00 PM\nSaturday, October 3: 10:00 AM – 4:00 PM\nSunday, October 4: 10:00 AM – 3:00 PM",
+        "venue": "📍Location: American Royal Association, 1701 American Royal Ct, Kansas City, MO 64102"
+      }
+    },
+    {
+      "id": "evt_88b8da8c340d",
+      "title": "The Lights Fest - Kansas City",
+      "start": "2026-10-03T17:00:00-05:00",
+      "venue": "Community Building Johnson County Fairgrounds",
+      "neighborhood": "Johnson County",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Today at 5:00 PM",
+        "venue": "Community Building Johnson County Fairgrounds"
+      }
+    },
+    {
+      "id": "evt_2cb4ccc455ea",
+      "title": "2026 Hyde Park Homes Tour",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Central Presbyterian Church",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Today at 10:00 AM",
+        "venue": "Broadway Gillham · Central Presbyterian Church"
+      }
+    },
+    {
+      "id": "evt_1dda4ab1b547",
+      "title": "Havana Night Party on Rock Island Bridge",
+      "start": "2026-10-03T19:00:00-05:00",
+      "venue": "Rock Island Bridge",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Today at 7:00 PM",
+        "venue": "Kansas City · Rock Island Bridge"
+      }
+    },
+    {
+      "id": "evt_4a502d685fb0",
+      "title": "Kansas City Engaged Fall Wedding Show",
+      "start": "2026-10-04T12:00:00-05:00",
+      "venue": "Marriott Overland Park- Grand Ballroom",
+      "neighborhood": "Johnson County",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Tomorrow at 12:00 PM",
+        "venue": "Brookridge · Marriott Overland Park- Grand Ballroom"
+      }
+    },
+    {
+      "id": "evt_78f05ddbde40",
+      "title": "2026 State of Downtown",
+      "start": "2026-10-07T17:00:00-05:00",
+      "venue": "Kauffman Center for the Performing Arts",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Wednesday at 5:00 PM",
+        "venue": "Crossroads · Kauffman Center for the Performing Arts"
+      }
+    },
+    {
+      "id": "evt_bc8325c6e183",
+      "title": "Cougars & Jaguars, Big Gata Energy",
+      "start": "2026-10-07T18:30:00-05:00",
+      "venue": "The Ship",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.eventbrite.com/d/mo--kansas-city/october/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:36:34-05:00",
+      "lastVerified": "2026-10-03T16:36:34-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T16:36:34-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Wednesday at 6:30 PM",
+        "venue": "Quality Hill · The Ship"
+      }
+    },
+    {
+      "id": "evt_eb2a26b0a066",
+      "title": "Tiny Toy Tales: Storytelling and Early Childhood Literacy – 'Anansi and the Moss-Covered Rock' with Kassie Misiewicz",
+      "start": "2026-10-03T09:00:00-05:00",
+      "venue": "SMSD Center for Academic Achievement",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Midwest Trust Center"
+      },
+      "evidence": {
+        "date": "9 a.m.-12 p.m. Saturday,\nOctober 3, 2026",
+        "venue": "| SMSD Center for Academic Achievement"
+      }
+    },
+    {
+      "id": "evt_5039819c5672",
+      "title": "2026 Greater Kansas City Japan Festival: SUMO",
+      "start": "2026-10-03T10:00:00-05:00",
+      "venue": "Johnson County Community College",
+      "neighborhood": "Johnson County",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "The Greater Kansas City Japan Festival is a once-a-year, one-day event, and this edition is built around sumo.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-03T17:01:07-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Midwest Trust Center"
+      },
+      "evidence": {
+        "date": "10 a.m.-6 p.m., Saturday,\nOctober 3, 2026",
+        "venue": "| Johnson County Community College"
+      }
+    },
+    {
+      "id": "evt_e50b1b732e23",
+      "title": "Daturday Night LIVE",
+      "schedule": "1st Saturdays, 10pm–1:30am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T14:47:02-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "Daturday Night LIVE – 1st Saturdays on the Patio!; October 3 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_711d0725ff63",
+      "title": "GRVNDPA",
+      "schedule": "2nd Saturdays, 10pm–1:30am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T14:47:02-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "GRVNDPA- 2nd Saturdays on the Patio!; October 10 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_1a9757cb624d",
+      "title": "DJ G Train",
+      "schedule": "3rd Friday’s, 10:00 pm–1:30 am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-05T10:48:03-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 16 @ 10:00 pm – 1:30 am\nDJ G Train – 3rd Friday’s on the Patio!",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_d4399ab8a346",
+      "title": "Kansas City Symphony’s Mobile Music Box at Heritage Park (JoCo)",
+      "start": "2026-10-04T18:00:00-05:00",
+      "venue": "Heritage Park",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Arts Council of Johnson County"
+      },
+      "evidence": {
+        "date": "Sun, Oct 04 @ 6:00 pm",
+        "venue": "Kansas City Symphony at Heritage Park, Olathe"
+      }
+    },
+    {
+      "id": "evt_5d72753bbe90",
+      "title": "2026 NCPA Annual Convention",
+      "start": "2026-10-03T08:00:00-05:00",
+      "end": "2026-10-06T12:00:00-05:00",
+      "venue": "Kansas City Convention Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcconvention.com/events/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-06T10:11:38-05:00",
+      "lastChanged": "2026-10-06T22:25:10-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Convention Center"
+      },
+      "evidence": {
+        "date": "October 3 @ 8:00 am - October 6 @ 12:00 pm",
+        "venue": "Kansas City Convention Center"
+      }
+    },
+    {
+      "id": "evt_b228485787b5",
+      "title": "LOVED Tour 2026",
+      "start": "2026-10-06T20:00:00-05:00",
+      "venue": "The Midland",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.midlandkc.com/events",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Midland"
+      },
+      "evidence": {
+        "date": "Tue, Oct 6, 2026\nShow\n8:00 PM",
+        "venue": "The Midland\n1228 Main Street\nKansas City, Missouri 64105"
+      }
+    },
+    {
+      "id": "evt_94ff4163eaa7",
+      "title": "Gretchaninoff: Passion Week",
+      "start": "2026-10-06T19:30:00-05:00",
+      "venue": "Village Presbyterian Church",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Arts Council of Johnson County"
+      },
+      "evidence": {
+        "date": "Tue, Oct 06 @ 7:30 pm",
+        "venue": "Te Deum at Village Presbyterian Church, Prairie Village"
+      }
+    },
+    {
+      "id": "evt_74dabafb0fca",
+      "title": "Parcels",
+      "start": "2026-10-06T20:00:00-05:00",
+      "venue": "The Midland Theatre",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Tue, 8:00 PM\nOct 6\n2026",
+        "venue": "The Midland Theatre - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_20bbeb7e93d7",
+      "title": "Earl Sweatshirt w/ MIKE",
+      "start": "2026-10-07T20:00:00-05:00",
+      "venue": "The Truman",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Wed, 8:00 PM\nOct 7\n2026",
+        "venue": "The Truman - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_2fdd356b0f1f",
+      "title": "Taking Back Sunday",
+      "start": "2026-10-04T19:00:00-05:00",
+      "venue": "The Midland Theatre",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Sun, 7:00 PM\nOct 4\n2026",
+        "venue": "The Midland Theatre - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_82d4efb65a5a",
+      "title": "David Nail",
+      "start": "2026-10-03T20:00:00-05:00",
+      "venue": "Saloon Stage At Knuckleheads Saloon",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "David Nail Oct 3 · Sat, 8:00 PM",
+        "venue": "Saloon Stage At Knuckleheads Saloon - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_350ce13a3962",
+      "title": "Chasing Abbey",
+      "start": "2026-10-04T19:30:00-05:00",
+      "venue": "Warehouse On Broadway",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Chasing Abbey Oct 4 · Sun, 7:30 PM",
+        "venue": "Warehouse On Broadway - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_efe397e7b34e",
+      "title": "Kansas City Symphony",
+      "start": "2026-10-03T20:00:00-05:00",
+      "venue": "Helzberg Hall - Kauffman Center for the Performing Arts",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://concerts50.com/upcoming-concerts-in-missouri/kansas-city",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Kansas City Symphony Oct 3 · Sat, 8:00 PM",
+        "venue": "Helzberg Hall - Kauffman Center for the Performing Arts - Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_406fda38559c",
+      "title": "KC Oktoberfest",
+      "start": "2026-10-02",
+      "end": "2026-10-03",
+      "venue": "Crown Center Square",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.crowncenter.com/events",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "festivals and markets events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Oct 02 - Oct 03",
+        "venue": "Crown Center Square"
+      }
+    },
+    {
+      "id": "evt_54eb76021a4d",
+      "title": "Bourbon, Bacon & Brews",
+      "venue": "Clock Tower Landing",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.eventbrite.com/b/mo--kansas-city/food-and-drink/",
+      "kind": "food/drink",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Friday • 4:00 PM",
+        "venue": "Clock Tower Landing"
+      }
+    },
+    {
+      "id": "evt_d96a97f56b83",
+      "title": "Food 4 Thought Trivia Night at Cinder Block Brewing | Harvesters",
+      "venue": "Cinder Block Brewery",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.eventbrite.com/b/mo--kansas-city/food-and-drink/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Thursday • 6:00 PM",
+        "venue": "Cinder Block Brewery"
+      }
+    },
+    {
+      "id": "evt_78ddce25c58a",
+      "title": "Sourdough Make & Take Class (Copy)",
+      "start": "2026-10-03T12:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Saturday, October 3, 2026\n12:00 PM\n2:00 PM",
+        "venue": "KC Wine Co\n(map)"
+      }
+    },
+    {
+      "id": "evt_67786d022c1d",
+      "title": "Fall Cookie Decorating (Tickted)",
+      "start": "2026-10-04T12:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "kind": "food/drink",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Sunday, October 4, 2026\n12:00 PM\n2:00 PM",
+        "venue": "KC Wine Co\n(map)"
+      }
+    },
+    {
+      "id": "evt_8a6dea1d927a",
+      "title": "Harry Potter Trivia",
+      "start": "2026-10-04T14:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Sunday, October 4, 2026\n2:00 PM\n5:00 PM",
+        "venue": "KC Wine Co\n(map)"
+      }
+    },
+    {
+      "id": "evt_19b7bd9a08e1",
+      "title": "$5 Friday",
+      "schedule": "Every Friday, 4pm - 9pm",
+      "venue": "KC Wine Co",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "$5 Friday 4pm - 9pm",
+        "venue": "LOCATION\n21+ VENUE\n13875 S. Gardner Road\nOlathe, KS 66061"
+      }
+    },
+    {
+      "id": "evt_bd403ddf9d43",
+      "title": "Summer + Fall Independence Farmers Market",
+      "schedule": "Saturdays 8 am - 1 pm | Wednesday Nights 4 pm - 8 pm",
+      "venue": "Independence Uptown Farmers Market",
+      "neighborhood": "Independence",
+      "primaryUrl": "https://kc.kidsoutandabout.com/",
+      "kind": "festivals/markets",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-06T22:25:10-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Saturdays 8 am - 1 pm | Wednesday Nights 4 pm - 8 pm",
+        "venue": "Independence Uptown Farmers Market, 211 W Truman Rd, Independence, MO 64050, United States"
+      }
+    },
+    {
+      "id": "evt_eab3d12af294",
+      "title": "KARAOKE JONES ~ 10-Close",
+      "schedule": "Every Monday, 10:00 pm–1:30 am",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T10:48:03-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 5 @ 10:00 pm – 1:30 am\nOctober 12 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_1bdb05a53ecc",
+      "title": "All Day Happy Hour",
+      "schedule": "Every Thursday, 4 PM - 10 PM",
+      "venue": "Pizza Bar",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n4 PM - 10 PM",
+        "venue": "Pizza Bar"
+      }
+    },
+    {
+      "id": "evt_5ee1c7c1baba",
+      "title": "Buckin' Birthdays",
+      "schedule": "Every Friday, 8 PM - 12 AM",
+      "venue": "PBR Big Sky",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "other",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Friday\n8 PM - 12 AM",
+        "venue": "PBR Big Sky"
+      }
+    },
+    {
+      "id": "evt_27b1aa57c609",
+      "title": "Burgers & Music Bingo",
+      "schedule": "Every Wednesday, 4 PM - 10 PM",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Wednesday\n4 PM - 10 PM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_c4818d6fa53f",
+      "title": "Coca-Cola Game Day",
+      "schedule": "Every Sunday, 12 PM - 7 PM",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Sunday\n12 PM - 7 PM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_530e756a0161",
+      "title": "College Football Game Day",
+      "schedule": "Every Saturday, 11 AM - 9 PM",
+      "venue": "No Other Pub",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Saturday\n11 AM - 9 PM",
+        "venue": "No Other Pub"
+      }
+    },
+    {
+      "id": "evt_4d29a6885377",
+      "title": "College Football Saturday",
+      "schedule": "Every Saturday, 11 AM - 7 PM",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Saturday\n11 AM - 7 PM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_353750df8243",
+      "title": "Friday Happy Hour",
+      "schedule": "Every Friday, 4 PM - 8 PM",
+      "venue": "Pizza Bar",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Friday\n4 PM - 8 PM",
+        "venue": "Pizza Bar"
+      }
+    },
+    {
+      "id": "evt_c2490b38823a",
+      "title": "Girl Dinner",
+      "schedule": "Every Thursday, 4 PM - 10 PM",
+      "venue": "Palm Tree KC",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n4 PM - 10 PM",
+        "venue": "Palm Tree KC"
+      }
+    },
+    {
+      "id": "evt_60fecfffb230",
+      "title": "Happy Hour",
+      "schedule": "Every Thursday, 8 PM - 2 AM",
+      "venue": "Mosaic Ultra Lounge",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n8 PM - 2 AM",
+        "venue": "Mosaic Ultra Lounge"
+      }
+    },
+    {
+      "id": "evt_3726f68ad10b",
+      "title": "Late Night Happy Hour",
+      "schedule": "Every Friday & Saturday, 10 PM - 12 AM",
+      "venue": "No Other Pub",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Friday & Saturday\n10 PM - 12 AM",
+        "venue": "No Other Pub"
+      }
+    },
+    {
+      "id": "evt_1f9fdc8fbf83",
+      "title": "Live Music",
+      "schedule": "Every Thursday, 6 PM - 9 PM",
+      "venue": "County Road Ice House",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n6 PM - 9 PM",
+        "venue": "County Road Ice House"
+      }
+    },
+    {
+      "id": "evt_68f45170fbe4",
+      "title": "Rhinestone Rodeo",
+      "schedule": "Every Thursday, 8 PM - 3 AM",
+      "venue": "PBR Big Sky",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "music",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n8 PM - 3 AM",
+        "venue": "PBR Big Sky"
+      }
+    },
+    {
+      "id": "evt_17168f5db8db",
+      "title": "Saturday Happy Hour",
+      "schedule": "Every Saturday, 11 AM - 7 PM",
+      "venue": "Pizza Bar",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Saturday\n11 AM - 7 PM",
+        "venue": "Pizza Bar"
+      }
+    },
+    {
+      "id": "evt_41b9eb49a40d",
+      "title": "Sunday Funday",
+      "schedule": "Every Sunday, 3 PM - 7 PM",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Sunday\n3 PM - 7 PM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_d7f786164982",
+      "title": "Taco Tuesday",
+      "schedule": "Every Tuesday, 5 PM - 8 PM",
+      "venue": "Guy Fieri's Dive and Taco Joint",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Tuesday\n5 PM - 8 PM",
+        "venue": "Guy Fieri's Dive and Taco Joint"
+      }
+    },
+    {
+      "id": "evt_20610ee48264",
+      "title": "Thursday Night Kickoff",
+      "schedule": "Every Thursday, 11 AM - 12 AM",
+      "venue": "McFadden's Sports Saloon",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday\n11 AM - 12 AM",
+        "venue": "McFadden's Sports Saloon"
+      }
+    },
+    {
+      "id": "evt_a50ff3dd52f5",
+      "title": "Weekday Happy Hour",
+      "schedule": "Every Thursday & Friday, 4 PM - 7 PM",
+      "venue": "No Other Pub",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Thursday & Friday\n4 PM - 7 PM",
+        "venue": "No Other Pub"
+      }
+    },
+    {
+      "id": "evt_9108a2902a70",
+      "title": "Weekend Brunch",
+      "schedule": "Every Saturday & Sunday, 11 AM - 2 PM",
+      "venue": "Palm Tree KC",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://powerandlightdistrict.com/events-and-entertainment",
+      "kind": "food/drink",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T14:47:02-05:00",
+      "lastChanged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Every Saturday & Sunday\n11 AM - 2 PM",
+        "venue": "Palm Tree KC"
+      }
+    },
+    {
+      "id": "evt_8bfaed9f0a6a",
+      "title": "Kansas City Symphony’s Mobile Music Box at MLK Park (KCMO)",
+      "start": "2026-10-06T18:00:00-05:00",
+      "venue": "MLK Park (KCMO)",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://kclivearts.org/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-06T10:41:01-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Oct 06, 2026\nTue, Oct 6 @ 6:00 pm",
+        "venue": "Presented by Kansas City Symphony at MLK Park (KCMO) Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_0095088a8ff5",
+      "title": "Regular Season",
+      "schedule": "Home games during the 2026 regular season",
+      "venue": "Arrowhead Stadium",
+      "neighborhood": "Truman Sports Complex",
+      "primaryUrl": "https://www.chiefs.com/schedule/",
+      "kind": "sports",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-05T10:48:03-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Year 2026\nREGULAR SEASON\nWEEK 6 · Sun 10/18 · 3:25 PM CDT\nWEEK 9 · Sun 11/08 · 12:00 PM CST\nWEEK 11 · Sun 11/22 · 12:00 PM CST",
+        "venue": "Arrowhead Stadium"
+      }
+    },
+    {
+      "id": "evt_473be746461c",
+      "title": "The Sweet Kill",
+      "start": "2026-10-06T18:00:00-05:00",
+      "venue": "Warehouse on Broadway",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.warehouseonbroadway.com/events",
+      "eventUrl": "https://www.warehouseonbroadway.com/events/the-sweet-kill",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-06T22:25:10-05:00",
+      "lastChanged": "2026-10-07T20:43:52-05:00",
+      "lastJudged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 6, 2026 6:00 PM",
+        "venue": "Upcoming Shows & Concerts | Warehouse on Broadway KC"
+      }
     }
   ]
 }
