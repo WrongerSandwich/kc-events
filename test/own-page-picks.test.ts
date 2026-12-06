@@ -115,7 +115,7 @@ describe("a pick's own page read for its time, price, and ages (#133)", () => {
       },
     });
     expect(report.ownPages).toEqual([
-      { source: "Picks", read: 1, timed: 1, priced: 1, aged: 1, dayed: 0, described: 1, kept: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] },
+      { source: "Picks", read: 1, timed: 1, priced: 1, aged: 1, dayed: 0, described: 1, kept: 0, reread: 0, neared: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] },
     ]);
     expect(renderReportMarkdown(report)).toContain("Picks: 1 own page read, 1 time, 1 price, 1 age limit, 0 runs' days, 1 description filled, 0 kept");
   });

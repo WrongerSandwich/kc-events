@@ -114,7 +114,8 @@ export type RunFigures = {
 export type HowItWorksConstants = Record<
   | "strikesToExpire" | "outagesToUnverify" | "runsToStale" | "horizonSlackDays" | "fuzzyDateWindowDays" | "failingSourceRuns"
   | "emptyReadingGuard" | "reverifyDays" | "archiveAfterWeeks" | "curationBatchSize" | "whyLineCap" | "maxPageChars" | "maxBodyBytes"
-  | "defaultCrawlDelayMs" | "maxCrawlDelayMs" | "calibrationLow" | "calibrationHigh" | "minPublished" | "staleAfterDays",
+  | "defaultCrawlDelayMs" | "maxCrawlDelayMs" | "calibrationLow" | "calibrationHigh" | "minPublished" | "staleAfterDays"
+  | "emptyReadsKept" | "earlyReadDays" | "nearReadDays",
   number
 >;
 

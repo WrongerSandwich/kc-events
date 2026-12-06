@@ -44,6 +44,10 @@ export interface OwnPagesReport {
   dayed: number;
   described: number;
   kept: number;
+  /** Of those read, pages read again because an earlier read took nothing from them (#339). */
+  reread: number;
+  /** Of those read, pages read again as the date neared, after a read made long before it (#339). */
+  neared: number;
   /** Events the per-run ceiling left for a later run (#254); 0 on any other line. */
   left: number;
   dateDisagreements: number;
@@ -429,6 +433,8 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
       dayed: countSince,
       described: countSince,
       kept: countSince,
+      reread: countSince,
+      neared: countSince,
       left: countSince,
       dateDisagreements: count,
       failed: count,
@@ -530,7 +536,7 @@ ${
 
 ${markdownList(
   report.ownPages.flatMap((o) => [
-    `${o.source}: ${plural(o.read, "own page")} read, ${plural(o.timed, "time")}, ${plural(o.priced, "price")}, ${plural(o.aged, "age limit")}, ${plural(o.dayed, "run's days", "runs' days")}, ${plural(o.described, "description")} filled, ${o.kept} kept from an earlier read, ${o.source === UPCOMING_OWN_PAGES ? `${o.left} left for next run, ` : ""}${plural(o.dateDisagreements, "date disagreement")}, ${plural(o.failed, "failure")}`,
+    `${o.source}: ${plural(o.read, "own page")} read, ${plural(o.timed, "time")}, ${plural(o.priced, "price")}, ${plural(o.aged, "age limit")}, ${plural(o.dayed, "run's days", "runs' days")}, ${plural(o.described, "description")} filled, ${o.kept} kept from an earlier read, ${o.reread > 0 ? `${o.reread} read again after an empty read, ` : ""}${o.neared > 0 ? `${o.neared} read again as the date neared, ` : ""}${o.source === UPCOMING_OWN_PAGES ? `${o.left} left for next run, ` : ""}${plural(o.dateDisagreements, "date disagreement")}, ${plural(o.failed, "failure")}`,
     ...o.problems.map((p) => `${o.source}: ${p}`),
   ]),
 )}

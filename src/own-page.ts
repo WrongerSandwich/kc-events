@@ -19,6 +19,19 @@ import { givesDays, orderedDays } from "./weekdays.js";
 export const LISTING_LINE_LENGTH = 100;
 
 /**
+ * Reads in a row that took nothing from an own page before it is kept like any other read (#339). A box office can list an
+ * event before its page carries any detail (the Kauffman Center's, 2026-12-02), so a read that took nothing is made again at
+ * the next run; a page with nothing to give stops costing a call after this many.
+ */
+export const EMPTY_READS_KEPT = 3;
+
+/** A kept read made more than this many days before the event's start is made once more as the date nears (#339). */
+export const EARLY_READ_DAYS = 21;
+
+/** How near the start, in days, a read made early (EARLY_READ_DAYS) is made once more (#339). */
+export const NEAR_READ_DAYS = 14;
+
+/**
  * What the model returns for one event's own page: its date and start time there, its price and age
  * limit as the page states them, each with the words they come from, and a description.
  */

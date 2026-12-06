@@ -97,6 +97,8 @@ const line = (overrides: Record<string, unknown> = {}) => ({
   dayed: 0,
   described: 0,
   kept: 0,
+  reread: 0,
+  neared: 0,
   left: 0,
   dateDisagreements: 0,
   failed: 0,

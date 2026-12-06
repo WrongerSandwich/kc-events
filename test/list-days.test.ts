@@ -203,7 +203,7 @@ describe("the weekdays a limited run plays, from the list's own date quote (#196
     });
 
     it("a kept own-page read that gave no days takes the list's new reading of them", async () => {
-      const first = await runAt(WEEK_1, { completions: [listed(), ownPage()], curate: flagAll });
+      const first = await runAt(WEEK_1, { completions: [listed(), ownPage({ description: "An evening opening of the tower with drinks and music on its terrace." })], curate: flagAll });
       expect(first.dataset.events[0]).toMatchObject({ days: ["Wed"], ownPageRead: { page: OWN_URL } });
       const { dataset, report } = await runAt(WEEK_2, {
         dataset: first.dataset,

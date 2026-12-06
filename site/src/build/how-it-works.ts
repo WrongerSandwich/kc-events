@@ -35,6 +35,9 @@ export const CONSTANTS = {
   calibrationHigh: 35,
   minPublished: 50,
   staleAfterDays: 9,
+  emptyReadsKept: 3,
+  earlyReadDays: 21,
+  nearReadDays: 14,
 } as const satisfies HowItWorksConstants;
 
 /** The cron lines and waits in scripts/, which are shell and so cannot be imported; the same test holds them. */

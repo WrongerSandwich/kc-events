@@ -1,6 +1,15 @@
 import { ELSEWHERE_IN_THE_METRO, type RunConfig } from "./config.js";
 import { EXPIRY_REASONS, ownPageAllowed, type Dataset, type Event, type ExpiryReason, type SourceState, type Weekday } from "./dataset.js";
-import { buildOwnPageRequest, LISTING_LINE_LENGTH, readOwnPageReply, readTicketPageReply, type Quoted } from "./own-page.js";
+import {
+  buildOwnPageRequest,
+  EARLY_READ_DAYS,
+  EMPTY_READS_KEPT,
+  LISTING_LINE_LENGTH,
+  NEAR_READ_DAYS,
+  readOwnPageReply,
+  readTicketPageReply,
+  type Quoted,
+} from "./own-page.js";
 import { splitArchived } from "./archive.js";
 import { runChanges } from "./changes.js";
 import { ageUnsighted, expire, expireIndexCited, expireOptedOut, expireOutside, expirePast, expireSkipped, hiddenSinceVerified, isPast, outage, startsAfterHorizon, startsAfterListing, strike } from "./expiry.js";
@@ -1890,11 +1899,14 @@ async function readOwnPages(
     event.heldForPromotion === undefined &&
     event.eventUrl !== undefined &&
     venuePage(event.eventUrl, event.primaryUrl, config.discovery.platformHosts);
+  const again = new Map<string, ReadAgain>();
   events.forEach((event, i) => {
     if (event.eventUrl === undefined || !coversDays(event, today, lastDay)) return;
+    const stored = storedRead(event, today);
+    if (stored === "empty" || stored === "near") again.set(event.id, stored);
     if (wantsVenue(event)) due.push(i);
     else if (event.status !== "active") return;
-    else if (event.ownPageRead !== undefined && samePage(event.ownPageRead.page, event.eventUrl)) {
+    else if (stored === "kept") {
       line.kept++;
       covered.add(event.id);
     } else due.push(i);
@@ -1906,7 +1918,16 @@ async function readOwnPages(
 
   const gate = robotsGate();
   const chosen = planned.map((i) => events[i]!);
-  const plans = chosen.map((event) => ({ route: ownPageRouteFor(event, registry, config, ports), line, gate, ...(wantsVenue(event) ? { venue: true as const } : {}) }));
+  const plans = chosen.map((event) => {
+    const readAgain = again.get(event.id);
+    return {
+      route: ownPageRouteFor(event, registry, config, ports),
+      line,
+      gate,
+      ...(wantsVenue(event) ? { venue: true as const } : {}),
+      ...(readAgain ? { again: readAgain } : {}),
+    };
+  });
   const outcomes = await readOwnPagesTogether(chosen, plans, ports, context, rules);
   line.problems.push(...gate.lines());
 
@@ -2063,12 +2084,13 @@ async function readPicks(
       continue;
     }
     picks++;
-    if (event.ownPageRead !== undefined && samePage(event.ownPageRead.page, event.eventUrl!)) {
+    const stored = storedRead(event, today);
+    if (stored === "kept") {
       line.kept++;
       plans.push(undefined);
       continue;
     }
-    plans.push({ route: ownPageRouteFor(event, registry, config, ports), line });
+    plans.push({ route: ownPageRouteFor(event, registry, config, ports), line, ...(stored !== "none" ? { again: stored } : {}) });
   }
   const outcomes = await readOwnPagesTogether(events, plans, ports, context, rules);
   const out = events.map((event, i) => {
@@ -2111,6 +2133,26 @@ interface OwnPagePlan {
   gate?: RobotsGate;
   /** That the read asks for the venue too, for an event its list gave none (#267). */
   venue?: true;
+  /** Why a page read before is read again (storedRead, #339). */
+  again?: ReadAgain;
+}
+
+/** Why a page read before is read again (#339): the read took nothing from it, or was made long before the date, which now nears. */
+type ReadAgain = "empty" | "near";
+
+/**
+ * What the own-page pass makes of an event's stored read (#339): none on this own page; one that took nothing, read
+ * again until EMPTY_READS_KEPT of them in a row; one made more than EARLY_READ_DAYS before the start, read once more
+ * when the start is NEAR_READ_DAYS away or less (an event with no start, a run already on, is not); else kept.
+ */
+function storedRead(event: Event, today: string): "none" | "kept" | ReadAgain {
+  const read = event.ownPageRead;
+  if (read === undefined || event.eventUrl === undefined || !samePage(read.page, event.eventUrl)) return "none";
+  if (read.empty !== undefined && read.empty < EMPTY_READS_KEPT) return "empty";
+  const start = calendarDate(event.start);
+  if (read.near || start === undefined) return "kept";
+  const early = read.on < shiftDate(start, -EARLY_READ_DAYS);
+  return early && start <= shiftDate(today, NEAR_READ_DAYS) ? "near" : "kept";
 }
 
 /** One own-pages line's counts and problems added to another's; the counts are every number a line starts with. */
@@ -2124,7 +2166,7 @@ type OwnPagesCount = { [K in keyof OwnPagesReport]: OwnPagesReport[K] extends nu
 
 /** A line of the report's own pages, with nothing read yet. */
 function ownPagesLine(source: string): OwnPagesReport {
-  return { source, read: 0, timed: 0, priced: 0, aged: 0, dayed: 0, described: 0, kept: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] };
+  return { source, read: 0, timed: 0, priced: 0, aged: 0, dayed: 0, described: 0, kept: 0, reread: 0, neared: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] };
 }
 
 /**
@@ -2144,7 +2186,7 @@ function ownPagesLine(source: string): OwnPagesReport {
  */
 async function readOwnPage(
   event: Event,
-  { route, gate, venue: asksVenue }: OwnPagePlan,
+  { route, gate, venue: asksVenue, again }: OwnPagePlan,
   ports: Ports & { model: CappedModel },
   context: ExtractionContext,
   rules: string,
@@ -2177,6 +2219,8 @@ async function readOwnPage(
   const outcome = readOwnPageReply(reply.value, event, reading, config.timezone, asksVenue === true);
   if (outcome.kind === "unreadable") return failed(`the reply for ${url} was not in the expected shape`);
   line.read++;
+  if (again === "empty") line.reread++;
+  if (again === "near") line.neared++;
   if (outcome.kind === "disagrees") {
     line.dateDisagreements++;
     line.problems.push(`"${event.title}": ${url} gives ${outcome.date}, the list ${calendarDate(event.start)}; nothing taken`);
@@ -2189,8 +2233,14 @@ async function readOwnPage(
   const followed =
     outcome.days === undefined && outcome.ticketPage !== undefined && listed === undefined ? await readTicketPage(event, outcome.ticketPage, route, ports, context, rules, line) : undefined;
   const ownDays = outcome.days ? { ...outcome.days, page: url } : followed !== "unread" ? followed : undefined;
-  const days = ownDays ?? listed;
-  const timed = start !== undefined && !hasTime(event.start);
+  // A page read again (#339) keeps what an earlier read of it gave and this read does not, with its quote.
+  const earlier = <T>(value: T | undefined, quote: { page: string; quote: string } | undefined) =>
+    again !== undefined && value !== undefined && quote !== undefined ? { value, ...quote } : undefined;
+  const days = ownDays ?? (fromList(event) ? undefined : earlier(event.days, event.evidence.days)) ?? listed;
+  const priced = price ? { value: price.value, page: url, quote: price.quote } : earlier(event.price, event.evidence.price);
+  const aged = ages ? { value: ages.value, page: url, quote: ages.quote } : earlier(event.ages, event.evidence.ages);
+  // A time joins a start that has none; a page read again replaces the time an earlier read of it gave.
+  const timed = start !== undefined && (!hasTime(event.start) || (again !== undefined && event.evidence.time?.page === url && start.value !== event.start));
   const described =
     description !== undefined && (event.description === undefined || (event.description.length <= LISTING_LINE_LENGTH && description.length > event.description.length));
   if (timed) line.timed++;
@@ -2198,6 +2248,11 @@ async function readOwnPage(
   if (ages) line.aged++;
   if (ownDays) line.dayed++;
   if (described) line.described++;
+  // A read that took nothing is marked so the next run reads the page again (#339), up to EMPTY_READS_KEPT in a row; the read
+  // made again as the date neared is marked so it is made once.
+  const tookNothing = start === undefined && !price && !ages && !venue && !ownDays && description === undefined;
+  const emptyBefore = again === "empty" ? (event.ownPageRead?.empty ?? 0) : 0;
+  const read = again === "near" ? { page: url, on: today, near: true as const } : tookNothing ? { page: url, on: today, empty: emptyBefore + 1 } : { page: url, on: today };
   const { price: _price, ages: _ages, days: _days, ...unread } = event;
   const { price: _priceQuote, ages: _agesQuote, days: _daysQuote, ...evidence } = event.evidence;
   // The venue the list left out, quoted from this page (#267), verifies the event: the list cited its date.
@@ -2205,17 +2260,17 @@ async function readOwnPage(
   return {
     ...(venue ? { ...verified, venue: venue.value, status: "active" as const, lastVerified: context.nowIso } : unread),
     ...(timed ? { start: start.value } : {}),
-    ...(price ? { price: price.value } : {}),
-    ...(ages ? { ages: ages.value } : {}),
+    ...(priced ? { price: priced.value } : {}),
+    ...(aged ? { ages: aged.value } : {}),
     ...(days ? { days: days.value } : {}),
     ...(described ? { description } : {}),
     // A ticket page that could not be read leaves the read unrecorded, so the next run reads both again (#143).
-    ...(followed !== "unread" ? { ownPageRead: { page: url, on: today } } : {}),
+    ...(followed !== "unread" ? { ownPageRead: read } : {}),
     evidence: {
       ...evidence,
       ...(timed ? { time: { page: url, quote: start.quote } } : {}),
-      ...(price ? { price: { page: url, quote: price.quote } } : {}),
-      ...(ages ? { ages: { page: url, quote: ages.quote } } : {}),
+      ...(priced ? { price: { page: priced.page, quote: priced.quote } } : {}),
+      ...(aged ? { ages: { page: aged.page, quote: aged.quote } } : {}),
       ...(venue ? { venue: { page: url, quote: venue.quote } } : {}),
       ...(days ? { days: { page: days.page, quote: days.quote } } : {}),
     },

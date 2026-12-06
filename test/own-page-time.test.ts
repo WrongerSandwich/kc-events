@@ -69,7 +69,7 @@ describe("an event's own page read for its time (#123)", () => {
       evidence: { date: "Monday, October 12", venue: "Lied Center", time: { page: OWN_URL, quote: TIME_QUOTE } },
     });
     expect(report.ownPages).toEqual([
-      { source: "Upcoming events", read: 1, timed: 1, priced: 0, aged: 0, dayed: 0, described: 0, kept: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] },
+      { source: "Upcoming events", read: 1, timed: 1, priced: 0, aged: 0, dayed: 0, described: 0, kept: 0, reread: 0, neared: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] },
     ]);
   });
 

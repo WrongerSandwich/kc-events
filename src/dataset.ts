@@ -94,9 +94,13 @@ const eventFields = z.strictObject({
     .optional(),
   /**
    * The event's own page and the run that read it (#133): present from a read on the list's date until the list
-   * gives another date or another own page, so a pick's page is read again only when one of them changes.
+   * gives another date or another own page, so a pick's page is read again only when one of them changes. `empty`
+   * counts the reads in a row that took nothing from the page (#339), which is read again at the next run until
+   * EMPTY_READS_KEPT of them; `near` marks the one read made again as the date neared, after a read made long before it.
    */
-  ownPageRead: z.strictObject({ page: httpUrl, on: z.iso.date() }).optional(),
+  ownPageRead: z
+    .strictObject({ page: httpUrl, on: z.iso.date(), empty: z.number().int().positive().optional(), near: z.literal(true).optional() })
+    .optional(),
   kind: z.string().min(1),
   recurrence: z.enum(RECURRENCE_CLASSES),
   dontMiss: z.boolean(),

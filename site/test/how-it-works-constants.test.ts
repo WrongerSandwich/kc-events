@@ -14,6 +14,7 @@ import { CALIBRATION } from "../../src/curation-compare";
 import { HORIZON_SLACK_DAYS, OUTAGES_TO_UNVERIFY, RUNS_TO_STALE, STRIKES_TO_EXPIRE } from "../../src/expiry";
 import { MAX_PAGE_CHARS } from "../../src/extraction";
 import { FUZZY_DATE_WINDOW_DAYS } from "../../src/identity";
+import { EARLY_READ_DAYS, EMPTY_READS_KEPT, NEAR_READ_DAYS } from "../../src/own-page";
 import { EMPTY_READING_GUARD, FAILING_SOURCE_THRESHOLD } from "../../src/run";
 import { CONSTANTS, SCHEDULE } from "../src/build/how-it-works";
 import { MIN_PUBLISHED } from "../src/build/load-dataset";
@@ -45,6 +46,9 @@ describe("the constants the How it works page states", () => {
     holds("maxCrawlDelayMs", MAX_CRAWL_DELAY_MS);
     holds("calibrationLow", CALIBRATION.low);
     holds("calibrationHigh", CALIBRATION.high);
+    holds("emptyReadsKept", EMPTY_READS_KEPT);
+    holds("earlyReadDays", EARLY_READ_DAYS);
+    holds("nearReadDays", NEAR_READ_DAYS);
   });
 
   it("are the midweek pass's window, read from the command's source (importing it would load the network adapters)", () => {
