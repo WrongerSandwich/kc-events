@@ -1903,7 +1903,8 @@ async function readOwnPages(
   events.forEach((event, i) => {
     if (event.eventUrl === undefined || !coversDays(event, today, lastDay)) return;
     const stored = storedRead(event, today);
-    if (stored === "empty" || stored === "near") again.set(event.id, stored);
+    // A read asking for the venue is made every run until one holds (#267), so it is no read made again.
+    if ((stored === "empty" || stored === "near") && !wantsVenue(event)) again.set(event.id, stored);
     if (wantsVenue(event)) due.push(i);
     else if (event.status !== "active") return;
     else if (stored === "kept") {
@@ -2236,13 +2237,18 @@ async function readOwnPage(
   // A page read again (#339) keeps what an earlier read of it gave and this read does not, with its quote.
   const earlier = <T>(value: T | undefined, quote: { page: string; quote: string } | undefined) =>
     again !== undefined && value !== undefined && quote !== undefined ? { value, ...quote } : undefined;
-  const days = ownDays ?? (fromList(event) ? undefined : earlier(event.days, event.evidence.days)) ?? listed;
-  const priced = price ? { value: price.value, page: url, quote: price.quote } : earlier(event.price, event.evidence.price);
-  const aged = ages ? { value: ages.value, page: url, quote: ages.quote } : earlier(event.ages, event.evidence.ages);
+  const fresh = <T>(read: Quoted<T> | undefined) => (read ? { value: read.value, page: url, quote: read.quote } : undefined);
+  const days = ownDays ?? listed ?? earlier(event.days, event.evidence.days);
+  const priced = fresh(price) ?? earlier(event.price, event.evidence.price);
+  const aged = fresh(ages) ?? earlier(event.ages, event.evidence.ages);
   // A time joins a start that has none; a page read again replaces the time an earlier read of it gave.
-  const timed = start !== undefined && (!hasTime(event.start) || (again !== undefined && event.evidence.time?.page === url && start.value !== event.start));
+  const timeBefore = event.evidence.time;
+  const timed = start !== undefined && (!hasTime(event.start) || (again !== undefined && timeBefore !== undefined && samePage(timeBefore.page, url) && start.value !== event.start));
+  // A description replaces none or a list line; the read made as the date nears replaces a shorter one, whatever gave it.
+  const stored = event.description;
   const described =
-    description !== undefined && (event.description === undefined || (event.description.length <= LISTING_LINE_LENGTH && description.length > event.description.length));
+    description !== undefined &&
+    (stored === undefined || ((stored.length <= LISTING_LINE_LENGTH || again === "near") && description.length > stored.length));
   if (timed) line.timed++;
   if (price) line.priced++;
   if (ages) line.aged++;

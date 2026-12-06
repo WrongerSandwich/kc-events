@@ -198,4 +198,16 @@ describe("a read made long before the date is made once more as it nears (#339)"
     expect(event.evidence.time).toEqual({ page: OWN_URL, quote: "Show 7:30 pm" });
     expect(event).toMatchObject({ price: "$25 – $45", description: DESCRIPTION });
   });
+
+  it("the read made as the date neared replaces a shorter description an earlier read gave, and not a longer one", async () => {
+    const opening = "The English band plays songs from its third record at the Granada, a stop on its first headlining tour of the country.";
+    const lineup = `${opening} Dagmar Zuniga opens, and the band's former singer joins for two songs from the debut.`;
+    const first = await runAt(WEEK_1, { label: NOV_14.label, page: early, completions: [listed(), ownPage(NOV_14.date, { description: opening })] });
+    expect(first.dataset.events[0]!.description).toBe(opening);
+
+    const nearRead = (description: string) =>
+      runAt(week(6), { dataset: first.dataset, label: NOV_14.label, page: early, completions: [listed(), ownPage(NOV_14.date, { description })] });
+    expect((await nearRead(lineup)).dataset.events[0]!.description).toBe(lineup);
+    expect((await nearRead(DESCRIPTION)).dataset.events[0]!.description).toBe(opening);
+  });
 });
