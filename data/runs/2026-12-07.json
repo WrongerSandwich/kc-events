@@ -1,0 +1,5846 @@
+{
+  "runDate": "2026-12-07",
+  "mode": "weekly",
+  "startedAt": "2026-12-07T06:17:06-06:00",
+  "finishedAt": "2026-12-07T06:42:49-06:00",
+  "horizonWeeks": 8,
+  "counts": {
+    "found": 505,
+    "new": 277,
+    "updated": 225,
+    "reverified": 2,
+    "heldUnverified": 10,
+    "heldThroughOutage": 9,
+    "heldSourceExcluded": 0,
+    "beyondHorizonUnstruck": 1,
+    "beyondListingUnstruck": 0,
+    "unverifiedByOutageLimit": 0,
+    "unverifiedByUncitableReading": 0,
+    "keptOnStoredCitation": 1,
+    "venuelessAmbiguous": 0,
+    "heldForPromotion": 201,
+    "releasedForPromotion": 0,
+    "outsideGeography": 510,
+    "optedOut": 0,
+    "skippedPromotion": 7,
+    "skippedNotPublic": 0,
+    "overCap": 5,
+    "unusableDates": 0,
+    "quoteNotOnPage": 14,
+    "ownPageCorrected": 1,
+    "ownPageDropped": 0,
+    "expired": {
+      "past": 74,
+      "two-strike": 8,
+      "cancelled": 0,
+      "index-page": 0,
+      "duplicate": 0,
+      "promotion": 0,
+      "not-public": 0,
+      "stale": 0,
+      "outside-geography": 0,
+      "opted-out": 0
+    },
+    "archived": 150
+  },
+  "spend": {
+    "totalUsd": 0.6590629649999997,
+    "capUsd": 5,
+    "capHit": false,
+    "shortfall": {
+      "pagesNotExtracted": 0,
+      "eventsNotReverified": 0,
+      "queriesNotSearched": 0,
+      "leadsNotFollowed": 0,
+      "eventsNotCurated": 0,
+      "ownPagesNotRead": 0
+    },
+    "modelCalls": [
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 14551,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-JjNEqeef7BVPNCSTA0o2"
+        },
+        "costUsd": 0.002695925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15034,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-aurs6YQAcNpvkg3i1zMH"
+        },
+        "costUsd": 0.002704925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 18149,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-tpb17ldvtBHZnKHlbwAX"
+        },
+        "costUsd": 0.003593675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 19161,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-yi8kShPqzIGxMp7V6fBz"
+        },
+        "costUsd": 0.003669675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 19291,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-x9WjpkOmKslXOGc5d8GB"
+        },
+        "costUsd": 0.0031453
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 21096,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-6Sya6k7IR5USy0oal9ZM"
+        },
+        "costUsd": 0.0030458
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 22048,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-WQJCHdxFtQbHRaFiZhAB"
+        },
+        "costUsd": 0.0031148
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 22326,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646021-sco9xbiPrrhzwo9lmKNa"
+        },
+        "costUsd": 0.0033238
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 4789,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646043-ZintT95LSli3NiRRTAPp"
+        },
+        "costUsd": 0.001530675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7253,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646043-ymXlr4uJJgNJ9GWvHmgV"
+        },
+        "costUsd": 0.001849675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 16870,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646036-BEpH29rgEHdwkKg7XJ0A"
+        },
+        "costUsd": 0.002843925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2837,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646050-DG3ei1Tp7si7TcHoZrSu"
+        },
+        "costUsd": 0.00152655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 14124,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646040-TtQvhm4PIW535Ibsko7f"
+        },
+        "costUsd": 0.002535675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 4066,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646050-uWhBDq0xsYLs9ruSNBEZ"
+        },
+        "costUsd": 0.00159605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 14525,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646040-lVk7aY08ikohCxAshRck"
+        },
+        "costUsd": 0.002621175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1735,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646054-r1DDZdYs7tzwUz3YJnCV"
+        },
+        "costUsd": 0.001369425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6142,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646054-6uyEhgf7mCdTTy327Ueb"
+        },
+        "costUsd": 0.001663175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6143,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646054-XmybqjrnfuulZ5j7giNG"
+        },
+        "costUsd": 0.001691675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6725,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646054-IRZL5v42sAhRPKsEnBdQ"
+        },
+        "costUsd": 0.001761425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 26659,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646036-n9iN8c2Uq8tP1XLgTH6d"
+        },
+        "costUsd": 0.003666925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3278,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646061-ReGoPzt5BF3qIrO1mzdo"
+        },
+        "costUsd": 0.00149605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 22877,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646043-YvWInlBjpn49OzxaDE0Q"
+        },
+        "costUsd": 0.0035853
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 4835,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646061-bvQfLjW6yVKtvlePgH38"
+        },
+        "costUsd": 0.00162505
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 25337,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646043-2Dlesuo9J3HgoCu8GiYo"
+        },
+        "costUsd": 0.0038313
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5745,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646062-tDC4f4KAmyMccPYrA2df"
+        },
+        "costUsd": 0.00196755
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5759,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646062-iJSDN5dejQEf1lxolVFC"
+        },
+        "costUsd": 0.00196505
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3360,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646066-5G41tTapDwuxtmFqDmQo"
+        },
+        "costUsd": 0.0017333
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2587,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646068-spa5x5PSh4s3jeKnyRac"
+        },
+        "costUsd": 0.0019008
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5021,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646066-4PbvgvjreExlzlQrBbZL"
+        },
+        "costUsd": 0.0017128
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3463,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646068-ljLaCRF37WgEuvV6Bwf3"
+        },
+        "costUsd": 0.0019683
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2134,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646071-hERi4FOySUhLH2eU0L0n"
+        },
+        "costUsd": 0.003552425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3529,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646071-4vYgFGs0iEtmaIltGmtE"
+        },
+        "costUsd": 0.003620425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7951,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646068-sbupgeMCAkmFSnfFhWZ3"
+        },
+        "costUsd": 0.002171675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8467,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646068-xAes0AT7QWbKYB38JEfl"
+        },
+        "costUsd": 0.002097175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8467,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646071-vbx9RKIP8kHvQU4KTwcw"
+        },
+        "costUsd": 0.001915675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 19874,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646060-z3cz0HZ2zjrXW55hpJDD"
+        },
+        "costUsd": 0.00303205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7861,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646074-UNRuZw03u7Lc5OutVOzf"
+        },
+        "costUsd": 0.002027675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 22313,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646060-raJboiHOBYOmA3QZM8Vy"
+        },
+        "costUsd": 0.00321805
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 9285,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646074-SE29qKWsdhctGizeKHhq"
+        },
+        "costUsd": 0.002141675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 9512,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646076-x6pZts0uwRyOm5jgrYEl"
+        },
+        "costUsd": 0.001162625
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 14722,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646071-ZJnguThIFtfYgKVtU61j"
+        },
+        "costUsd": 0.002292675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10944,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646076-5IswvpuOb3fndGQVPspQ"
+        },
+        "costUsd": 0.001259125
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2738,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646087-wl15i8tm0BGebR06jZXU"
+        },
+        "costUsd": 0.0014183
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7444,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646087-95CA3j9nvEed1VCOfm6w"
+        },
+        "costUsd": 0.0015933
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8786,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646086-U3DuH6iMyGVLbYO9c2dJ"
+        },
+        "costUsd": 0.002115675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10423,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646086-sgn1UMoAti3QPT2aDOjR"
+        },
+        "costUsd": 0.002227675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15123,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646083-4kd0vR9PCUbbuWmpjcZn"
+        },
+        "costUsd": 0.0034518
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15427,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646083-XYT5ngznPYHnwABpvGGi"
+        },
+        "costUsd": 0.0035013
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8598,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646095-yDJi9La8dI6l0bMNl56V"
+        },
+        "costUsd": 0.00192605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8389,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646097-jifK7sRcgFW59OWdKz0l"
+        },
+        "costUsd": 0.0022373
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12281,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646095-C4tzvykwGsIBAYSPyq5y"
+        },
+        "costUsd": 0.00229005
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 9042,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646098-wEWnPhZ6yC3xpulxQ6dC"
+        },
+        "costUsd": 0.003058425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 9470,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646098-4gaUsx4GxfcY6tb0KvrL"
+        },
+        "costUsd": 0.003123925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 24256,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646084-luSV7CD8Du9nvZTQ7kju"
+        },
+        "costUsd": 0.003520175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 13740,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646097-kBVxWD3Fq62PDjWrIcYU"
+        },
+        "costUsd": 0.0026758
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2789,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646108-6FcK03D0rsOcLW2vlvBj"
+        },
+        "costUsd": 0.0019303
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2404,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646110-nAgxqWgX8NGS9gK2YnNQ"
+        },
+        "costUsd": 0.001252425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2403,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646110-GCZXTjGU6Ckdg28XmVwS"
+        },
+        "costUsd": 0.001254425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6942,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646108-uuajflceaQU3XOo8aYJj"
+        },
+        "costUsd": 0.0021253
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1745,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646113-ECLGrk2rIUq61ocWuHzy"
+        },
+        "costUsd": 0.000133415
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1951,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646113-xES3uak7Zm1ALHDB7i5n"
+        },
+        "costUsd": 0.000133415
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2153,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646114-eP8G2QyiiHj1jRxwIqSU"
+        },
+        "costUsd": 0.000140415
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2351,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646114-RFNyTBcG2uN6UAtYTBBM"
+        },
+        "costUsd": 0.000151415
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3367,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646115-msYaWmROtOU5QezYi66p"
+        },
+        "costUsd": 0.001665175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3563,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646115-e3oLdO8LyRYKSqLHl4px"
+        },
+        "costUsd": 0.001675175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 39006,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646084-4YhrX7X6hFJYq1KF2Ohl"
+        },
+        "costUsd": 0.005218675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 13189,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646118-d5MDMr0R2yRNQUhA4gHK"
+        },
+        "costUsd": 0.001964655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15557,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646117-ffSFJ4T7qisbuh0NmmBp"
+        },
+        "costUsd": 0.00325505
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15345,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646118-ur0Vfhyh1nZ03V9edqEQ"
+        },
+        "costUsd": 0.002167655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 16878,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646117-0fTozrYRGlp530SssYXK"
+        },
+        "costUsd": 0.00339255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 13458,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646123-hLOU6boZl3vliT3Gum6J"
+        },
+        "costUsd": 0.00193878
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 3890,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646134-p9WX9eyLnnZYRyOeFMiU"
+        },
+        "costUsd": 0.000868905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5814,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646134-CUbLHuAMWTAFjb1JgwoA"
+        },
+        "costUsd": 0.001090655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5916,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646134-eg2aJnH6KkHOJtQLG2un"
+        },
+        "costUsd": 0.000913905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 32946,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646107-Cu5srullQk4eyVSfTm3O"
+        },
+        "costUsd": 0.005177925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7346,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646134-w4ntMg4nMlduniEz71q5"
+        },
+        "costUsd": 0.000950155
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 18409,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646123-Td5vXNr18Tm5o2M8om5a"
+        },
+        "costUsd": 0.00231778
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2752,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646140-FxjDOT2Hk8xyaLiMHgcm"
+        },
+        "costUsd": 0.00087153
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 36302,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646107-Pdk9VLDXn0YAyq0fgmTo"
+        },
+        "costUsd": 0.005486425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 4586,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646140-jN1Ejo8OaZ1eycz2zVM9"
+        },
+        "costUsd": 0.00088453
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7256,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646141-ItySCT8pBWiYpeWCxxqD"
+        },
+        "costUsd": 0.0017968
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 9294,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646141-ltCAfRpbtBXWUu29lJtq"
+        },
+        "costUsd": 0.0006344
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1105,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646150-zN9dbPjM7D7byctROl0e"
+        },
+        "costUsd": 0.001635675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2244,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646150-8MDGy5ujbyD0e95Ba6g3"
+        },
+        "costUsd": 0.001647675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12553,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646141-OnrsAi2mLz9wf7SYaPnY"
+        },
+        "costUsd": 0.002603425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1115,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646153-TF4hu48Xgx037ZWRq96E"
+        },
+        "costUsd": 0.0016043
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12761,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646141-k4LWZ7WGr1SlNGF5ICY5"
+        },
+        "costUsd": 0.002593925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2340,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646153-F0DsHbeXvaI5KczwV5BI"
+        },
+        "costUsd": 0.0016138
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 11550,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646143-IJH5e2tdDeNZ9mJ5mE7W"
+        },
+        "costUsd": 0.002177925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 13175,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646143-WbwyfxwJi08ty6vOp2lR"
+        },
+        "costUsd": 0.002399425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15431,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646144-Ch3Yr5M7bqLLMiuQwfuM"
+        },
+        "costUsd": 0.00342605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5002,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646157-ZFlfR4dHdXSJazFhRRIg"
+        },
+        "costUsd": 0.001733425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6121,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646157-oxiKrX8QQ8wdcJ5nLldo"
+        },
+        "costUsd": 0.001735425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10427,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646154-Ty8xxGhDiR58UqpSIY3B"
+        },
+        "costUsd": 0.002249925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 22284,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646144-7epnfp0WyczmU9mDTDjT"
+        },
+        "costUsd": 0.00389255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 1904,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646167-hUn1f7tP8pV6qvM5BcKN"
+        },
+        "costUsd": 0.00018651
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 14438,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646155-yBIfH6P4fLTQBc3kIuQY"
+        },
+        "costUsd": 0.0025343
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 2934,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646167-3gDLPMeisKmcyz8rwIAZ"
+        },
+        "costUsd": 0.001480925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 16884,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646154-Lpsbd8Sbaqzkg7oOWA3y"
+        },
+        "costUsd": 0.002775425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 17095,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646155-ssQi2InhKaxoZ0o6YR3R"
+        },
+        "costUsd": 0.0028413
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 18323,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646163-JuWe2zYgHQLMBkAulIkJ"
+        },
+        "costUsd": 0.00294655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 19857,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646163-fOKzLy5Z7XGh5hjxSiob"
+        },
+        "costUsd": 0.00304205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12979,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646171-aC9tXorKnTN94KC0dVVh"
+        },
+        "costUsd": 0.00234705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12495,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646172-34Iika8ABd8ANV3ARUQr"
+        },
+        "costUsd": 0.0027703
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 16352,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646171-IBMWBV66C76csWOEKiZ6"
+        },
+        "costUsd": 0.00233055
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 15246,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646172-iWAEK6kFwMN2uazZcyWZ"
+        },
+        "costUsd": 0.0029773
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 4742,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646183-KTm9DDwtwWwQfvRiOt4J"
+        },
+        "costUsd": 0.0015503
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10552,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646183-Esy4ZTuHWQnWisEKGw3c"
+        },
+        "costUsd": 0.0020003
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5921,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646187-O97dndRSgBoMrEfKXv0f"
+        },
+        "costUsd": 0.001822925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6333,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646187-vF53edgbWl2fUIV6pkFB"
+        },
+        "costUsd": 0.000689855
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 24754,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646170-CAuxCbJB7dLeoKv4O3dh"
+        },
+        "costUsd": 0.00420255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8385,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646187-4mDfphEjqUsrrIEYYe9n"
+        },
+        "costUsd": 0.000674355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 8201,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646187-caHh3s7vdCoe3lcdHWtW"
+        },
+        "costUsd": 0.001956925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 26068,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646170-wfnahc1aVL0SZGhKazX5"
+        },
+        "costUsd": 0.00417805
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6943,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646195-CXgLhB2iAFAXDTiTIUCU"
+        },
+        "costUsd": 0.00188355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 6829,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646196-0szipuchtNLyfmn9RHPq"
+        },
+        "costUsd": 0.00046185
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7154,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646195-3QTxt10Hi4CYEMXHme3G"
+        },
+        "costUsd": 0.00064811
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10008,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646193-XdsHKAH2qi8NesIAkc0r"
+        },
+        "costUsd": 0.002155675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7552,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646196-ECAHYUYlvdeijLZzKlwf"
+        },
+        "costUsd": 0.001717925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7979,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646195-ERxVibd9QQLWtXlvGrLj"
+        },
+        "costUsd": 0.001852425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 12027,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646193-5ujpb5fPL3qNKNEv2eKy"
+        },
+        "costUsd": 0.002300675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 10424,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646195-S9KOylPM7lVD6WBDHb20"
+        },
+        "costUsd": 0.00211205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 5125,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646203-c1TJCtr3qk7MmrD8CriP"
+        },
+        "costUsd": 0.001720675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "extraction",
+        "ms": 7045,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646203-MXyWrnR27bXPs8iV5e3r"
+        },
+        "costUsd": 0.001851675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 31316,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646215-1d4heOFIATk6rpxPOX4H"
+        },
+        "costUsd": 0.00368122
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 72500,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646213-0UrAuahPqj9KP0dcPqAX"
+        },
+        "costUsd": 0.009040925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1916,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646290-FhQSubcZqIdeuo6BvrYW"
+        },
+        "costUsd": 0.000295345
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2043,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646290-9TvWj0cXi1c2wlaOHENB"
+        },
+        "costUsd": 0.00026772
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 972,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646298-0qPoq90Dd6yglozwXrvw"
+        },
+        "costUsd": 0.000474095
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1952,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646298-tdtsUBvzaGa47PnNlbtf"
+        },
+        "costUsd": 0.00022922
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2010,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646298-Y6cnJnBRiE4C0NBmcbYI"
+        },
+        "costUsd": 0.000359095
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 902,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646300-U8bf64qLvzDhbPz2eo3x"
+        },
+        "costUsd": 0.00026072
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2152,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646299-YfRlvKmkTipMTAL7uWLL"
+        },
+        "costUsd": 0.000183845
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2318,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646304-glZnnRJoWqUorAMZB6p7"
+        },
+        "costUsd": 0.002091595
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2569,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646304-meh8P2UnugHesvRnv8dq"
+        },
+        "costUsd": 0.000366095
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2698,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646304-oDgzgI6tKD6lYf5FWLt9"
+        },
+        "costUsd": 0.000299345
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 28380,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646304-UVF8Fcrt1JxhiB6OzHF9"
+        },
+        "costUsd": 0.003353095
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2864,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646337-DqgusHXrQOZYXhzzDqEl"
+        },
+        "costUsd": 0.001238675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2754,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646345-fBCbnn35QuzSVlG1aoyj"
+        },
+        "costUsd": 0.0003535
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 12159,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646354-10U2UXxTX7NbX9cjdEGI"
+        },
+        "costUsd": 0.002889925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 15039,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646380-0EanttTibjtC7aTYhOeN"
+        },
+        "costUsd": 0.002905925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1290,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646399-9ZLFm8fby359KpNy9bg4"
+        },
+        "costUsd": 0.00016899
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 919,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646403-pwjiHA0RQoFWUEmCh1ga"
+        },
+        "costUsd": 0.000189615
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1096,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646403-RSp5gl8yLYNWEOhujQFu"
+        },
+        "costUsd": 0.000144115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2015,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646403-6JPeJ2FfF2IWaqdcNI7j"
+        },
+        "costUsd": 0.000146865
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3165,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646403-NUfwi0CIYR91C4rIxVgq"
+        },
+        "costUsd": 0.000487865
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2271,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646406-pvQeMmtLcaFr77D3E1Yh"
+        },
+        "costUsd": 0.00093074
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1859,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646407-NwDIpsKqbj7DcGvpLKeG"
+        },
+        "costUsd": 0.000205115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 6206,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646406-VRapMNAwEdOtYiEjs2yy"
+        },
+        "costUsd": 0.001430365
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 8023,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646405-vS3a2XwmqT9G6ItF5Fpt"
+        },
+        "costUsd": 0.00091899
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3247,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646416-uxgwjC8pgx6fcJhqmA8G"
+        },
+        "costUsd": 0.000514115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 25571,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646416-ROMkXTsRSFEm9TEaPPRo"
+        },
+        "costUsd": 0.003597115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3665,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646449-WQjJFFjDnPNGiXMaO5oD"
+        },
+        "costUsd": 0.0008465
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 21981,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646445-5R4dMyGwm6RLHGrHbitl"
+        },
+        "costUsd": 0.003246925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 35825,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646446-TNmF7AxQlEca4nIvt9P8"
+        },
+        "costUsd": 0.003717375
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 35832,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646449-j8IIdFwEAOWpQSRExwK0"
+        },
+        "costUsd": 0.00360025
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 47921,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646485-77cTMi7n6jLdJ1rm1YNw"
+        },
+        "costUsd": 0.005462925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 64816,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646487-R2OvZWYG3QyjHMpvRJPi"
+        },
+        "costUsd": 0.006092115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3649,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646567-4agfUZKUseuXvWHahVKb"
+        },
+        "costUsd": 0.000350615
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3765,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646567-22PvT9dGsfC7ishxvEiC"
+        },
+        "costUsd": 0.000242615
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3772,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646567-CbGwn8OicFBXtQE1FVRk"
+        },
+        "costUsd": 0.000320615
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3798,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646567-4vGCRaGrbZkGmIIwUMnA"
+        },
+        "costUsd": 0.000423865
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1067,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646571-1AKLlUztUz2rLsGqeng7"
+        },
+        "costUsd": 0.00031999
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 1217,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646572-m438l6rBtcUQuo7TyzIL"
+        },
+        "costUsd": 0.000372615
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 23186,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646577-KDgrQa0YXfuccRE4YbiX"
+        },
+        "costUsd": 0.00245624
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 51499,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646576-1gMz0JIIewNd5bVGGhA6"
+        },
+        "costUsd": 0.00536449
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 57172,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646576-bvFr2EBJbUIWqoTzDLI6"
+        },
+        "costUsd": 0.006062115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 61705,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646576-mi9189MgvnYJ1SRWLumS"
+        },
+        "costUsd": 0.00628649
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2126,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646639-OEIIG5i94S09EACCqy5I"
+        },
+        "costUsd": 0.00069749
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 66491,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646602-rK2qvOq7bTksz351iwTZ"
+        },
+        "costUsd": 0.00622549
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 63682,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646629-03sUZe7H2y2Sa0fxYo15"
+        },
+        "costUsd": 0.005720115
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 70223,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646634-sKF9Myv8boJszLNIeorC"
+        },
+        "costUsd": 0.006869365
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 72771,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646642-sbUJzSWARO4jJL6MYmNd"
+        },
+        "costUsd": 0.007032365
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 31529,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646719-9cmH5wgYsOHlliNCAmJ4"
+        },
+        "costUsd": 0.004996175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 4885,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646754-8oj1WHYwD51b4C8QeLfE"
+        },
+        "costUsd": 0.00154555
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2033,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646757-LPzC2tUw0cRW8Efsv239"
+        },
+        "costUsd": 0.000406345
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 27727,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646754-Q5TcE6P9B5ORMPwL6l2n"
+        },
+        "costUsd": 0.00499405
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 810,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646791-yPPOC0r5L6IMtfV5Ktv0"
+        },
+        "costUsd": 0.000343595
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 2454,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646791-Trg4vHYvAN2Wef2mu1xf"
+        },
+        "costUsd": 0.000247595
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 3217,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646796-HczhuXn48lvPECeVOr0g"
+        },
+        "costUsd": 0.000498345
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 5077,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646802-VMPjQpopk7GzqH7xXwUj"
+        },
+        "costUsd": 0.00217455
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "discovery",
+        "ms": 20087,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646813-eioDYnBtJX82gKKo8ZeP"
+        },
+        "costUsd": 0.0047198
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10836,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646903-D4nRdXSBvJ4GiuBFbvHk"
+        },
+        "costUsd": 0.0022948
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5405,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646914-RZPTanx87Mw4SFSTJAJf"
+        },
+        "costUsd": 0.0007273
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2086,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646917-fXQYYVzzVYCkKM5J7g1A"
+        },
+        "costUsd": 0.000668675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5941,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646915-8vX1NI3rXakUfVPPu2ox"
+        },
+        "costUsd": 0.001233925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2043,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646921-qC3dvXKFtn1JOtYB3P2N"
+        },
+        "costUsd": 0.00056205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3402,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646920-iqo0aqPJi843SsZmzoxd"
+        },
+        "costUsd": 0.000601675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 6485,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646917-A9NyBi3DgNyK9vn2ztOz"
+        },
+        "costUsd": 0.001048675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4609,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646920-sqiuEYW8ovjwtddlQOQy"
+        },
+        "costUsd": 0.000747425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5318,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646925-w5XnQ2iUqSwTKa9e7wAM"
+        },
+        "costUsd": 0.00073805
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 8547,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646924-c0bG6Pbu9ICfVEDpcplq"
+        },
+        "costUsd": 0.000932675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2309,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646934-bJcWJz32jA8MXN9vwjxL"
+        },
+        "costUsd": 0.000717675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2564,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646934-GenQFo26hIS8QG1domFA"
+        },
+        "costUsd": 0.000727925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2772,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646934-EG0RzwSQRFoMpYIJM4gQ"
+        },
+        "costUsd": 0.000561425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4035,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646934-KhlmpAGNr3Jfl5IJSVBY"
+        },
+        "costUsd": 0.000685425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1923,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646941-bNS5iJlLVEl9KwhVE7KK"
+        },
+        "costUsd": 0.0006563
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3157,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646941-P7c0vcLi5tW4b5F3RdZD"
+        },
+        "costUsd": 0.00052905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3361,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646941-ElDRNMGHRrMJtWFCmSVX"
+        },
+        "costUsd": 0.00062505
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3767,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646941-yjUMfFOA6WSm9xpTcoI4"
+        },
+        "costUsd": 0.000698425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "ticket-page",
+        "ms": 2067,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646946-uXPj0wNyCMlGohy6OP5l"
+        },
+        "costUsd": 0.00044355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1843,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646951-VlR5MiJoXpu3JisnlHDh"
+        },
+        "costUsd": 0.0006798
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2438,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646951-5pz5uYZ0nvUIZv2PkMrX"
+        },
+        "costUsd": 0.00060005
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3048,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646951-zCD3gXBbtYPvSTMXKUsu"
+        },
+        "costUsd": 0.000551175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3050,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646951-NG1MmxU44Dd1PDcOlWwG"
+        },
+        "costUsd": 0.000752925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2369,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646954-h4JZBz2aaQRrpbvEuZCh"
+        },
+        "costUsd": 0.0006193
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3677,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646955-fMEHYmJh1ZpxnJ7Tje2m"
+        },
+        "costUsd": 0.00063755
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 6635,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646954-HZ2bxOnXa1kRVqFQTdU7"
+        },
+        "costUsd": 0.00102905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 8267,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646953-hju01ILKFtCKeWECfMHn"
+        },
+        "costUsd": 0.001188175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3041,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646961-CDq7r1pHqnjqZZRd5LE2"
+        },
+        "costUsd": 0.0007263
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3194,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646961-ICLlTe7HfFJ0IsYzJMOi"
+        },
+        "costUsd": 0.000672675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3290,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646961-TdqrhWstm25j78eyAD24"
+        },
+        "costUsd": 0.00060755
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2659,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646963-l0cIYByeWoXzAlIo2uqQ"
+        },
+        "costUsd": 0.00054655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2322,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646970-2CW5xgskRyGjwHetL5Ki"
+        },
+        "costUsd": 0.0004583
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4588,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646970-ZaYMCzqEtgFRMQAlCWP6"
+        },
+        "costUsd": 0.00090905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4300,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646975-FM7KpehyE0IxEe7nY650"
+        },
+        "costUsd": 0.000569425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 6039,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646975-kCsMYD5m3ZozDHFPuZN3"
+        },
+        "costUsd": 0.000930675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2727,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646981-KDmsyEHZdgHVvc3oeN9B"
+        },
+        "costUsd": 0.000465425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3579,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646981-6O7bMgJHL5zB7LzlSP5U"
+        },
+        "costUsd": 0.0007428
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4505,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646981-4DCkx44IYvMHTaFA1v7I"
+        },
+        "costUsd": 0.00072105
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2341,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646983-i95xUZz7TaOZwuO8cIHh"
+        },
+        "costUsd": 0.000567675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1676,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646984-tcX0gi7jYECM8CyXt4Xy"
+        },
+        "costUsd": 0.00060705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2482,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646985-9aEqlJp7FrRVBmUzRqAJ"
+        },
+        "costUsd": 0.000690925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2040,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646992-AzDcaqp7ywoQj6vJqT4p"
+        },
+        "costUsd": 0.000644175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2558,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646992-agz1FhKDvhWzKC8QMQTD"
+        },
+        "costUsd": 0.00061005
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2605,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646992-hBLJTaD29Rw3ciVOeWPN"
+        },
+        "costUsd": 0.000477425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3275,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646992-6L0zRMPWQiHezo3B7sW0"
+        },
+        "costUsd": 0.000916925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2813,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646995-gQHoIvyLag5wlTMznxlY"
+        },
+        "costUsd": 0.000665925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4475,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646995-q3QNlJcOkJLYVWL3Uhlc"
+        },
+        "costUsd": 0.000932925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5867,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646994-z9BQ7eb6WplNfon8h1Ds"
+        },
+        "costUsd": 0.000882675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2248,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647001-TIXCaKvocl1Vknpouyc6"
+        },
+        "costUsd": 0.000728925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 9562,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796646994-wS9LW75Rxbnfbbiwg3qT"
+        },
+        "costUsd": 0.001334925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4471,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647000-eZB103CVhm3VIejL9pWa"
+        },
+        "costUsd": 0.00057955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2379,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647004-hR5FVNQiw5wDnqQzJ8EY"
+        },
+        "costUsd": 0.00088955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5073,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647001-RxtUy33CmxR1LmEHLJpN"
+        },
+        "costUsd": 0.00091955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1888,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647005-DkXGKcaPqV237tlAmXS2"
+        },
+        "costUsd": 0.001300925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4292,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647005-q1rLPdwCs6t2TThakROe"
+        },
+        "costUsd": 0.000684675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1367,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647012-sv0B8vwXX5FNwDx8i19K"
+        },
+        "costUsd": 0.00045455
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2039,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647012-IlbOXsRRpX1Yg5jgeLL8"
+        },
+        "costUsd": 0.00051855
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2818,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647012-EGxLbEhTqcNJFfYVb6IZ"
+        },
+        "costUsd": 0.0004838
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2948,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647020-0Hu6NL1koCHZs66ocrPR"
+        },
+        "costUsd": 0.00053405
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1845,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647030-wd32kbdos2dZYfgJPwnI"
+        },
+        "costUsd": 0.0005918
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2769,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647030-XSNBE9V3cVlnH1jUpemp"
+        },
+        "costUsd": 0.0004808
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2983,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647030-A8YDXm7Jl3p6gjU0Lqwf"
+        },
+        "costUsd": 0.0005718
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3070,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647030-3INTMGeuFynWOrWbFGut"
+        },
+        "costUsd": 0.00068505
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4342,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647032-xDY7BEiD7LoOwtdmgXld"
+        },
+        "costUsd": 0.0007698
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1651,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647038-H59Rn3GXRdGNSrwCsvb5"
+        },
+        "costUsd": 0.00048705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3311,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647038-SDv2yJJKXeUH4dJRogl0"
+        },
+        "costUsd": 0.0006008
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4326,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647038-PPCcA9dXU4aU6D5F0XmR"
+        },
+        "costUsd": 0.0006228
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2255,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647045-7GUlA34X9BLfDnLuaRBt"
+        },
+        "costUsd": 0.00048355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1966,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647050-CXvxLo4a2c1CZwLB6wsG"
+        },
+        "costUsd": 0.0005378
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2601,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647050-GkTb7uWqCljvcRbDYEN0"
+        },
+        "costUsd": 0.00060705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3168,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647050-N18DqCkykkrzlrr7i0YB"
+        },
+        "costUsd": 0.000698925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2955,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647053-BgIxiuXRu7rE7o4r1EKd"
+        },
+        "costUsd": 0.000699925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2194,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647058-qd0t1xS32sgePnV3slXD"
+        },
+        "costUsd": 0.000625675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2695,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647058-sD1sIXmlChJsahNaykli"
+        },
+        "costUsd": 0.00059605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2799,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647058-fY2nlRm6eFtdV0C3cuwh"
+        },
+        "costUsd": 0.00051955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4601,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647058-An07vgFk9WY81jjGU5s6"
+        },
+        "costUsd": 0.000592675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2254,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647062-pSK6QkhU6o0JQihLKHZ6"
+        },
+        "costUsd": 0.000591925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2899,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647062-tvAZYfZtgDZNryFMDspT"
+        },
+        "costUsd": 0.000522175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5815,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647062-Cudu38edQGIli1QTrZ6O"
+        },
+        "costUsd": 0.0008828
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1947,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647067-g4XSCYuHN8Hnibz3uiT3"
+        },
+        "costUsd": 0.000662425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2035,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647067-xKIt2LgmQNlZJ2IFEWzC"
+        },
+        "costUsd": 0.00052855
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2036,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647068-OPWE5tCt3TSEGXbU4Sph"
+        },
+        "costUsd": 0.000406675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1899,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647075-7lzvSUXCF5BBXJm6zZ0T"
+        },
+        "costUsd": 0.000551425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2959,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647075-TYZzs0tt7vqcw9z2fbX5"
+        },
+        "costUsd": 0.000586425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2537,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647076-zx4fx7M7VHMbxooEbHjS"
+        },
+        "costUsd": 0.0005353
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2943,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647076-2ltDEGXkZGDLsI8kjB2o"
+        },
+        "costUsd": 0.000725175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2290,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647080-EAO1bJEwO4JSoGElKZcV"
+        },
+        "costUsd": 0.00060055
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2251,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647084-i8cuQV7PxYhqXeP4TRWz"
+        },
+        "costUsd": 0.00060355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3192,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647084-9ZXTFxbKLP1sGjCLuyXp"
+        },
+        "costUsd": 0.000694675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2535,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647089-T0SbZL56tBAsiZqqt1DU"
+        },
+        "costUsd": 0.00060705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3164,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647089-S9LzLWYrflC8dfSfRIWs"
+        },
+        "costUsd": 0.00070205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3895,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647089-LnJwpCX7qkRCtkl8NwGf"
+        },
+        "costUsd": 0.0007753
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4252,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647089-s0tJjn371u7dnGA4IdSA"
+        },
+        "costUsd": 0.000756675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1982,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647093-vEwAFpzEVTD0AzIdD31j"
+        },
+        "costUsd": 0.0004098
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2204,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647094-d2f81oaQP4RlRIFQgH33"
+        },
+        "costUsd": 0.000610175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4768,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647092-GYF1gQj0PQRH6tc3NIuv"
+        },
+        "costUsd": 0.0006318
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2867,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647097-lmIC4xiMGoXvQYFzxt7F"
+        },
+        "costUsd": 0.0005603
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2648,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647102-REbx3wgoIaCyT3wYXAfq"
+        },
+        "costUsd": 0.000465675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2716,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647102-hVRq1zWjZKddJtJdaosF"
+        },
+        "costUsd": 0.000648175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2350,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647108-Ceb5HNNqYhQelxbRdRjD"
+        },
+        "costUsd": 0.000645675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2793,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647108-lvakXPy70VNEMK6rP3ri"
+        },
+        "costUsd": 0.00056455
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2986,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647108-zysWAnOf5oxkYccMYefq"
+        },
+        "costUsd": 0.000514925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2963,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647113-VjDkEJPDXBfcNoGK2Q0q"
+        },
+        "costUsd": 0.000501425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3042,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647113-TvlCeaPlW2JBkxfytN04"
+        },
+        "costUsd": 0.00052055
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2759,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647119-MtrvjEh3Y6dXDvgIZRtD"
+        },
+        "costUsd": 0.000532925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2201,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647125-UJ7R5qYnjmB3bXBlAbEZ"
+        },
+        "costUsd": 0.000629425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2797,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647125-cMeFRTFcxtPa0IRvKuOc"
+        },
+        "costUsd": 0.00068905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4441,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647125-Ve7meMKJV71HocdjnH1w"
+        },
+        "costUsd": 0.000740425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5826,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647124-fH6DGDL4zyXwtoqIAV7P"
+        },
+        "costUsd": 0.000562425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2710,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647133-oIWfzOSCIP9Zg2cVD3cs"
+        },
+        "costUsd": 0.00065905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2799,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647133-K7qVGpzPC7tMFWkdjIP5"
+        },
+        "costUsd": 0.0004988
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4094,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647133-clLdTqX8oeBQK8kkRS07"
+        },
+        "costUsd": 0.00073305
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3146,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647136-nHqsUIZtY3i600SHS2dc"
+        },
+        "costUsd": 0.00050705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1540,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647142-8Dk6wz02huk78JdYcXjr"
+        },
+        "costUsd": 0.000479675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2087,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647142-cXuLMYmakrBjjoUFF9QS"
+        },
+        "costUsd": 0.00064205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2115,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647142-5T7WhZqJGjIvFZxurh7K"
+        },
+        "costUsd": 0.000588925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2418,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647142-tP58KLYkSFADpQgb4s13"
+        },
+        "costUsd": 0.00041555
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2380,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647143-w0mYyrWKofJr3SjUyaZY"
+        },
+        "costUsd": 0.00041055
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2130,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647149-A4Dgl121SnYCR8zQOhnJ"
+        },
+        "costUsd": 0.0004223
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2401,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647149-69lAfsw5IxrzDk5gM3g3"
+        },
+        "costUsd": 0.0004703
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2510,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647149-upvZV49mYTkwEnH2Bjad"
+        },
+        "costUsd": 0.0004688
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3114,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647149-tjUdWm7aqahDMd4CVgEX"
+        },
+        "costUsd": 0.000867175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1817,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647152-DRMQL7jAN2D7fLfN7uAK"
+        },
+        "costUsd": 0.0004048
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 5036,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647152-VGZtudfxfzqxqN6UFDB7"
+        },
+        "costUsd": 0.0006558
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1516,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647183-McbeKpJIOuQjLdpMA1cQ"
+        },
+        "costUsd": 0.00053155
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2784,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647183-6W7werVQuCYZHPt3ICP0"
+        },
+        "costUsd": 0.0006013
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3351,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647183-tOX9PbvJGip0DA0F1J9m"
+        },
+        "costUsd": 0.000508675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1713,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647189-EGKkkopfH5iRiw3iT69M"
+        },
+        "costUsd": 0.000407925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1899,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647189-Cf9LnQ0Ivgk00rpLEnYb"
+        },
+        "costUsd": 0.000406425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2210,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647189-a344fUfv0LSYnh9BimjC"
+        },
+        "costUsd": 0.000414425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3052,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647189-QQpNMPWCydJbzAwHkXyt"
+        },
+        "costUsd": 0.00060255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3182,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647253-7atti1pl47LQOwaier3g"
+        },
+        "costUsd": 0.000684925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3186,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647253-o1vETHqZAvTydJWIJNHI"
+        },
+        "costUsd": 0.00069255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1052,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647256-Sfcx4xHAOfUHwIbJyzEy"
+        },
+        "costUsd": 0.0004048
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4924,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647253-cTiJkwF7YICwwcwVvRya"
+        },
+        "costUsd": 0.000655175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4999,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647253-G05VXc9oYWM8GmuA2ahR"
+        },
+        "costUsd": 0.0008878
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3255,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647256-yWKNYihLxjOIZYf7r5w7"
+        },
+        "costUsd": 0.0007558
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2332,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647267-om0abF4pKUshW0MQ1tEk"
+        },
+        "costUsd": 0.00071305
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3050,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647267-27pBvZd3wHfA6xvqf7Ue"
+        },
+        "costUsd": 0.000550925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3155,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647267-BY73MTpHOTmHDapGaft9"
+        },
+        "costUsd": 0.00070005
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 6320,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647267-cqNvCkPNHXuiiPvO3jZS"
+        },
+        "costUsd": 0.000703675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 4696,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647276-lsPGuNBrTYpulcWNp9DH"
+        },
+        "costUsd": 0.00079205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2487,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1796647306-EVMtKhhEKowCar6w0wAk"
+        },
+        "costUsd": 0.00050655
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 14930,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Azure",
+          "generationId": "gen-1796647313-9wmhIc9o6bzxa64Ezrlc"
+        },
+        "costUsd": 0.04184
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 14844,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Google",
+          "generationId": "gen-1796647328-1yvMkIqQSwOM67OE2k6U"
+        },
+        "costUsd": 0.039708
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 15559,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Azure",
+          "generationId": "gen-1796647343-8ATYhmGJQ7nZhXi3iLwF"
+        },
+        "costUsd": 0.041252
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 7677,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Google",
+          "generationId": "gen-1796647358-77947fuZq1J0F0hGxoEM"
+        },
+        "costUsd": 0.030774
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 2974,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Anthropic",
+          "generationId": "gen-1796647366-kjufeF0FfWFXJ0WjrLBr"
+        },
+        "costUsd": 0.010836
+      }
+    ]
+  },
+  "discovery": {
+    "enabled": true,
+    "queries": 10,
+    "aggregatorPages": 16,
+    "pagesExtracted": 58,
+    "problems": [
+      "\"Kansas City Symphony: The Polar Express in Concert\" on https://happeningnext.com/kansas+city/music: link 15 (\"Kansas City Symphony: Justin Freer - The Polar Express In Concert\") does not name it; took link 11",
+      "a candidate on https://kc.events/concerts/december/ ran past the 500-character cap on dateEvidence and was dropped",
+      "\"Candlelight: Christmas Carols on Strings\" on https://kc.events/concerts/december/ quoted \"Dec 19 , 2026 , 6:30 PM Sat — TECHNO / ELECTRONIC , Weekend Event , Pay Later Available : Candlelight: Christmas Carols on Strings at Unity Temple on the Plaza\" for its date, which is not on the page, and was held unverified",
+      "https://help.ticketmaster.com/hc/en-us was cut at the 70000-character cap",
+      "https://www.paypal.com/: HTTP 403",
+      "https://www.ticketmaster.com/event/Z7r9jZ1A70d8S: HTTP 401",
+      "https://www.ticketmaster.com/event/Z7r9jZ1A7Jko8: HTTP 401",
+      "https://concertfix.com/concerts/kansas-city-mo+comedy: HTTP 403",
+      "\"Story Connections\" on https://toyandminiaturemuseum.org/museum-events-in-kansas-city/ quoted \"08 December 2026\nStory Connections\nThe National Museum of Toys and Miniatures, 5235 Oak Street, Kansas City, MO 64112\nStory Connections\n2:00pm – 3:00pm\" for its date, which is not on the page, and was held unverified",
+      "\"La Placita Farmers Market\" on https://vendorsmap.com/cities/kansas-city-mo was given a schedule, but its date quote gives the span 2026-05-09 to 2026-12-31; read as that span",
+      "https://www.reecenichols.com/real-estate-advice/kc-events-december-2026: HTTP 403",
+      "\"Evergy Festival of Lights\" on https://sideofglam.com/kansas-city-things-to-do-december-2026/ quoted \"at Powell Gardens in Kingsville\" for its venue, which is not on the page, and was held unverified",
+      "\"Holiday Movies at Union Station\" on https://sideofglam.com/kansas-city-things-to-do-december-2026/ quoted \"at Union Station’s Regnier Extreme Screen\" for its venue, which is not on the page, and was held unverified",
+      "\"Bowline Brothers\" on https://www.planomato.com/en/kansas-city/archive/p/2026/12?page=2 quoted \"Friday 18 December\nBowline Brothers\nConcert Tin Roof · until 19 Dec\" for its date, which is not on the page, and was held unverified",
+      "\"The Polar Express in Concert\" on https://www.planomato.com/en/kansas-city/archive/p/2026/12?page=2 quoted \"Wednesday 23 December\nThe Polar Express in Concert\nConcert Helzberg Hall · until 24 Dec\" for its date, which is not on the page, and was held unverified",
+      "\"NYE Live!\" on https://www.planomato.com/en/kansas-city/archive/p/2026/12?page=2 quoted \"Thursday 31 December\nNYE Live! ★ TOP\nParty KC Live! Block, Power & Light District · until 1 Jan 2027\" for its date, which is not on the page, and was held unverified",
+      "https://www.eventbrite.com/support/articles/en_US/Troubleshooting/how-to-troubleshoot-internet-browser-issues: HTTP 403",
+      "robots.txt disallows https://www.eventbrite.com/signin/signup/?referrer=%2Fmytickets",
+      "robots.txt disallows https://www.eventbrite.com/signin/?referrer=%2Fb%2Fks--kansas-city%2Ffood-and-drink%2F",
+      "robots.txt disallows https://www.eventbrite.com/signin/signup/?referrer=%2Fb%2Fks--kansas-city%2Ffood-and-drink%2F",
+      "https://do512.com/: HTTP 403",
+      "https://www.ticketmaster.com/event/Z7r9jZ1AAvEFz: HTTP 401",
+      "\"Hall of Fame Classic\" on https://kc.events/sports/ quoted \"Dec 18 , 2026 , 6:00 PM Fri — College (Div I-A and Div I-AA) BASKETBALL , Best Value : Hall of Fame Classic : Davidson vs. Drake & Iowa State vs. Missouri State at T-Mobile Center\" for its date, which is not on the page, and was held unverified",
+      "a candidate on https://kc.events/sports/ ran past the 500-character cap on dateEvidence and was dropped",
+      "a candidate on https://kc.events/sports/ ran past the 500-character cap on dateEvidence and was dropped",
+      "https://www.eventbrite.com/help/en-us/: HTTP 403",
+      "https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tickets/: HTTP 403",
+      "https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-the-event-organizer/: HTTP 403",
+      "robots.txt disallows https://www.eventbrite.com/signin/?referrer=%2Fd%2Fks--kansas-city%2Ffestival%2F",
+      "https://www.allconferencealert.com/kansas-city/december: HTTP 403",
+      "https://www.conferencealert.com/kansas-city/february: HTTP 403"
+    ],
+    "leadsOnExcludedSources": [
+      {
+        "source": "Funny Bone Comedy Club",
+        "reason": "DataDome, the bot protection on funnybone.com (behind Cloudflare's network), answers every non-interactive client HTTP 403, a headless browser and a browser's user agent included (checked 2026-10-08; the job's user agent still gets 403 on the home page, /shows/ and robots.txt, 2026-11-27). Only the club allowing the job's user agent in DataDome would change that, and it has said it will not (2026-11-27); its acts often play Comedy Club KC and recordBar, which are sources.",
+        "leads": 1
+      }
+    ],
+    "leadsOnSuggestedHosts": 1
+  },
+  "reverification": {
+    "pagesRead": 1,
+    "problems": [
+      "https://www.thecomedyclubkc.com/events loaded but read as listing nothing where 9 active events cite it; counted as an outage for them, not 9 strikes"
+    ]
+  },
+  "curation": {
+    "calls": 5,
+    "judged": 102,
+    "flagged": 4,
+    "close": 24,
+    "rejudgedForPrompt": 0,
+    "problems": [],
+    "datedWhyLines": [],
+    "picks": [
+      {
+        "id": "evt_44e13d0ef17a",
+        "title": "City Market’s 9th Annual Merry Market!",
+        "venue": "City Market",
+        "kind": "festivals/markets",
+        "start": "2026-11-28T10:00:00-06:00",
+        "end": "2026-12-20T16:00:00-06:00",
+        "primaryUrl": "https://www.artgardenkc.org/events",
+        "reason": "tradition",
+        "whyLine": "A downtown open-air holiday market in its ninth year, with over 100 local makers each season.",
+        "marks": []
+      },
+      {
+        "id": "evt_185de5c79494",
+        "title": "GloWild",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "festivals/markets",
+        "start": "2026-12-01",
+        "end": "2026-12-27",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "unusual",
+        "whyLine": "A mile-long after-dark path of lantern sculptures through the zoo, built around a hidden-treasure theme.",
+        "marks": []
+      },
+      {
+        "id": "evt_fc9d7f322563",
+        "title": "Phantom of the Opera",
+        "venue": "Kansas City Music Hall",
+        "kind": "theater/dance",
+        "start": "2026-12-02T19:30:00-06:00",
+        "end": "2026-12-13T21:15:00-06:00",
+        "primaryUrl": "https://www.americantheatreguild.com/kansas-city/shows/phantom-of-the-opera-broadway-tickets-kansas-city-music-hall",
+        "reason": "major-run",
+        "whyLine": "The touring staging of one of the longest-running and best-known Broadway musicals, its one stop at Music Hall in Kansas City.",
+        "marks": []
+      },
+      {
+        "id": "evt_f52543e59fd0",
+        "title": "Amy Grant, Michael W. Smith, CeCe Winans",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2026-12-07T19:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "reason": "big-name",
+        "whyLine": "Three of the best-known names in Christian and gospel music, with decades of crossover hits, together on one Christmas bill in an arena.",
+        "marks": []
+      },
+      {
+        "id": "evt_85c33d2453a6",
+        "title": "The Nutcracker",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2026-12-10T19:30:00-06:00",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "major-run",
+        "whyLine": "The holiday ballet staple staged in the Kauffman Center's hall, the production many families plan a December night around.",
+        "marks": []
+      },
+      {
+        "id": "evt_9daa4da3f33b",
+        "title": "TubaChristmas 2026!",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-14T12:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "tradition",
+        "whyLine": "A holiday gathering of hundreds of tuba and baritone players performing carols together, held each December in Helzberg Hall.",
+        "marks": [
+          "new"
+        ]
+      },
+      {
+        "id": "evt_cdcd52e9628c",
+        "title": "2026 Hall of Fame Classic",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2026-12-18T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "reason": "occasion",
+        "whyLine": "A neutral-site college basketball doubleheader downtown, with Iowa State and Missouri State drawing regional fans to the T-Mobile Center.",
+        "marks": [
+          "new"
+        ]
+      },
+      {
+        "id": "evt_a554528dc2cc",
+        "title": "Mannheim Steamroller Christmas",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-27",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "big-name",
+        "whyLine": "A Christmas-album franchise whose synthesized carols are heard in homes far beyond any concert audience.",
+        "marks": []
+      },
+      {
+        "id": "evt_8a5b99ee5d8c",
+        "title": "Trans-Siberian Orchestra",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2026-12-29",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "reason": "big-name",
+        "whyLine": "A holiday rock-opera act known well outside rock circles, filling arenas with lasers and pyrotechnics every winter.",
+        "marks": []
+      },
+      {
+        "id": "evt_cd5a32c404ce",
+        "title": "The Bodyguard",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2027-01-05",
+        "end": "2027-01-10",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "major-run",
+        "whyLine": "A touring production of the stage musical built on the Whitney Houston film and songs, with its one Kansas City stop at the Kauffman Center.",
+        "marks": []
+      },
+      {
+        "id": "evt_8193dd962a59",
+        "title": "An Evening With Kenny G",
+        "venue": "The Midland",
+        "kind": "music",
+        "start": "2027-01-17T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "reason": "big-name",
+        "whyLine": "A saxophonist whose melodic instrumental records sold in the tens of millions, known to people who own no jazz.",
+        "marks": []
+      }
+    ],
+    "closeCalls": [
+      {
+        "id": "evt_d802851f6919",
+        "title": "The Berlin Wall. A World Divided.",
+        "venue": "Union Station Kansas City",
+        "kind": "art/exhibitions",
+        "start": "2026-05-29",
+        "end": "2026-12-13",
+        "primaryUrl": "https://kccrossroads.org/",
+        "closeNote": "Nearly major-run, a large artifact exhibition on a subject known worldwide, but nothing says it was assembled from elsewhere or is a one-time stop."
+      },
+      {
+        "id": "evt_1d4117819395",
+        "title": "Judy Chicago: Big Blue Pink",
+        "venue": "Nerman Museum of Contemporary Art",
+        "kind": "art/exhibitions",
+        "start": "2026-07-14",
+        "end": "2026-12-13",
+        "primaryUrl": "https://www.nermanmuseum.org/exhibitions/",
+        "closeNote": "Nearly big-name, since Judy Chicago is known beyond the art world, but this is one gallery exhibition and the page says nothing rare about it."
+      },
+      {
+        "id": "evt_9c2f23daed28",
+        "title": "Winter Magic",
+        "venue": "Platte Purchase Park",
+        "kind": "festivals/markets",
+        "start": "2026-11-04T18:00:00-06:00",
+        "end": "2027-01-02T20:00:00-06:00",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition, but at seven years it is a young annual and the page says nothing of its scale."
+      },
+      {
+        "id": "evt_49471a113486",
+        "title": "Crown Center Ice Terrace (2026 - 2027 Season)",
+        "venue": "Crown Center Square",
+        "kind": "sports",
+        "start": "2026-11-06",
+        "end": "2027-03-14",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition, with fifty-plus winters of skating, but it is a season-long rink rather than a dated annual event."
+      },
+      {
+        "id": "evt_0b8038698719",
+        "title": "The Pigeon Gets a Big Time Holiday Extravaganza!",
+        "venue": "The Coterie",
+        "kind": "theater/dance",
+        "start": "2026-11-10",
+        "end": "2026-12-31",
+        "primaryUrl": "https://thecoterie.org/2026-2027-season/",
+        "closeNote": "Nearly a major run as a new holiday musical from a resident company, but nothing shows it is more than the theater's seasonal family slot."
+      },
+      {
+        "id": "evt_5d21e317aea8",
+        "title": "The Words that Bind Us",
+        "venue": "National WWI Museum and Memorial",
+        "kind": "art/exhibitions",
+        "start": "2026-11-11",
+        "end": "2027-05-31",
+        "primaryUrl": "https://www.theworldwar.org/exhibitions/words-bind-us?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFJVHVNN09USDEwM0RvSHc0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH5tA1mR2fQS1g7moaHjGaAk3l9BCKuEEbM5mSSmjpoCfGGXf1cOP6JexTsHG_aem_7Vfpac0n5j4abw5ruTp55A",
+        "closeNote": "Nearly a major run, but nothing says the exhibition was assembled from elsewhere or is exceptional in scale."
+      },
+      {
+        "id": "evt_ec7c2f64ad03",
+        "title": "Winterland: A Holiday Cirque Experience",
+        "venue": "Crown Center",
+        "kind": "theater/dance",
+        "start": "2026-11-20",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly unusual for its cirque-and-music format in a holiday setting, but nothing shows it is more than a seasonal stage show."
+      },
+      {
+        "id": "evt_74dba6f15912",
+        "title": "Hallmark Christmas Experience",
+        "venue": "Crown Center",
+        "kind": "festivals/markets",
+        "start": "2026-11-27T12:00:00-06:00",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly big-name for the Hallmark connection, but the page names no stars and does not say it is annual."
+      },
+      {
+        "id": "evt_2c4c003881ca",
+        "title": "Kingdom's Greetings",
+        "venue": "Arrowhead Stadium",
+        "kind": "festivals/markets",
+        "start": "2026-11-27",
+        "end": "2026-12-29",
+        "primaryUrl": "https://www.arrowheadstadiumkc.com/events",
+        "closeNote": "Nearly unusual as a holiday light village at a stadium, but nothing says it is annual or unlike other light shows."
+      },
+      {
+        "id": "evt_d449b3b96637",
+        "title": "Knights of Lights",
+        "venue": "Queen's Gate",
+        "kind": "festivals/markets",
+        "start": "2026-11-27",
+        "end": "2026-12-31",
+        "primaryUrl": "https://kcknightsoflights.com/",
+        "closeNote": "Nearly a tradition or unusual setting, but the page does not say it is annual or what sets it apart."
+      },
+      {
+        "id": "evt_e2d457694e13",
+        "title": "Santa Visits at Destination North Pole",
+        "venue": "Crown Center Shops",
+        "kind": "outdoors/community",
+        "start": "2026-11-27",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition as a Crown Center holiday exhibit, but the page does not say it returns every year."
+      },
+      {
+        "id": "evt_e36d42041e7d",
+        "title": "Holiday Choirs",
+        "venue": "Crown Center Shops",
+        "kind": "music",
+        "start": "2026-11-30",
+        "end": "2026-12-18",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition, with more than 80 choirs through the season at Crown Center, but nothing says it is annual."
+      },
+      {
+        "id": "evt_a18301943a01",
+        "title": "Annual BRW “Winter Wonderland” Holiday Display",
+        "venue": "Bruce R. Watkins Cultural Heritage Center",
+        "kind": "art/exhibitions",
+        "start": "2026-12-01T10:00:00-06:00",
+        "end": "2027-01-09",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition, since it is called annual, but nothing says how long it has run or how many people plan around it."
+      },
+      {
+        "id": "evt_aa402ba8d588",
+        "title": "White Christmas",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2026-12-07T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name, since the title is widely known, but it is a single touring night with no named cast or standout production claim."
+      },
+      {
+        "id": "evt_783ede34cb04",
+        "title": "Spirit of the Season",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-09T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name with a former American Idol winner as guest, but it is a military band holiday concert with no larger draw."
+      },
+      {
+        "id": "evt_559c6d09c6dd",
+        "title": "Dog Night at GloWild",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "outdoors/community",
+        "start": "2026-12-10T17:30:00-06:00",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "closeNote": "Nearly unusual for bringing dogs through an illuminated zoo, but GloWild is a seasonal show and this night is a variation on it."
+      },
+      {
+        "id": "evt_0e8d817ff985",
+        "title": "Evergy Festival of Lights",
+        "venue": "Powell Gardens",
+        "kind": "festivals/markets",
+        "start": "2026-12-10T17:00:00-06:00",
+        "end": "2026-12-12",
+        "primaryUrl": "https://powellgardens.org/",
+        "closeNote": "Nearly a tradition or unusual, but the page does not say it is annual or describe what is distinctive."
+      },
+      {
+        "id": "evt_bcbd4dad45ff",
+        "title": "Christmas with Zuzu",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-11T20:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly a tradition as a holiday concert with market and charity auction, but the page does not say it is annual."
+      },
+      {
+        "id": "evt_8ede9be19782",
+        "title": "Cody Fry Christmas",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-11T20:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name with the Kansas City Symphony, but Cody Fry is not a name most people outside his audience would know."
+      },
+      {
+        "id": "evt_724806355055",
+        "title": "The Odyssey 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-11T18:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly big-name for a famous director's film in 70mm, but it is still an ordinary film screening."
+      },
+      {
+        "id": "evt_55eea8121b72",
+        "title": "Wildcat Classic: Wichita State vs. K-State",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2026-12-11T19:30:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly an occasion as a neutral-site game in a 14th-year classic, but it is two schools without a rivalry the city stops for."
+      },
+      {
+        "id": "evt_e486dd7399cf",
+        "title": "All is Calm: The Christmas Truce of 1914 | A Musical",
+        "venue": "National WWI Museum and Memorial",
+        "kind": "music",
+        "start": "2026-12-12T11:00:00-06:00",
+        "end": "2026-12-13",
+        "primaryUrl": "https://www.theworldwar.org/events",
+        "closeNote": "Nearly a major run as a staged Christmas Truce musical at the WWI museum, but nothing says it is annual or a limited run."
+      },
+      {
+        "id": "evt_76625196cf5b",
+        "title": "Christmas Train!",
+        "venue": "Kansas City Northern Miniature Railroad",
+        "kind": "outdoors/community",
+        "start": "2026-12-12T12:00:00-06:00",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition as a holiday train ride with Santa, but nothing says it is annual or how long it has run."
+      },
+      {
+        "id": "evt_7a3b75b504ef",
+        "title": "Garden to Glass: Holiday Cocktail Experience",
+        "venue": "Powell Gardens",
+        "kind": "food/drink",
+        "start": "2026-12-12",
+        "primaryUrl": "https://powellgardens.org/",
+        "closeNote": "Nearly unusual for pairing cocktails with a twilight walk through the Festival of Lights, but the cocktail class is the main event."
+      },
+      {
+        "id": "evt_5cda2d8182db",
+        "title": "Holidays with the Nerds Triple Feature",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-12T18:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual, as a mystery triple feature of holiday films, but the page does not say what makes the format distinctive."
+      },
+      {
+        "id": "evt_21088cc0e37f",
+        "title": "Nebraska vs. Missouri",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2026-12-12T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly an occasion as a neutral-site game between former conference rivals, but nothing marks it as one the city turns out for."
+      },
+      {
+        "id": "evt_6384da79784c",
+        "title": "Christmas",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-13T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly a tradition, an annual Christmas concert in its 39th year, but it is one school's choir program with no sign the wider city turns out."
+      },
+      {
+        "id": "evt_83e191b8c54a",
+        "title": "Preservation Hall Jazz Band",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-13T13:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly big-name, since the New Orleans institution is widely known, but its recognition outside jazz listeners is uncertain and it tours regularly."
+      },
+      {
+        "id": "evt_1f134d39b8cf",
+        "title": "Bach's Musical Offering",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-15T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly rare, with Chamber Music Society of Lincoln Center artists in one program, but such visits recur here and nothing says this one is unusual."
+      },
+      {
+        "id": "evt_80a7a3a2ca5a",
+        "title": "Hip Hop Nutcracker",
+        "venue": "The Midland",
+        "kind": "theater/dance",
+        "start": "2026-12-16T19:30:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name, since Kurtis Blow and the Nutcracker are widely known, but it is a touring show that returns often and the draw is the format."
+      },
+      {
+        "id": "evt_0c944fc5d860",
+        "title": "Christmas Festival",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-17",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly a tradition, a four-night holiday festival at the Kauffman Center, but the page gives no performers and does not say it is annual."
+      },
+      {
+        "id": "evt_cc6d601a49d8",
+        "title": "28 Hour Telethon",
+        "venue": "The Bird Comedy Theater",
+        "kind": "other",
+        "start": "2026-12-18T19:00:00-06:00",
+        "end": "2026-12-19",
+        "primaryUrl": "https://thebirdkc.com/",
+        "closeNote": "Nearly unusual as a 28-hour comedy marathon, but it is a fundraiser at one small theater with no stated draw beyond that."
+      },
+      {
+        "id": "evt_74a642feb5ee",
+        "title": "David Koechner",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2026-12-18T19:00:00-06:00",
+        "end": "2026-12-20T18:00:00-06:00",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly big-name, since Anchorman and The Office roles are widely known, but this is an ordinary club weekend of stand-up."
+      },
+      {
+        "id": "evt_75da0b746c39",
+        "title": "LOVE SMILES DREAMS v3",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "theater/dance",
+        "start": "2026-12-18T20:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual as a no-camera performer and DJ night, but the description gives too little about its form."
+      },
+      {
+        "id": "evt_33fd561076b5",
+        "title": "for King + Country",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2026-12-19T19:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, with a Grammy-winning duo and a full-production arena Christmas show, but its recognition outside Christian music is uncertain."
+      },
+      {
+        "id": "evt_0aeea79b2608",
+        "title": "Nirvanna the Band the Show the Movie... The Commentary Track",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-19T13:10:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual, since the screening carries a live-made commentary track by the filmmakers, but the page does not say they attend in person."
+      },
+      {
+        "id": "evt_c52347fe4d41",
+        "title": "The Swingles: Together for the Holidays",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-19T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly rare, as a long-established vocal group seldom heard here, but nothing says it rarely visits Kansas City."
+      },
+      {
+        "id": "evt_72f19e3900a6",
+        "title": "Wreaths Across America",
+        "venue": "National WWI Museum and Memorial",
+        "kind": "outdoors/community",
+        "start": "2026-12-19T11:00:00-06:00",
+        "primaryUrl": "https://www.theworldwar.org/events",
+        "closeNote": "Nearly a tradition as a yearly December wreath ceremony, but the page doesn't say annual or show a citywide following."
+      },
+      {
+        "id": "evt_858217c94719",
+        "title": "Winter Solstice Sound Meditation",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "outdoors/community",
+        "start": "2026-12-20T18:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual as a solstice sound bath with Tibetan bowls in a distinctive West Bottoms installation, but the form is a common wellness format."
+      },
+      {
+        "id": "evt_abb35195c66f",
+        "title": "It's a Wonderful Life",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-21T18:15:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly a tradition as a holiday classic, but nothing says this screening is annual or that Screenland has kept it up."
+      },
+      {
+        "id": "evt_618ad5c4fe89",
+        "title": "Handel’s Messiah by Candlelight",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-23T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly unusual for period instruments by candlelight, but Messiah is a standard holiday program and nothing says it is annual here."
+      },
+      {
+        "id": "evt_1eab48023145",
+        "title": "The Polar Express in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-23",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual as a film with live orchestra, but the page does not say what the format is."
+      },
+      {
+        "id": "evt_019916a4f3d0",
+        "title": "Rumble Mouth",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2026-12-26T20:30:00-06:00",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly unusual for its pro-wrestling format, but it is still a comedy club's one-night show with a themed gimmick."
+      },
+      {
+        "id": "evt_582977b8c27a",
+        "title": "The Phantom Carriage",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-27T13:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual as a silent film, but the page mentions no live score."
+      },
+      {
+        "id": "evt_73b96d2c7e73",
+        "title": "NYE Live!",
+        "venue": "KC Live!",
+        "kind": "festivals/markets",
+        "start": "2026-12-31T19:00:00-06:00",
+        "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+        "closeNote": "Nearly an occasion with fireworks and a midnight ball drop, but nothing says how large the crowd is or that it is annual."
+      },
+      {
+        "id": "evt_a84b599876db",
+        "title": "Zoo Year's Eve",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "outdoors/community",
+        "start": "2026-12-31T10:00:00-06:00",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "closeNote": "Nearly a tradition as a New Year's Eve countdown at noon, but the page doesn't say it is annual or large."
+      },
+      {
+        "id": "evt_f3559f821fda",
+        "title": "Cameron Winter at Carnegie Hall",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-08T19:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare, a 35mm concert film, but the artist is known mainly within one scene and it is an ordinary screening."
+      },
+      {
+        "id": "evt_1d3421cdc624",
+        "title": "Sleepaway Camp: The Midnight Mass Experience",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-12T19:30:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual for the live drag show, cast conversation and costume contest, but the draw is a niche cult-horror crowd."
+      },
+      {
+        "id": "evt_66f166304990",
+        "title": "On Stage with Blake Pouliot",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-14T20:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly rare as a touring soloist's recital, but nothing says he seldom appears in Kansas City."
+      },
+      {
+        "id": "evt_498481843ea1",
+        "title": "Monster Jam",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-17",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, since the title is widely known, but it is a touring arena show that returns regularly and nothing marks this stop as special."
+      },
+      {
+        "id": "evt_69ba9f306290",
+        "title": "The Band That Fell To Earth",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-16",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "closeNote": "Nearly a tradition, an annual Bowie tribute with a dozen-plus local musicians, but nothing says how long it has run or how large its following is."
+      },
+      {
+        "id": "evt_95a84379b476",
+        "title": "Mucha’s Muses: Sarah Bernhardt and the Spirit of Art Nouveau",
+        "venue": "The Nelson-Atkins Museum of Art",
+        "kind": "art/exhibitions",
+        "end": "2027-01-17",
+        "primaryUrl": "https://www.nelson-atkins.org/art/exhibitions/",
+        "closeNote": "Nearly a major run, with Mucha and Bernhardt as draws and a local angle, but it reads as a focus show, not a large loan exhibition."
+      },
+      {
+        "id": "evt_5e5cdb8c49d6",
+        "title": "2001: A Space Odyssey 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-22T18:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare for the 70mm format, but nothing says the print is a one-time showing here or that it won't return."
+      },
+      {
+        "id": "evt_bded8e88bfda",
+        "title": "Classical Celebration: Mozart & Haydn",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-22",
+        "end": "2027-01-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly a major run as a resident-orchestra program at the Kauffman Center, but the page gives no description or soloist."
+      },
+      {
+        "id": "evt_0b449a1e27a6",
+        "title": "The Band That Fell To Earth",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-01-22T19:00:00-06:00",
+        "end": "2027-01-23",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "closeNote": "Nearly a tradition, an annual Bowie tribute, but nothing says how long it has run or how large its following is."
+      },
+      {
+        "id": "evt_1dbbd7462291",
+        "title": "Iliza Shlesinger",
+        "venue": "The Midland",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name for her specials, but her fame outside comedy audiences is uncertain, and it is a routine touring date."
+      },
+      {
+        "id": "evt_d914b711caee",
+        "title": "Lord of the Rings Extended Marathon",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-23T09:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly a tradition since it is called annual, but nothing ties it to a season or says how long it has run."
+      },
+      {
+        "id": "evt_f55e61b01533",
+        "title": "Marc Maron",
+        "venue": "The Truman",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.thetrumankc.com/events",
+        "closeNote": "Nearly big-name for his podcast and specials, but he is best known to comedy and podcast followers, and it is an ordinary tour stop."
+      },
+      {
+        "id": "evt_6785d80b2508",
+        "title": "Winter Jam 2027",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2027-01-23T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly an occasion, as a large arena Christian tour with many acts, but it is a touring package that returns yearly."
+      },
+      {
+        "id": "evt_cbaf30fed43b",
+        "title": "Disney On Ice",
+        "venue": "T-Mobile Center",
+        "kind": "theater/dance",
+        "start": "2027-01-28",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, since the Disney brand is known to everyone, but it is a touring arena show that returns most years and nothing marks this run as special."
+      },
+      {
+        "id": "evt_52d9e4175c7b",
+        "title": "Harry Potter and the Prisoner of Azkaban in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-28",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual, a film screened with live orchestra, and a famous title, but the format is now common and the page says nothing more."
+      },
+      {
+        "id": "evt_54326df1d1c4",
+        "title": "Marty Stuart and His Fabulous Superlatives",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-29T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name, a country-music veteran with a long career, but the name is better known inside country than to a general crowd."
+      },
+      {
+        "id": "evt_e3ba532efa2b",
+        "title": "Andrea Gibson's Love Letter from the Afterlife",
+        "venue": "The Midland",
+        "kind": "other",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name or occasion as a tribute show for a beloved poet, but the name is known mainly within poetry circles and the page says little about the event."
+      },
+      {
+        "id": "evt_6be98a9ff665",
+        "title": "Art of the Piano: Sir Stephen Hough",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-01-30T19:00:00-06:00",
+        "primaryUrl": "https://chambermusic.org/concerts-events/",
+        "closeNote": "Nearly rare, a celebrated concert pianist in a chamber-music series, but the page does not say how seldom he plays Kansas City."
+      },
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "film",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual as a film shown in concert, but the page does not say a live orchestra plays the score."
+      }
+    ],
+    "moved": [
+      {
+        "id": "evt_4d2ffdabccf5",
+        "title": "Kansas vs Missouri Men’s Basketball",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_9daa4da3f33b",
+        "title": "TubaChristmas 2026!",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "close",
+        "to": "pick",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_6cd4351a5d05",
+        "title": "Handel’s Messiah",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_479dbd46ace1",
+        "title": "Gary Owen",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_81cd7635da7d",
+        "title": "Wintersong",
+        "primaryUrl": "https://www.kcchorale.org/concerts",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_b1e8fff4ffdf",
+        "title": "NCAA Div. II Women’s Volleyball Championship",
+        "primaryUrl": "https://kcconvention.com/events/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_4af4b2f291e5",
+        "title": "Mecum Auctions",
+        "primaryUrl": "https://kcconvention.com/events/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_8ede9be19782",
+        "title": "Cody Fry Christmas",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_d449b3b96637",
+        "title": "Knights of Lights",
+        "primaryUrl": "https://kcknightsoflights.com/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_50366911f590",
+        "title": "Day With(out) Art 2026: seeds in a dying colony",
+        "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_509a17e81f57",
+        "title": "2026 Charlotte Street Foundation Visual Artist Awards",
+        "primaryUrl": "https://kcai.edu/kcai-exhibitions/",
+        "from": "close",
+        "to": "no",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_820a0274eb0f",
+        "title": "Holiday Stroll",
+        "primaryUrl": "https://www.downtownop.org/events",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_cdcd52e9628c",
+        "title": "2026 Hall of Fame Classic",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "from": "close",
+        "to": "pick",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_e098e2ce41a9",
+        "title": "Six Math Essentials",
+        "primaryUrl": "https://www.lindahall.org/experience/events/",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_87f75a2247fd",
+        "title": "Sugar Plum Fairy Children’s Ball",
+        "primaryUrl": "https://kccrossroads.org/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_6314637daada",
+        "title": "Santa Paws in the Park",
+        "primaryUrl": "https://kcparks.org/events/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_783ede34cb04",
+        "title": "Spirit of the Season",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_abb35195c66f",
+        "title": "It's a Wonderful Life",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_97558c82fef9",
+        "title": "Luminary Walk Along The Arterie",
+        "primaryUrl": "https://www.kemperart.org/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_22c7cc63aeda",
+        "title": "Seeds Screening & Director Q&A with Brittany Shyne",
+        "primaryUrl": "https://charlottestreet.org/2026-event-calendar/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_8e09f53e4326",
+        "title": "Los Lobos",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_f3d80b0cf438",
+        "title": "David Cook",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_41b34ca5e909",
+        "title": "Christmas Cedar Tree Day",
+        "primaryUrl": "https://powellgardens.org/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_52d9e4175c7b",
+        "title": "Harry Potter and the Prisoner of Azkaban in Concert",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_54326df1d1c4",
+        "title": "Marty Stuart and His Fabulous Superlatives",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_69ba9f306290",
+        "title": "The Band That Fell To Earth",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_0b449a1e27a6",
+        "title": "The Band That Fell To Earth",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_858217c94719",
+        "title": "Winter Solstice Sound Meditation",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_75da0b746c39",
+        "title": "LOVE SMILES DREAMS v3",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_e3ba532efa2b",
+        "title": "Andrea Gibson's Love Letter from the Afterlife",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_cbaf30fed43b",
+        "title": "Disney On Ice",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_618ad5c4fe89",
+        "title": "Handel’s Messiah by Candlelight",
+        "primaryUrl": "https://follytheater.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_6be98a9ff665",
+        "title": "Art of the Piano: Sir Stephen Hough",
+        "primaryUrl": "https://chambermusic.org/concerts-events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_724806355055",
+        "title": "The Odyssey 70mm",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_76625196cf5b",
+        "title": "Christmas Train!",
+        "primaryUrl": "https://kcparks.org/events/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_559c6d09c6dd",
+        "title": "Dog Night at GloWild",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_7a3b75b504ef",
+        "title": "Garden to Glass: Holiday Cocktail Experience",
+        "primaryUrl": "https://powellgardens.org/",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      },
+      {
+        "id": "evt_5d21e317aea8",
+        "title": "The Words that Bind Us",
+        "primaryUrl": "https://www.theworldwar.org/exhibitions/words-bind-us?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFJVHVNN09USDEwM0RvSHc0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH5tA1mR2fQS1g7moaHjGaAk3l9BCKuEEbM5mSSmjpoCfGGXf1cOP6JexTsHG_aem_7Vfpac0n5j4abw5ruTp55A",
+        "from": "no",
+        "to": "close",
+        "cause": "new event"
+      }
+    ],
+    "byKind": [
+      {
+        "name": "music",
+        "count": 5
+      },
+      {
+        "name": "theater/dance",
+        "count": 3
+      },
+      {
+        "name": "festivals/markets",
+        "count": 2
+      },
+      {
+        "name": "sports",
+        "count": 1
+      }
+    ],
+    "byReason": [
+      {
+        "name": "big-name",
+        "count": 4
+      },
+      {
+        "name": "major-run",
+        "count": 3
+      },
+      {
+        "name": "tradition",
+        "count": 2
+      },
+      {
+        "name": "occasion",
+        "count": 1
+      },
+      {
+        "name": "unusual",
+        "count": 1
+      }
+    ],
+    "handPicks": {
+      "applied": 0,
+      "stale": [
+        {
+          "id": "evt_6cd4351a5d05",
+          "title": "Messiah",
+          "note": "expired"
+        }
+      ],
+      "changed": []
+    }
+  },
+  "sources": [
+    {
+      "name": "Kauffman Center for the Performing Arts",
+      "result": "fetched",
+      "extracted": 19,
+      "detail": "the second read added 0; \"White Christmas\" on https://www.kauffmancenter.org/events/ quoted \"December 7\nGet Tickets\n7 p.m.\" for its date, which is not on the page, and was held unverified; \"A Charlie Brown Christmas\" on https://www.kauffmancenter.org/events/ quoted \"December 8\nGet Tickets\n7 p.m.\" for its date, which is not on the page, and was held unverified; \"Spirit of the Season\" on https://www.kauffmancenter.org/events/ quoted \"December 9\nGet Tickets\n7 p.m.\" for its date, which is not on the page, and was held unverified; \"Cody Fry Christmas\" on https://www.kauffmancenter.org/events/ quoted \"December 11\nGet Tickets\n8 p.m.\" for its date, which is not on the page, and was held unverified; \"Christmas at the Kauffman Center\" on https://www.kauffmancenter.org/events/ quoted \"December 13\nGet Tickets\n7 p.m.\" for its date, which is not on the page, and was held unverified; \"TubaChristmas 2026!\" on https://www.kauffmancenter.org/events/ quoted \"December 14\nGet Tickets\n12 p.m.\" for its date, which is not on the page, and was held unverified; \"Missouri State University Chorale in Concert\" on https://www.kauffmancenter.org/events/ quoted \"January 12\nGet Tickets\n7 p.m.\" for its date, which is not on the page, and was held unverified; \"On Stage with Blake Pouliot\" on https://www.kauffmancenter.org/events/ quoted \"January 14\nGet Tickets\n8 p.m.\" for its date, which is not on the page, and was held unverified; \"Marty Stuart and His Fabulous Superlatives\" on https://www.kauffmancenter.org/events/ quoted \"January 29\nGet Tickets\n7:30 p.m.\" for its date, which is not on the page, and was held unverified; \"Twilight in Concert\" on https://www.kauffmancenter.org/events/ quoted \"January 30\nGet Tickets\n7:30 p.m.\" for its date, which is not on the page, and was held unverified"
+    },
+    {
+      "name": "Kansas City Symphony",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "The page names no hall, so under cite-or-drop every concert stays unverified or duplicates the Kauffman Center's listing of the same program (five runs, 2026-10-10). The Kauffman Center source carries the hall."
+    },
+    {
+      "name": "recordBar",
+      "result": "fetched",
+      "extracted": 19,
+      "detail": "the second read added 3"
+    },
+    {
+      "name": "In the Lowest Ferns",
+      "result": "fetched",
+      "extracted": 6,
+      "detail": "the second read added 2; a candidate on https://nomada-us.com/events/ ran past the 500-character cap on dateEvidence and was dropped"
+    },
+    {
+      "name": "The Midland",
+      "result": "fetched",
+      "extracted": 7,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "T-Mobile Center",
+      "result": "fetched",
+      "extracted": 9,
+      "detail": "the second read added 0; \"Amy Grant\" on https://www.t-mobilecenter.com/events quoted \"Dec 7 Amy Grant, Michael W. Smith, CeCe Winans 7:00pm\" for its date, which is not on the page, and was held unverified; \"Wildcat Classic: Wichita State vs. K-State\" on https://www.t-mobilecenter.com/events quoted \"Dec 11 Wildcat Classic: Wichita State vs. K-State 7:30pm\" for its date, which is not on the page, and was held unverified; \"Nebraska vs. Missouri\" on https://www.t-mobilecenter.com/events quoted \"Dec 12 Nebraska vs. Missouri 6:00pm\" for its date, which is not on the page, and was held unverified; \"2026 Hall of Fame Classic\" on https://www.t-mobilecenter.com/events quoted \"Dec 18 2026 Hall of Fame Classic 6:00pm\" for its date, which is not on the page, and was held unverified; \"For King + Country\" on https://www.t-mobilecenter.com/events quoted \"Dec 19 for King + Country 7:00pm\" for its date, which is not on the page, and was held unverified; \"Trans-Siberian Orchestra\" on https://www.t-mobilecenter.com/events quoted \"Dec 29 Trans-Siberian Orchestra 3:00pm, 7:30pm\" for its date, which is not on the page, and was held unverified"
+    },
+    {
+      "name": "The Truman",
+      "result": "fetched",
+      "extracted": 9,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Azura Amphitheater",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Off-season. The calendar was empty three runs running (checked 2026-10-10). Activate it again in April 2027."
+    },
+    {
+      "name": "Folly Theater",
+      "result": "fetched",
+      "extracted": 9,
+      "detail": "the second read added 1; a candidate on https://follytheater.org/events/ ran past the 500-character cap on dateEvidence and was dropped"
+    },
+    {
+      "name": "American Jazz Museum",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 1; \"Listen In Club\" on https://americanjazzmuseum.org/ quoted \"A monthly curated jazz listening hour, led by Houston Gonzales. Free for members, and included with museum admission for everyone else.\" for its date, which is not on the page, and was held unverified"
+    },
+    {
+      "name": "Harriman-Jewell Series",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Its homepage names no venue for any performance, so every event is held unverified; its performances are found on the Folly Theater's calendar, which names the hall (checked 2026-10-04). It is not rendered by script; the plain fetch reads the season, so a browser does not help (checked 2026-10-08)."
+    },
+    {
+      "name": "Friends of Chamber Music",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Kansas City Chorale",
+      "result": "fetched",
+      "extracted": 3,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Midwest Trust Center",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "The center asked on 2026-12-01 not to be listed on the site at all (#335), so its events are dropped from every source, the Arts Council's calendar included (optedOutVenues in the config, ADR 0018)."
+    },
+    {
+      "name": "Social Symphony of Kansas City",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Knuckleheads",
+      "result": "fetched",
+      "extracted": 13,
+      "detail": "the second read added 1"
+    },
+    {
+      "name": "Kansas City Ballet",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "The homepage names no hall for its performances, so none verified in five runs (2026-10-10). The Kauffman Center source carries them with the hall."
+    },
+    {
+      "name": "Kansas City Repertory Theatre",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "The homepage names no theatre for its productions, so one of four verified in five runs (2026-10-10); the production pages name Copaken and Spencer but the run reads only the listed page. Revisit if a season page with venues appears."
+    },
+    {
+      "name": "Unicorn Theatre",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "The Coterie",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Kansas City Actors Theatre",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "American Theatre Guild (Broadway in Kansas City)",
+      "result": "failed",
+      "extracted": 1,
+      "detail": "https://www.americantheatreguild.com/kansas-city/shows/the-outsiders-broadway-tickets-kansas-city-music-hall: HTTP 406; the second read added 0"
+    },
+    {
+      "name": "New Theatre & Restaurant",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "KC Fringe Festival",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Off-season. Nothing dated on the page three runs running (checked 2026-10-10). Activate it again in May 2027."
+    },
+    {
+      "name": "The Comedy Club of Kansas City",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0; https://www.thecomedyclubkc.com/events was cut at the 70000-character cap"
+    },
+    {
+      "name": "The Bird Comedy Theater",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 1"
+    },
+    {
+      "name": "Nelson-Atkins Museum of Art",
+      "result": "fetched",
+      "extracted": 13,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Stray Cat Film Center",
+      "result": "fetched",
+      "extracted": 10,
+      "detail": "the second read added 5"
+    },
+    {
+      "name": "Screenland Armour",
+      "result": "fetched",
+      "extracted": 51,
+      "detail": "the second read added 5"
+    },
+    {
+      "name": "Kemper Museum of Contemporary Art",
+      "result": "fetched",
+      "extracted": 7,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Linda Hall Library",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Nerman Museum of Contemporary Art",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Zhou B Art Center KC",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Charlotte Street Foundation",
+      "result": "fetched",
+      "extracted": 3,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Crossroads Arts District",
+      "result": "fetched",
+      "extracted": 13,
+      "detail": "the second read added 2; \"Computer Science Week in Science City\" on https://kccrossroads.org/ quoted \"Computer Science Week in Science City Tue, December 8 through Sun, December 13\" for its date, which is not on the page, and was held unverified"
+    },
+    {
+      "name": "Art Garden KC",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Arts Council of Johnson County",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0; https://artsjoco.org/acjc/wp-admin/admin-ajax.php?action=ac_get_feed&page=1&first_tab=true read as listing nothing, so the events listed at https://artsjoco.org/acjc/calendar-of-events/ are held, not struck; https://artsjoco.org/acjc/wp-admin/admin-ajax.php?action=ac_get_feed&page=2&first_tab=true read as listing nothing, so the events listed at https://artsjoco.org/acjc/calendar-of-events/ are held, not struck; https://artsjoco.org/acjc/wp-admin/admin-ajax.php?action=ac_get_feed&page=3&first_tab=true read as listing nothing, so the events listed at https://artsjoco.org/acjc/calendar-of-events/ are held, not struck"
+    },
+    {
+      "name": "Kansas City Public Library",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Rainy Day Books",
+      "result": "failed",
+      "extracted": 0,
+      "detail": "https://www.rainydaybooks.com/events: HTTP 403"
+    },
+    {
+      "name": "Johnson County Library",
+      "result": "fetched",
+      "extracted": 29,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Truman Library",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Heartland Book Festival",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Over for the year. The schedule page carries only the past festival's sessions (23 past records; checked 2026-10-10). Activate it again in August 2027."
+    },
+    {
+      "name": "National WWI Museum and Memorial",
+      "result": "fetched",
+      "extracted": 8,
+      "detail": "the second read added 4"
+    },
+    {
+      "name": "GEHA Field at Arrowhead Stadium",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Kansas City Mavericks",
+      "result": "fetched",
+      "extracted": 14,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Sporting Kansas City",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Kansas City Current",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Power & Light District",
+      "result": "fetched",
+      "extracted": 7,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Crown Center",
+      "result": "fetched",
+      "extracted": 7,
+      "detail": "the second read added 1"
+    },
+    {
+      "name": "Kansas City Convention Center",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "City Market",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "American Royal",
+      "result": "fetched",
+      "extracted": 0,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "KC Parks and Recreation",
+      "result": "fetched",
+      "extracted": 7,
+      "detail": "the second read added 1; \"Annual BRW “Winter Wonderland” Holiday Display\" on https://kcparks.org/events/ named Tue, Wed, Thu, Fri, Sat as its days, which its date quote does not state; no days taken"
+    },
+    {
+      "name": "Kansas City Zoo & Aquarium",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Powell Gardens",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 1"
+    },
+    {
+      "name": "Kansas City Renaissance Festival",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Music Theater Heritage",
+      "result": "fetched",
+      "extracted": 3,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Starlight Theatre",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "The events and tickets pages redirect to a queue-it waiting room whose robots.txt disallows fetching (checked 2026-10-03)."
+    },
+    {
+      "name": "Uptown Theater",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Even rendered in a browser the site lists no shows; its calendar page only links out to Ticketmaster, and /events/ shows a broken-plugin error (checked 2026-10-08)."
+    },
+    {
+      "name": "Kansas City Royals",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Off-season. Rendered in a browser, the schedule shows games, but there are none until spring training (checked 2026-10-08 on the September page). Activate it in late February with a browser fetch; each home game is its own one-off (#159)."
+    },
+    {
+      "name": "Funny Bone Comedy Club",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "DataDome, the bot protection on funnybone.com (behind Cloudflare's network), answers every non-interactive client HTTP 403, a headless browser and a browser's user agent included (checked 2026-10-08; the job's user agent still gets 403 on the home page, /shows/ and robots.txt, 2026-11-27). Only the club allowing the job's user agent in DataDome would change that, and it has said it will not (2026-11-27); its acts often play Comedy Club KC and recordBar, which are sources."
+    },
+    {
+      "name": "Kansas City Museum",
+      "result": "fetched",
+      "extracted": 4,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Union Station",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "Even rendered in a browser, the list shows only one day's events with no dates on them (exhibitions, shows, the planetarium), and nothing beyond that day (checked 2026-10-08). City Stage productions come in through their presenters."
+    },
+    {
+      "name": "KC Wine Co",
+      "result": "excluded",
+      "extracted": 0,
+      "detail": "A winery's own programming, nearly all of it promotions in the rules' sense (weekly live music at the vineyard, Sip & Shop markets, make-and-take workshops, Breakfast with The Mean One, Boozy Book Exchange). Its events were shown before and had the same problem. Excluded 2026-11-03, Evan's call, so discovery stops suggesting it (16 runs, 25 held events on 11-02) and skips its leads."
+    },
+    {
+      "name": "Kansas City Art Institute",
+      "result": "fetched",
+      "extracted": 6,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Kansas City Brew Fest",
+      "result": "fetched",
+      "extracted": 1,
+      "detail": "the second read added 0"
+    },
+    {
+      "name": "Downtown Overland Park",
+      "result": "fetched",
+      "extracted": 2,
+      "detail": "the second read added 0"
+    }
+  ],
+  "ownPages": [
+    {
+      "source": "Upcoming events",
+      "read": 141,
+      "timed": 21,
+      "priced": 46,
+      "aged": 27,
+      "dayed": 2,
+      "described": 78,
+      "kept": 133,
+      "reread": 0,
+      "neared": 61,
+      "left": 22,
+      "dateDisagreements": 2,
+      "failed": 9,
+      "problems": [
+        "\"Phantom of the Opera\": https://www.ticketmaster.com/the-phantom-of-the-opera-touring-tickets/artist/1116096?venueId=49167&CAMEFROM=CFC_THL_WEB_2627-KC_PHANTOM gives 2026-12-08, the list 2026-12-02; nothing taken",
+        "\"Winter Magic\": https://kcparks.org/event/winter-magic-26/ gives 2026-12-15, the list 2026-11-04; nothing taken",
+        "\"The Secret Show\": https://kccrossroads.org/crossroads-events/the-secret-show-18/ quoted \"Donations appreciated. Free AF.\" for its price, which is not on the page; no price taken",
+        "\"The Secret Show\": https://kccrossroads.org/crossroads-events/the-secret-show-18/ quoted \"November 6 , 9:30 pm\nDecember 4 , 9:30 pm\nJanuary 1 , 9:30 pm\nFebruary 5 , 9:30 pm\" for its days, which does not give Fri; no days taken",
+        "\"A Ruby Room Christmas\": https://www.crowncenter.com/events/ruby-room-christmas links its performances at https://musictheaterheritage.com/tickets/, which is not on the venue's site or a ticketing platform; not followed",
+        "\"The Nutcracker\": https://tickets.kauffmancenter.org/overview/25174 its days quote ran past the 500-character cap; no days taken",
+        "\"Rezound! Holiday Handbell Concert\": https://artsjoco.org/acjc/calendar-of-events?rezound-holiday-handbell-concert-at-rolling-hills&event_id=105574: HTTP 500; nothing taken",
+        "\"Mandolin Orchestra of Kansas City\": https://artsjoco.org/acjc/calendar-of-events?city-center-live&event_id=101928: HTTP 500; nothing taken",
+        "\"Ad Astra Duo: Winter Light\": https://artsjoco.org/acjc/calendar-of-events?ad-astra-duo-winter-light&event_id=105228: HTTP 500; nothing taken",
+        "\"Te Deum\": https://artsjoco.org/acjc/calendar-of-events?te-deum-then-the-angel-said-christmas-choral-concert-at-village-presbyterian&event_id=101796: HTTP 500; nothing taken",
+        "\"Reception & Reading | Recollections: a collaborative exhibition of Poetry & Printmaking\": https://artsjoco.org/acjc/calendar-of-events?new-date-reception-reading-recollections-a-collaborative-exhibition-of-poetry-printmaking&event_id=100901: HTTP 500; nothing taken",
+        "\"Kate Cosentino\": https://www.zhoubartcenterkc.com/events/spirit-and-song-kate-cosentino-performing-live quoted \"Music from 7 to 9 PM\" for its time, which does not give 19:00; no time taken",
+        "\"Harakiri\": https://www.screenland.com/movie/harakiri/: page.waitForSelector: Timeout 29243ms exceeded.\nCall log:\n  - waiting for locator('.q-btn.showing')\n; nothing taken",
+        "\"The Last Unicorn\": https://www.screenland.com/movie/the-last-unicorn/: page.waitForSelector: Timeout 29077ms exceeded.\nCall log:\n  - waiting for locator('.q-btn.showing')\n; nothing taken",
+        "\"Casino Royale\": https://www.screenland.com/movie/casino-royale-20th-anniversary/: page.waitForSelector: Timeout 29035ms exceeded.\nCall log:\n  - waiting for locator('.q-btn.showing')\n; nothing taken",
+        "\"Cold Mountain\": https://www.screenland.com/movie/cold-mountain/: page.waitForSelector: Timeout 28991ms exceeded.\nCall log:\n  - waiting for locator('.q-btn.showing')\n; nothing taken"
+      ]
+    }
+  ],
+  "failingSources": [
+    "Rainy Day Books"
+  ],
+  "offListNeighborhoods": [],
+  "venueNeighborhoods": [
+    {
+      "venue": "Emily & Todd Voth Artspace",
+      "placed": "Midtown",
+      "events": 2
+    },
+    {
+      "venue": "1900 Building",
+      "placed": "Fairway",
+      "events": 1
+    },
+    {
+      "venue": "Powell Gardens",
+      "placed": "Kingsville",
+      "events": 4
+    },
+    {
+      "venue": "Bruce R. Watkins Cultural Heritage Center",
+      "placed": "Swope Park",
+      "events": 3
+    },
+    {
+      "venue": "Kauffman Center for the Performing Arts",
+      "placed": "Crossroads",
+      "events": 9
+    }
+  ],
+  "venuesWithoutRow": [
+    {
+      "venue": "Cable Dahmer Arena",
+      "events": 8
+    },
+    {
+      "venue": "Harry S. Truman Library & Museum",
+      "events": 2
+    },
+    {
+      "venue": "Kansas City Art Institute",
+      "events": 2
+    },
+    {
+      "venue": "Lakeside Nature Center",
+      "events": 2
+    },
+    {
+      "venue": "Meadowbrook Park Clubhouse",
+      "events": 2
+    },
+    {
+      "venue": "Merriam Plaza Library",
+      "events": 2
+    },
+    {
+      "venue": "Mosaic Ultra Lounge",
+      "events": 2
+    },
+    {
+      "venue": "Nelson Atkins",
+      "events": 2
+    },
+    {
+      "venue": "The Coterie",
+      "events": 2
+    },
+    {
+      "venue": "American Royal Complex",
+      "events": 1
+    },
+    {
+      "venue": "ArtsKC Community Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Asbury United Methodist Church",
+      "events": 1
+    },
+    {
+      "venue": "Bell Cultural Events Center",
+      "events": 1
+    },
+    {
+      "venue": "Besos y Abrazos",
+      "events": 1
+    },
+    {
+      "venue": "Beverly’s",
+      "events": 1
+    },
+    {
+      "venue": "BKS Artisan Ales",
+      "events": 1
+    },
+    {
+      "venue": "Cedar Roe Library",
+      "events": 1
+    },
+    {
+      "venue": "Cheryl Eve Acosta / Sculptural Jewelry",
+      "events": 1
+    },
+    {
+      "venue": "Clock Tower Landing - Pavilion",
+      "events": 1
+    },
+    {
+      "venue": "Corinth Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Downtown Overland Park",
+      "events": 1
+    },
+    {
+      "venue": "Four Chapter Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Frantze Family Black Box",
+      "events": 1
+    },
+    {
+      "venue": "Grace & Holy Trinity Cathedral",
+      "events": 1
+    },
+    {
+      "venue": "Jones Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Northern Miniature Railroad",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Power & Light District",
+      "events": 1
+    },
+    {
+      "venue": "Keystone Community Corporation",
+      "events": 1
+    },
+    {
+      "venue": "Leawood Pioneer Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Lenexa City Center Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Lenexa City Hall",
+      "events": 1
+    },
+    {
+      "venue": "Line Creek Community Center",
+      "events": 1
+    },
+    {
+      "venue": "Monticello Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "New Theatre & Restaurant",
+      "events": 1
+    },
+    {
+      "venue": "Platte Purchase Park",
+      "events": 1
+    },
+    {
+      "venue": "Prairie Baptist Church",
+      "events": 1
+    },
+    {
+      "venue": "Queen's Gate",
+      "events": 1
+    },
+    {
+      "venue": "R.G. Endres Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Rolling Hills Church",
+      "events": 1
+    },
+    {
+      "venue": "Science City",
+      "events": 1
+    },
+    {
+      "venue": "Southeast Community Center",
+      "events": 1
+    },
+    {
+      "venue": "Tim Murphy Art Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Tinsel Tavern",
+      "events": 1
+    },
+    {
+      "venue": "Unicorn Theatre",
+      "events": 1
+    },
+    {
+      "venue": "Village Presbyterian Church",
+      "events": 1
+    },
+    {
+      "venue": "Wisteria",
+      "events": 1
+    }
+  ],
+  "unmappableNeighborhoods": [
+    {
+      "eventId": "evt_bebb5a6a1a8e",
+      "eventTitle": "Matinees for Schools",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_53dd647902a7",
+      "eventTitle": "A Christmas Carol 2026",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_187192e4503c",
+      "eventTitle": "Witches Tea",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_95e75830c0ab",
+      "eventTitle": "Sugarplum Festival",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_04afdcdcacef",
+      "eventTitle": "Bonner Springs Farmers' Market",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_da3410f8c9da",
+      "eventTitle": "Cars and Coffee",
+      "venue": "Fuel House",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_f2320dfe7ac2",
+      "eventTitle": "Christmas Parade, Mayor's Tree Lighting & Cookies w/ Santa",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_dfb51fe06886",
+      "eventTitle": "Cookies & Cocoa with Santa and It's a Wonderful Life movie",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_c457d07de03f",
+      "eventTitle": "Bonner Springs Farmers' Market Winter Market",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_2b5505f4c7f4",
+      "eventTitle": "Candy Cane Hunt",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_bc27629d772f",
+      "eventTitle": "Memory Lane Christmas Light Display",
+      "venue": "Pleasant Ridge Farm",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_e763f718b413",
+      "eventTitle": "Coffee & Connections",
+      "venue": "Keystone Community Corporation",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_cc54324ae864",
+      "eventTitle": "New Moves",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_e36c970c1231",
+      "eventTitle": "Hallmark Christmas Experience 2026 Weekend 4",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_f74ac5fa40c8",
+      "eventTitle": "Kurt Allen Band",
+      "venue": "The Thirsty Gnome",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_e5a0e068ffc2",
+      "eventTitle": "Mudflap Mafia",
+      "venue": "Thirsty Bull Saloon",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_b8420316c41b",
+      "eventTitle": "Jingram",
+      "venue": "In The Lowest Ferns",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_ade7e3d6530e",
+      "eventTitle": "KCN Adult 3v3 Basketball Tournament",
+      "venue": "Kansas City North Community Center",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_f8310cb2d43e",
+      "eventTitle": "A Taste of Autumn",
+      "venue": "Southeast Branch Library",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_39e37ec2b840",
+      "eventTitle": "All is Calm: The Christmas Truce of 1914",
+      "listedBefore": false
+    },
+    {
+      "eventId": "evt_8bc3f1fede50",
+      "eventTitle": "Spectacle of Lights",
+      "venue": "Revive Church KC",
+      "listedBefore": false
+    }
+  ],
+  "promotionSuggestions": [
+    {
+      "host": "lenexa.com",
+      "runsSeen": 3,
+      "exampleUrl": "https://www.lenexa.com/City-Calendar/2026/Art-Exhibits/2026-10-27-Art-Exhibit-Place-of-Peace",
+      "heldEvents": 2
+    }
+  ],
+  "heldForPromotion": [
+    {
+      "host": "happeningnext.com",
+      "events": 73
+    },
+    {
+      "host": "planomato.com",
+      "events": 50
+    },
+    {
+      "host": "venunite.com",
+      "events": 21
+    },
+    {
+      "host": "blackevents.us",
+      "events": 18
+    },
+    {
+      "host": "kc.events",
+      "events": 17
+    },
+    {
+      "host": "sideofglam.com",
+      "events": 7
+    },
+    {
+      "host": "toyandminiaturemuseum.org",
+      "events": 6
+    },
+    {
+      "host": "vendorsmap.com",
+      "events": 6
+    },
+    {
+      "host": "merriam.org",
+      "events": 2
+    },
+    {
+      "host": "kckcc.edu",
+      "events": 1
+    }
+  ],
+  "releasedForPromotion": [],
+  "outageLimited": [],
+  "uncitableReadings": [],
+  "keptOnStoredCitation": [
+    {
+      "title": "Listen In Club",
+      "primaryUrl": "https://americanjazzmuseum.org/",
+      "failedQuote": "quoted \"A monthly curated jazz listening hour, led by Houston Gonzales. Free for members, and included with museum admission for everyone else.\" for its date"
+    }
+  ],
+  "cancellationsFromElsewhere": [],
+  "skippedAsExpired": [],
+  "identityChurn": [
+    {
+      "title": "Nirvanna the Band the Show the Movie... The Commentary Track",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "was": {
+        "title": "Nirvanna The Band The Show The Movie... The Commentary Track",
+        "primaryUrl": "https://www.screenland.com/coming-soon/"
+      }
+    },
+    {
+      "title": "Radkey Xmas Evil Eve",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "was": {
+        "title": "RADKEY XMAS EVIL Eve",
+        "primaryUrl": "https://www.therecordbar.com/shows"
+      }
+    },
+    {
+      "title": "End of the Century: The Story of the Ramones Hey-Ho!",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "was": {
+        "title": "Endof the Century: The Story of the Ramones",
+        "primaryUrl": "https://www.screenland.com/coming-soon/"
+      }
+    },
+    {
+      "title": "5 Years of Video Void: Kate Bush Xmas!",
+      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+      "was": {
+        "title": "Andrew's Video Void! 5 Years of Video Void: Kate Bush Xmas!",
+        "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents"
+      }
+    }
+  ],
+  "kindChanges": [],
+  "likelyDuplicates": [
+    {
+      "a": {
+        "id": "evt_45916329bb31",
+        "title": "2026 Charlotte Street Visual Artist Awards Opening Reception",
+        "primaryUrl": "https://kcai.edu/calendar/",
+        "firstDay": "2026-10-16",
+        "end": "2026-12-12"
+      },
+      "b": {
+        "id": "evt_509a17e81f57",
+        "title": "2026 Charlotte Street Foundation Visual Artist Awards",
+        "primaryUrl": "https://kcai.edu/kcai-exhibitions/",
+        "firstDay": "2026-10-16",
+        "end": "2026-12-12"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8632d859f2cf",
+        "title": "First Friday",
+        "primaryUrl": "https://kccrossroads.org/",
+        "firstDay": null,
+        "end": null
+      },
+      "b": {
+        "id": "evt_00eb54cc939b",
+        "title": "Free First Friday Comedy",
+        "primaryUrl": "https://kccrossroads.org/",
+        "firstDay": null,
+        "end": null
+      }
+    }
+  ],
+  "changes": {
+    "comparedWith": "2026-12-03T06:20:36-06:00",
+    "newPicks": [
+      {
+        "id": "evt_9daa4da3f33b",
+        "title": "TubaChristmas 2026!",
+        "primaryUrl": "https://www.kauffmancenter.org/events/"
+      },
+      {
+        "id": "evt_cdcd52e9628c",
+        "title": "2026 Hall of Fame Classic",
+        "primaryUrl": "https://www.t-mobilecenter.com/events"
+      }
+    ],
+    "moved": [
+      {
+        "id": "evt_84ea4f9f1ff9",
+        "title": "Jazz Academy Fall Showcase",
+        "primaryUrl": "https://americanjazzmuseum.org/",
+        "from": "2026-12-12T13:00:00-06:00"
+      },
+      {
+        "id": "evt_91d0be830c79",
+        "title": "Inu-Oh",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "from": "2027-01-01"
+      }
+    ],
+    "gone": [
+      {
+        "id": "evt_1a29ae646457",
+        "title": "Walk and Read",
+        "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_ae1d0634bba0",
+        "title": "The Thin Man",
+        "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_22c7cc63aeda",
+        "title": "Seeds Screening & Director Q&A with Brittany Shyne",
+        "primaryUrl": "https://charlottestreet.org/2026-event-calendar/",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_4420493be369",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_177cd5a70723",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_86ca492b17b4",
+        "title": "River",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "reason": "two-strike"
+      },
+      {
+        "id": "evt_caa27d2795ee",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "two-strike"
+      }
+    ]
+  }
+}
