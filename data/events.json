@@ -1,64 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T06:42:49-06:00",
-  "lastSuccessfulRun": "2026-12-07T06:42:49-06:00",
+  "generatedAt": "2026-12-10T06:20:51-06:00",
+  "lastSuccessfulRun": "2026-12-10T06:20:51-06:00",
   "events": [
-    {
-      "id": "evt_e51f1f6e9ccb",
-      "title": "The Planets",
-      "start": "2026-10-11T14:00:00-05:00",
-      "venue": "Kauffman Center for the Performing Arts",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.kauffmancenter.org/events/",
-      "eventUrl": "https://tickets.kauffmancenter.org/overview/24820",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-10T19:55:27-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kauffman Center for the Performing Arts"
-      },
-      "evidence": {
-        "date": "October 11 2 p.m.",
-        "venue": "The Kauffman Center for the Performing Arts is a 501(c)(3) nonprofit organization."
-      }
-    },
-    {
-      "id": "evt_85845c47d6eb",
-      "title": "An Evening with Celtic Thunder 2026: Celebrate Your Favorite Songs",
-      "start": "2026-10-11T19:00:00-05:00",
-      "venue": "Kauffman Center for the Performing Arts",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.kauffmancenter.org/events/",
-      "eventUrl": "https://tickets.kauffmancenter.org/overview/25360",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-10T12:46:13-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kauffman Center for the Performing Arts"
-      },
-      "evidence": {
-        "date": "October 11 7 p.m.",
-        "venue": "The Kauffman Center for the Performing Arts is a 501(c)(3) nonprofit organization."
-      }
-    },
     {
       "id": "evt_d0775e35d5eb",
       "title": "Baroque at 7:00: Vivaldi’s Four Seasons",
@@ -204,32 +148,6 @@
       }
     },
     {
-      "id": "evt_682b73cb7744",
-      "title": "Baroque at 7:00: Vivaldi's Four Seasons",
-      "start": "2026-10-14",
-      "venue": "Helzberg Hall",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.kcsymphony.org/upcoming-events/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-05T10:48:03-05:00",
-      "lastChanged": "2026-10-05T10:48:03-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kansas City Symphony"
-      },
-      "evidence": {
-        "date": "October 14, 2026",
-        "venue": "Helzberg Hall"
-      }
-    },
-    {
       "id": "evt_f6a6be877172",
       "title": "Dancing in the Street: Music of Motown",
       "start": "2026-10-16",
@@ -318,34 +236,6 @@
           "page": "https://www.therecordbar.com/shows/cus-campbell-11-oct",
           "quote": "$41.15"
         }
-      }
-    },
-    {
-      "id": "evt_aba3651776ce",
-      "title": "ML Buch",
-      "start": "2026-10-12T19:00:00-05:00",
-      "venue": "recordBar",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.therecordbar.com/shows",
-      "eventUrl": "https://www.therecordbar.com/shows/ml-buch-12-october",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-03T16:05:31-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "recordBar"
-      },
-      "evidence": {
-        "date": "Oct\n12\n7:00 pm",
-        "venue": "recordBar\n1520 Grand Blvd\nKansas City, MO 64108"
       }
     },
     {
@@ -1033,35 +923,6 @@
       }
     },
     {
-      "id": "evt_68095c44efe8",
-      "title": "Micah y Los Rayos",
-      "description": "Micah y Los Rayos perform with Tori Wist, Suzannah Johannes, and Dandelion Lakewood.",
-      "start": "2026-10-11T19:00:00-05:00",
-      "venue": "The Bottleneck",
-      "neighborhood": "Lawrence",
-      "primaryUrl": "https://thebottlenecklive.com/events-default/",
-      "eventUrl": "https://thebottlenecklive.com/event/micah-y-los-rayos/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-03T16:05:31-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "The Bottleneck"
-      },
-      "evidence": {
-        "date": "October 11\nMicah y Los Rayos\nWith Tori Wist, Suzannah Johannes, and Dandelion Lakewood All Ages Doors at 6pm // Show at 7pm",
-        "venue": "Events from October 11 – October 24 – The Bottleneck"
-      }
-    },
-    {
       "id": "evt_f27a9852ad0d",
       "title": "Osees ft. Brigid Dawson",
       "description": "Osees perform with Brigid Dawson and Traps PS.",
@@ -1277,34 +1138,6 @@
       "evidence": {
         "date": "October 24\nGOLDEN: A K-Pop Kids Party at The Granada\nAll Ages Doors at 11am // Show at 12pm",
         "venue": "The Granada"
-      }
-    },
-    {
-      "id": "evt_3c1b69557d45",
-      "title": "The Keen",
-      "start": "2026-10-11T18:00:00-05:00",
-      "venue": "Replay Lounge",
-      "neighborhood": "Lawrence",
-      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
-      "eventUrl": "https://www.replaylounge.com/event/the-keen-6pm-early-show/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-12T06:17:05-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-03T16:05:31-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Replay Lounge"
-      },
-      "evidence": {
-        "date": "October 11 @ 6:00 pm – 9:00 pm",
-        "venue": "Events for October 2026 – Replay Lounge"
       }
     },
     {
@@ -1839,39 +1672,6 @@
       "evidence": {
         "date": "October 24 @ 10:00 pm – 1:30 am",
         "venue": "Events for October 2026 – Replay Lounge"
-      }
-    },
-    {
-      "id": "evt_1175c9d048a4",
-      "title": "Music and Mental Health: Orchestrating Change",
-      "description": "Presented by the KU Med Center Power of Music Lab, Department of Neurology.",
-      "start": "2026-10-12T19:00:00-05:00",
-      "venue": "Lied Center of Kansas",
-      "neighborhood": "Lawrence",
-      "primaryUrl": "https://lied.ku.edu/events-all/",
-      "eventUrl": "https://lied.ku.edu/event/music-and-mental-health/",
-      "kind": "other",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-10T12:46:13-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Lied Center of Kansas"
-      },
-      "evidence": {
-        "date": "October 12, 2026",
-        "venue": "Lied Center of Kansas",
-        "time": {
-          "page": "https://lied.ku.edu/event/music-and-mental-health/",
-          "quote": "Monday • October 12, 2026 • 7:00 pm"
-        }
       }
     },
     {
@@ -2472,34 +2272,6 @@
       }
     },
     {
-      "id": "evt_56a358e642dc",
-      "title": "Jeffrey Keller",
-      "start": "2026-10-11T18:00:00-05:00",
-      "venue": "The Comedy Club of Kansas City",
-      "neighborhood": "South Kansas City",
-      "primaryUrl": "https://www.thecomedyclubkc.com/events",
-      "eventUrl": "https://www.thecomedyclubkc.com/events/134546",
-      "kind": "comedy",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-03T16:05:31-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "The Comedy Club of Kansas City"
-      },
-      "evidence": {
-        "date": "Sun, Oct 11, 2026\n6:00 PM\n8:30 PM",
-        "venue": "The Comedy Club of Kansas City\n1130 W 103rd St\nKansas City MO 64114"
-      }
-    },
-    {
       "id": "evt_dea7a2d7d45d",
       "title": "Sam Tallent",
       "start": "2026-10-15T19:00:00-05:00",
@@ -2730,7 +2502,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -2769,7 +2541,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -2808,7 +2580,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -2909,7 +2681,7 @@
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -3007,7 +2779,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3048,7 +2820,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name, since Judy Chicago is known beyond the art world, but this is one gallery exhibition and the page says nothing rare about it.",
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-23T12:32:11-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3167,7 +2939,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3246,7 +3018,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3285,7 +3057,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3354,7 +3126,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -3494,7 +3266,7 @@
       "start": "2026-05-29",
       "end": "2026-12-13",
       "venue": "Union Station Kansas City",
-      "neighborhood": "Crown Center",
+      "neighborhood": "Crossroads",
       "primaryUrl": "https://kccrossroads.org/",
       "eventUrl": "https://kccrossroads.org/crossroads-events/the-berlin-wall-a-world-divided-exhibition-at-union-station/",
       "price": "$26",
@@ -3508,7 +3280,7 @@
       "closeCall": true,
       "closeNote": "Nearly major-run, a large artifact exhibition on a subject known worldwide, but nothing says it was assembled from elsewhere or is a one-time stop.",
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -4026,7 +3798,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -4328,37 +4100,8 @@
       }
     },
     {
-      "id": "evt_4e40996c27f8",
-      "title": "The Billy Joel Legacy",
-      "description": "This concert traces Billy Joel's career through performances of his songs, visuals, and storytelling about the songwriter.",
-      "start": "2026-10-11T19:00:00-05:00",
-      "venue": "Midwest Trust Center at Johnson County Community College",
-      "neighborhood": "Overland Park",
-      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
-      "eventUrl": "https://artsjoco.org/acjc/calendar-of-events?the-billy-joel-legacy&event_id=97332",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-10T19:55:27-05:00",
-      "status": "expired",
-      "expiryReason": "opted-out",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Arts Council of Johnson County"
-      },
-      "evidence": {
-        "date": "Sun, Oct 11 @ 7:00 pm",
-        "venue": "Midwest Trust Center at Johnson County Community College at Midwest Trust Center at Johnson County Community College, Overland Park"
-      }
-    },
-    {
       "id": "evt_afb3b3c3d702",
-      "title": "Reception & Reading | Recollections: a collaborative exhibition of Poetry & Printmaking",
+      "title": "Reception & Reading: Recollections: a collaborative exhibition of Poetry & Printmaking",
       "description": "The reception and poetry reading features a collaborative exhibition by Kansas Poet Laureate Traci Brimhall and printmaker Lori Stanziola.",
       "start": "2026-12-16T18:00:00-06:00",
       "venue": "Meadowbrook Park Clubhouse",
@@ -4374,7 +4117,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-11-30T11:13:07-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -4889,33 +4632,6 @@
       }
     },
     {
-      "id": "evt_e74082debc8f",
-      "title": "Kansas City Chiefs",
-      "description": "The Kansas City Chiefs host the Los Angeles Chargers, New York Jets, and Arizona Cardinals.",
-      "schedule": "Chiefs home games",
-      "venue": "Arrowhead Stadium",
-      "neighborhood": "Truman Sports Complex",
-      "primaryUrl": "https://www.arrowheadstadiumkc.com/events",
-      "kind": "sports",
-      "recurrence": "recurring",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T18:58:48-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "verificationFailures": 1,
-      "consecutiveOutages": 1,
-      "lead": {
-        "lane": "registry",
-        "source": "GEHA Field at Arrowhead Stadium"
-      },
-      "evidence": {
-        "date": "October 18 , 2026 | 3:25 PM\nLos Angeles Chargers vs. Kansas City Chiefs\nParking Suites\nBUY TICKETS\nNovember 8 , 2026 | 12:00 PM\nNew York Jets vs. Kansas City Chiefs\nParking Suites\nBUY TICKETS\nNovember 22 , 2026 | 12:00 PM\nArizona Cardinals vs. Kansas City Chiefs",
-        "venue": "Arrowhead Stadium\nAddress:\n1 Arrowhead Drive\nKansas City, Missouri 64129"
-      }
-    },
-    {
       "id": "evt_202e403c48a0",
       "title": "Guest Chef's Tasting: Nick Goellner",
       "description": "A tasting featuring Chef Nick Goellner, a James Beard Awards finalist.",
@@ -5086,35 +4802,6 @@
       "evidence": {
         "date": "October 23, 2026\n8:00 PM",
         "venue": "Palm Tree KC"
-      }
-    },
-    {
-      "id": "evt_568b4fdb38da",
-      "title": "The Original Lowrider Midwest SuperShow",
-      "description": "The Original Lowrider Midwest SuperShow rolls into Bartle Hall at the Kansas City Convention Center.",
-      "start": "2026-10-11T11:00:00-05:00",
-      "venue": "Kansas City Convention Center",
-      "neighborhood": "Downtown",
-      "primaryUrl": "https://kcconvention.com/events/",
-      "eventUrl": "https://kcconvention.com/event/the-original-lowrider-midwest-supershow/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-10T19:55:27-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kansas City Convention Center"
-      },
-      "evidence": {
-        "date": "October 11 @ 11:00 am - 6:00 pm",
-        "venue": "Kansas City Convention Center"
       }
     },
     {
@@ -5570,10 +5257,10 @@
       "pickReason": "unusual",
       "firstSeen": "2026-10-03T16:05:31-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "unverified",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -5875,29 +5562,6 @@
       "evidence": {
         "date": "October 23, 2026\nFriday 08:00 PM",
         "venue": "Venue\nUptown Theater\n3700 Broadway, Kansas City, MO 64111, US"
-      }
-    },
-    {
-      "id": "evt_3e234be9f6e2",
-      "title": "KC Oktoberfest 2026",
-      "venue": "Crown Center",
-      "neighborhood": "Crown Center",
-      "primaryUrl": "https://kcoktoberfest.com/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "festivals and markets events in Kansas City, October 2026"
-      },
-      "evidence": {
-        "venue": "Kansas City's most authentic Oktoberfest by KC Bier Co in Crown Center."
       }
     },
     {
@@ -6310,35 +5974,6 @@
       }
     },
     {
-      "id": "evt_c607116a88c1",
-      "title": "Halloween Double-Creature: Hallow's End & Darkwalker / Analog Sunday",
-      "description": "Magnetic Magic presents its annual Analog Sunday Halloween Double-Creature, featuring the 2003 films Darkwalker and Hallow's End.",
-      "start": "2026-10-11T18:30:00-05:00",
-      "venue": "Stray Cat Film Center",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
-      "eventUrl": "https://www.straycatfilmcenter.com/screeningsandevents/halloween-double-creature-hallows-end-darkwalker-/-analog-sunday",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:05:31-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-03T16:05:31-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "film events in Kansas City, October 2026"
-      },
-      "evidence": {
-        "date": "Sunday, October 11, 2026\n6:30 PM\n9:30 PM",
-        "venue": "Stray Cat Film Center"
-      }
-    },
-    {
       "id": "evt_7f59cbb5a5d8",
       "title": "A Girl Walks Home Alone at Night // Fang Favorites",
       "description": "Ana Lily Amirpour’s debut feature is described as an Iranian vampire western that blends horror, spaghetti westerns, graphic novels, and the Iranian New Wave.",
@@ -6562,7 +6197,7 @@
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
-      "consecutiveOutages": 0,
+      "consecutiveOutages": 1,
       "lead": {
         "lane": "registry",
         "source": "American Theatre Guild (Broadway in Kansas City)"
@@ -6769,30 +6404,6 @@
       "evidence": {
         "date": "Feb 20th, bringing together dozens of craft and international breweries, as well as KC's best local breweries. The event will take place at historic Union Station, and will feature over 45 breweries, 120 beers, dueling pianos, and food trucks. Admission is $55 for general admission (1pm to 4pm)",
         "venue": "Union Station\n30 W Pershing Rd, Kansas City, MO 64108"
-      }
-    },
-    {
-      "id": "evt_d9be16e0c962",
-      "title": "Walktober Returns to Four New Locations",
-      "schedule": "Sundays in October",
-      "neighborhood": "Elsewhere in the metro",
-      "unplaced": {},
-      "primaryUrl": "https://kcparks.org/",
-      "kind": "outdoors/community",
-      "recurrence": "recurring",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:36:34-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October 2026"
-      },
-      "evidence": {
-        "date": "Walk, ride or run a different trail on Sundays in October."
       }
     },
     {
@@ -7067,35 +6678,6 @@
       "evidence": {
         "date": "Sun, Oct 18, 11:30 AM",
         "venue": "Arrowhead Stadium"
-      }
-    },
-    {
-      "id": "evt_29dfff712f43",
-      "title": "Walktober 2026: Kemper Outdoor Education Center",
-      "description": "This October walk highlights a different trail each week, with scenic fall views and an emphasis on healthy, active living.",
-      "start": "2026-10-11T10:00:00-05:00",
-      "venue": "Kemper Outdoor Education Center",
-      "neighborhood": "Swope Park",
-      "primaryUrl": "https://kcparks.org/events/",
-      "eventUrl": "https://kcparks.org/event/walktober-kemper/",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T16:36:34-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-07T20:43:52-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "outdoors and community events in Kansas City, October 2026"
-      },
-      "evidence": {
-        "date": "October 11 @ 10:00 am - 12:00 pm",
-        "venue": "Walktober 2026: Kemper Outdoor Education Center"
       }
     },
     {
@@ -7492,34 +7074,6 @@
       "evidence": {
         "date": "10-01-2026\n10-31-2026",
         "venue": "Merriam Parks & Recreation at Tim Murphy Art Gallery, Merriam"
-      }
-    },
-    {
-      "id": "evt_ef2018ec35b7",
-      "title": "ACNM 2026 Annual Meeting & Exhibition",
-      "start": "2026-10-09T08:00:00-05:00",
-      "end": "2026-10-12T17:00:00-05:00",
-      "venue": "Kansas City Convention Center",
-      "neighborhood": "Downtown",
-      "primaryUrl": "https://kcconvention.com/events/",
-      "kind": "other",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T17:01:07-05:00",
-      "lastVerified": "2026-10-06T10:11:38-05:00",
-      "lastChanged": "2026-10-06T22:25:10-05:00",
-      "lastJudged": "2026-10-03T17:01:07-05:00",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kansas City Convention Center"
-      },
-      "evidence": {
-        "date": "October 9 @ 8:00 am - October 12 @ 5:00 pm",
-        "venue": "Kansas City Convention Center"
       }
     },
     {
@@ -8121,7 +7675,7 @@
       "whyLine": "The holiday ballet staple staged in the Kauffman Center's hall, the production many families plan a December night around.",
       "pickReason": "major-run",
       "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -12818,35 +12372,6 @@
       }
     },
     {
-      "id": "evt_d76e9ff13dac",
-      "title": "Farmers Market",
-      "description": "The market features fresh produce, local goods, plants, flowers, specialty foods and handmade products from regional vendors.",
-      "schedule": "Sat & Sun, April–November, 8:00 a.m. – 3:00 p.m.",
-      "venue": "City Market",
-      "neighborhood": "River Market",
-      "primaryUrl": "https://thecitymarketkc.org/events/",
-      "kind": "festivals/markets",
-      "recurrence": "recurring",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-10-12T17:17:57-05:00",
-      "lastChanged": "2026-10-12T17:17:57-05:00",
-      "lastJudged": "2026-10-05T14:47:02-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "duplicateOf": "evt_0e7d8323c9c2",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "festivals and markets events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "Farmers Market Hours by Season: April–November: Sat & Sun, 8:00 a.m. – 3:00 p.m.",
-        "venue": "City Market"
-      }
-    },
-    {
       "id": "evt_7bccb6783e61",
       "title": "Electric Poe",
       "start": "2026-09-14",
@@ -13011,7 +12536,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, with fifty-plus winters of skating, but it is a season-long rink rather than a dated annual event.",
       "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -13123,7 +12648,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual for its cirque-and-music format in a holiday setting, but nothing shows it is more than a seasonal stage show.",
       "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -13160,7 +12685,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition as a Crown Center holiday exhibit, but the page does not say it returns every year.",
       "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -13502,35 +13027,6 @@
       "evidence": {
         "date": "Sunday, October 25, 2026\n12:00 PM\n3:00 PM",
         "venue": "KC Wine Co"
-      }
-    },
-    {
-      "id": "evt_05b3a47f441d",
-      "title": "Interactive Succulent Bar",
-      "description": "Guests can pot their own four-inch succulent with materials provided and optional guidance, along with a drink.",
-      "start": "2026-10-11T14:00:00-05:00",
-      "venue": "KC Wine Co",
-      "neighborhood": "Olathe",
-      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
-      "eventUrl": "https://www.kcwineco.com/events/upcoming-events/engrave-the-day-pop-up",
-      "kind": "art/exhibitions",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-10-10T19:55:27-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-03T21:47:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "food and drink events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "Sunday, October 11, 2026\n2:00 PM\n5:00 PM",
-        "venue": "KC Wine Co\n13875 S. Gardner Road\nOlathe, KS 66061"
       }
     },
     {
@@ -14296,34 +13792,6 @@
       }
     },
     {
-      "id": "evt_6fce51239f4a",
-      "title": "Fun Farm 2026 Fall Festival",
-      "start": "2026-10-07",
-      "end": "2026-10-12",
-      "venue": "Fun Farm Pumpkin Patch",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://kc.kidsoutandabout.com/",
-      "kind": "festivals/markets",
-      "recurrence": "limited-run",
-      "dontMiss": false,
-      "firstSeen": "2026-10-03T21:47:36-05:00",
-      "lastVerified": "2026-10-06T10:41:01-05:00",
-      "lastChanged": "2026-10-06T22:25:10-05:00",
-      "lastJudged": "2026-10-06T10:11:38-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "outdoors and community events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "10/07/2026\n10/08/2026\n10/09/2026\n10/10/2026\n10/11/2026\n10/12/2026\n10/14/2026\n10/15/2026\n10/16/2026\n10/17/2026\n10/18/2026\n10/19/2026\n10/21/2026\n10/22/2026\n10/23/2026\n10/24/2026\n10/25/2026\n10/26/2026\n10/28/2026\n10/29/2026\n10/30/2026\n10/31/2026\n11/01/2026\nTimes vary--please see website",
-        "venue": "Fun Farm Pumpkin Patch, 650 N Jefferson St, Kearney, MO 64060, United States"
-      }
-    },
-    {
       "id": "evt_60c296340e58",
       "title": "Exhumed",
       "description": "A death metal show featuring Exhumed with Jarhead Fertilizer, Savage Master, Molder, and Garoted.",
@@ -14528,34 +13996,6 @@
       }
     },
     {
-      "id": "evt_a61d70c3f498",
-      "title": "Backyard Bash",
-      "start": "2026-10-11T13:00:00-05:00",
-      "venue": "Marvin Grove",
-      "neighborhood": "Lawrence",
-      "primaryUrl": "https://spencerart.ku.edu/exhibitions-and-events",
-      "eventUrl": "https://spencerart.ku.edu/exhibitions-and-events/events/event/131487",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-05T10:48:03-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Spencer Museum of Art"
-      },
-      "evidence": {
-        "date": "October 11\nSocial\nBackyard Bash\n1:00–4:00PM",
-        "venue": "Marvin Grove, directly behind Spencer Museum, 1301 Mississippi St, Spencer Museum of Art"
-      }
-    },
-    {
       "id": "evt_9142cc1de3b5",
       "title": "Always... Patsy Cline",
       "description": "A concert-style musical tells the story of the friendship between Patsy Cline and her devoted fan Louise, with humor and songs including “Crazy” and “Walkin’ After Midnight.”",
@@ -14573,7 +14013,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-05T10:48:03-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -14882,84 +14322,6 @@
       "evidence": {
         "date": "OCT\n23\nOCT\n25\nPBR OUTLAW DAYS FESTIVAL\nOctober 23\n4:00 PM",
         "venue": "PBR Big Sky"
-      }
-    },
-    {
-      "id": "evt_e5b1748af771",
-      "title": "Goldenberg Duo",
-      "start": "2026-10-12",
-      "venue": "JCCC",
-      "neighborhood": "Overland Park",
-      "primaryUrl": "https://kclivearts.org/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastVerified": "2026-10-06T10:41:01-05:00",
-      "lastChanged": "2026-10-07T20:43:52-05:00",
-      "lastJudged": "2026-10-06T10:41:01-05:00",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "12\nGoldenberg Duo (at JCCC)",
-        "venue": "Goldenberg Duo (at JCCC)"
-      }
-    },
-    {
-      "id": "evt_2bd6c114ebaf",
-      "title": "Kansas City Symphony’s Mobile Music Box at Pierson Park (KCK)",
-      "description": "The Kansas City Symphony’s Mobile Music Box presents a free outdoor chamber music performance.",
-      "start": "2026-10-13",
-      "venue": "Pierson Park (KCK)",
-      "neighborhood": "Kansas City, Kansas",
-      "primaryUrl": "https://kclivearts.org/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastVerified": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "Oct 13, 2026",
-        "venue": "Presented by Kansas City Symphony at Pierson Park (KCK) Kansas City, KS"
-      }
-    },
-    {
-      "id": "evt_f21655dafb89",
-      "title": "Baroque at 7:00: Vivaldi's Four Seasons",
-      "start": "2026-10-14",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://kclivearts.org/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastChanged": "2026-10-05T10:48:03-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "14"
       }
     },
     {
@@ -15298,54 +14660,6 @@
       }
     },
     {
-      "id": "evt_29ef5c48bde1",
-      "title": "Live Bluegrass Music",
-      "venue": "Louisburg Cider Mill & Country Store",
-      "neighborhood": "Elsewhere in the metro",
-      "unplaced": {},
-      "primaryUrl": "https://www.louisburgcidermill.com/ciderfest",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "food and drink events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "From mid-September through the end of October, the Cider Mill schedules music outside the Country Store on fall weekends.",
-        "venue": "Louisburg Cider Mill & Country Store\n14730 K68 Highway\nLouisburg, Kansas, USA 66053"
-      }
-    },
-    {
-      "id": "evt_6ea013f1ebec",
-      "title": "Women's Soccer at South Dakota State",
-      "start": "2026-10-11T13:00:00-05:00",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://kcroos.com/calendar",
-      "kind": "sports",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T10:48:03-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "sports events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "October 11\n1:00 PM\nat\nWomen's Soccer\nSouth Dakota State"
-      }
-    },
-    {
       "id": "evt_e78a814fce21",
       "title": "INTERSTELLAR LIVE",
       "start": "2026-10-23T19:00:00-05:00",
@@ -15628,7 +14942,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-05T14:47:02-05:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-07T20:43:52-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -16151,35 +15465,6 @@
       }
     },
     {
-      "id": "evt_58cbb4134674",
-      "title": "The Potato King: A Dynasty Built on Dirt and Dreams",
-      "description": "The film tells the story of Junius Groves, a formerly enslaved man known as the “Potato King of the World,” through the perspective of local farmer Mike B. Rollen.",
-      "start": "2026-10-08T11:30:00-05:00",
-      "end": "2026-10-11",
-      "venue": "Corinthian Hall",
-      "neighborhood": "Northeast",
-      "primaryUrl": "https://museumofkansascity.org/film-series/",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-05T14:47:02-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-11T09:50:49-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "film events in Kansas City, October to November 2026"
-      },
-      "evidence": {
-        "date": "OCTOBER 8-11\nThe Potato King: A Dynasty Built on Dirt and Dreams\nRunning time – 26:13\n11:30 a.m. Thursday, October 8\n11:30 a.m. Friday, October 9\n11:30 a.m. Saturday, October 10\n1:00 p.m. Sunday, October 11",
-        "venue": "All films will be shown in the JE Dunn Construction Theater on the third floor of Corinthian Hall."
-      }
-    },
-    {
       "id": "evt_51761a656ded",
       "title": "All These Delicate Sorrows: The Legacy of Kansas City’s Holocaust Survivors",
       "description": "This documentary traces the experiences of Holocaust survivors who came to the Midwest after the war, featuring descendants, archival testimonials and local historians.",
@@ -16380,11 +15665,12 @@
       "dontMiss": false,
       "firstSeen": "2026-10-06T10:11:38-05:00",
       "lastVerified": "2026-11-30T11:13:07-06:00",
-      "lastChanged": "2026-11-16T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
-      "verificationFailures": 1,
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -16534,29 +15820,6 @@
       },
       "evidence": {
         "date": "November 14, 2026"
-      }
-    },
-    {
-      "id": "evt_5176f8bb8671",
-      "title": "The Kansas City Symphony Presents Baroque at 7:00: Vivaldi's Four Seasons",
-      "start": "2026-10-14",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://kclivearts.org/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-06T10:11:38-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "14\nThe Kansas City Symphony Presents Baroque at 7:00: Vivaldi's Four Seasons"
       }
     },
     {
@@ -16748,34 +16011,6 @@
       "evidence": {
         "date": "Fri, Oct 23 ▪︎ 7:30 PM Thomas Rhett: The Soundtrack to Life Tour",
         "venue": "at Morton Amphitheater, 6150 NW Music Blvd, Kansas City"
-      }
-    },
-    {
-      "id": "evt_fbabda455d0a",
-      "title": "Koo Koo Day Show",
-      "start": "2026-10-11T12:00:00-05:00",
-      "venue": "Warehouse on Broadway",
-      "neighborhood": "Midtown",
-      "primaryUrl": "https://www.warehouseonbroadway.com/events",
-      "eventUrl": "https://www.warehouseonbroadway.com/events/koo-koo-day-show",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-06T10:41:01-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-06T10:41:01-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "October 11, 2026 12:00 PM",
-        "venue": "Main Stage at Warehouse on Broadway"
       }
     },
     {
@@ -17936,34 +17171,6 @@
       }
     },
     {
-      "id": "evt_461132fbaacb",
-      "title": "Goldenberg Duo (at JCCC)",
-      "description": "The duo performs works by Respighi, Mendelssohn, Schubert, Debussy, Brahms, Moszkowski, and Charles Hale.",
-      "start": "2026-10-12",
-      "venue": "Midwest Trust Center at Johnson County Community College",
-      "neighborhood": "Overland Park",
-      "primaryUrl": "https://kclivearts.org/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-06T22:25:10-05:00",
-      "lastVerified": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "opted-out",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "theater and dance events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Oct 12, 2026",
-        "venue": "Presented by Midwest Trust Center at Johnson County Community College at Midwest Trust Center at Johnson County Community College Overland Park, KS"
-      }
-    },
-    {
       "id": "evt_218dcae6a242",
       "title": "Bunyaad Rug Event",
       "description": "The event features hand-knotted Bunyaad rugs and highlights the artistry behind them and the sustainable livelihoods they create in Pakistan.",
@@ -17991,30 +17198,6 @@
       "evidence": {
         "date": "Explore hand-knotted Bunyaad rugs at Crafted’s Fair Trade Rug Event, October 21–25, and discover artistry that creates sustainable livelihoods in Pakistan.",
         "venue": "Bunyaad Rug Event Comes to Crafted Fair Trade this October"
-      }
-    },
-    {
-      "id": "evt_c1d2fe5841ad",
-      "title": "Kansas City Renaissance Festival VI",
-      "start": "2026-10-10",
-      "end": "2026-10-12",
-      "neighborhood": "Bonner Springs",
-      "primaryUrl": "https://festivalguidesandreviews.com/kansas-festivals/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-06T22:25:10-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "festivals and markets events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "10/10-10/12 – Kansas City Renaissance Festival VI – Bonner Springs"
       }
     },
     {
@@ -19156,7 +18339,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-07T20:43:52-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-13T22:13:36-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -19477,29 +18660,6 @@
       }
     },
     {
-      "id": "evt_e41eb1ec4d36",
-      "title": "Coats & Kindness Warm-Up Drive at Merry Market",
-      "venue": "City Market",
-      "neighborhood": "River Market",
-      "primaryUrl": "https://thecitymarket.org/events/",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-07T20:43:52-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "City Market"
-      },
-      "evidence": {
-        "venue": "CITY MARKET\n20 E. 5th Street\nSuite 201\nKansas City, MO 64106"
-      }
-    },
-    {
       "id": "evt_391e54fdf3a5",
       "title": "Chrissy Chlapecka",
       "start": "2026-11-30",
@@ -19553,31 +18713,6 @@
       "evidence": {
         "date": "Wed, Dec 2",
         "venue": "Uptown Theater · Kansas City"
-      }
-    },
-    {
-      "id": "evt_b93f67c87fb3",
-      "title": "Live music",
-      "venue": "Louisburg Cider Mill",
-      "neighborhood": "Elsewhere in the metro",
-      "unplaced": {},
-      "primaryUrl": "https://www.louisburgcidermill.com/ciderfest",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-07T20:43:52-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "From mid-September through the end of October, the Cider Mill schedules music outside the Country Store on fall weekends.",
-        "venue": "Louisburg Cider Mill & Country Store\n14730 K68 Highway\nLouisburg, Kansas, USA 66053"
       }
     },
     {
@@ -19691,29 +18826,6 @@
       "evidence": {
         "date": "2026 Date: Nov. 1\nThe festival is free and runs from 10 a.m. to 4 p.m.",
         "venue": "📍 The Nelson-Atkins Museum of Art, 4525 Oak St., Kansas City, MO 64111"
-      }
-    },
-    {
-      "id": "evt_5d8f748dc97d",
-      "title": "Coats & Kindness Warm-Up Drive at Merry Market",
-      "venue": "City Market",
-      "neighborhood": "River Market",
-      "primaryUrl": "https://thecitymarketkc.org/events/",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-07T20:43:52-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "festivals and markets events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "venue": "CITY MARKET\n20 E. 5th Street\nSuite 201\nKansas City, MO 64106"
       }
     },
     {
@@ -20291,7 +19403,7 @@
       "whyLine": "A holiday gathering of hundreds of tuba and baritone players performing carols together, held each December in Helzberg Hall.",
       "pickReason": "tradition",
       "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -20423,36 +19535,6 @@
       "evidence": {
         "date": "Dec\n03\n7:00 pm",
         "venue": "recordBar"
-      }
-    },
-    {
-      "id": "evt_bc0b435093e1",
-      "title": "Hollywood Undead & In This Moment",
-      "description": "Hollywood Undead and In This Moment perform with I See Stars, Vana & Melrose Avenue.",
-      "start": "2026-10-13T18:00:00-05:00",
-      "venue": "The Midland",
-      "neighborhood": "Downtown",
-      "primaryUrl": "https://www.midlandkc.com/events",
-      "eventUrl": "https://www.midlandkc.com/events/detail/1468565",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-12T06:17:05-05:00",
-      "lastChanged": "2026-10-12T17:17:57-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "duplicateOf": "evt_bdc0e808592f",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "The Midland"
-      },
-      "evidence": {
-        "date": "Tue, Oct 13, 2026\nShow\n6:00 PM",
-        "venue": "The Midland\n1228 Main Street\nKansas City, Missouri 64105"
       }
     },
     {
@@ -20632,10 +19714,11 @@
       "dontMiss": false,
       "firstSeen": "2026-10-09T20:23:42-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-30T11:13:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -21458,35 +20541,6 @@
       }
     },
     {
-      "id": "evt_9062f30ec52a",
-      "title": "Trunk or Treat",
-      "description": "Guests can drive through the parking lot for treats and educational information, and meet animal ambassadors.",
-      "start": "2026-10-11T15:00:00-05:00",
-      "venue": "Lakeside Nature Center",
-      "neighborhood": "Swope Park",
-      "primaryUrl": "https://kcparks.org/events/",
-      "eventUrl": "https://kcparks.org/event/trunk-or-treat-5/",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "KC Parks and Recreation"
-      },
-      "evidence": {
-        "date": "October 11 @ 3:00 pm - 5:00 pm",
-        "venue": "Lakeside Nature Center\n4701 E. Gregory Blvd., Kansas City, MO"
-      }
-    },
-    {
       "id": "evt_b45c90ca622a",
       "title": "Ghoul’s Night Out",
       "description": "Kids can trick-or-treat along a trail, join a costume parade, play games, and explore the Ghoul House.",
@@ -21639,61 +20693,6 @@
       }
     },
     {
-      "id": "evt_aa3896e05013",
-      "title": "The Planets",
-      "description": "A concert featuring Gustav Holst’s The Planets, including movements such as “Mars,” “Neptune” and “Jupiter”.",
-      "start": "2026-10-09",
-      "end": "2026-10-11",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://www.kcsymphony.org/",
-      "eventUrl": "https://tickets.kcsymphony.org/27-the-planets",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "October 9-11, 2026"
-      }
-    },
-    {
-      "id": "evt_659157325e81",
-      "title": "Trunk or Treat",
-      "description": "A drive-through event where guests can gather treats, meet animal ambassadors, and receive educational information.",
-      "start": "2026-10-11T15:00:00-05:00",
-      "venue": "4701 E. Gregory Blvd.Kansas City,",
-      "neighborhood": "Swope Park",
-      "primaryUrl": "https://kcparks.org/",
-      "eventUrl": "https://kcparks.org/event/trunk-or-treat-5/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-11T09:50:49-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "11 Oct Trunk or Treat 3:00 PM",
-        "venue": "4701 E. Gregory Blvd.Kansas City,"
-      }
-    },
-    {
       "id": "evt_9f8feda5c6b6",
       "title": "John Proctor Is The Villain",
       "description": "Five young women find their voices as the play explores truth, morality, and the consequences of their choices.",
@@ -21720,36 +20719,6 @@
       "evidence": {
         "date": "Oct 10, 2026 - Oct 25, 2026",
         "venue": "Presented by Kansas City Repertory Theatre at Copaken Stage Kansas City, MO"
-      }
-    },
-    {
-      "id": "evt_3325aa48def5",
-      "title": "Kansas City Renaissance Festival",
-      "description": "Journey back into the 16th Century European village of King Henry.",
-      "start": "2026-10-10",
-      "end": "2026-10-12",
-      "venue": "Downtown",
-      "neighborhood": "Bonner Springs",
-      "primaryUrl": "https://www.fairsandfestivals.net/states/KS",
-      "eventUrl": "https://www.fairsandfestivals.net/events/details/2026-kansas-city-renaissance-festival_1",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "festivals and markets events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Kansas City Renaissance Festival will be held on October 10-12, 2026.\nKC Renaissance Festival will be held on October 17-18, 2026.",
-        "venue": "Downtown"
       }
     },
     {
@@ -22370,60 +21339,6 @@
       }
     },
     {
-      "id": "evt_ebc164aeaa8e",
-      "title": "Trunk or Treat",
-      "description": "A drive-through event where guests can collect treats and meet animal ambassadors.",
-      "start": "2026-10-11T15:00:00-05:00",
-      "neighborhood": "Elsewhere in the metro",
-      "primaryUrl": "https://kcparks.org/events/month/?place_types=parks&shortcode=550bcfbb",
-      "eventUrl": "https://kcparks.org/event/trunk-or-treat-5/",
-      "kind": "outdoors/community",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "outdoors and community events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "October 11 @ 3:00 pm - 5:00 pm"
-      }
-    },
-    {
-      "id": "evt_faeeee809bb6",
-      "title": "KC Parks Board Meeting",
-      "description": "The Parks and Recreation Board holds public meetings once a month on Tuesday; all meetings are open to the public.",
-      "start": "2026-10-13T14:00:00-05:00",
-      "venue": "Parks and Recreation Department headquarters",
-      "neighborhood": "Swope Park",
-      "primaryUrl": "https://kcparks.org/events/month/?place_types=parks&shortcode=550bcfbb",
-      "eventUrl": "https://kcparks.org/event/kc-parks-board-meeting-18/",
-      "kind": "talks/readings",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-10T19:55:27-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "outdoors and community events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "October 13 @ 2:00 pm - 3:00 pm",
-        "venue": "at the Parks and Recreation Department headquarters in Swope Park, 4600 E. 63rd St."
-      }
-    },
-    {
       "id": "evt_4e7babf065e4",
       "title": "Mobile Music Box Concert: Kessler Park",
       "description": "Symphony musicians perform a free concert near the Reservoir/Gate 2 of Cliff Drive.",
@@ -22772,35 +21687,6 @@
       "evidence": {
         "date": "October 31 @ 10:00 am - 6:00 pm",
         "venue": "Kansas City Northern Miniature Railroad"
-      }
-    },
-    {
-      "id": "evt_b1762adf3b81",
-      "title": "Kansas City Renaissance Festival",
-      "description": "The festival features jousting, costumes, performers, shops and a medieval village.",
-      "start": "2026-10-10",
-      "end": "2026-10-12",
-      "venue": "Kansas City Renaissance Festival",
-      "neighborhood": "Bonner Springs",
-      "primaryUrl": "https://www.applebaumkc.com/blog/15-things-to-do-in-kansas-city-this-fall-2026-fall-bucket-list/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-09T20:23:42-05:00",
-      "lastVerified": "2026-10-09T20:23:42-05:00",
-      "lastChanged": "2026-10-10T12:46:13-05:00",
-      "lastJudged": "2026-10-09T20:23:42-05:00",
-      "status": "expired",
-      "expiryReason": "index-page",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "outdoors and community events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "One of the most recognizable fall traditions in the metro returns to Bonner Springs from September 5 through October 18, 2026.\n2026 Dates: Saturdays and Sundays, Sept. 5–Oct. 18, plus Labor Day and Monday, Oct. 12",
-        "venue": "📍 633 N. 130th St., Bonner Springs, KS 66012"
       }
     },
     {
@@ -23766,118 +22652,6 @@
       }
     },
     {
-      "id": "evt_1dada4f7659c",
-      "title": "Other Mommy",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/other-mommy",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
-      "id": "evt_ddd0b475d98e",
-      "title": "Verity",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/verity",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
-      "id": "evt_1c916197b032",
-      "title": "Digger",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/digger",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
-      "id": "evt_ddbff9e9d482",
-      "title": "Primetime",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/primetime",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
       "id": "evt_42dec10d1858",
       "title": "SYMBIOSIS",
       "description": "The exhibition explores the connection between artistic creation, nature, repetition, transformation, and the relationships that connect us all.",
@@ -24415,7 +23189,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -25785,7 +24559,7 @@
       "closeCall": true,
       "closeNote": "Nearly a major run, but nothing says it is assembled from elsewhere or large enough to plan a trip around.",
       "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -25823,7 +24597,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-03T06:17:05-06:00",
       "lastJudged": "2026-12-03T06:17:05-06:00",
       "judgedWith": "8713cc922674",
@@ -25861,7 +24635,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -25879,34 +24653,6 @@
           "page": "https://www.nelson-atkins.org/art/exhibitions/out-of-many-one-series-from-the-lawrence-lithography-workshop/",
           "quote": "Free"
         }
-      }
-    },
-    {
-      "id": "evt_3df0a8870a50",
-      "title": "Free Weekend Fun: Bach to Nature",
-      "start": "2026-10-11T11:00:00-05:00",
-      "venue": "The Nelson-Atkins Museum of Art",
-      "neighborhood": "Plaza & Museum District",
-      "primaryUrl": "https://www.nelson-atkins.org/",
-      "eventUrl": "https://cart.nelson-atkins.org/51748/53382",
-      "kind": "other",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastVerified": "2026-10-11T09:50:49-05:00",
-      "lastChanged": "2026-10-12T06:17:05-05:00",
-      "lastJudged": "2026-10-10T19:55:27-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "art and exhibitions events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Sun, Oct 11 | 11:00 am – 3:00 pm",
-        "venue": "The Nelson-Atkins Museum of Art"
       }
     },
     {
@@ -26139,32 +24885,6 @@
       "evidence": {
         "date": "October 29, 2026\n6:00 pm-10:00 pm",
         "venue": "The Museum of Kansas City\n3218 Gladstone Blvd.\nKansas City, Missouri 64123"
-      }
-    },
-    {
-      "id": "evt_52171c70d405",
-      "title": "Brandon Forrest Frederick ('11 Photography)",
-      "description": "Guest curator Madeline Gallucci has partnered with Brandon Forrest Frederick to create “An illusive view in an illuminated field” for the Project Wall.",
-      "venue": "Emily & Todd Voth Artspace",
-      "neighborhood": "Plaza & Museum District",
-      "primaryUrl": "https://kcai.edu/artspace/",
-      "eventUrl": "https://kcai.edu/artspace/project-wall/brandon-forrest-frederick/",
-      "kind": "art/exhibitions",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-10T12:46:13-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "stale",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "art and exhibitions events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "January 2026 – January 2027",
-        "venue": "Emily & Todd Voth Artspace"
       }
     },
     {
@@ -27143,10 +25863,11 @@
       "pickReason": "big-name",
       "firstSeen": "2026-10-12T06:17:05-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-23T06:17:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -27357,89 +26078,6 @@
       }
     },
     {
-      "id": "evt_4672c49e8ee2",
-      "title": "In Cold Blood",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
-      "id": "evt_7370a4383fdc",
-      "title": "The Wolf Man (1941)",
-      "start": "2026-10-12",
-      "venue": "Elmwood Cemetery",
-      "neighborhood": "Northeast",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/the-wolf-man-1941-at-elmwood-cemetery",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "The Wolf Man (1941) at Elmwood Cemetery"
-      }
-    },
-    {
-      "id": "evt_f0b0deeb48ba",
-      "title": "Teenage Sex and Death at Camp Miasma: The VHS Tour",
-      "start": "2026-10-12",
-      "venue": "Screenland Armour",
-      "neighborhood": "North Kansas City",
-      "primaryUrl": "https://www.screenland.com/now-playing",
-      "eventUrl": "https://www.screenland.com/movie/teenage-sex-and-death-at-camp-miasma-the-vhs-tour",
-      "kind": "film",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "lastJudged": "2026-10-12T06:17:05-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Screenland Armour"
-      },
-      "evidence": {
-        "date": "Today Mon 12 Oct",
-        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
-      }
-    },
-    {
       "id": "evt_75182e6fa241",
       "title": "Ken Russell's The Devils",
       "start": "2026-10-16",
@@ -27534,34 +26172,6 @@
       "evidence": {
         "date": "Fri , October 2, 2026 – Thu , November 5, 2026",
         "venue": "Jones Gallery\n1717 Walnut"
-      }
-    },
-    {
-      "id": "evt_81682364ab51",
-      "title": "First Friday in the Crossroads",
-      "schedule": "First Friday of every month",
-      "venue": "Crossroads Arts District",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://kccrossroads.org/",
-      "eventUrl": "https://kccrossroads.org/this-first-friday/",
-      "kind": "festivals/markets",
-      "recurrence": "recurring",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-10-12T06:17:05-05:00",
-      "lastChanged": "2026-10-12T17:17:57-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "duplicateOf": "evt_8632d859f2cf",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Crossroads Arts District"
-      },
-      "evidence": {
-        "date": "First Friday in the Crossroads",
-        "venue": "First Friday in the Crossroads"
       }
     },
     {
@@ -27669,13 +26279,13 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-12T06:17:05-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
-      "consecutiveOutages": 1,
+      "consecutiveOutages": 0,
       "lead": {
         "lane": "discovery",
         "query": "comedy events in Kansas City, October to December 2026"
@@ -27711,34 +26321,6 @@
       "evidence": {
         "date": "Oct 29, 2026\nMarble & Canvas\nMarble & Canvas Presents Mystic Nature Featuring Jenny Hahn and House of Cade Black\nMarble & Canvas | Kansas City Art Institute | 4415 Warwick Blvd, Kansas City, MO 64111 @ 5 p.m.",
         "venue": "Marble & Canvas | Kansas City Art Institute | 4415 Warwick Blvd, Kansas City, MO 64111 @ 5 p.m."
-      }
-    },
-    {
-      "id": "evt_b410b951b4ba",
-      "title": "Kansas City Renaissance Festival",
-      "description": "The festival features themed weekends, live shows, performances, shopping, rides, and games.",
-      "start": "2026-10-12",
-      "venue": "633 N 130th St, Bonner Springs, KS",
-      "neighborhood": "Bonner Springs",
-      "primaryUrl": "https://ifamilykc.com/blog/guide/kansas-city-fall-festivals/",
-      "eventUrl": "https://ifamilykc.com/blog/things-to-do/kansas-city-renaissance-festival/",
-      "kind": "festivals/markets",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T06:17:05-05:00",
-      "lastVerified": "2026-10-12T17:17:57-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "food and drink events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "September 5th – October 18th on Saturdays and Sundays and Monday September 7th & October 12th",
-        "venue": "633 N 130th St, Bonner Springs, KS"
       }
     },
     {
@@ -28042,35 +26624,6 @@
       }
     },
     {
-      "id": "evt_a30bdffcae4a",
-      "title": "Recollections: A Collaborative Exhibition of Poetry & Printmaking",
-      "description": "The event combines an artists' reception with a poetry reading featuring Kansas Poet Laureate Traci Brimhall and printmaker Lori Stanziola.",
-      "start": "2026-10-14T19:00:00-05:00",
-      "venue": "Meadowbrook Park Clubhouse",
-      "neighborhood": "Prairie Village",
-      "primaryUrl": "https://artsjoco.org/acjc/calendar-of-events/",
-      "eventUrl": "https://artsjoco.org/acjc/calendar-of-events?reception-reading-recollections-a-collaborative-exhibition-of-poetry-printmaking&event_id=100901",
-      "kind": "talks/readings",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T17:17:57-05:00",
-      "lastVerified": "2026-10-12T17:17:57-05:00",
-      "lastChanged": "2026-10-12T17:17:57-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "duplicateOf": "evt_afb3b3c3d702",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Arts Council of Johnson County"
-      },
-      "evidence": {
-        "date": "Wed, Oct 14 @ 7:00 pm",
-        "venue": "Prairie Village Arts Council at Meadowbrook Park Clubhouse, Prairie Village"
-      }
-    },
-    {
       "id": "evt_bf5a05e82c66",
       "title": "Mayor's Christmas Tree Ornaments Through the Years",
       "description": "A Crown Center display features 45 Mayor’s Christmas Tree ornaments produced by Hallmark since 1981. Ornament sales support the Mayor’s Christmas Tree Fund, which helps Kansas Citians in need.",
@@ -28089,7 +26642,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-12T17:17:57-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -28181,7 +26734,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, with more than 80 choirs through the season at Crown Center, but nothing says it is annual.",
       "firstSeen": "2026-10-12T17:17:57-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -28513,110 +27066,6 @@
       "evidence": {
         "date": "February 25, 2027 @ 6:00 pm - 7:00 pm",
         "venue": "American Royal Complex\n1701 American Royal Court, Kansas City, United States"
-      }
-    },
-    {
-      "id": "evt_e39cc1f7e31e",
-      "title": "Mark Slimm Duo",
-      "start": "2026-10-12T18:00:00-05:00",
-      "venue": "Black Dolphin",
-      "neighborhood": "Crossroads",
-      "primaryUrl": "https://www.kansascitymusic.com/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T18:58:48-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Mark Slimm Duo\n(6p)",
-        "venue": "Black Dolphin\n1813 Grand Boulevard\nKansas City, Missouri 64108"
-      }
-    },
-    {
-      "id": "evt_82d5d8445485",
-      "title": "Matt Villinger Duo",
-      "start": "2026-10-12T17:30:00-05:00",
-      "venue": "Chaz on the Plaza",
-      "neighborhood": "Plaza & Museum District",
-      "primaryUrl": "https://www.kansascitymusic.com/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T18:58:48-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Matt Villinger Duo\n(5:30p)",
-        "venue": "Chaz on the Plaza\n325 Ward Pkwy\nKansas City, MO 64112"
-      }
-    },
-    {
-      "id": "evt_9818af1c30d7",
-      "title": "Garrett Childers",
-      "start": "2026-10-12T17:00:00-05:00",
-      "venue": "O'Dowd's",
-      "neighborhood": "Westport",
-      "primaryUrl": "https://www.kansascitymusic.com/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T18:58:48-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "Garrett Childers\n(5p)",
-        "venue": "O'Dowd's\n4742 Pennsylvania\nKansas City, MO"
-      }
-    },
-    {
-      "id": "evt_383373acd6ca",
-      "title": "John Beddall",
-      "start": "2026-10-12T19:00:00-05:00",
-      "venue": "Jerry's Bait Shop",
-      "neighborhood": "Shawnee",
-      "primaryUrl": "https://www.kansascitymusic.com/",
-      "kind": "music",
-      "recurrence": "one-off",
-      "dontMiss": false,
-      "firstSeen": "2026-10-12T18:58:48-05:00",
-      "lastVerified": "2026-10-12T18:58:48-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "past",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "discovery",
-        "query": "music events in Kansas City, October to December 2026"
-      },
-      "evidence": {
-        "date": "John Beddall\n(7p)",
-        "venue": "Jerry's Bait Shop\n13412 Santa Fe Trail Drive\nShawnee Mission, KS -"
       }
     },
     {
@@ -30648,10 +29097,11 @@
       "dontMiss": false,
       "firstSeen": "2026-10-13T22:13:36-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-30T11:13:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -30711,10 +29161,11 @@
       "dontMiss": false,
       "firstSeen": "2026-10-13T22:13:36-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-23T06:17:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -30913,7 +29364,7 @@
       "closeCall": true,
       "closeNote": "Nearly a major run as a new holiday musical from a resident company, but nothing shows it is more than the theater's seasonal family slot.",
       "firstSeen": "2026-10-13T22:13:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-13T22:13:36-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -32179,7 +30630,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-13T22:13:36-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -32902,33 +31353,6 @@
       }
     },
     {
-      "id": "evt_615b2487b84f",
-      "title": "2026 season",
-      "description": "The Kansas City Current season includes regular-season matches and NWSL playoff games.",
-      "schedule": "2026 season",
-      "venue": "CPKC Stadium",
-      "neighborhood": "Berkley Riverfront",
-      "primaryUrl": "https://www.kansascitycurrent.com/schedule",
-      "kind": "sports",
-      "recurrence": "recurring",
-      "dontMiss": false,
-      "firstSeen": "2026-10-13T22:13:36-05:00",
-      "lastVerified": "2026-10-19T06:17:06-05:00",
-      "lastChanged": "2026-10-13T22:13:36-05:00",
-      "status": "expired",
-      "expiryReason": "duplicate",
-      "verificationFailures": 0,
-      "consecutiveOutages": 0,
-      "lead": {
-        "lane": "registry",
-        "source": "Kansas City Current"
-      },
-      "evidence": {
-        "date": "2026 season",
-        "venue": "CPKC Stadium Kansas City, MO"
-      }
-    },
-    {
       "id": "evt_b9fba82abd11",
       "title": "VolunTEEN Open House",
       "description": "An open house for teenagers interested in the Zoo’s VolunTEEN program, with information about volunteering.",
@@ -33365,7 +31789,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name with the Kansas City Symphony, but Cody Fry is not a name most people outside his audience would know.",
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -33429,7 +31853,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -33468,7 +31892,7 @@
       "closeCall": true,
       "closeNote": "Nearly an occasion as a neutral-site game in a 14th-year classic, but it is two schools without a rivalry the city stops for.",
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -33746,7 +32170,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -33789,7 +32213,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -34750,7 +33174,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -34851,7 +33275,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -35156,7 +33580,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name for the Hallmark connection, but the page names no stars and does not say it is annual.",
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -35203,7 +33627,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-19T06:17:06-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -35845,10 +34269,11 @@
       "dontMiss": false,
       "firstSeen": "2026-10-19T19:18:51-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-16T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -35983,18 +34408,24 @@
       "description": "The grounds become a Renaissance winter wonderland with lights, shopping, food, entertainment, a visit with Santa and more.",
       "start": "2026-11-27",
       "end": "2026-12-31",
-      "venue": "Queen's Gate",
+      "venue": "Kansas City Renaissance Festival",
       "neighborhood": "Bonner Springs",
       "primaryUrl": "https://kcknightsoflights.com/",
+      "eventUrl": "https://www.etix.com/ticket/p/41690179/knights-of-lights-2026-bonner-springs-kansas-city-renaissance-festival",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
       "kind": "festivals/markets",
       "recurrence": "limited-run",
       "dontMiss": false,
       "closeCall": true,
-      "closeNote": "Nearly a tradition or unusual setting, but the page does not say it is annual or what sets it apart.",
+      "closeNote": "Nearly a tradition, but nothing says it is annual, and a Renaissance festival's winter lights event is not clearly a citywide season marker.",
       "firstSeen": "2026-10-19T19:18:51-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "lastJudged": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "lastJudged": "2026-12-10T06:17:05-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
@@ -36005,7 +34436,11 @@
       },
       "evidence": {
         "date": "Open Fridays, Saturdays and Sundays from Friday, November 27 to Sunday, December 20. Then open every night December 21 to 24, plus December 26, 27, 30 and 31.",
-        "venue": "Queen's Gate, off N. 126th St"
+        "venue": "At the grounds of the Kansas City Renaissance Festival",
+        "days": {
+          "page": "https://kcknightsoflights.com/",
+          "quote": "Open Fridays, Saturdays and Sundays from Friday, November 27 to Sunday, December 20. Then open every night December 21 to 24, plus December 26, 27, 30 and 31."
+        }
       }
     },
     {
@@ -36027,7 +34462,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-19T19:18:51-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36095,10 +34530,11 @@
       "closeNote": "Nearly big-name, since the title is widely known, but it is a single touring night with no named cast or standout production claim.",
       "firstSeen": "2026-10-23T12:32:11-05:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-30T11:13:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -36130,7 +34566,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, a four-night holiday festival at the Kauffman Center, but the page gives no performers and does not say it is annual.",
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-23T12:32:11-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36233,7 +34669,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-23T12:32:11-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36271,7 +34707,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36312,7 +34748,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name, since Kurtis Blow and the Nutcracker are widely known, but it is a touring show that returns often and the draw is the format.",
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36338,7 +34774,7 @@
       "description": "Jackson Dean is a country singer-songwriter known for an old-school, gritty style, with KC Bruner also on the bill.",
       "start": "2026-12-17T20:00:00-06:00",
       "venue": "The Truman",
-      "neighborhood": "Midtown",
+      "neighborhood": "Downtown",
       "primaryUrl": "https://www.thetrumankc.com/events",
       "eventUrl": "https://www.thetrumankc.com/events/detail/1590242",
       "ages": "All Ages",
@@ -36351,7 +34787,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36420,7 +34856,7 @@
       "closeCall": true,
       "closeNote": "Nearly rare, with Chamber Music Society of Lincoln Center artists in one program, but such visits recur here and nothing says this one is unusual.",
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36454,7 +34890,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -36492,7 +34928,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -36726,13 +35162,13 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
-      "consecutiveOutages": 1,
+      "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
         "source": "The Comedy Club of Kansas City"
@@ -36763,13 +35199,13 @@
       "closeCall": true,
       "closeNote": "Nearly big-name, since Anchorman and The Office roles are widely known, but this is an ordinary club weekend of stand-up.",
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-11-30T11:13:07-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
-      "consecutiveOutages": 1,
+      "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
         "source": "The Comedy Club of Kansas City"
@@ -36835,7 +35271,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -37020,7 +35456,7 @@
       "whyLine": "A downtown open-air holiday market in its ninth year, with over 100 local makers each season.",
       "pickReason": "tradition",
       "firstSeen": "2026-10-23T12:32:11-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -37444,7 +35880,7 @@
       "closeCall": true,
       "closeNote": "Nearly an occasion as a neutral-site game between former conference rivals, but nothing marks it as one the city turns out for.",
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -38373,7 +36809,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -38629,7 +37065,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -38711,10 +37147,11 @@
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
       "lastVerified": "2026-12-03T06:17:05-06:00",
-      "lastChanged": "2026-11-16T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -38771,7 +37208,7 @@
     },
     {
       "id": "evt_89ddea18aded",
-      "title": "Te Deum",
+      "title": "Then the Angel Said Christmas Choral Concert",
       "description": "The Christmas choral program draws on familiar carols and ancient texts to reflect on hope, trust and care.",
       "start": "2026-12-15T19:00:00-06:00",
       "venue": "Village Presbyterian Church",
@@ -38786,9 +37223,9 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-11-30T11:13:07-06:00",
-      "lastChanged": "2026-11-23T06:17:07-06:00",
-      "lastJudged": "2026-11-23T06:17:07-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "lastJudged": "2026-12-10T06:17:05-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
@@ -38849,7 +37286,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-10-26T06:17:08-05:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -38884,7 +37321,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-10-26T06:17:08-05:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -39726,7 +38163,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -39738,7 +38175,7 @@
         "source": "Knuckleheads"
       },
       "evidence": {
-        "date": "Thu 17 Dec %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% The House Rockers more info Buy Tickets 7:30 PM",
+        "date": "Thu\n17\nDec\n%PERFORMANCESTARTDATE%\nto\n%PERFORMANCEENDDATE%\nThe House Rockers\nmore info\ntickets available at door\n7:30 PM",
         "venue": "Knuckleheads Kansas City, MO",
         "price": {
           "page": "https://tickets.knuckleheadskc.com/eventperformances.asp?evt=1895",
@@ -41198,7 +39635,7 @@
     },
     {
       "id": "evt_c2f6c82e4a4f",
-      "title": "Don't Open till Christmas",
+      "title": "Don't Open Till Christmas",
       "description": "A thriller set in London follows a maniac who targets people dressed as Santa Claus in the days before Christmas.",
       "start": "2026-12-18T21:30:00-06:00",
       "venue": "Screenland Armour",
@@ -41214,7 +39651,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -41259,7 +39696,7 @@
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -41292,7 +39729,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -41681,7 +40118,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-02T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -42279,10 +40716,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-09T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -43197,7 +41635,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual as a holiday light village at a stadium, but nothing says it is annual or unlike other light shows.",
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -43313,7 +41751,7 @@
     {
       "id": "evt_9c2f23daed28",
       "title": "Winter Magic",
-      "description": "A one-mile holiday light experience in Kansas City’s Northland, celebrating its seventh year.",
+      "description": "This family holiday tradition features a dazzling one-mile experience in Kansas City’s Northland.",
       "start": "2026-11-04T18:00:00-06:00",
       "end": "2027-01-02T20:00:00-06:00",
       "venue": "Platte Purchase Park",
@@ -43326,7 +41764,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, but at seven years it is a young annual and the page says nothing of its scale.",
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -43478,7 +41916,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition or unusual, but the page does not say it is annual or describe what is distinctive.",
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -43490,7 +41928,7 @@
         "source": "Powell Gardens"
       },
       "evidence": {
-        "date": "📅 December 4-5, 10-12, 18-23, 26-29, and January 2-3, 2027",
+        "date": "The winter festival will be open December 10-12, 18-23, 26-29, and January 2-3, 2027.",
         "venue": "Powell Gardens",
         "time": {
           "page": "https://powellgardens.org/event/evergy-festival-of-lights/",
@@ -43504,8 +41942,8 @@
       "description": "The exhibition features new work by 2026 Charlotte Street Visual Artist Fellows Heehyun Choi, Eric Conrad, and Mikey Yates, exploring themes of belonging, culture, identity, family, and history.",
       "start": "2026-10-16T18:00:00-05:00",
       "end": "2026-12-12",
-      "venue": "Emily & Todd Voth Artspace",
-      "neighborhood": "Midtown",
+      "venue": "Kansas City Art Institute",
+      "neighborhood": "Plaza & Museum District",
       "primaryUrl": "https://kcai.edu/kcai-exhibitions/",
       "eventUrl": "https://kcai.edu/artspace/artspace-exhibitions/2026-charlotte-street-visual-artist-awards/",
       "ownPageRead": {
@@ -43516,9 +41954,9 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-02T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "lastJudged": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "lastJudged": "2026-12-10T06:17:05-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
@@ -43529,10 +41967,7 @@
       },
       "evidence": {
         "date": "10.16.2026 - 12.12.2026",
-        "venue": {
-          "page": "https://kcai.edu/artspace/artspace-exhibitions/2026-charlotte-street-visual-artist-awards/",
-          "quote": "The Emily & Todd Voth Artspace is pleased to present the 2026 Charlotte Street Visual Artist Awards"
-        },
+        "venue": "Kansas City Art Institute",
         "time": {
           "page": "https://kcai.edu/artspace/artspace-exhibitions/2026-charlotte-street-visual-artist-awards/",
           "quote": "Friday, October 16, 6-8 p.m."
@@ -44082,10 +42517,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-16T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -44120,7 +42556,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -44237,7 +42673,7 @@
       "whyLine": "A neutral-site college basketball doubleheader downtown, with Iowa State and Missouri State drawing regional fans to the T-Mobile Center.",
       "pickReason": "occasion",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -44277,7 +42713,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name, with a Grammy-winning duo and a full-production arena Christmas show, but its recognition outside Christian music is uncertain.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -44290,20 +42726,16 @@
       },
       "evidence": {
         "date": "Dec 19",
-        "venue": "T-Mobile Center",
-        "time": {
-          "page": "https://www.t-mobilecenter.com/events/detail/kingcountry26",
-          "quote": "Dec 19 Saturday\n7:00 PM"
-        }
+        "venue": "T-Mobile Center"
       }
     },
     {
       "id": "evt_587a2d8d4025",
       "title": "King's X",
       "description": "King’s X is a hard rock trio featuring bassist and vocalist Doug Pinnick, guitarist and vocalist Ty Tabor, and drummer and vocalist Jerry Gaskill. Their music blends melodic harmonies, metallic riffs, and progressive rock.",
-      "start": "2026-12-12T20:00:00-06:00",
+      "start": "2026-12-12T19:00:00-06:00",
       "venue": "The Truman",
-      "neighborhood": "Midtown",
+      "neighborhood": "Downtown",
       "primaryUrl": "https://www.thetrumankc.com/events",
       "eventUrl": "https://www.thetrumankc.com/events/detail/1683909",
       "ages": "All Ages",
@@ -44314,10 +42746,12 @@
       "kind": "music",
       "recurrence": "one-off",
       "dontMiss": false,
+      "closeCall": true,
+      "closeNote": "Nearly rare, but King's X is a respected scene band, not widely known outside rock, and a Truman date is an ordinary booking.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-23T06:17:07-06:00",
-      "lastJudged": "2026-11-23T06:17:07-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "lastJudged": "2026-12-10T06:17:05-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
@@ -44327,7 +42761,7 @@
         "source": "The Truman"
       },
       "evidence": {
-        "date": "Sat, Dec 12, 2026\nShow\n8:00 PM",
+        "date": "Sat, Dec 12, 2026\nShow\n7:00 PM",
         "venue": "The Truman",
         "ages": {
           "page": "https://www.thetrumankc.com/events/detail/1683909",
@@ -45488,7 +43922,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45528,7 +43962,7 @@
       "closeCall": true,
       "closeNote": "Nearly a major run, with Mucha and Bernhardt as draws and a local angle, but it reads as a focus show, not a large loan exhibition.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45566,7 +44000,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45604,7 +44038,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45671,7 +44105,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45709,7 +44143,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45819,7 +44253,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45857,7 +44291,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45895,7 +44329,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45933,7 +44367,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -45971,7 +44405,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -46466,7 +44900,7 @@
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -46637,10 +45071,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-09T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -46655,21 +45090,16 @@
     {
       "id": "evt_af20f53ff018",
       "title": "Our Role in Making Our City Great",
-      "description": "Matt Leighninger discusses how engaged citizens can help solve problems and how public officials might make government more accessible. The program is part of the Making a Great City series.",
+      "description": "Matt Leighninger discusses the power of democracy and how engaged citizens can help solve problems.",
       "start": "2026-12-10T18:00:00-06:00",
       "venue": "Plaza Branch",
       "neighborhood": "Plaza & Museum District",
       "primaryUrl": "https://kclibrary.org/events",
-      "eventUrl": "https://kclibrary.org/index%2ephp/events/our-role-making-our-city-great",
-      "ownPageRead": {
-        "page": "https://kclibrary.org/index%2ephp/events/our-role-making-our-city-great",
-        "on": "2026-12-07"
-      },
       "kind": "talks/readings",
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -46739,10 +45169,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-09T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -46777,10 +45208,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-09T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -46810,7 +45242,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -47056,7 +45488,7 @@
       "closeCall": true,
       "closeNote": "Nearly a major run as a staged Christmas Truce musical at the WWI museum, but nothing says it is annual or a limited run.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -47136,7 +45568,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition as a yearly December wreath ceremony, but the page doesn't say annual or show a citywide following.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -47175,7 +45607,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -47535,7 +45967,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, since it is called annual, but nothing says how long it has run or how many people plan around it.",
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-26T12:03:04-06:00",
       "lastJudged": "2026-11-26T12:03:04-06:00",
       "judgedWith": "8713cc922674",
@@ -47798,7 +46230,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -47832,7 +46264,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-11-09T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-09T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -47868,10 +46300,11 @@
       "closeNote": "Nearly big-name with a former American Idol winner as guest, but it is a military band holiday concert with no larger draw.",
       "firstSeen": "2026-11-16T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -47902,7 +46335,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition, an annual Christmas concert in its 39th year, but it is one school's choir program with no sign the wider city turns out.",
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -48007,7 +46440,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -48046,7 +46479,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -48160,7 +46593,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition as a holiday concert with market and charity auction, but the page does not say it is annual.",
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -48199,7 +46632,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -49449,7 +47882,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -49515,7 +47948,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -49577,7 +48010,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -49881,7 +48314,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -49954,7 +48387,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -50230,7 +48663,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -50267,7 +48700,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -50451,22 +48884,17 @@
     {
       "id": "evt_73bd5284711e",
       "title": "12 Bars of Charity",
-      "description": "A charitable Kansas City bar crawl with drink specials and donations from registrations going to participants’ chosen charities.",
+      "description": "A holiday pub crawl benefiting local charities.",
       "start": "2026-12-12T14:00:00-06:00",
       "venue": "KC Live!",
       "neighborhood": "Downtown",
       "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
-      "eventUrl": "https://powerandlightdistrict.com/Events-and-Entertainment/Events/12-BARS-OF-CHARITY",
-      "ages": "21+",
-      "ownPageRead": {
-        "page": "https://powerandlightdistrict.com/Events-and-Entertainment/Events/12-BARS-OF-CHARITY",
-        "on": "2026-12-07"
-      },
+      "eventUrl": "https://powerandlightdistrict.com/events-and-entertainment/events/12-bars-of-charity",
       "kind": "food/drink",
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-16T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -50479,11 +48907,7 @@
       },
       "evidence": {
         "date": "December 12, 2026\n2:00 PM",
-        "venue": "KC Live!",
-        "ages": {
-          "page": "https://powerandlightdistrict.com/Events-and-Entertainment/Events/12-BARS-OF-CHARITY",
-          "quote": "Ages 21+ | Tickets Required"
-        }
+        "venue": "KC Live!"
       }
     },
     {
@@ -50633,7 +49057,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -50958,7 +49382,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51099,7 +49523,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51139,7 +49563,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51182,7 +49606,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51413,7 +49837,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name, since the New Orleans institution is widely known, but its recognition outside jazz listeners is uncertain and it tours regularly.",
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51452,7 +49876,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51491,7 +49915,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -51514,7 +49938,7 @@
     {
       "id": "evt_84ea4f9f1ff9",
       "title": "Jazz Academy Fall Showcase",
-      "description": "Student combos perform in the museum Atrium.",
+      "description": "Student combos perform in the museum’s Atrium.",
       "start": "2026-12-12T12:00:00-06:00",
       "venue": "American Jazz Museum",
       "neighborhood": "18th & Vine",
@@ -51523,7 +49947,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -52087,10 +50511,11 @@
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-11-23T06:17:07-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -52123,7 +50548,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -52162,7 +50587,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual, as a mystery triple feature of holiday films, but the page does not say what makes the format distinctive.",
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -52199,7 +50624,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -52805,12 +51230,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-11-30T11:13:07-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 1,
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -53002,7 +51427,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -53125,7 +51550,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-23T06:17:07-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
@@ -53513,7 +51938,7 @@
       "closeCall": true,
       "closeNote": "Nearly rare, as a long-established vocal group seldom heard here, but nothing says it rarely visits Kansas City.",
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -53735,7 +52160,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -53773,7 +52198,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -53811,7 +52236,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -53919,7 +52344,7 @@
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -53983,7 +52408,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -54017,7 +52442,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -54054,7 +52479,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -54087,7 +52512,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -54121,7 +52546,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -54534,7 +52959,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-03T06:17:05-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
@@ -54688,7 +53113,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-30T11:13:07-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -54952,7 +53377,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55145,10 +53570,11 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -55191,7 +53617,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55240,7 +53666,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual as a solstice sound bath with Tibetan bowls in a distinctive West Bottoms installation, but the form is a common wellness format.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55364,7 +53790,7 @@
     },
     {
       "id": "evt_75da0b746c39",
-      "title": "LOVE SMILES DREAMS v3",
+      "title": "Love Smiles Dreams v3",
       "description": "A no-camera experience combining performers and DJs, described as weird, wacky and alluring.",
       "start": "2026-12-18T20:00:00-06:00",
       "venue": "IN THE LOWEST FERNS by NOMADA",
@@ -55383,7 +53809,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual as a no-camera performer and DJ night, but the description gives too little about its form.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55585,7 +54011,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55623,7 +54049,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55661,7 +54087,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55699,7 +54125,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55737,7 +54163,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55775,7 +54201,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55871,7 +54297,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55906,7 +54332,7 @@
       "closeCall": true,
       "closeNote": "Nearly big-name for a famous director's film in 70mm, but it is still an ordinary film screening.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55943,7 +54369,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -55980,7 +54406,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56222,7 +54648,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56256,7 +54682,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56290,10 +54716,11 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -56322,7 +54749,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56345,7 +54772,7 @@
       "start": "2026-12-02",
       "end": "2026-12-30",
       "venue": "Union Station Kansas City",
-      "neighborhood": "Crown Center",
+      "neighborhood": "Crossroads",
       "primaryUrl": "https://kccrossroads.org/",
       "eventUrl": "https://kccrossroads.org/crossroads-events/decibels-discoveries-in-science-city/",
       "ownPageRead": {
@@ -56356,7 +54783,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56399,7 +54826,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56433,8 +54860,8 @@
       "description": "A week of hands-on activities explores computer science through coding, technology and problem-solving, including making light-up name tags, coding with cupcakes and investigating DNA and weather.",
       "start": "2026-12-08",
       "end": "2026-12-13",
-      "venue": "Science City",
-      "neighborhood": "Crown Center",
+      "venue": "Union Station Kansas City",
+      "neighborhood": "Crossroads",
       "primaryUrl": "https://kccrossroads.org/",
       "eventUrl": "https://kccrossroads.org/crossroads-events/computer-science-week-in-science-city/",
       "ownPageRead": {
@@ -56445,9 +54872,9 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "lastJudged": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "lastJudged": "2026-12-10T06:17:05-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
       "verificationFailures": 0,
@@ -56458,7 +54885,7 @@
       },
       "evidence": {
         "date": "Tue, December 8 through Sun, December 13",
-        "venue": "Computer Science Week in Science City"
+        "venue": "Union Station Kansas City"
       }
     },
     {
@@ -56853,7 +55280,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -56919,7 +55346,7 @@
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -56954,7 +55381,7 @@
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -56997,7 +55424,7 @@
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -57072,7 +55499,7 @@
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
       "status": "active",
-      "verificationFailures": 0,
+      "verificationFailures": 1,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -57086,7 +55513,7 @@
     {
       "id": "evt_da168d25fc86",
       "title": "Holidazzle 2026",
-      "description": "A children’s holiday festival featuring family breakfast, live entertainment, and a toy giveaway.",
+      "description": "This children’s holiday festival features a family breakfast, live entertainment and a toy giveaway.",
       "start": "2026-12-12T10:30:00-06:00",
       "venue": "Bruce R. Watkins Cultural Heritage Center",
       "neighborhood": "Swope Park",
@@ -57102,7 +55529,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57146,7 +55573,7 @@
       "closeCall": true,
       "closeNote": "Nearly a tradition as a holiday train ride with Santa, but nothing says it is annual or how long it has run.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57185,7 +55612,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57226,7 +55653,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57262,7 +55689,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual for bringing dogs through an illuminated zoo, but GloWild is a seasonal show and this night is a variation on it.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57297,7 +55724,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57327,7 +55754,7 @@
       "closeCall": true,
       "closeNote": "Nearly unusual for pairing cocktails with a twilight walk through the Festival of Lights, but the cocktail class is the main event.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -57339,7 +55766,7 @@
         "source": "Powell Gardens"
       },
       "evidence": {
-        "date": "On Saturday, December 12, learn to craft holiday-inspired cocktails with fresh, garden-grown ingredients, then carry the cheer into a twilight stroll through Evergy Festival of Lights.",
+        "date": "On Saturday (December 12), we’re shaking up a fresh holiday cocktail made with @toms_town vodka.",
         "venue": "Powell Gardens"
       }
     },
@@ -57396,9 +55823,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -57507,9 +55934,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -57535,9 +55962,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -57833,9 +56260,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -58434,9 +56861,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -58872,9 +57299,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -58899,9 +57326,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -58926,9 +57353,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -59580,9 +58007,9 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -59608,9 +58035,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -59743,7 +58170,7 @@
       "start": "2026-11-11",
       "end": "2027-05-31",
       "venue": "National WWI Museum and Memorial",
-      "neighborhood": "Crown Center",
+      "neighborhood": "Plaza & Museum District",
       "primaryUrl": "https://www.theworldwar.org/exhibitions/words-bind-us?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFJVHVNN09USDEwM0RvSHc0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH5tA1mR2fQS1g7moaHjGaAk3l9BCKuEEbM5mSSmjpoCfGGXf1cOP6JexTsHG_aem_7Vfpac0n5j4abw5ruTp55A",
       "kind": "art/exhibitions",
       "recurrence": "limited-run",
@@ -59751,7 +58178,7 @@
       "closeCall": true,
       "closeNote": "Nearly a major run, but nothing says the exhibition was assembled from elsewhere or is exceptional in scale.",
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -59824,7 +58251,7 @@
     },
     {
       "id": "evt_7aabc5781155",
-      "title": "The Secret Show",
+      "title": "Secret Show",
       "description": "The Bird presents a comedy show, with the lineup announced at the performance.",
       "start": "2026-11-06T21:30:00-06:00",
       "end": "2027-02-05",
@@ -59841,7 +58268,7 @@
       "recurrence": "limited-run",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
@@ -60401,9 +58828,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -61408,9 +59835,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -61435,9 +59862,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62110,9 +60537,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62354,9 +60781,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62382,9 +60809,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62410,9 +60837,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62438,9 +60865,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62466,9 +60893,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62494,9 +60921,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62522,9 +60949,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62550,9 +60977,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62578,9 +61005,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62606,9 +61033,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62634,9 +61061,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62662,9 +61089,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62690,9 +61117,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62718,9 +61145,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62746,9 +61173,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62774,9 +61201,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62802,9 +61229,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62830,9 +61257,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62858,9 +61285,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62886,9 +61313,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62914,9 +61341,9 @@
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
       "lastVerified": "2026-12-07T06:17:06-06:00",
-      "lastChanged": "2026-12-07T06:17:06-06:00",
-      "status": "unverified",
-      "heldForPromotion": true,
+      "lastChanged": "2026-12-10T06:17:05-06:00",
+      "status": "expired",
+      "expiryReason": "past",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -62972,7 +61399,7 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-07T06:17:06-06:00",
-      "lastVerified": "2026-12-07T06:17:06-06:00",
+      "lastVerified": "2026-12-10T06:17:05-06:00",
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
