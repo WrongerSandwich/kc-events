@@ -129,7 +129,7 @@ export const cappedCandidateSchema = candidateSchema.extend({
     .string()
     .nullable()
     .superRefine((quote, ctx) => {
-      if (quote !== null && (quoteParts(quote) ?? [quote]).some((part) => part.length > MAX_QUOTE))
+      if (quote !== null && !dateQuoteWithinCap(quote))
         ctx.addIssue({ code: "too_big", origin: "string", maximum: MAX_QUOTE, inclusive: true, input: quote });
     }),
   venueEvidence: z.string().max(MAX_QUOTE).nullable(),
@@ -491,8 +491,8 @@ export interface Sighting {
   /**
    * Which quote of an otherwise citable candidate is not on its page, which held it unverified, with
    * the page's quotable text, so a known event's stored quotes can be checked against the page this
-   * run read (#124). A two-part date quote whose parts are on the page but cannot cite this reading (#337) says why
-   * in `why`; any other is not on the page.
+   * run read (#124). `why` says why it cannot cite: that it is not on the page, or, for a two-part date quote whose
+   * parts are (#337), what else is wrong with it; a sighting made elsewhere (a saved trial's) may not say.
    */
   quoteProblem?: { phrase: string; why?: string; pageText: string };
   /**
@@ -566,8 +566,8 @@ export function candidateToSighting(candidate: Candidate, origin: CandidateOrigi
     dateEvidence !== undefined &&
     venue !== undefined &&
     venueEvidence !== undefined;
-  const dateCited = { recurrence, title, ...when };
-  const quoteProblem = cited ? quoteNotOnPage({ date: dateEvidence, venue: venueEvidence }, origin.quotableText, dateCited) : undefined;
+  const dateReading: DateReading = { recurrence, title, ...when };
+  const quoteProblem = cited ? quoteNotOnPage({ date: dateEvidence, venue: venueEvidence }, origin.quotableText, dateReading) : undefined;
   const verified = cited && quoteProblem === undefined;
   const wantsVenue =
     dateProblem === undefined &&
@@ -575,7 +575,7 @@ export function candidateToSighting(candidate: Candidate, origin: CandidateOrigi
     when.start !== undefined &&
     venue === undefined &&
     dateEvidence !== undefined &&
-    dateQuoteProblem(dateEvidence, origin.quotableText, dateCited) === undefined &&
+    dateQuoteProblem(dateEvidence, origin.quotableText, dateReading) === undefined &&
     eventUrl !== undefined &&
     venuePage(eventUrl, primaryUrl, context.config.discovery.platformHosts);
   // A reading held to its quoted span (#218) was given as recurring, so the model named no days for it: it takes those its quote states.
@@ -680,50 +680,62 @@ export function quotableText(reading: PageReading): string {
  * The first of the quotes, date then venue, that cannot cite the reading, as a report phrase: one not in the page's
  * quotable text, or a two-part date quote that does not cite this reading (dateQuoteProblem), with why.
  */
-function quoteNotOnPage(quotes: { date: string; venue: string }, quotable: string, cited: DateCited): { phrase: string; why?: string } | undefined {
-  const dateProblem = dateQuoteProblem(quotes.date, quotable, cited);
-  if (dateProblem !== undefined) return { phrase: `quoted "${quotes.date}" for its date`, ...(dateProblem === NOT_ON_PAGE ? {} : { why: dateProblem }) };
-  return quotedOn(quotes.venue, quotable) ? undefined : { phrase: `quoted "${quotes.venue}" for its venue` };
+function quoteNotOnPage(quotes: { date: string; venue: string }, quotable: string, reading: DateReading): { phrase: string; why: string } | undefined {
+  const dateProblem = dateQuoteProblem(quotes.date, quotable, reading);
+  if (dateProblem !== undefined) return { phrase: `quoted "${quotes.date}" for its date`, why: dateProblem };
+  return quotedOn(quotes.venue, quotable) ? undefined : { phrase: `quoted "${quotes.venue}" for its venue`, why: NOT_ON_PAGE };
 }
 
-/** What a reading's date quote must cite: its class, its title, and its start and end. */
-interface DateCited {
+/** What a reading's date quote is checked against: the reading's class, its title, and its start and end. */
+export interface DateReading {
   recurrence: RecurrenceClass;
   title: string;
   start?: string;
   end?: string;
 }
 
-const NOT_ON_PAGE = "which is not on the page";
+/** Why a quote that does not cite its reading cannot, when nothing more is to be said: it is not on the page. */
+export const NOT_ON_PAGE = "which is not on the page";
 
 /**
- * Why a date quote cannot cite this reading, or undefined when it can. A quote on the page whole cites it, as any quote
- * does. Otherwise it may be a two-part quote (#337): a run the calendar lists one row per performance, too far apart for
- * one span, quoted by its first row and its last joined by " … " (quoteParts). That cites a limited run alone: each part
- * on the page and the first before the last (dateQuotedOn), each naming the title (givesTitle), the first stating its
- * start's month and day and the last its end's (statesMonthDay). Anything else is not on the page, or says why not.
+ * Why a date quote cannot cite this reading, or undefined when it can. A quote within the cap that is on the page whole
+ * cites it, as any quote does. Otherwise it may be a two-part quote (#337): a run the calendar lists one row per
+ * performance, too far apart for one span, quoted by its first row and its last joined by " … " (quoteParts). That
+ * cites a reading with a start and an end on another day, a limited run or the last few nights of one: each part on the
+ * page and the first before the last (partsOn), each naming the title (givesTitle), the first stating the start's month
+ * and day and the last the end's (statesMonthDay). On a single day, a recurring event, or a run with no start, it cites
+ * nothing. Anything else is not on the page, or says why not.
  */
-export function dateQuoteProblem(quote: string, quotable: string, cited: DateCited): string | undefined {
-  if (quotedOn(quote, quotable)) return undefined;
+export function dateQuoteProblem(quote: string, quotable: string, reading: DateReading): string | undefined {
+  if (wholeQuoteOn(quote, quotable)) return undefined;
   const parts = quoteParts(quote);
-  if (parts === undefined || !dateQuotedOn(quote, quotable)) return NOT_ON_PAGE;
+  if (parts === undefined || !partsOn(parts, quotable)) return NOT_ON_PAGE;
   const [first, last] = parts;
-  if (cited.recurrence !== "limited-run") return `a two-part quote on ${cited.recurrence === "recurring" ? "a recurring event" : "a one-off"}`;
-  if (cited.start === undefined || cited.end === undefined) return "a two-part quote on a run with no start";
-  if (!givesTitle(first, cited.title) || !givesTitle(last, cited.title)) return "a two-part quote with a part that does not name its title";
-  if (!statesMonthDay(first, cited.start.slice(0, 10)) || !statesMonthDay(last, cited.end.slice(0, 10)))
-    return "a two-part quote whose parts are not its first and last dates";
+  const { recurrence, start, end } = reading;
+  if (recurrence === "recurring") return "a two-part quote on a recurring event";
+  if (start === undefined) return "a two-part quote on a run with no start";
+  if (end === undefined || end.slice(0, 10) === start.slice(0, 10)) return "a two-part quote on a single day";
+  if (!givesTitle(first, reading.title) || !givesTitle(last, reading.title)) return "a two-part quote with a part that does not name its title";
+  if (!statesMonthDay(first, start.slice(0, 10)) || !statesMonthDay(last, end.slice(0, 10))) return "a two-part quote whose parts are not its first and last dates";
   return undefined;
 }
 
-/** What joins a two-part date quote's parts (#337): a space, an ellipsis, a space. Three dots are read as the ellipsis. */
-export const QUOTE_JOIN = " … ";
 const PART_JOIN = /\s+(?:…|\.\.\.)\s+/;
 
-/** A two-part date quote's two parts, or undefined for a quote not written as two (#337). */
+/** A two-part date quote's two parts, or undefined for a quote not written as two (#337): joined by " … ", three dots read as the ellipsis. */
 export function quoteParts(quote: string): [string, string] | undefined {
   const parts = quote.split(PART_JOIN).map((part) => part.trim());
   return parts.length === 2 && parts.every((part) => part !== "") ? [parts[0]!, parts[1]!] : undefined;
+}
+
+/**
+ * Whether a date quote is within the cap (#337): one quote within it, or a two-part quote each of whose parts is, and
+ * no more whitespace about the join than a line break's.
+ */
+export function dateQuoteWithinCap(quote: string): boolean {
+  if (quote.length <= MAX_QUOTE) return true;
+  const parts = quoteParts(quote);
+  return parts !== undefined && parts.every((part) => part.length <= MAX_QUOTE) && quote.length <= 2 * MAX_QUOTE + 10;
 }
 
 /**
@@ -732,9 +744,18 @@ export function quoteParts(quote: string): [string, string] | undefined {
  * stored quote kept on its record has been.
  */
 export function dateQuotedOn(quote: string, quotable: string): boolean {
-  if (quotedOn(quote, quotable)) return true;
+  if (wholeQuoteOn(quote, quotable)) return true;
   const parts = quoteParts(quote);
-  if (parts === undefined) return false;
+  return parts !== undefined && partsOn(parts, quotable);
+}
+
+/** A quote on the page whole, within the cap: one past it can only be a two-part quote, however it reads. */
+function wholeQuoteOn(quote: string, quotable: string): boolean {
+  return quote.length <= MAX_QUOTE && quotedOn(quote, quotable);
+}
+
+/** Both parts on the page, the first before the last. */
+function partsOn(parts: [string, string], quotable: string): boolean {
   const [first, last] = parts.map(comparable) as [string, string];
   const at = quotable.indexOf(first);
   return at !== -1 && quotable.indexOf(last, at + first.length) !== -1;

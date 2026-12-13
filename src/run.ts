@@ -23,6 +23,7 @@ import {
   extractionReplySchema,
   linksOwnPage,
   MAX_PAGE_CHARS,
+  NOT_ON_PAGE,
   normalizeUrl,
   overCap,
   quotableText,
@@ -960,7 +961,7 @@ export async function extractPage(
     }
     if (sighting.quoteProblem !== undefined) {
       tally.quoteNotOnPage++;
-      problems.push(`"${sighting.event.title}" on ${page.finalUrl} ${sighting.quoteProblem.phrase}, ${sighting.quoteProblem.why ?? "which is not on the page"}, and was held unverified`);
+      problems.push(`"${sighting.event.title}" on ${page.finalUrl} ${sighting.quoteProblem.phrase}, ${sighting.quoteProblem.why ?? NOT_ON_PAGE}, and was held unverified`);
     }
     if (sighting.daysProblem !== undefined) problems.push(`"${sighting.event.title}" on ${page.finalUrl} ${sighting.daysProblem}`);
     if (sighting.spanNote !== undefined) problems.push(`"${sighting.event.title}" on ${page.finalUrl} ${sighting.spanNote}`);
@@ -1616,7 +1617,7 @@ function withStoredOwnPage(known: Event, sighting: Event, page: SightedPage): Ev
  */
 function withStoredQuotes(known: Event, record: Event, page: SightedPage | undefined): Event {
   if (page === undefined) return record;
-  const onPage = (quote: string | undefined, on = quotedOn): quote is string => quote !== undefined && on(quote, page.quotable);
+  const onPage = (quote: string | undefined): quote is string => quote !== undefined && quotedOn(quote, page.quotable);
   const { date, venue } = known.evidence;
   const sameWhen = record.recurrence === known.recurrence && record.start === known.start && record.end === known.end;
   return {
@@ -1624,7 +1625,7 @@ function withStoredQuotes(known: Event, record: Event, page: SightedPage | undef
     evidence: {
       ...record.evidence,
       // A two-part quote (#337) cites the run's first and last dates, which the same start and end still are.
-      ...(sameWhen && onPage(date, dateQuotedOn) ? { date } : {}),
+      ...(sameWhen && date !== undefined && dateQuotedOn(date, page.quotable) ? { date } : {}),
       ...(record.venue === known.venue && onPage(listQuote(venue)) ? { venue } : {}),
     },
   };

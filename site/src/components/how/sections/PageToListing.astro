@@ -46,7 +46,7 @@ eventLink: 12`;
       { q: "Is a field past its length limit?", note: "A runaway title or quote.", a: "<b>Dropped</b>, and counted.", tone: "code" },
       { q: "Is its date one that does not exist, or its end before its start?", a: "<b>Unverified:</b> stored, never shown.", tone: "warn" },
       { q: "Is it missing a date, a venue, or either quote?", a: `<b>Unverified.</b> There is one way out: a dated event with no venue can take one quoted from its own page on the same site, in <a href="#run">step 8</a>.`, tone: "warn" },
-      { q: "Is either quote not on the page?", note: "Compared without regard to case, spacing, curly quotes, dashes or the link numbers. A run listed a row a night may quote its first row and its last, in order, each naming the run.", a: "<b>Unverified</b>, and the source's line in the report shows the quote that failed.", tone: "warn" },
+      { q: "Is either quote not on the page?", note: "Compared without regard to case, spacing, curly quotes, dashes or the link numbers. A run listed a row per show may quote its first row and its last, in order, each naming it.", a: "<b>Unverified</b>, and the source's line in the report shows the quote that failed.", tone: "warn" },
     ]}
     end={{ a: "<b>An active sighting.</b> Its date and its venue were both read from the fetched page, and the two quotes are stored beside them as evidence.", tone: "data" }}
   />

@@ -26,6 +26,17 @@ const macbeth = (overrides: Record<string, unknown> = {}) =>
     description: "Performances Jan 17, 20, 21, 24, 27, 28, 30 and 31.",
     ...overrides,
   });
+/** Macbeth as the dataset holds it after a run that read it with the two-part quote. */
+const storedMacbeth = () =>
+  storedEvent("Macbeth", {
+    primaryUrl: CALENDAR_URL,
+    venue: "In the Lowest Ferns",
+    start: "2027-01-17",
+    end: "2027-01-31",
+    recurrence: "limited-run",
+    lead: { lane: "registry", source: ferns.name },
+    evidence: { date: TWO_PART, venue: "IN THE LOWEST FERNS by NOMADA" },
+  });
 const runOver = (candidate: Record<string, unknown>, dataset = emptyDataset(), page = NOMADA) =>
   runWith(RUN_DAY, dataset, { sources: [ferns], pages: { [CALENDAR_URL]: page }, completions: [reply(candidate)], pagesCarryQuotes: false });
 
@@ -47,8 +58,16 @@ describe("a two-part date quote", () => {
     expect(report.counts.quoteNotOnPage).toBe(0);
   });
 
+  it("cites a run's last few nights too, once its earlier rows are gone, though so short a span is a one-off", async () => {
+    const tail = "Jan 28, 2027\nMACBETH … Jan 31, 2027\nMACBETH";
+
+    const { dataset } = await runOver(macbeth({ startDate: "2027-01-28", dateEvidence: tail }));
+
+    expect(dataset.events[0]).toMatchObject({ status: "active", recurrence: "one-off", start: "2027-01-28", end: "2027-01-31", evidence: { date: tail } });
+  });
+
   it.each([
-    ["on a one-off", { endDate: null }, "a two-part quote on a one-off"],
+    ["on a single day", { endDate: null }, "a two-part quote on a single day"],
     ["on a recurring thing", { startDate: null, endDate: null, schedule: "Most nights in January" }, "a two-part quote on a recurring event"],
     ["with its parts out of order", { dateEvidence: "Jan 31, 2027\nMACBETH … Jan 17, 2027\nMACBETH" }, "which is not on the page"],
     ["with a part not on the page", { dateEvidence: "Jan 17, 2027\nMACBETH … Feb 1, 2027\nMACBETH" }, "which is not on the page"],
@@ -84,36 +103,30 @@ describe("a two-part date quote", () => {
     expect(report.counts.overCap).toBe(1);
   });
 
-  it("stored on a run is kept when the next reading quotes the run another way, while both parts are still on the page", async () => {
-    const known = storedEvent("Macbeth", {
-      primaryUrl: CALENDAR_URL,
-      venue: "In the Lowest Ferns",
-      start: "2027-01-17",
-      end: "2027-01-31",
-      recurrence: "limited-run",
-      lead: { lane: "registry", source: ferns.name },
-      evidence: { date: TWO_PART, venue: "IN THE LOWEST FERNS by NOMADA" },
-    });
-    const dataset = { ...emptyDataset(), events: [known] };
+  it("past the cap is never one quote, though the page has it whole", async () => {
+    const filler = "x".repeat(MAX_QUOTE - 40);
+    const whole = `Big Show Tue, Jan 5, 2027 ${filler} … ${filler}`;
+    const page: CannedPage = { status: 200, body: `<html><body><div>${whole}</div><div>IN THE LOWEST FERNS by NOMADA</div></body></html>` };
 
-    const { dataset: after } = await runOver(macbeth({ dateEvidence: "Jan 17, 2027 MACBETH … Jan 31, 2027 MACBETH" }), dataset);
+    const { dataset, report } = await runOver(macbeth({ title: "Big Show", startDate: "2027-01-05", endDate: null, dateEvidence: whole }), emptyDataset(), page);
+
+    expect(dataset.events[0]).toMatchObject({ status: "unverified" });
+    expect(report.counts.quoteNotOnPage).toBe(1);
+  });
+
+  it("stored on a run is kept over another quote of the run, while both its parts are still on the page", async () => {
+    const known = storedMacbeth();
+    const fuller = "Jan 17, 2027\nMACBETH\nIN THE LOWEST FERNS by NOMADA … Jan 31, 2027\nMACBETH\nIN THE LOWEST FERNS by NOMADA";
+
+    const { dataset: after } = await runOver(macbeth({ dateEvidence: fuller }), { ...emptyDataset(), events: [known] });
 
     expect(after.events.find((e) => e.id === known.id)).toMatchObject({ status: "active", evidence: { date: TWO_PART } });
   });
 
   it("stored on a run keeps the run on its citation when a reading's quote is not on the page", async () => {
-    const known = storedEvent("Macbeth", {
-      primaryUrl: CALENDAR_URL,
-      venue: "In the Lowest Ferns",
-      start: "2027-01-17",
-      end: "2027-01-31",
-      recurrence: "limited-run",
-      lead: { lane: "registry", source: ferns.name },
-      evidence: { date: TWO_PART, venue: "IN THE LOWEST FERNS by NOMADA" },
-    });
-    const dataset = { ...emptyDataset(), events: [known] };
+    const known = storedMacbeth();
 
-    const { dataset: after, report } = await runOver(macbeth({ dateEvidence: "January 17 through 31" }), dataset);
+    const { dataset: after, report } = await runOver(macbeth({ dateEvidence: "January 17 through 31" }), { ...emptyDataset(), events: [known] });
 
     expect(after.events.find((e) => e.id === known.id)).toMatchObject({ status: "active", evidence: { date: TWO_PART } });
     expect(report.counts.keptOnStoredCitation).toBe(1);
