@@ -238,9 +238,9 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // Kept on its stored citation and still active (#124): the failed quote shows, so model variance stays visible.
   const keptOn = new Map([...merged.kept, ...reverified.kept]);
   const kept = placed.events.filter((e) => keptOn.has(e.id) && e.status === "active");
-  // A run that kept its opening (#336) and still stands: the start a reading gave it shows beside the one kept.
-  const openings = new Map([...merged.openings, ...reverified.openings]);
-  const keptOpening = placed.events.filter((e) => openings.has(e.id) && e.status !== "expired");
+  // A run that kept its opening (#336) and is still active: the day a reading gave it shows beside the one kept.
+  const laterStarts = new Map([...merged.laterStarts, ...reverified.laterStarts]);
+  const keptOpening = placed.events.filter((e) => laterStarts.has(e.id) && e.status === "active");
   const changed = markChanged(dataset.events, placed.events, startedIso);
   const curation = await curate(changed, model, { config, curationPrompt: prompts.curationPrompt, today }, startedIso);
   // The hand's entries stand over the model's judgments (ADR 0014), before the picks' own pages are read so a hand pick gets its read too.
@@ -332,7 +332,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
     outageLimited: reverified.outageLimited.map(titleAndUrl),
     uncitableReadings: uncitable.map(titleAndUrl),
     keptOnStoredCitation: kept.map((e) => ({ ...titleAndUrl(e), failedQuote: keptOn.get(e.id)! })),
-    keptOpening: keptOpening.map((e) => ({ ...titleAndUrl(e), id: e.id, storedStart: e.start!, readStart: openings.get(e.id)! })),
+    keptOpening: keptOpening.map((e) => ({ ...titleAndUrl(e), id: e.id, storedStart: calendarDate(e.start)!, readStart: laterStarts.get(e.id)! })),
     cancellationsFromElsewhere: merged.cancellationsFromElsewhere,
     skippedAsExpired: merged.skippedAsExpired,
     identityChurn: identityChurn(dataset.events, events),
@@ -1023,8 +1023,8 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
   const readVerified = new Set<string>();
   const uncitable = new Set<string>();
   const kept = new Map<string, string>();
-  /** Runs that kept their opening (#336), with the start the reading gave. */
-  const openings = new Map<string, string>();
+  /** Runs that kept their opening (#336), with the later day the reading gave. */
+  const laterStarts = new Map<string, string>();
   const awaitingVenue = new Set<string>();
   const cancellationsFromElsewhere: RunReport["cancellationsFromElsewhere"] = [];
   const skippedAsExpired = new Map<string, RunReport["skippedAsExpired"][number]>();
@@ -1100,7 +1100,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     if (applied.uncitable) uncitable.add(known.id);
     if (applied.keptOn !== undefined) kept.set(known.id, applied.keptOn);
     else if (applied.refreshed) kept.delete(known.id);
-    if (applied.keptOpening !== undefined) openings.set(known.id, applied.keptOpening);
+    if (applied.keptOpening !== undefined) laterStarts.set(known.id, applied.keptOpening);
   }
 
   // Events this run made unverified are counted on their own, not as held.
@@ -1110,7 +1110,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     touched,
     uncitable,
     kept,
-    openings,
+    laterStarts,
     awaitingVenue,
     cancellationsFromElsewhere,
     tally,
@@ -1235,13 +1235,15 @@ function applySighting(
   const event = fromOwnPage && !confirmsOnly && keepsOwnPageVenue(known, sighting) ? withStoredVenue(known, sighting.event, nowIso) : sighting.event;
   const mayCancel = !confirmsOnly && (fromOwnPage || event.status === "active");
   if (cancelled && mayCancel) return { event: known.status === "expired" ? known : expire(known, "cancelled"), refreshed: false, uncitable: false };
-  // A run that has opened keeps its opening over a reading dating it from a later performance (#336): the start the reading gave, for the report.
-  const keptOpening = keepsOpening(known, event, today) ? { keptOpening: event.start! } : {};
-  if (event.status === "active" && !confirmsOnly) return { event: refresh(known, event, rule, { page: sighting.page, aliases }, today), refreshed: true, uncitable: false, ...keptOpening };
+  if (event.status === "active" && !confirmsOnly) {
+    // A run that has opened keeps its opening over a verified reading dating it from a later performance (#336): the day the reading gave, for the report.
+    const keptOpening = keepsOpening(known, event, today) ? { keptOpening: calendarDate(event.start)! } : {};
+    return { event: refresh(known, event, rule, { page: sighting.page, aliases }, today), refreshed: true, uncitable: false, ...keptOpening };
+  }
   if (sighting.wantsVenue && fromOwnPage && !confirmsOnly && known.status !== "expired") {
-    const reading = refresh(known, event, rule, { page: sighting.page, aliases }, today);
+    const reading = refresh(known, event, rule, { page: sighting.page, aliases });
     const awaiting = { ...reading, ...(known.lastVerified !== undefined ? { lastVerified: known.lastVerified } : {}) };
-    return { event: awaiting, refreshed: false, uncitable: known.status === "active", awaitsVenue: true, ...keptOpening };
+    return { event: awaiting, refreshed: false, uncitable: known.status === "active", awaitsVenue: true };
   }
   const listed = { ...known, verificationFailures: 0, consecutiveOutages: 0 };
   if (known.status === "active" && fromOwnPage && !confirmsOnly) {
@@ -1827,7 +1829,7 @@ async function reverify(
   const outageLimited: Event[] = [];
   const uncitable = new Set<string>();
   const kept = new Map<string, string>();
-  const openings = new Map<string, string>();
+  const laterStarts = new Map<string, string>();
   const awaitingVenue = new Set<string>();
   const matchableEvents = events.filter(matchable);
   const matches = new Map<Sighting, Match<Event>>();
@@ -1869,7 +1871,7 @@ async function reverify(
     if (applied.refreshed) refreshed.add(event.id);
     if (applied.uncitable) uncitable.add(event.id);
     if (applied.keptOn !== undefined) kept.set(event.id, applied.keptOn);
-    if (applied.keptOpening !== undefined) openings.set(event.id, applied.keptOpening);
+    if (applied.keptOpening !== undefined) laterStarts.set(event.id, applied.keptOpening);
     if (applied.awaitsVenue) awaitingVenue.add(event.id);
     return applied.event;
   });
@@ -1889,7 +1891,7 @@ async function reverify(
     outageLimited,
     uncitable,
     kept,
-    openings,
+    laterStarts,
     awaitingVenue,
     sightings: [...sightingsAt.values()].flat(),
     problems,
@@ -2205,15 +2207,14 @@ type ReadAgain = "empty" | "near";
 /**
  * What the own-page pass makes of an event's stored read (#339): none on this own page; one that took nothing, read
  * again until EMPTY_READS_KEPT of them in a row; one made more than EARLY_READ_DAYS before the start, read once more
- * when the start is NEAR_READ_DAYS away or less (a run already on, with no start or one opened before today, is not:
- * its date has come); else kept.
+ * when the start is NEAR_READ_DAYS away or less (an event with no start, a run already on, is not); else kept.
  */
 function storedRead(event: Event, today: string): "none" | "kept" | ReadAgain {
   const read = event.ownPageRead;
   if (read === undefined || event.eventUrl === undefined || !samePage(read.page, event.eventUrl)) return "none";
   if (read.empty !== undefined && read.empty < EMPTY_READS_KEPT) return "empty";
   const start = calendarDate(event.start);
-  if (read.near || start === undefined || alreadyOn(event, today)) return "kept";
+  if (read.near || start === undefined) return "kept";
   const early = read.on < shiftDate(start, -EARLY_READ_DAYS);
   return early && start <= shiftDate(today, NEAR_READ_DAYS) ? "near" : "kept";
 }

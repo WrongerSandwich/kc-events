@@ -129,6 +129,23 @@ describe("a run that has opened keeps its opening (#336)", () => {
     expect(report.keptOpening).toEqual([]);
   });
 
+  it("a later start goes through while the stored start is in the future", async () => {
+    const stored = (await runAt(WEEK_1, emptyDataset(), [listed(run({ startDate: "2026-10-09", dateEvidence: "October 9 - 24" }))])).dataset;
+
+    // WEEK_1's day is 10-02: the stored 10-09 is a week off.
+    const { dataset, report } = await runAt(WEEK_1, stored, [listed(fromNextShow())]);
+
+    expect(dataset.events[0]).toMatchObject({ start: "2026-10-10", evidence: { date: NEXT_SHOW } });
+    expect(report.keptOpening).toEqual([]);
+  });
+
+  it("stays a limited run when its list gives only its last day, which alone would read as a one-off", async () => {
+    const { dataset, report } = await runAt(WEEK_2, await opened(), [listed(run({ startDate: "2026-10-24", dateEvidence: "October 24" }))]);
+
+    expect(dataset.events[0]).toMatchObject({ start: "2026-10-03", end: "2026-10-24", recurrence: "limited-run", evidence: { date: OPENING } });
+    expect(report.keptOpening).toEqual([{ title: "The Nutcracker", id: dataset.events[0]!.id, primaryUrl: LIST_URL, storedStart: "2026-10-03", readStart: "2026-10-24" }]);
+  });
+
   it("a later start with another last day goes through", async () => {
     const { dataset, report } = await runAt(WEEK_2, await opened(), [listed(fromNextShow({ endDate: "2026-10-31", dateEvidence: "October 10 - 31" }))]);
 

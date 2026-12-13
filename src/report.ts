@@ -260,8 +260,9 @@ export interface RunReport {
    */
   keptOnStoredCitation: (EventRef & { failedQuote: string })[];
   /**
-   * The runs that kept their opening this run (#336): the stored start was before the run's day, and a reading gave a
-   * later start with the same last day, as a box office's list dating a run from its next performance does.
+   * The runs that kept their opening this run (#336), still active: the stored start was before the run's day, and a verified
+   * reading gave a later start with the same last day, as a box office's list dating a run from its next performance does.
+   * Both are calendar days.
    */
   keptOpening: (ChangeRef & { storedStart: string; readStart: string })[];
   /**
@@ -462,7 +463,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
   outageLimited: listSince(eventRef),
   uncitableReadings: listSince(eventRef),
   keptOnStoredCitation: listSince(eventRef.extend({ failedQuote: z.string() })),
-  keptOpening: listSince(eventRef.extend({ id: z.string(), storedStart: z.string(), readStart: z.string() })),
+  keptOpening: listSince(changeRef.extend({ storedStart: z.iso.date(), readStart: z.iso.date() })),
   cancellationsFromElsewhere: listSince(eventRef.extend({ reportedBy: z.string() })),
   skippedAsExpired: listSince(eventRef.extend({ reason: z.enum([...SKIP_REASONS, "outside-geography", "opted-out"]) })),
   identityChurn: listSince(eventRef.extend({ was: eventRef })),
