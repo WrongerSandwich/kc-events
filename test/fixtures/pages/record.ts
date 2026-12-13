@@ -6,13 +6,17 @@
  * but `href`, `datetime` and `class`. An href's tracking parameters go with them, and an email
  * address becomes someone@venue.test.
  *
- *   pnpm tsx test/fixtures/pages/record.ts <name> <url>
+ *   pnpm tsx test/fixtures/pages/record.ts <name> <url> [--wait-for <selector>]
+ *
+ * With --wait-for, the page is loaded through the browser fetcher, as a `fetch: browser` source's is,
+ * and read once the selector (the source's `waitFor`) is on it.
  *
  * writes `<name>.html` here and `../robots/<name>.txt` (empty when the site serves none); say where
  * and when in README.md.
  */
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { createBrowserFetcher } from "../../../src/adapters/browser-fetcher.js";
 import { createFetcher } from "../../../src/adapters/fetcher.js";
 import { USER_AGENT } from "../../../src/adapters/identity.js";
 
@@ -56,10 +60,11 @@ function untracked(href: string): string {
 }
 
 async function main() {
-  const [name, url] = process.argv.slice(2);
-  if (!name || !url) throw new Error("usage: record.ts <name> <url>");
+  const [name, url, flag, waitFor] = process.argv.slice(2);
+  if (!name || !url || (flag !== undefined && (flag !== "--wait-for" || !waitFor))) throw new Error("usage: record.ts <name> <url> [--wait-for <selector>]");
   const fetcher = createFetcher();
-  const page = await fetcher.fetch(url);
+  const browser = waitFor === undefined ? undefined : createBrowserFetcher(fetcher, { timezone: "America/Chicago" });
+  const page = browser === undefined ? await fetcher.fetch(url) : await browser.fetch(url, { waitFor }).finally(() => browser.close());
   if (!page.robotsAllowed || page.status !== 200) throw new Error(`${url}: status ${page.status}, robots.txt ${page.robotsAllowed ? "allows" : "disallows"}`);
   const robots = await fetch(new URL("/robots.txt", page.finalUrl), { headers: { "user-agent": USER_AGENT } });
   const dir = import.meta.dirname;

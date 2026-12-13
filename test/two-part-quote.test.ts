@@ -1,0 +1,121 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { emptyDataset } from "../src/dataset.js";
+import { MAX_QUOTE } from "../src/extraction.js";
+import type { CannedPage } from "./fakes/ports.js";
+import { runWith } from "./fakes/run.js";
+import { candidateAt, reply, source, storedEvent } from "./fakes/fixtures.js";
+
+/** NOMADA's calendar as the browser rendered it on 2026-12-13: MACBETH one row per performance, Jan 17 to 31, other shows' rows between. */
+const NOMADA: CannedPage = { status: 200, body: readFileSync(new URL("./fixtures/pages/nomada.html", import.meta.url), "utf8") };
+const ferns = source("In the Lowest Ferns", { urls: ["https://nomada-us.com/events/"], neighborhood: "East Bottoms" });
+const CALENDAR_URL = ferns.urls[0]!;
+/** The run's day, a Sunday: the calendar's first rows are this week, Macbeth's five weeks on. */
+const RUN_DAY = new Date("2026-12-13T12:15:00Z");
+
+const TWO_PART = "Jan 17, 2027\nMACBETH … Jan 31, 2027\nMACBETH";
+const macbeth = (overrides: Record<string, unknown> = {}) =>
+  candidateAt(ferns, {
+    title: "Macbeth",
+    startDate: "2027-01-17",
+    startTime: null,
+    endDate: "2027-01-31",
+    venue: "In the Lowest Ferns",
+    dateEvidence: TWO_PART,
+    venueEvidence: "IN THE LOWEST FERNS by NOMADA",
+    description: "Performances Jan 17, 20, 21, 24, 27, 28, 30 and 31.",
+    ...overrides,
+  });
+const runOver = (candidate: Record<string, unknown>, dataset = emptyDataset(), page = NOMADA) =>
+  runWith(RUN_DAY, dataset, { sources: [ferns], pages: { [CALENDAR_URL]: page }, completions: [reply(candidate)], pagesCarryQuotes: false });
+
+/** A run listed one row per performance, cited by its first row and its last (#337). */
+describe("a two-part date quote", () => {
+  it("makes a run read from its first row to its last one active limited run", async () => {
+    const { dataset, report } = await runOver(macbeth());
+
+    expect(dataset.events).toHaveLength(1);
+    expect(dataset.events[0]).toMatchObject({
+      title: "Macbeth",
+      status: "active",
+      recurrence: "limited-run",
+      start: "2027-01-17",
+      end: "2027-01-31",
+      evidence: { date: TWO_PART },
+    });
+    expect(dataset.events[0]).not.toHaveProperty("days");
+    expect(report.counts.quoteNotOnPage).toBe(0);
+  });
+
+  it.each([
+    ["on a one-off", { endDate: null }, "a two-part quote on a one-off"],
+    ["on a recurring thing", { startDate: null, endDate: null, schedule: "Most nights in January" }, "a two-part quote on a recurring event"],
+    ["with its parts out of order", { dateEvidence: "Jan 31, 2027\nMACBETH … Jan 17, 2027\nMACBETH" }, "which is not on the page"],
+    ["with a part not on the page", { dateEvidence: "Jan 17, 2027\nMACBETH … Feb 1, 2027\nMACBETH" }, "which is not on the page"],
+    ["with a part that does not name the title", { dateEvidence: "Jan 17, 2027\nMACBETH … Jan 31, 2027" }, "a part that does not name its title"],
+    ["whose first part is not its start", { startDate: "2027-01-20" }, "not its first and last dates"],
+    ["whose last part is not its end", { endDate: "2027-01-30" }, "not its first and last dates"],
+  ])("is refused %s, as a quote not on the page is", async (_, overrides, why) => {
+    const { dataset, report } = await runOver(macbeth(overrides));
+
+    expect(dataset.events[0]).toMatchObject({ status: "unverified" });
+    expect(report.counts.quoteNotOnPage).toBe(1);
+    expect(report.sources[0]!.detail).toContain(`"Macbeth" on ${CALENDAR_URL} quoted "Jan`);
+    expect(report.sources[0]!.detail).toContain(why);
+  });
+
+  it("is held to the cap part by part, not as a whole", async () => {
+    const filler = "x".repeat(MAX_QUOTE - 40);
+    const first = `Jan 17, 2027\nMACBETH ${filler}`;
+    const last = `Jan 31, 2027\nMACBETH ${filler}`;
+    const page: CannedPage = { status: 200, body: `<html><body><div>${first}</div><div>Jan 22, 2027 Something else</div><div>${last}</div><div>IN THE LOWEST FERNS by NOMADA</div></body></html>` };
+    const joined = `${first} … ${last}`;
+    expect(joined.length).toBeGreaterThan(MAX_QUOTE);
+
+    const { dataset, report } = await runOver(macbeth({ dateEvidence: joined }), emptyDataset(), page);
+
+    expect(report.counts.overCap).toBe(0);
+    expect(dataset.events[0]).toMatchObject({ status: "active", evidence: { date: joined } });
+  });
+
+  it("is dropped at the cap when a part runs past it", async () => {
+    const { report } = await runOver(macbeth({ dateEvidence: `Jan 17, 2027\nMACBETH ${"x".repeat(MAX_QUOTE)} … Jan 31, 2027\nMACBETH` }));
+
+    expect(report.counts.overCap).toBe(1);
+  });
+
+  it("stored on a run is kept when the next reading quotes the run another way, while both parts are still on the page", async () => {
+    const known = storedEvent("Macbeth", {
+      primaryUrl: CALENDAR_URL,
+      venue: "In the Lowest Ferns",
+      start: "2027-01-17",
+      end: "2027-01-31",
+      recurrence: "limited-run",
+      lead: { lane: "registry", source: ferns.name },
+      evidence: { date: TWO_PART, venue: "IN THE LOWEST FERNS by NOMADA" },
+    });
+    const dataset = { ...emptyDataset(), events: [known] };
+
+    const { dataset: after } = await runOver(macbeth({ dateEvidence: "Jan 17, 2027 MACBETH … Jan 31, 2027 MACBETH" }), dataset);
+
+    expect(after.events.find((e) => e.id === known.id)).toMatchObject({ status: "active", evidence: { date: TWO_PART } });
+  });
+
+  it("stored on a run keeps the run on its citation when a reading's quote is not on the page", async () => {
+    const known = storedEvent("Macbeth", {
+      primaryUrl: CALENDAR_URL,
+      venue: "In the Lowest Ferns",
+      start: "2027-01-17",
+      end: "2027-01-31",
+      recurrence: "limited-run",
+      lead: { lane: "registry", source: ferns.name },
+      evidence: { date: TWO_PART, venue: "IN THE LOWEST FERNS by NOMADA" },
+    });
+    const dataset = { ...emptyDataset(), events: [known] };
+
+    const { dataset: after, report } = await runOver(macbeth({ dateEvidence: "January 17 through 31" }), dataset);
+
+    expect(after.events.find((e) => e.id === known.id)).toMatchObject({ status: "active", evidence: { date: TWO_PART } });
+    expect(report.counts.keptOnStoredCitation).toBe(1);
+  });
+});

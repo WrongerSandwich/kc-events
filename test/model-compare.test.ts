@@ -141,6 +141,14 @@ describe("HARD_CASES", () => {
     expect(secret.matches({ ...right, primaryUrl: "https://example.org/" })).toBe(false);
   });
 
+  it("wants Macbeth as one run from its first row to its last (#337)", () => {
+    const macbeth = find("Macbeth");
+    const right = ev("Macbeth", { primaryUrl: "https://nomada-us.com/events/", recurrence: "limited-run", start: "2027-01-17", end: "2027-01-31" });
+    expect(macbeth.matches(right)).toBe(true);
+    expect(macbeth.problem(right)).toBeUndefined();
+    expect(macbeth.problem({ ...right, recurrence: "one-off", end: undefined })).toBe("read as one-off");
+  });
+
   it("wants Kenneth Spencer's start, not its doors", () => {
     const lecture = find("Kenneth Spencer");
     const at = (start: string) => ev("Kenneth Spencer Lecture: Tao Leigh Goffe", { primaryUrl: "https://www.liberty-hall.com/upcoming-events", start });

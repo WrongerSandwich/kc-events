@@ -104,7 +104,7 @@ function run(start: string, end: string, days?: Weekday[]): HardCase["problem"] 
     );
 }
 
-/** The 10-23 traps (#154, #218, #221) and the 11-02 one (#266): a monthly series read as a run, a dated run read as a schedule, a weekend run's days, a year-round market's season read as a run, a doors time taken as the start. */
+/** The 10-23 traps (#154, #218, #221) and the 11-02 one (#266), and the 12-13 one (#337): a monthly series read as a run, a dated run read as a schedule, a weekend run's days, a year-round market's season read as a run, a run listed one row per performance read as its first night, a doors time taken as the start. */
 export const HARD_CASES: HardCase[] = [
   // A week of the month over a dated span stays recurring (#266): as a run it would show every night of the span.
   {
@@ -119,6 +119,8 @@ export const HARD_CASES: HardCase[] = [
     matches: titled("Farmers Market", "thecitymarketkc.org"),
     problem: (e) => (e.recurrence === "recurring" ? undefined : `read as ${e.recurrence} ${day(e.start)} to ${day(e.end)}`),
   },
+  // One row per performance, nights a few days apart with other shows' rows between (#337): one run from the first row to the last, cited by a two-part quote.
+  { label: "Macbeth: rows per performance, one run", matches: titled("Macbeth", "nomada-us.com"), problem: run("2027-01-17", "2027-01-31") },
   {
     label: "Kenneth Spencer: start 19:00, not doors",
     matches: titled("Kenneth Spencer Lecture", "liberty-hall.com"),
