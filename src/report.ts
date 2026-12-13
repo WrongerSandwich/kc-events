@@ -126,6 +126,8 @@ export interface RunReport {
     unverifiedByUncitableReading: number;
     /** Active events an own-page reading held only on a quote left active on their stored citation (#124). */
     keptOnStoredCitation: number;
+    /** Runs that had opened and kept their opening over a reading giving a later start (#336). */
+    keptOpening: number;
     /** Venue-less sightings that fit two or more known events with none preferred, so no record was made: nothing publishable anyway (#77). */
     venuelessAmbiguous: number;
     /** Discovery-led events held for promotion this run (ADR 0012): found on a host no active registry source is on and no ticketing platform, new this run or read before the rule. */
@@ -258,6 +260,11 @@ export interface RunReport {
    */
   keptOnStoredCitation: (EventRef & { failedQuote: string })[];
   /**
+   * The runs that kept their opening this run (#336): the stored start was before the run's day, and a reading gave a
+   * later start with the same last day, as a box office's list dating a run from its next performance does.
+   */
+  keptOpening: (ChangeRef & { storedStart: string; readStart: string })[];
+  /**
    * Cancellations the run did not apply: a page off the event's own site, found by discovery, said a
    * known event is cancelled (ADR 0008, amended #75). The event was left as it was; its own page decides.
    */
@@ -349,6 +356,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
     unverifiedByOutageLimit: countSince,
     unverifiedByUncitableReading: countSince,
     keptOnStoredCitation: countSince,
+    keptOpening: countSince,
     venuelessAmbiguous: countSince,
     heldForPromotion: countSince,
     releasedForPromotion: countSince,
@@ -454,6 +462,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
   outageLimited: listSince(eventRef),
   uncitableReadings: listSince(eventRef),
   keptOnStoredCitation: listSince(eventRef.extend({ failedQuote: z.string() })),
+  keptOpening: listSince(eventRef.extend({ id: z.string(), storedStart: z.string(), readStart: z.string() })),
   cancellationsFromElsewhere: listSince(eventRef.extend({ reportedBy: z.string() })),
   skippedAsExpired: listSince(eventRef.extend({ reason: z.enum([...SKIP_REASONS, "outside-geography", "opted-out"]) })),
   identityChurn: listSince(eventRef.extend({ was: eventRef })),
@@ -500,6 +509,7 @@ Started ${report.startedAt}, finished ${report.finishedAt}. ${
 | Unverified by outage limit | ${counts.unverifiedByOutageLimit} |
 | Unverified by an uncitable re-reading | ${counts.unverifiedByUncitableReading} |
 | Kept on its stored citation | ${counts.keptOnStoredCitation} |
+| Kept its opening: a later start read for a run already on | ${counts.keptOpening} |
 | Not created: a venue-less sighting fitting more than one known event, none preferred | ${counts.venuelessAmbiguous} |
 | Held for promotion | ${counts.heldForPromotion} |
 | Released for promotion | ${counts.releasedForPromotion} |
@@ -610,6 +620,10 @@ ${eventList(report.uncitableReadings)}
 ## Kept on its stored citation
 
 ${markdownList(report.keptOnStoredCitation.map((e) => `${e.title}: ${e.primaryUrl} (${e.failedQuote})`))}
+
+## Kept its opening
+
+${markdownList(report.keptOpening.map((e) => `${e.title} (${e.id}): opened ${e.storedStart}; the reading gave ${e.readStart}`))}
 
 ## Cancellations from elsewhere
 

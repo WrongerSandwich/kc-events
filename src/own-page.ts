@@ -72,9 +72,20 @@ const ownPageResponseFormat = strictResponseFormat("event_page_details", ownPage
 const ownPageVenueResponseFormat = strictResponseFormat("event_page_details", ownPageVenueReplySchema);
 
 /**
+ * Whether an event is a run already on, whose own page is read for no date and no time: one its list gives no start
+ * (#323), or a run with a last day whose stored start is before the run's day (#336), whether the list still gives that
+ * opening or the run kept it over a reading giving a later one. Its list date is the opening, past, so a time on it is
+ * nothing a reader can use, and the own page's next performance is no disagreement with it.
+ */
+export function alreadyOn(event: Event, today: string): boolean {
+  const start = calendarDate(event.start);
+  return start === undefined || (event.end !== undefined && start < today);
+}
+
+/**
  * One call over one event's own page: the event page rules, this run's dates, and the event the
- * page is for, by title, venue and the date its list gave, or, for a run already on with no start (#323), that the list
- * gives only its last day, asking for no date and no time. A "ticket" call is over the ticket page
+ * page is for, by title, venue and the date its list gave, or, for a run already on (alreadyOn), that it is, asking for
+ * no date and no time: that the list gives only its last day (#323), or the day it opened (#336). A "ticket" call is over the ticket page
  * a run's own page links (#143), read for its days alone. A "venue" call is the own page's for an event its list gave a
  * cited date and no venue (#267), which asks for the venue too.
  */
@@ -93,9 +104,11 @@ export function buildOwnPageRequest(
     ...thisRunLines(config, today),
     `- Event: ${event.title}`,
     ...(event.venue !== undefined ? [`- Venue: ${event.venue}`] : []),
-    ...(event.start !== undefined
-      ? [`- The calendar's date: ${calendarDate(event.start)}`]
-      : [`- The calendar gives no date for this event, only its last day: it is already on. Leave date, time and timeEvidence null.`]),
+    ...(event.start === undefined
+      ? [`- The calendar gives no date for this event, only its last day: it is already on. Leave date, time and timeEvidence null.`]
+      : alreadyOn(event, today)
+        ? [`- This run is already on: it opened ${calendarDate(event.start)}. Leave date, time and timeEvidence null.`]
+        : [`- The calendar's date: ${calendarDate(event.start)}`]),
     ...(event.end !== undefined ? [`- The calendar's last day: ${calendarDate(event.end)}`] : []),
     ...(kind === "venue" ? [`- The calendar names no venue for this event: give its venue (venue, venueEvidence) as this page names it.`] : []),
     ...(kind === "ticket" ? [`- This page: the run's ticket page, linked from its own page, read for the weekdays it plays (days); leave the other fields null.`] : []),
@@ -124,7 +137,7 @@ export interface Quoted<T = string> {
  * look at and from which nothing is taken; a reply that could not be read; or what it gives on the
  * list's date (or giving no date), each field only when it holds, with a line for each one left out
  * that is worth one. A time comes only on the list's date, with a quote on the page that gives that
- * time, so an event its list gave no start (a run already on, #323) takes none, and its page's date is not read; a price or an age limit only with a quote on the page that states it (ADR 0002). One that
+ * time, so a run already on (alreadyOn: no start, #323, or one opened before today, #336) takes none, and its page's date is not read; a price or an age limit only with a quote on the page that states it (ADR 0002). One that
  * fails that, a time that does not exist, or a value past its cap, is left out. A description, written
  * as the list's is, carries no quote. A venue is read only when asked for (wantsVenue, #267), and taken only with a
  * quote on the page that names it; one asked for and not taken is a line.
@@ -134,13 +147,19 @@ export type OwnPageReading =
   | { kind: "unreadable" }
   | { kind: "read"; start?: Quoted; price?: Quoted; ages?: Quoted; venue?: Quoted; days?: Quoted<Weekday[]>; ticketPage?: string; description?: string; problems: string[] };
 
-export function readOwnPageReply(value: unknown, event: Event, reading: PageReading, timezone: string, wantsVenue = false): OwnPageReading {
+export function readOwnPageReply(
+  value: unknown,
+  event: Event,
+  reading: PageReading,
+  { timezone, today }: { timezone: string; today: string },
+  wantsVenue = false,
+): OwnPageReading {
   const parsed = (wantsVenue ? ownPageVenueReplySchema : ownPageReplySchema).safeParse(value);
   if (!parsed.success) return { kind: "unreadable" };
   const venueReply = wantsVenue ? (parsed.data as z.infer<typeof ownPageVenueReplySchema>) : undefined;
   const reply = parsed.data;
-  // A run already on with no start (#323) has no list date to disagree with or to set a time on: its page's date and time are not taken.
-  const day = event.start === undefined ? undefined : reply.date?.trim();
+  // A run already on (#323, #336) has no list date to disagree with or to set a time on: its page's date and time are not taken.
+  const day = alreadyOn(event, today) ? undefined : reply.date?.trim();
   if (day && day !== calendarDate(event.start)) return { kind: "disagrees", date: day };
   const quotable = quotableText(reading);
   const unmarked = unmarkedIn(reading);

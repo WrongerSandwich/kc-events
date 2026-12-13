@@ -21,6 +21,7 @@ const full: RunReport = {
     unverifiedByOutageLimit: 1,
     unverifiedByUncitableReading: 1,
     keptOnStoredCitation: 1,
+    keptOpening: 1,
     venuelessAmbiguous: 1,
     heldForPromotion: 5,
     releasedForPromotion: 2,
@@ -158,6 +159,7 @@ const full: RunReport = {
   outageLimited: [{ title: "Quiet Show", primaryUrl: "https://down.test/calendar" }],
   uncitableReadings: [{ title: "Wobble Night", primaryUrl: "https://venue.test/calendar" }],
   keptOnStoredCitation: [{ title: "Steady Night", primaryUrl: "https://venue.test/calendar", failedQuote: 'quoted "Fri · Buy Tickets" for its date' }],
+  keptOpening: [{ title: "The Nutcracker", id: "evt_85c33d2453a6", primaryUrl: "https://venue.test/calendar", storedStart: "2026-11-28", readStart: "2026-12-03" }],
   cancellationsFromElsewhere: [{ title: "Big Show", primaryUrl: "https://venue.test/calendar", reportedBy: "https://blog.test/news" }],
   skippedAsExpired: [{ title: "Speed Dating", primaryUrl: "https://venue.test/calendar", reason: "promotion" }],
   identityChurn: [{ title: "Big Show: Encore", primaryUrl: "https://venue.test/calendar", was: { title: "Big Show", primaryUrl: "https://venue.test/old" } }],
@@ -197,6 +199,7 @@ describe("the run report", () => {
       | Unverified by outage limit | 1 |
       | Unverified by an uncitable re-reading | 1 |
       | Kept on its stored citation | 1 |
+      | Kept its opening: a later start read for a run already on | 1 |
       | Not created: a venue-less sighting fitting more than one known event, none preferred | 1 |
       | Held for promotion | 5 |
       | Released for promotion | 2 |
@@ -338,6 +341,10 @@ describe("the run report", () => {
 
       - Steady Night: https://venue.test/calendar (quoted "Fri · Buy Tickets" for its date)
 
+      ## Kept its opening
+
+      - The Nutcracker (evt_85c33d2453a6): opened 2026-11-28; the reading gave 2026-12-03
+
       ## Cancellations from elsewhere
 
       - https://blog.test/news says Big Show (https://venue.test/calendar) is cancelled; the event was left as it was
@@ -376,13 +383,13 @@ describe("the run report", () => {
   });
 
   it("fills the fields a report from before them does not carry", () => {
-    const { reverification, offListNeighborhoods, venueNeighborhoods, venuesWithoutRow, heldForPromotion, releasedForPromotion, outageLimited, uncitableReadings, keptOnStoredCitation, cancellationsFromElsewhere, skippedAsExpired, identityChurn, kindChanges, likelyDuplicates, ...older } = full;
-    const { archived, heldThroughOutage, quoteNotOnPage, keptOnStoredCitation: keptCount, expired, ...counts } = full.counts;
+    const { reverification, offListNeighborhoods, venueNeighborhoods, venuesWithoutRow, heldForPromotion, releasedForPromotion, outageLimited, uncitableReadings, keptOnStoredCitation, keptOpening, cancellationsFromElsewhere, skippedAsExpired, identityChurn, kindChanges, likelyDuplicates, ...older } = full;
+    const { archived, heldThroughOutage, quoteNotOnPage, keptOnStoredCitation: keptCount, keptOpening: openingCount, expired, ...counts } = full.counts;
     const { stale, ...expiredBefore } = expired;
     const parsed = parseRunReport({ ...older, counts: { ...counts, expired: expiredBefore }, spend: { ...full.spend, modelCalls: undefined } });
 
-    expect(parsed.counts).toMatchObject({ archived: 0, heldThroughOutage: 0, quoteNotOnPage: 0, keptOnStoredCitation: 0, expired: { ...expiredBefore, stale: 0 } });
-    expect(parsed).toMatchObject({ reverification: { problems: [] }, offListNeighborhoods: [], venueNeighborhoods: [], venuesWithoutRow: [], identityChurn: [], kindChanges: [], likelyDuplicates: [], keptOnStoredCitation: [], skippedAsExpired: [], spend: { modelCalls: [] } });
+    expect(parsed.counts).toMatchObject({ archived: 0, heldThroughOutage: 0, quoteNotOnPage: 0, keptOnStoredCitation: 0, keptOpening: 0, expired: { ...expiredBefore, stale: 0 } });
+    expect(parsed).toMatchObject({ reverification: { problems: [] }, offListNeighborhoods: [], venueNeighborhoods: [], venuesWithoutRow: [], identityChurn: [], kindChanges: [], likelyDuplicates: [], keptOnStoredCitation: [], keptOpening: [], skippedAsExpired: [], spend: { modelCalls: [] } });
   });
 
   it("fills a report from before picks carried reasons (ADR 0014) with no close calls, no lists and no hand picks, and renders its empty sections", () => {

@@ -1,6 +1,7 @@
 import { ELSEWHERE_IN_THE_METRO, type RunConfig } from "./config.js";
 import { EXPIRY_REASONS, ownPageAllowed, type Dataset, type Event, type ExpiryReason, type SourceState, type Weekday } from "./dataset.js";
 import {
+  alreadyOn,
   buildOwnPageRequest,
   EARLY_READ_DAYS,
   EMPTY_READS_KEPT,
@@ -237,6 +238,9 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   // Kept on its stored citation and still active (#124): the failed quote shows, so model variance stays visible.
   const keptOn = new Map([...merged.kept, ...reverified.kept]);
   const kept = placed.events.filter((e) => keptOn.has(e.id) && e.status === "active");
+  // A run that kept its opening (#336) and still stands: the start a reading gave it shows beside the one kept.
+  const openings = new Map([...merged.openings, ...reverified.openings]);
+  const keptOpening = placed.events.filter((e) => openings.has(e.id) && e.status !== "expired");
   const changed = markChanged(dataset.events, placed.events, startedIso);
   const curation = await curate(changed, model, { config, curationPrompt: prompts.curationPrompt, today }, startedIso);
   // The hand's entries stand over the model's judgments (ADR 0014), before the picks' own pages are read so a hand pick gets its read too.
@@ -287,6 +291,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
       unverifiedByOutageLimit: reverified.outageLimited.length,
       unverifiedByUncitableReading: uncitable.length,
       keptOnStoredCitation: kept.length,
+      keptOpening: keptOpening.length,
       venuelessAmbiguous: merged.counts.venuelessAmbiguous,
       heldForPromotion: countEvents(heldByHost),
       releasedForPromotion: countEvents(releasedByHost),
@@ -327,6 +332,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
     outageLimited: reverified.outageLimited.map(titleAndUrl),
     uncitableReadings: uncitable.map(titleAndUrl),
     keptOnStoredCitation: kept.map((e) => ({ ...titleAndUrl(e), failedQuote: keptOn.get(e.id)! })),
+    keptOpening: keptOpening.map((e) => ({ ...titleAndUrl(e), id: e.id, storedStart: e.start!, readStart: openings.get(e.id)! })),
     cancellationsFromElsewhere: merged.cancellationsFromElsewhere,
     skippedAsExpired: merged.skippedAsExpired,
     identityChurn: identityChurn(dataset.events, events),
@@ -1017,6 +1023,8 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
   const readVerified = new Set<string>();
   const uncitable = new Set<string>();
   const kept = new Map<string, string>();
+  /** Runs that kept their opening (#336), with the start the reading gave. */
+  const openings = new Map<string, string>();
   const awaitingVenue = new Set<string>();
   const cancellationsFromElsewhere: RunReport["cancellationsFromElsewhere"] = [];
   const skippedAsExpired = new Map<string, RunReport["skippedAsExpired"][number]>();
@@ -1083,7 +1091,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     // Of this run's verified sightings of the event from pages with standing, the one nearest its stored start is its reading.
     if (event.status === "active" && !cancelled && hasNearerSighting(known, sighting, sightings, events.filter(matchable), config)) continue;
     touched.add(known.id);
-    const applied = applySighting(known, sighting, standing, rule, nowIso, aliases);
+    const applied = applySighting(known, sighting, standing, rule, { nowIso, today }, aliases);
     // A reading kept on its own page's venue (#267) is verified too.
     if ((event.status === "active" || applied.refreshed) && rule !== "month") readVerified.add(known.id);
     events[events.indexOf(known)] = applied.event;
@@ -1092,6 +1100,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     if (applied.uncitable) uncitable.add(known.id);
     if (applied.keptOn !== undefined) kept.set(known.id, applied.keptOn);
     else if (applied.refreshed) kept.delete(known.id);
+    if (applied.keptOpening !== undefined) openings.set(known.id, applied.keptOpening);
   }
 
   // Events this run made unverified are counted on their own, not as held.
@@ -1101,6 +1110,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     touched,
     uncitable,
     kept,
+    openings,
     awaitingVenue,
     cancellationsFromElsewhere,
     tally,
@@ -1216,20 +1226,22 @@ function applySighting(
   sighting: Sighting,
   standing: Exclude<Standing, "none">,
   rule: MatchRule,
-  nowIso: string,
+  { nowIso, today }: { nowIso: string; today: string },
   aliases: VenueAliases,
-): { event: Event; refreshed: boolean; uncitable: boolean; keptOn?: string; awaitsVenue?: true } {
+): { event: Event; refreshed: boolean; uncitable: boolean; keptOn?: string; keptOpening?: string; awaitsVenue?: true } {
   const { cancelled } = sighting;
   const fromOwnPage = standing === "own-page";
   const confirmsOnly = rule === "month";
   const event = fromOwnPage && !confirmsOnly && keepsOwnPageVenue(known, sighting) ? withStoredVenue(known, sighting.event, nowIso) : sighting.event;
   const mayCancel = !confirmsOnly && (fromOwnPage || event.status === "active");
   if (cancelled && mayCancel) return { event: known.status === "expired" ? known : expire(known, "cancelled"), refreshed: false, uncitable: false };
-  if (event.status === "active" && !confirmsOnly) return { event: refresh(known, event, rule, { page: sighting.page, aliases }), refreshed: true, uncitable: false };
+  // A run that has opened keeps its opening over a reading dating it from a later performance (#336): the start the reading gave, for the report.
+  const keptOpening = keepsOpening(known, event, today) ? { keptOpening: event.start! } : {};
+  if (event.status === "active" && !confirmsOnly) return { event: refresh(known, event, rule, { page: sighting.page, aliases }, today), refreshed: true, uncitable: false, ...keptOpening };
   if (sighting.wantsVenue && fromOwnPage && !confirmsOnly && known.status !== "expired") {
-    const reading = refresh(known, event, rule, { page: sighting.page, aliases });
+    const reading = refresh(known, event, rule, { page: sighting.page, aliases }, today);
     const awaiting = { ...reading, ...(known.lastVerified !== undefined ? { lastVerified: known.lastVerified } : {}) };
-    return { event: awaiting, refreshed: false, uncitable: known.status === "active", awaitsVenue: true };
+    return { event: awaiting, refreshed: false, uncitable: known.status === "active", awaitsVenue: true, ...keptOpening };
   }
   const listed = { ...known, verificationFailures: 0, consecutiveOutages: 0 };
   if (known.status === "active" && fromOwnPage && !confirmsOnly) {
@@ -1399,9 +1411,16 @@ function firstMonthPair(events: Event[]): [Event, Event] | undefined {
  * sighting giving another (#120, keepsStart). A verified re-reading from a page with standing (reread,
  * #251) keeps more of what the model only re-worded on an unchanged page (stickyFields, withStoredQuotes).
  */
-function refresh(known: Event, sighting: Event, rule?: MatchRule, reread?: Reread): Event {
-  const refreshed = refreshReading(known, sighting, reread);
-  if (!keepsStart(known, sighting, rule)) return refreshed;
+function refresh(known: Event, sighting: Event, rule?: MatchRule, reread?: Reread, today?: string): Event {
+  const refreshed = refreshReading(known, sighting, reread, today);
+  const opening = today !== undefined && keepsOpening(known, sighting, today);
+  // A run's opening read from another page keeps the page and quotes that cite it, as keepsStart's does.
+  if (keepsStart(known, sighting, rule) || (opening && !samePage(sighting.primaryUrl, known.primaryUrl))) return withStoredStart(known, refreshed);
+  return opening ? withOpening(known, refreshed) : refreshed;
+}
+
+/** A refreshed record with the stored start and the page, quotes and own-page read that cite it (#120, keepsStart). */
+function withStoredStart(known: Event, refreshed: Event): Event {
   const { eventUrl: _eventUrl, price: _price, ages: _ages, days: _days, ownPageRead: _ownPageRead, ...reading } = refreshed;
   // The class follows the span the record keeps, not the reading's: a list giving only a run's last days reads as a one-off.
   const rest = { ...reading, recurrence: deriveRecurrence({ start: known.start, end: reading.end, schedule: reading.schedule }) };
@@ -1417,6 +1436,42 @@ function refresh(known: Event, sighting: Event, rule?: MatchRule, reread?: Rerea
     ...(known.ownPageRead !== undefined ? { ownPageRead: known.ownPageRead } : {}),
     evidence: rest.recurrence === "limited-run" ? known.evidence : withoutDaysQuote(known.evidence),
   };
+}
+
+/**
+ * A refreshed record with the stored opening of a run that has opened (#336, keepsOpening), read from its own primary
+ * page: the stored start with its date quote and any own page's time on it, the class of the span it keeps, and the
+ * rest of the reading, a run's days among it while the span is still a limited run.
+ */
+function withOpening(known: Event, refreshed: Event): Event {
+  const recurrence = deriveRecurrence({ start: known.start, end: refreshed.end, schedule: refreshed.schedule });
+  const { time: _time, date: _date, ...evidence } = refreshed.evidence;
+  const { days: _days, ...reading } = refreshed;
+  const run = recurrence === "limited-run";
+  return {
+    ...(run ? refreshed : reading),
+    start: known.start,
+    recurrence,
+    evidence: {
+      ...(run ? evidence : withoutDaysQuote(evidence)),
+      ...(known.evidence.date !== undefined ? { date: known.evidence.date } : {}),
+      ...(known.evidence.time !== undefined ? { time: known.evidence.time } : {}),
+    },
+  };
+}
+
+/**
+ * Whether a run that has opened keeps its opening over a reading (#336): its stored start is before the run's day, and
+ * the reading gives a later start and the same last day. A box office's list that dates a run from its next performance
+ * moves the start of a run already playing every week; the run opened when it opened. Whatever page the reading came
+ * from and whatever rule matched it, in the weekly run and the midweek pass alike. An earlier start, another last day,
+ * a reading with no start, or a stored start today or later go through as before. A run postponed once its stored
+ * opening has passed keeps the old date: an accepted risk. A fold passes no day, so it takes a reading as before (ADR 0007).
+ */
+function keepsOpening(known: Event, sighting: Event, today: string): boolean {
+  const [stored, read] = [calendarDate(known.start), calendarDate(sighting.start)];
+  if (stored === undefined || read === undefined || known.end === undefined || sighting.end === undefined) return false;
+  return stored < today && read > stored && calendarDate(sighting.end) === calendarDate(known.end);
 }
 
 /**
@@ -1453,14 +1508,17 @@ function withoutDaysQuote({ days: _days, ...evidence }: Event["evidence"]): Even
 /**
  * Whether a re-reading keeps what an event's own page gave it (#133): the reading gives the same date
  * and the same own page that was read, or, for a run already on with no start (#323), still no start, the same last day
- * and the same own page. The price, age limit and a run's days (#143) stand with their quotes, the own page's
+ * and the same own page, or, for a run that has opened before the run's day (#336), the same last day and the same own
+ * page, whatever start the list now gives. The price, age limit and a run's days (#143) stand with their quotes, the own page's
  * description stands over a shorter one, and the page is not read again; a new date or another own
- * page drops them, and a pick's page is read again.
+ * page drops them, and a pick's page is read again. A fold passes no day, and keeps a read on the date alone.
  */
-function keepsOwnPageRead(known: Event, sighting: Event): boolean {
+function keepsOwnPageRead(known: Event, sighting: Event, today?: string): boolean {
   const read = known.ownPageRead;
   if (read === undefined || sighting.eventUrl === undefined || !samePage(sighting.eventUrl, read.page)) return false;
-  if (sighting.start === undefined) return known.start === undefined && sighting.end !== undefined && calendarDate(sighting.end) === calendarDate(known.end);
+  const sameEnd = sighting.end !== undefined && calendarDate(sighting.end) === calendarDate(known.end);
+  if (sighting.start === undefined) return known.start === undefined && sameEnd;
+  if (today !== undefined && known.start !== undefined && alreadyOn(known, today)) return sameEnd;
   return calendarDate(sighting.start) === calendarDate(known.start);
 }
 
@@ -1506,12 +1564,12 @@ interface Reread {
 }
 
 /** The new reading under the known event's identity and curation, by the field rules refresh gives. */
-function refreshReading(known: Event, sighting: Event, reread?: Reread): Event {
+function refreshReading(known: Event, sighting: Event, reread?: Reread, today?: string): Event {
   // The stored own page goes first: what an own page gave (#123, #133) is kept by it.
   const reading = reread?.page !== undefined ? withStoredOwnPage(known, sighting, reread.page) : sighting;
-  const record = refreshFields(known, reading);
+  const record = refreshFields(known, reading, today);
   if (reread === undefined) return record;
-  return withStoredQuotes(known, { ...record, ...stickyFields(known, reading, reread.aliases) }, reread.page);
+  return withStoredQuotes(known, { ...record, ...stickyFields(known, reading, reread.aliases, today) }, reread.page);
 }
 
 /**
@@ -1524,9 +1582,9 @@ function refreshReading(known: Event, sighting: Event, reread?: Reread): Event {
  * variant of it), when the reading's stands and the report lists the change (kindChanges); and the
  * stored spelling of the same venue (sameVenue). A different venue replaces it.
  */
-function stickyFields(known: Event, sighting: Event, aliases: VenueAliases): Partial<Event> {
+function stickyFields(known: Event, sighting: Event, aliases: VenueAliases, today?: string): Partial<Event> {
   const { description } = known;
-  const ownPageDropped = known.ownPageRead !== undefined && !keepsOwnPageRead(known, sighting);
+  const ownPageDropped = known.ownPageRead !== undefined && !keepsOwnPageRead(known, sighting, today);
   const listLineOutgrown = description !== undefined && description.length <= LISTING_LINE_LENGTH && (sighting.description?.length ?? 0) > description.length;
   const sameTitle = sameName(known.title, sighting.title) || variantTitles(known.title, sighting.title);
   const kindKept = sameTitle && !(known.kind === "other" && sighting.kind !== "other");
@@ -1569,8 +1627,8 @@ function withStoredQuotes(known: Event, record: Event, page: SightedPage | undef
 }
 
 /** The reading under the known event's identity and curation, by the field rules every refresh applies. */
-function refreshFields(known: Event, sighting: Event): Event {
-  const ownPageKept = keepsOwnPageRead(known, sighting);
+function refreshFields(known: Event, sighting: Event, today?: string): Event {
+  const ownPageKept = keepsOwnPageRead(known, sighting, today);
   // A hand entry's marks (ADR 0014) ride along too; a reading that makes the event recurring drops them, and the entry is reported stale.
   const curated =
     sighting.recurrence === "recurring"
@@ -1769,6 +1827,7 @@ async function reverify(
   const outageLimited: Event[] = [];
   const uncitable = new Set<string>();
   const kept = new Map<string, string>();
+  const openings = new Map<string, string>();
   const awaitingVenue = new Set<string>();
   const matchableEvents = events.filter(matchable);
   const matches = new Map<Sighting, Match<Event>>();
@@ -1805,11 +1864,12 @@ async function reverify(
       return strike(event);
     }
     // The page read here is the event's primary page, whatever page the sighting cites.
-    const applied = applySighting(event, listed.sighting, "own-page", listed.rule, context.nowIso, context.config.venueAliases);
+    const applied = applySighting(event, listed.sighting, "own-page", listed.rule, context, context.config.venueAliases);
     listedHere.add(event.id);
     if (applied.refreshed) refreshed.add(event.id);
     if (applied.uncitable) uncitable.add(event.id);
     if (applied.keptOn !== undefined) kept.set(event.id, applied.keptOn);
+    if (applied.keptOpening !== undefined) openings.set(event.id, applied.keptOpening);
     if (applied.awaitsVenue) awaitingVenue.add(event.id);
     return applied.event;
   });
@@ -1829,6 +1889,7 @@ async function reverify(
     outageLimited,
     uncitable,
     kept,
+    openings,
     awaitingVenue,
     sightings: [...sightingsAt.values()].flat(),
     problems,
@@ -2144,14 +2205,15 @@ type ReadAgain = "empty" | "near";
 /**
  * What the own-page pass makes of an event's stored read (#339): none on this own page; one that took nothing, read
  * again until EMPTY_READS_KEPT of them in a row; one made more than EARLY_READ_DAYS before the start, read once more
- * when the start is NEAR_READ_DAYS away or less (an event with no start, a run already on, is not); else kept.
+ * when the start is NEAR_READ_DAYS away or less (a run already on, with no start or one opened before today, is not:
+ * its date has come); else kept.
  */
 function storedRead(event: Event, today: string): "none" | "kept" | ReadAgain {
   const read = event.ownPageRead;
   if (read === undefined || event.eventUrl === undefined || !samePage(read.page, event.eventUrl)) return "none";
   if (read.empty !== undefined && read.empty < EMPTY_READS_KEPT) return "empty";
   const start = calendarDate(event.start);
-  if (read.near || start === undefined) return "kept";
+  if (read.near || start === undefined || alreadyOn(event, today)) return "kept";
   const early = read.on < shiftDate(start, -EARLY_READ_DAYS);
   return early && start <= shiftDate(today, NEAR_READ_DAYS) ? "near" : "kept";
 }
@@ -2217,7 +2279,7 @@ async function readOwnPage(
     if (error instanceof SpendCapReached) return "not-read";
     return failed(`${url} not read: ${modelFailed(error)}`);
   }
-  const outcome = readOwnPageReply(reply.value, event, reading, config.timezone, asksVenue === true);
+  const outcome = readOwnPageReply(reply.value, event, reading, { timezone: config.timezone, today }, asksVenue === true);
   if (outcome.kind === "unreadable") return failed(`the reply for ${url} was not in the expected shape`);
   line.read++;
   if (again === "empty") line.reread++;

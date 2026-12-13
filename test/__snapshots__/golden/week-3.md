@@ -18,6 +18,7 @@ Started 2026-10-16T22:15:00-05:00, finished 2026-10-16T22:15:00-05:00. Horizon 8
 | Unverified by outage limit | 0 |
 | Unverified by an uncitable re-reading | 0 |
 | Kept on its stored citation | 0 |
+| Kept its opening: a later start read for a run already on | 0 |
 | Not created: a venue-less sighting fitting more than one known event, none preferred | 0 |
 | Held for promotion | 0 |
 | Released for promotion | 0 |
@@ -130,6 +131,10 @@ _None._
 _None._
 
 ## Kept on its stored citation
+
+_None._
+
+## Kept its opening
 
 _None._
 

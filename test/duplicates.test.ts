@@ -835,17 +835,19 @@ describe("a same-end sighting keeps the stored start (#120)", () => {
     });
   });
 
+  // The moves below are earlier starts: the stored opening is before the run's day, so a later one would be a run that has
+  // opened keeping its opening (#336, test/opened-run.test.ts), whatever page gave it.
   it("still moves the start on a sighting from the record's own page under the same title", async () => {
     const stored = opening();
 
     const { dataset } = await runWith(WEEK_1, withEvents([stored]), {
       sources: [museum],
       pages: { [MUSEUM]: PAGE },
-      completions: [reply(listing(museum, "2026-07-10", "July 10 – December 6, 2026"))],
+      completions: [reply(listing(museum, "2026-05-15", "May 15 – December 6, 2026"))],
       config,
     });
 
-    expect(byId(dataset).get(stored.id)).toMatchObject({ start: "2026-07-10", evidence: { date: "July 10 – December 6, 2026" } });
+    expect(byId(dataset).get(stored.id)).toMatchObject({ start: "2026-05-15", evidence: { date: "May 15 – December 6, 2026" } });
   });
 
   it("keeps the opening when a calendar lists the exhibition with no start", async () => {
@@ -867,11 +869,11 @@ describe("a same-end sighting keeps the stored start (#120)", () => {
     const { dataset } = await runWith(WEEK_1, withEvents([stored]), {
       sources: [museum],
       pages: { [MUSEUM]: PAGE },
-      completions: [reply(listing(museum, "2026-08-14", "August 14 – December 6, 2026", { title: "Sport and Spectator: Art and the Athlete" }))],
+      completions: [reply(listing(museum, "2026-05-29", "May 29 – December 6, 2026", { title: "Sport and Spectator: Art and the Athlete" }))],
       config,
     });
 
-    expect(byId(dataset).get(stored.id)).toMatchObject({ start: "2026-08-14", evidence: { date: "August 14 – December 6, 2026" } });
+    expect(byId(dataset).get(stored.id)).toMatchObject({ start: "2026-05-29", evidence: { date: "May 29 – December 6, 2026" } });
   });
 
   it("stays a limited run when a calendar lists only its last days, which alone would read as a one-off", async () => {

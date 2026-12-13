@@ -7659,16 +7659,12 @@
       "id": "evt_85c33d2453a6",
       "title": "The Nutcracker",
       "description": "The ballet adapts E.T.A. Hoffmann’s tale into a Victorian-era story featuring Clara, the Nutcracker Prince, Dr. Drosselmeier and the Sugar Plum Fairy, with elaborate costumes, scenery and choreography.",
-      "start": "2026-12-10T19:30:00-06:00",
+      "start": "2026-11-28",
       "end": "2026-12-24",
       "venue": "Kauffman Center for the Performing Arts",
       "neighborhood": "Crossroads",
       "primaryUrl": "https://www.kauffmancenter.org/events/",
       "eventUrl": "https://tickets.kauffmancenter.org/overview/25174",
-      "ownPageRead": {
-        "page": "https://tickets.kauffmancenter.org/overview/25174",
-        "on": "2026-12-07"
-      },
       "kind": "theater/dance",
       "recurrence": "limited-run",
       "dontMiss": true,
@@ -7687,12 +7683,8 @@
         "source": "Kauffman Center for the Performing Arts"
       },
       "evidence": {
-        "date": "December 10-24\nVarious Times",
-        "venue": "Kauffman Center for the Performing Arts",
-        "time": {
-          "page": "https://tickets.kauffmancenter.org/overview/25174",
-          "quote": "Thursday, December 10, 2026\n7:30 PM"
-        }
+        "date": "Nov 28 - Dec 24",
+        "venue": "Kauffman Center for the Performing Arts"
       }
     },
     {
