@@ -15,7 +15,7 @@ const adr = `${siteConfig.repoUrl}/blob/main/docs/adr/0008-an-outage-holds-an-ev
   <Ladder
     rungs={[
       { q: "Is the page an excluded source's?", note: "The source was taken out of the run by hand.", a: "<b>Counted as an outage</b>, not fetched, and named in the report.", tone: "warn" },
-      { q: "Did the page fail to load?", note: "The connection failed, the site refused or answered with an error, or the fetch policy refused it.", a: `<b>Outage.</b> The event is held as it was. The ${ordinal(constants.outagesToUnverify)} in a row makes it unverified, until the page loads and lists it again.`, tone: "warn" },
+      { q: "Did the page fail to load?", note: "The connection failed, the site refused, sent a bot check or an error, or the fetch policy refused it.", a: `<b>Outage.</b> The event is held as it was. The ${ordinal(constants.outagesToUnverify)} in a row makes it unverified, until the page loads and lists it again.`, tone: "warn" },
       { q: `Did it load and read as listing nothing, where ${inWords(constants.emptyReadingGuard)} or more active events cite it?`, a: "<b>Outage for all of them.</b> A page that came back empty, or one off reading by the model, is not news about each event.", tone: "warn" },
       { q: "Does the reading list the event?", a: "<b>Verified:</b> refreshed, its strikes and outages cleared.<br><b>Says cancelled:</b> expired.<br><b>Quote not on the page:</b> kept on its stored citation if the stored quotes are still there and the day and venue agree, and unverified otherwise.", tone: "data" },
       { q: "Was the page only partly read?", note: "A candidate was dropped at a length limit.", a: "<b>Nothing.</b> The event may be in what was lost.", tone: "code" },

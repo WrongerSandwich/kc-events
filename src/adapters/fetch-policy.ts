@@ -187,6 +187,21 @@ export async function readCapped(response: Response): Promise<Uint8Array> {
   return Buffer.concat(chunks);
 }
 
+/**
+ * The pages a site's bot protection answers with in place of the page asked for, each known by marks its own
+ * markup carries: all of them, so a page that only names a challenge in its text, or a site's real page that loads
+ * the protection's script, is not one. Imperva's comes with HTTP 200 once a client has asked for a handful of pages
+ * (the Kauffman Center's ticket pages, #343). Add another protection's page here when one is seen.
+ */
+const CHALLENGE_PAGES: { name: string; marks: RegExp[] }[] = [
+  { name: "Imperva", marks: [/<title>\s*Pardon Our Interruption\s*<\/title>/i, /\b(?:isImpervaSpaSupport|reeseSkipExpirationCheck)\b/] },
+];
+
+/** The bot protection whose challenge page this body is (#344), or nothing for any other page. */
+export function botChallenge(body: string): string | undefined {
+  return CHALLENGE_PAGES.find(({ marks }) => marks.every((mark) => mark.test(body)))?.name;
+}
+
 /** Throws `FetchRefused` if a page already in hand (a browser's rendered DOM) is over the byte budget. */
 export function checkSize(body: string): void {
   if (Buffer.byteLength(body) > MAX_BODY_BYTES) throw tooLarge();

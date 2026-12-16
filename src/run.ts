@@ -1936,7 +1936,7 @@ function sightingFor(event: Event, sightings: Sighting[], matchOf: (sighting: Si
  * pages are fetched, unless a run read it before on the date and own page the list still gives (refresh keeps that
  * read), which the line counts as kept. Nearest start first, at most `ownPageReadsPerRun` of them; the rest are left
  * for a later run, nearest first again, and counted, never as a shortfall of the spend cap. A host whose robots.txt
- * refused one of them is not fetched again this run (robotsGate). `covered` holds every event the pass kept a read
+ * refused one of them, or that answered one with a bot challenge (#344), is not fetched again this run (hostGate). `covered` holds every event the pass kept a read
  * for or planned, read or not (the spend cap's shortfall counts one it did not reach), so the picks' pass neither
  * counts nor tries it again. An event this run's list reading left awaiting a venue (awaitingVenue, #267) is read
  * too, asking for the venue, when it is still unverified and not held for promotion and its own page is on its
@@ -1983,7 +1983,7 @@ async function readOwnPages(
   const planned = nearest.slice(0, config.ownPageReadsPerRun);
   line.left = nearest.length - planned.length;
 
-  const gate = robotsGate();
+  const gate = hostGate();
   const chosen = planned.map((i) => events[i]!);
   const plans = chosen.map((event) => {
     const readAgain = again.get(event.id);
@@ -2072,23 +2072,28 @@ function ownPageRouteFor(event: Event, registry: Registry, config: RunConfig, po
   return source ? ownPageFetcherFor(source, ports) : plainly(ports);
 }
 
-/** The own-page pass's hold on hosts whose robots.txt refused an own page this run (robotsGate). */
-interface RobotsGate {
-  /** The fetch made in its host's turn, or "held" when robots.txt refused an earlier own page there. */
+/** The own-page pass's hold on hosts that refused an own page this run, by robots.txt or by a bot challenge (hostGate). */
+interface HostGate {
+  /** The fetch made in its host's turn, or "held" when the host refused an earlier own page. */
   fetch(url: string, title: string, fetch: () => Promise<Fetched>): Promise<Fetched | "held">;
   lines(): string[];
 }
 
+/** Whether a fetch's failure is its host refusing the job: robots.txt disallowing the page, or a bot challenge answered in its place (#344). */
+const refusedByHost = (fetched: NotFetched): boolean => fetched.failure === "disallowed" || fetched.challenged === true;
+
 /**
- * Own pages fetched one host at a time, in the order their reads start (#254), so once robots.txt refuses one,
- * the host's later own pages are held back for the rest of the pass: no fetch and no call. A host, not a path,
- * as the refusals met so far are a whole site's (Kauffman's own pages all pass through queue-it). The fetch policy
- * already pauses between pages of one origin, so taking a host's pages in turn costs no time. `lines` gives one
- * report line per refusing host, naming the page refused (robotsRefusal's problem) and counting those held back.
- * A refusal on a redirect's hop to another host (#288) is held on the host asked, which the job would ask again,
- * and the line says that is where the held pages are.
+ * Own pages fetched one host at a time, in the order their reads start (#254), so once a host refuses one, by its
+ * robots.txt or by answering with a bot challenge (#344), its later own pages are held back for the rest of the pass:
+ * no fetch and no call. A host, not a path, as the refusals met so far are a whole site's (Kauffman's own pages all
+ * pass through queue-it, and its bot protection challenges every page once it has challenged one). A held page's event
+ * is left as it was, with no read recorded, so a later run reads it. The fetch policy already pauses between pages of
+ * one origin, so taking a host's pages in turn costs no time. `lines` gives one report line per refusing host, naming
+ * the page refused (robotsRefusal's problem, or the challenge's) and counting those held back. A refusal on a
+ * redirect's hop to another host (#288) is held on the host asked, which the job would ask again, and the line says
+ * that is where the held pages are.
  */
-function robotsGate(): RobotsGate {
+function hostGate(): HostGate {
   const last = new Map<string, Promise<void>>();
   const refused = new Map<string, { problem: string; title: string; held: number; elsewhere: boolean }>();
   return {
@@ -2105,7 +2110,7 @@ function robotsGate(): RobotsGate {
           return "held";
         }
         const fetched = await fetch();
-        if (!("page" in fetched) && fetched.failure === "disallowed") {
+        if (!("page" in fetched) && refusedByHost(fetched)) {
           const elsewhere = fetched.refusedAt !== undefined && (hostOf(fetched.refusedAt) ?? fetched.refusedAt) !== host;
           refused.set(host, { problem: fetched.problem, title, held: 0, elsewhere });
         }
@@ -2197,7 +2202,7 @@ async function readOwnPagesTogether(
 interface OwnPagePlan {
   route: FetchRoute;
   line: OwnPagesReport;
-  gate?: RobotsGate;
+  gate?: HostGate;
   /** That the read asks for the venue too, for an event its list gave none (#267). */
   venue?: true;
   /** Why a page read before is read again (storedRead, #339). */
@@ -2270,7 +2275,8 @@ async function readOwnPage(
   if (ports.model.exhausted()) return "not-read";
   const fetched = gate ? await gate.fetch(url, event.title, () => fetchReadable(url, ...route)) : await fetchReadable(url, ...route);
   if (fetched === "held") return event;
-  if (!("page" in fetched) && gate && fetched.failure === "disallowed") {
+  // The gate's own line names a refusing host's page; the event is left as it was, with no read recorded and no call spent.
+  if (!("page" in fetched) && gate && refusedByHost(fetched)) {
     line.failed++;
     return event;
   }
@@ -2477,8 +2483,12 @@ const plainly = (ports: Ports): FetchRoute => [ports.fetcher];
 /** HTTP statuses that say a page is gone, which is a reading of it; any other failure is an outage. */
 const GONE_STATUSES = new Set([404, 410]);
 
-/** A page not fetched; one robots.txt disallowed on a redirect's hop carries that hop's URL, the fetch result's `finalUrl`, as `refusedAt` (#288). */
-type NotFetched = { problem: string; failure: "outage" | "gone" | "disallowed"; refusedAt?: string };
+/**
+ * A page not fetched; one robots.txt disallowed on a redirect's hop carries that hop's URL, the fetch result's `finalUrl`,
+ * as `refusedAt` (#288). An outage that was a bot challenge answered in place of the page is `challenged` (#344), which
+ * only the own-page pass's hold on its host looks at: everywhere else it is the outage it is.
+ */
+type NotFetched = { problem: string; failure: "outage" | "gone" | "disallowed"; refusedAt?: string; challenged?: true };
 type Fetched = { page: FetchResult } | NotFetched;
 
 /**
@@ -2520,13 +2530,15 @@ async function fetchAndRead(
 /**
  * A page that came back readable, or the problem with it and what kind of failure it was: an
  * outage (it could not be loaded: a thrown network error, which includes a robots.txt that could
- * not be reached, or a failing status), gone (404, 410), or disallowed by robots.txt, at the URL asked or at a
- * redirect's hop (refusedAt).
+ * not be reached, or a failing status, or a bot challenge answered in its place, whatever the status, #344), gone
+ * (404, 410), or disallowed by robots.txt, at the URL asked or at a redirect's hop (refusedAt). A challenge is never
+ * a page: read as one it lists nothing and says nothing, which would strike a list's events and count an own page empty.
  */
 async function fetchReadable(url: string, fetcher: FetchPort, options?: FetchOptions): Promise<Fetched> {
   try {
     const page = await fetcher.fetch(url, options);
     if (!page.robotsAllowed) return robotsRefusal(url, page.finalUrl);
+    if (page.challenge !== undefined) return { problem: `${url}: answered with ${page.challenge}'s bot challenge, not the page`, failure: "outage", challenged: true };
     if (page.status >= 200 && page.status < 300) return { page };
     return { problem: `${url}: HTTP ${page.status}`, failure: GONE_STATUSES.has(page.status) ? "gone" : "outage" };
   } catch (error) {

@@ -20,7 +20,8 @@ function nothingFlagged(request: CompletionRequest): CompletionResult {
  * redirect to a URL whose robots.txt blocks it (`robotsBlockedAt`, the hop refused), a
  * robots.txt that cannot be reached (thrown, as the real fetcher does), a page the fetch policy
  * refuses (a private host, a body over budget, an unreadable content type: a `FetchRefused`
- * thrown), or a network failure.
+ * thrown), a bot challenge answered with 200 in place of the page (`challenged`, #344: no body,
+ * and the protection named), or a network failure.
  */
 export type CannedPage =
   | { status: number; body: string; finalUrl?: string }
@@ -29,6 +30,7 @@ export type CannedPage =
   | "robots-blocked"
   | "robots-unreachable"
   | "refused"
+  | "challenged"
   | Error;
 
 /** A scripted model reply, or an Error the call throws, as a connection reset partway through would. */
@@ -125,6 +127,7 @@ export function cannedFetcher(pages: Record<string, CannedPage>, calls: string[]
       if (page === undefined) throw new Error(`fake fetcher has no canned page for ${url}`);
       if (page instanceof Error) throw page;
       if (page === "gone") return { url, finalUrl: url, status: 404, body: "", robotsAllowed: true };
+      if (page === "challenged") return { url, finalUrl: url, status: 200, body: "", robotsAllowed: true, challenge: "Imperva" };
       return { url, finalUrl: page.finalUrl ?? url, status: page.status, body: page.body, robotsAllowed: true };
     },
   };

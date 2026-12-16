@@ -96,6 +96,11 @@ export interface FetchResult {
    * the disallowed URL was never requested (earlier redirect hops may have been).
    */
   robotsAllowed: boolean;
+  /**
+   * The bot protection whose challenge page answered in place of the page ("Imperva"), whatever status it came
+   * with (#344); body is then empty, since what came back is not the page. The run counts it as an outage.
+   */
+  challenge?: string;
 }
 
 export interface FetchOptions {

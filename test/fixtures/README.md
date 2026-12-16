@@ -16,6 +16,8 @@ replaced by `someone@venue.test`. What is left is what the run reads: the markup
 | `folly.html` | https://follytheater.org/events/ | 2026-10-10 |
 | `nomada.html` | https://nomada-us.com/events/, through the browser (`--wait-for 'article a[href*="dice.fm"]'`): a run of MACBETH one row per performance (#337) | 2026-12-13 |
 
+`imperva-challenge.html` is not a venue's page and not recorded by `record.ts`, which would scrub the marks it is kept for: it is the page Imperva's bot protection answered the job with, HTTP 200, in place of https://tickets.kauffmancenter.org/overview/24825 on 2026-12-15 (#343, #344). Its `<head>` is as answered, to the end of its first script; the rest of the head's scripts are left out, and the body's text is as answered with its markup rebuilt.
+
 Re-record one when a test needs a page shape these lack, not to keep them current: a test asserts
 on what is in the file.
 

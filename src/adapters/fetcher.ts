@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import type { FetchPort, FetchResult } from "../ports.js";
-import { createFetchPolicy, readCapped, readText, type FetchPolicy, type FetchPolicyOptions } from "./fetch-policy.js";
+import { botChallenge, createFetchPolicy, readCapped, readText, type FetchPolicy, type FetchPolicyOptions } from "./fetch-policy.js";
 import { PRODUCT, USER_AGENT } from "./identity.js";
 
 const MAX_REDIRECTS = 5;
@@ -82,7 +82,11 @@ export function createFetcher(options: FetchPolicyOptions = {}): PlainFetcher {
       await response.body?.cancel();
       return { url, finalUrl: at, status: response.status, body: "", robotsAllowed: true };
     }
-    return { url, finalUrl: at, status: response.status, body: await readText(response), robotsAllowed: true };
+    const body = await readText(response);
+    // A bot challenge answered with 200 is not the page (#344): its text is not passed on to be read as one.
+    const challenge = botChallenge(body);
+    if (challenge !== undefined) return { url, finalUrl: at, status: response.status, body: "", robotsAllowed: true, challenge };
+    return { url, finalUrl: at, status: response.status, body, robotsAllowed: true };
   }
 
   /**

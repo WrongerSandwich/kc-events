@@ -194,6 +194,14 @@ describe("plain fetcher: recorded pages", () => {
  * The fake every run test fetches through must answer as the real fetcher does, or the run tests
  * prove nothing about a real run. Each canned shape against the network that produces it.
  */
+describe("plain fetcher: bot challenges (#344)", () => {
+  it("answers a challenge page served with 200 as a challenge, with no body to read", async () => {
+    routes(venue(NO_ROBOTS, recordedPage("imperva-challenge")));
+
+    expect(await fetcher().fetch(CALENDAR)).toEqual({ url: CALENDAR, finalUrl: CALENDAR, status: 200, body: "", robotsAllowed: true, challenge: "Imperva" });
+  });
+});
+
 describe("the canned fetcher matches the real one", () => {
   const MOVED = "https://venue.test/events";
   it.each<[string, CannedPage, Routes]>([
@@ -201,6 +209,7 @@ describe("the canned fetcher matches the real one", () => {
     ["a redirected page", { status: 200, body: "<p>Shows</p>", finalUrl: MOVED }, { ...venue(NO_ROBOTS, redirect(MOVED)), [MOVED]: html("<p>Shows</p>") }],
     ["a page that is gone", "gone", venue(NO_ROBOTS, status(404, "Not Found"))],
     ["a page robots.txt disallows", "robots-blocked", venue(recordedRobots("disallows-us"))],
+    ["a bot challenge in place of the page", "challenged", venue(NO_ROBOTS, recordedPage("imperva-challenge"))],
     [
       "a redirect to a page robots.txt disallows",
       { robotsBlockedAt: "https://tickets.test/calendar" },

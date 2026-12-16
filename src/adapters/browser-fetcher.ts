@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page, type Request } from "playwright";
 import type { FetchOptions, FetchPort, FetchResult } from "../ports.js";
-import { checkSize } from "./fetch-policy.js";
+import { botChallenge, checkSize } from "./fetch-policy.js";
 import { memoized, type PlainFetcher } from "./fetcher.js";
 import { USER_AGENT } from "./identity.js";
 
@@ -187,6 +187,9 @@ export function createBrowserFetcher(plain: PlainFetcher, { timezone, channel, w
       if (disallowed) return blocked(disallowed);
       if (navigationFailure) throw navigationFailure;
       checkSize(body);
+      // A bot challenge the page still shows once rendered is not the page (#344), whatever status it came with.
+      const challenge = botChallenge(body);
+      if (challenge !== undefined) return { url, finalUrl: withoutScriptFragment(ended, url), status, body: "", robotsAllowed: true, challenge };
       return { url, finalUrl: withoutScriptFragment(ended, url), status, body, robotsAllowed: true };
     } finally {
       // A context that will not close (the browser crashed) must not hide why the fetch failed.

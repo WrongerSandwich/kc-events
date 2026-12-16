@@ -51,6 +51,7 @@ describe("outages", () => {
     ["HTTP 503", { status: 503, body: "Service Unavailable" }],
     ["an unreachable robots.txt", "robots-unreachable"],
     ["a page the fetch policy refuses", "refused"],
+    ["a bot challenge answered in place of the page (#344)", "challenged"],
   ])("%s holds an active event as it was, with one outage and no strike", async (_, page) => {
     const first = await seen();
 

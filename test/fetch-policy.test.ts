@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createFetchPolicy, FetchRefused, MAX_BODY_BYTES, type Lookup } from "../src/adapters/fetch-policy.js";
+import { botChallenge, createFetchPolicy, FetchRefused, MAX_BODY_BYTES, type Lookup } from "../src/adapters/fetch-policy.js";
 import { createFetcher } from "../src/adapters/fetcher.js";
-import { html, NO_ROBOTS, redirect, robots, routes, type Routes } from "./fakes/network.js";
+import { html, NO_ROBOTS, recordedBody, redirect, robots, routes, type Routes } from "./fakes/network.js";
 
 /** Every hostname resolves to a public address unless listed. */
 const resolvesTo =
@@ -213,6 +213,21 @@ describe("fetch policy: bodies", () => {
     stubNetwork(withRobots(html("“Fall” —", { "content-type": "text/html; charset=x-unknown" })));
 
     expect((await fetcher().plain.fetch(page)).body).toBe(READ);
+  });
+});
+
+describe("fetch policy: bot challenges (#344)", () => {
+  it("names the protection whose challenge page came back in place of the page", () => {
+    expect(botChallenge(recordedBody("imperva-challenge"))).toBe("Imperva");
+  });
+
+  it.each([
+    ["a page whose text names the challenge", "<html><head><title>Notes</title></head><body><p>The site answered Pardon Our Interruption again.</p></body></html>"],
+    ["a page with the challenge's title and none of its script", "<html><head><title>Pardon Our Interruption</title></head><body><p>A play by that name, Friday at 8.</p></body></html>"],
+    ["a page that loads the protection's script under its own title", "<html><head><title>Tickets</title><script>window.reeseSkipExpirationCheck = true;</script></head><body>Shows</body></html>"],
+    ["an empty body", ""],
+  ])("%s is a page, not a challenge", (_, body) => {
+    expect(botChallenge(body)).toBeUndefined();
   });
 });
 

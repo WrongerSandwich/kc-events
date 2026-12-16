@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createBrowserFetcher, LAUNCH_ARGS } from "../src/adapters/browser-fetcher.js";
 import { createFetchPolicy } from "../src/adapters/fetch-policy.js";
 import type { PlainFetcher } from "../src/adapters/fetcher.js";
+import { recordedBody } from "./fakes/network.js";
 
 // The browser fetcher against a fake Chromium: what it asks Playwright for, and what it lets a page do.
 
@@ -102,8 +103,10 @@ class FakePage {
     vi.setSystemTime(Date.now() + timeout);
     throw new Error(`${wait}: Timeout ${timeout}ms exceeded.`);
   }
+  /** What the page holds once rendered; its script may put something else there. */
+  body = "<html><body>Big Show</body></html>";
   async content() {
-    return "<html><body>Big Show</body></html>";
+    return this.body;
   }
   async close() {
     this.closed = true;
@@ -378,6 +381,21 @@ describe("browser fetcher", () => {
 
     expect(await createBrowserFetcher(plainFetcher(), { timezone: TIMEZONE, warn }).fetch(CALENDAR)).toMatchObject({ status: 200, robotsAllowed: true });
     expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^WARNING: .* redirected to http:\/\/192\.168\.1\.1\/admin/));
+  });
+
+  it("answers a bot challenge the page still shows once rendered as a challenge, with no body to read (#344)", async () => {
+    browserRunning(async (page) => {
+      page.body = recordedBody("imperva-challenge");
+    });
+
+    expect(await createBrowserFetcher(plainFetcher(), { timezone: TIMEZONE }).fetch(CALENDAR)).toEqual({
+      url: CALENDAR,
+      finalUrl: CALENDAR,
+      status: 200,
+      body: "",
+      robotsAllowed: true,
+      challenge: "Imperva",
+    });
   });
 
   it("blocks a page whose own navigation redirects to a URL robots.txt disallows", async () => {
