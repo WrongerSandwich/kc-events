@@ -33,10 +33,18 @@ const near = (overrides: Record<string, unknown> = {}) =>
   });
 const far = candidateAt(granada, { title: "Second Show", startDate: "2026-10-24", startTime: null, eventLink: 1, dateEvidence: "Saturday, October 24", venueEvidence: "Granada" });
 
-/** A third show on the same host, a week past the second, and the list with it as its last row. */
+/** A third and a fourth show on the same host, each a week past the one before, and the list with them as its last rows. */
 const THIRD_URL = "https://granada.test/event/third-show/";
-const LIST_OF_THREE = { status: 200, body: LIST.body.replace("</body>", `<div><a href="/event/third-show/">Third Show</a> Saturday, October 31 · Granada</div></body>`) };
+const FOURTH_URL = "https://granada.test/event/fourth-show/";
+const LIST_OF_FOUR = {
+  status: 200,
+  body: LIST.body.replace(
+    "</body>",
+    `<div><a href="/event/third-show/">Third Show</a> Saturday, October 31 · Granada</div><div><a href="/event/fourth-show/">Fourth Show</a> Saturday, November 7 · Granada</div></body>`,
+  ),
+};
 const third = candidateAt(granada, { title: "Third Show", startDate: "2026-10-31", startTime: null, eventLink: 3, dateEvidence: "Saturday, October 31", venueEvidence: "Granada" });
+const fourth = candidateAt(granada, { title: "Fourth Show", startDate: "2026-11-07", startTime: null, eventLink: 4, dateEvidence: "Saturday, November 7", venueEvidence: "Granada" });
 
 const listed = (...events: Record<string, unknown>[]): ScriptedReply => ({ value: { events }, costUsd: 0.01 });
 
@@ -163,30 +171,46 @@ describe("every upcoming event's own page read once (#254)", () => {
     "a host that answers an own page with a bot challenge is not asked again that run: the pages before it are read, the rest held with one line and no model call (#344, %i at once)",
     async (concurrency) => {
       const { calls, requests, dataset, report } = await runAt(WEEK_1, {
-        pages: { [LIST_URL]: LIST_OF_THREE, [FAR_URL]: "challenged", [THIRD_URL]: ownPageBody("Third Show") },
-        completions: [listed(far, near(), third), ownPage("2026-10-17")],
+        pages: { [LIST_URL]: LIST_OF_FOUR, [THIRD_URL]: "challenged", [FOURTH_URL]: ownPageBody("Fourth Show") },
+        completions: [listed(far, near(), third, fourth), ownPage("2026-10-17"), ownPage("2026-10-24")],
         concurrency,
       });
 
-      expect(calls.filter((c) => c.includes("/event/"))).toEqual([`fetch:${NEAR_URL}`, `fetch:${FAR_URL}`]);
-      expect(requests.map((r) => r.model)).toEqual(["test/extraction", "test/extraction", "test/curation"]);
+      expect(calls.filter((c) => c.includes("/event/"))).toEqual([`fetch:${NEAR_URL}`, `fetch:${FAR_URL}`, `fetch:${THIRD_URL}`]);
+      expect(requests.map((r) => r.model)).toEqual(["test/extraction", "test/extraction", "test/extraction", "test/curation"]);
       const read = (title: string) => dataset.events.find((e) => e.title === title)!.ownPageRead;
       expect(read("Black Country, New Road")).toEqual({ page: NEAR_URL, on: "2026-10-02" });
-      expect(read("Second Show")).toBeUndefined();
+      expect(read("Second Show")).toEqual({ page: FAR_URL, on: "2026-10-02" });
       expect(read("Third Show")).toBeUndefined();
+      expect(read("Fourth Show")).toBeUndefined();
       expect(dataset.events.every((e) => e.status === "active")).toBe(true);
       expect(report.ownPages).toEqual([
         line({
-          read: 1,
-          timed: 1,
-          priced: 1,
-          described: 1,
+          read: 2,
+          timed: 2,
+          priced: 2,
+          described: 2,
           failed: 1,
-          problems: [`granada.test: ${FAR_URL}: answered with Imperva's bot challenge, not the page ("Second Show"); 1 more own page on it not fetched this run`],
+          problems: [`granada.test: ${THIRD_URL}: answered with Imperva's bot challenge, not the page ("Third Show"); 1 more own page on it not fetched this run`],
         }),
       ]);
     },
   );
+
+  it("the picks' read after curation holds a host that answers with a bot challenge too: one line, and the next pick there is not fetched (#344)", async () => {
+    // The picks' read takes the picks in the dataset's order, the list's: the farther show first.
+    const { calls, requests, report } = await runAt(WEEK_1, { ceiling: 0, flag: true, pages: { [FAR_URL]: "challenged" }, completions: [listed(far, near())] });
+
+    expect(calls.filter((c) => c.includes("/event/"))).toEqual([`fetch:${FAR_URL}`]);
+    expect(requests.map((r) => r.model)).toEqual(["test/extraction", "test/curation"]);
+    expect(report.ownPages).toEqual([
+      line({
+        source: "Picks",
+        failed: 1,
+        problems: [`granada.test: ${FAR_URL}: answered with Imperva's bot challenge, not the page ("Second Show"); 1 more own page on it not fetched this run`],
+      }),
+    ]);
+  });
 
   it("a read that took nothing is not counted empty again when its next read meets a bot challenge (#344)", async () => {
     const nothing = { time: null, timeEvidence: null, price: null, priceEvidence: null, description: null };
@@ -247,7 +271,7 @@ describe("every upcoming event's own page read once (#254)", () => {
       line({
         source: "Picks",
         failed: 1,
-        problems: [`"Black Country, New Road": robots.txt of granada.queue.test disallows ${queue}, where ${NEAR_URL} redirects; nothing taken`],
+        problems: [`granada.test: robots.txt of granada.queue.test disallows ${queue}, where ${NEAR_URL} redirects ("Black Country, New Road")`],
       }),
     ]);
   });

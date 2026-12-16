@@ -190,10 +190,6 @@ describe("plain fetcher: recorded pages", () => {
   });
 });
 
-/**
- * The fake every run test fetches through must answer as the real fetcher does, or the run tests
- * prove nothing about a real run. Each canned shape against the network that produces it.
- */
 describe("plain fetcher: bot challenges (#344)", () => {
   it("answers a challenge page served with 200 as a challenge, with no body to read", async () => {
     routes(venue(NO_ROBOTS, recordedPage("imperva-challenge")));
@@ -202,6 +198,10 @@ describe("plain fetcher: bot challenges (#344)", () => {
   });
 });
 
+/**
+ * The fake every run test fetches through must answer as the real fetcher does, or the run tests
+ * prove nothing about a real run. Each canned shape against the network that produces it.
+ */
 describe("the canned fetcher matches the real one", () => {
   const MOVED = "https://venue.test/events";
   it.each<[string, CannedPage, Routes]>([

@@ -1936,9 +1936,9 @@ function sightingFor(event: Event, sightings: Sighting[], matchOf: (sighting: Si
  * pages are fetched, unless a run read it before on the date and own page the list still gives (refresh keeps that
  * read), which the line counts as kept. Nearest start first, at most `ownPageReadsPerRun` of them; the rest are left
  * for a later run, nearest first again, and counted, never as a shortfall of the spend cap. A host whose robots.txt
- * refused one of them, or that answered one with a bot challenge (#344), is not fetched again this run (hostGate). `covered` holds every event the pass kept a read
- * for or planned, read or not (the spend cap's shortfall counts one it did not reach), so the picks' pass neither
- * counts nor tries it again. An event this run's list reading left awaiting a venue (awaitingVenue, #267) is read
+ * refused one of them, or that answered one with a bot challenge (#344), is not fetched again this pass (hostGate).
+ * `covered` holds every event the pass kept a read for or planned, read or not (the spend cap's shortfall counts one
+ * it did not reach, and a held host's pages are planned), so the picks' pass neither counts nor tries it again. An event this run's list reading left awaiting a venue (awaitingVenue, #267) is read
  * too, asking for the venue, when it is still unverified and not held for promotion and its own page is on its
  * primary page's site and no ticketing platform (a ticket page names the box office, not the room); every run reads
  * it until a venue holds. `venued` holds the events a venue made active.
@@ -2132,7 +2132,8 @@ function hostGate(): HostGate {
  * has not ended, #151, or has no start and has not ended, #323) has that page read (readOwnPage), the way its source's pages are
  * fetched, unless the own-page pass covered it this run (#254: kept a read for it or tried it), or a run
  * read it before on the date and own page the list still gives (refresh keeps that read), which the
- * report counts as kept. So with the pass on it reads only a pick the pass's ceiling left.
+ * report counts as kept. So with the pass on it reads only a pick the pass's ceiling left. A host that refuses one
+ * of them, by robots.txt or a bot challenge, is held for the rest of them as in the own-page pass (hostGate, #344).
  */
 async function readPicks(
   events: Event[],
@@ -2149,6 +2150,8 @@ async function readPicks(
 
   let notRead = 0;
   let picks = 0;
+  // This pass's own hold on refusing hosts (#344): the own-page pass's covered every event it planned, held ones included.
+  const gate = hostGate();
   const plans: (OwnPagePlan | undefined)[] = [];
   for (const event of events) {
     if (!isPick(event)) {
@@ -2162,9 +2165,10 @@ async function readPicks(
       plans.push(undefined);
       continue;
     }
-    plans.push({ route: ownPageRouteFor(event, registry, config, ports), line, ...(stored !== "none" ? { again: stored } : {}) });
+    plans.push({ route: ownPageRouteFor(event, registry, config, ports), line, gate, ...(stored !== "none" ? { again: stored } : {}) });
   }
   const outcomes = await readOwnPagesTogether(events, plans, ports, context, rules);
+  line.problems.push(...gate.lines());
   const out = events.map((event, i) => {
     const outcome = outcomes[i];
     if (outcome === "not-read") notRead++;
@@ -2304,7 +2308,7 @@ async function readOwnPage(
   // Days the list's own date line gave (#196) stand unless this page gives its own; its ticket page is not followed for them.
   const listed = fromList(event) ? { value: event.days!, ...event.evidence.days! } : undefined;
   const followed =
-    outcome.days === undefined && outcome.ticketPage !== undefined && listed === undefined ? await readTicketPage(event, outcome.ticketPage, route, ports, context, rules, line) : undefined;
+    outcome.days === undefined && outcome.ticketPage !== undefined && listed === undefined ? await readTicketPage(event, outcome.ticketPage, route, ports, context, rules, line, gate) : undefined;
   const ownDays = outcome.days ? { ...outcome.days, page: url } : followed !== "unread" ? followed : undefined;
   // A page read again (#339) keeps what an earlier read of it gave and this read does not, with its quote.
   const earlier = <T>(value: T | undefined, quote: { page: string; quote: string } | undefined) =>
@@ -2362,6 +2366,9 @@ async function readOwnPage(
  * config lists as rendered by script (platformWaitFor), and the source's way otherwise. A page that could not be read
  * (a fetch or model failure, or the spend cap) is "unread", with a line saying why, so the caller does not record the
  * read and the next run follows the link again; a page read that gives no days, or none that hold, gives undefined.
+ * Its fetch goes through the pass's hold on refusing hosts (hostGate, #344) when there is one: a host already held is
+ * not asked, and one that refuses this page is held for the pages after it, either way "unread" with the gate's line
+ * for the host in place of one here.
  */
 async function readTicketPage(
   event: Event,
@@ -2371,6 +2378,7 @@ async function readTicketPage(
   { config, today }: ExtractionContext,
   rules: string,
   line: OwnPagesReport,
+  gate?: HostGate,
 ): Promise<(Quoted<Weekday[]> & { page: string }) | "unread" | undefined> {
   const note = (text: string) => line.problems.push(`"${event.title}": ${text}`);
   const unread = (text: string) => {
@@ -2390,8 +2398,9 @@ async function readTicketPage(
   if (ports.model.exhausted()) return unread(`${url} not read: the spend cap was reached`);
   const waitFor = Object.entries(platformWaitFor).find(([host]) => onHost(url, [host]))?.[1];
   const [fetcher, options] = waitFor !== undefined ? [ports.browserFetcher, { waitFor }] : route;
-  const fetched = await fetchReadable(url, fetcher, options);
-  if (!("page" in fetched)) return unread(fetched.problem);
+  const fetched = gate ? await gate.fetch(url, event.title, () => fetchReadable(url, fetcher, options)) : await fetchReadable(url, fetcher, options);
+  if (fetched === "held") return "unread";
+  if (!("page" in fetched)) return gate && refusedByHost(fetched) ? "unread" : unread(fetched.problem);
   const reading = readPage(fetched.page, config);
   let reply: Awaited<ReturnType<ModelPort["complete"]>>;
   try {

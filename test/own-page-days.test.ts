@@ -202,6 +202,18 @@ describe("the weekdays a limited run plays, from its own page (#143)", () => {
       expect(dataset.events[0]).toMatchObject({ days: ["Fri", "Sat", "Sun"], ownPageRead: { page: OWN_URL, on: "2026-10-09" } });
     });
 
+    it("a ticket page answered with a bot challenge is not read: no call, the read unrecorded, and its host's line in place of the page's (#344)", async () => {
+      const { dataset, requests, report } = await runAt(WEEK_1, {
+        pages: { [OWN_URL]: SPAN_ONLY, [TICKETS_URL]: "challenged" },
+        completions: [listed(), ownPage({ days: null, daysEvidence: null, daysLink: 1 })],
+      });
+
+      expect(requests.map((r) => r.stage)).not.toContain("ticket-page");
+      expect(dataset.events[0]).not.toHaveProperty("days");
+      expect(dataset.events[0]).not.toHaveProperty("ownPageRead");
+      expect(report.ownPages[0]!.problems).toEqual([`ci.tickets.test: ${TICKETS_URL}: answered with Imperva's bot challenge, not the page ("Electric Poe")`]);
+    });
+
     it("a ticket page whose quote fails is read, and the read is recorded", async () => {
       const { dataset } = await runAt(WEEK_1, { pages: { [OWN_URL]: SPAN_ONLY }, completions: followed({ daysEvidence: DAYS_QUOTE }) });
       expect(dataset.events[0]).toMatchObject({ ownPageRead: { page: OWN_URL } });

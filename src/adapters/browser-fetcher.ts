@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page, type Request } from "playwright";
 import type { FetchOptions, FetchPort, FetchResult } from "../ports.js";
-import { botChallenge, checkSize } from "./fetch-policy.js";
+import { challengeNamed, checkSize } from "./fetch-policy.js";
 import { memoized, type PlainFetcher } from "./fetcher.js";
 import { USER_AGENT } from "./identity.js";
 
@@ -83,6 +83,9 @@ export function createBrowserFetcher(plain: PlainFetcher, { timezone, channel, w
     // straight to where they end.
     const walked = await plain.fetch(url);
     if (!walked.robotsAllowed) return blocked(walked.finalUrl);
+    // A bot challenge met on the walk ends the fetch there (#344): loading the page for its script to run would be
+    // the job getting past the challenge, which it never does (ADR 0011).
+    if (walked.challenge !== undefined) return walked;
     browser ??= launch(channel, warn);
     const context = await (await browser).newContext({
       userAgent: USER_AGENT,
@@ -188,9 +191,7 @@ export function createBrowserFetcher(plain: PlainFetcher, { timezone, channel, w
       if (navigationFailure) throw navigationFailure;
       checkSize(body);
       // A bot challenge the page still shows once rendered is not the page (#344), whatever status it came with.
-      const challenge = botChallenge(body);
-      if (challenge !== undefined) return { url, finalUrl: withoutScriptFragment(ended, url), status, body: "", robotsAllowed: true, challenge };
-      return { url, finalUrl: withoutScriptFragment(ended, url), status, body, robotsAllowed: true };
+      return challengeNamed({ url, finalUrl: withoutScriptFragment(ended, url), status, body, robotsAllowed: true });
     } finally {
       // A context that will not close (the browser crashed) must not hide why the fetch failed.
       await context.close().catch(() => undefined);

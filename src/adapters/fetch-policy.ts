@@ -202,6 +202,15 @@ export function botChallenge(body: string): string | undefined {
   return CHALLENGE_PAGES.find(({ marks }) => marks.every((mark) => mark.test(body)))?.name;
 }
 
+/**
+ * A fetch's result as it stands, or, when its body is a bot challenge, with the protection named and the body gone
+ * (#344): what came back is not the page, so its text is not passed on to be read as one. Both fetchers end here.
+ */
+export function challengeNamed<T extends { body: string; challenge?: string }>(result: T): T {
+  const challenge = botChallenge(result.body);
+  return challenge === undefined ? result : { ...result, body: "", challenge };
+}
+
 /** Throws `FetchRefused` if a page already in hand (a browser's rendered DOM) is over the byte budget. */
 export function checkSize(body: string): void {
   if (Buffer.byteLength(body) > MAX_BODY_BYTES) throw tooLarge();

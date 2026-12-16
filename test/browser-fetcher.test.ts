@@ -383,6 +383,15 @@ describe("browser fetcher", () => {
     expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^WARNING: .* redirected to http:\/\/192\.168\.1\.1\/admin/));
   });
 
+  it("never launches the browser for a page whose plain walk met a bot challenge, and answers with the challenge (#344)", async () => {
+    browserRunning();
+    const challenged = { url: CALENDAR, finalUrl: CALENDAR, status: 200, body: "", robotsAllowed: true, challenge: "Imperva" };
+    const plain = { ...plainFetcher(), fetch: async () => challenged };
+
+    expect(await createBrowserFetcher(plain, { timezone: TIMEZONE }).fetch(CALENDAR)).toEqual(challenged);
+    expect(launch).not.toHaveBeenCalled();
+  });
+
   it("answers a bot challenge the page still shows once rendered as a challenge, with no body to read (#344)", async () => {
     browserRunning(async (page) => {
       page.body = recordedBody("imperva-challenge");
