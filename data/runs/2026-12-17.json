@@ -1,0 +1,1699 @@
+{
+  "runDate": "2026-12-17",
+  "mode": "reverify-only",
+  "windowDays": 10,
+  "startedAt": "2026-12-17T06:17:05-06:00",
+  "finishedAt": "2026-12-17T06:20:35-06:00",
+  "horizonWeeks": 8,
+  "counts": {
+    "found": 0,
+    "new": 0,
+    "updated": 0,
+    "reverified": 108,
+    "heldUnverified": 0,
+    "heldThroughOutage": 0,
+    "heldSourceExcluded": 0,
+    "beyondHorizonUnstruck": 0,
+    "beyondListingUnstruck": 0,
+    "unverifiedByOutageLimit": 0,
+    "unverifiedByUncitableReading": 3,
+    "keptOnStoredCitation": 1,
+    "keptOpening": 2,
+    "venuelessAmbiguous": 0,
+    "heldForPromotion": 0,
+    "releasedForPromotion": 0,
+    "outsideGeography": 0,
+    "optedOut": 0,
+    "skippedPromotion": 1,
+    "skippedNotPublic": 0,
+    "overCap": 1,
+    "unusableDates": 0,
+    "quoteNotOnPage": 6,
+    "ownPageCorrected": 0,
+    "ownPageDropped": 0,
+    "expired": {
+      "past": 24,
+      "two-strike": 0,
+      "cancelled": 0,
+      "index-page": 0,
+      "duplicate": 0,
+      "promotion": 0,
+      "not-public": 0,
+      "stale": 0,
+      "outside-geography": 0,
+      "opted-out": 0
+    },
+    "archived": 208
+  },
+  "spend": {
+    "totalUsd": 0.12101764499999998,
+    "capUsd": 5,
+    "capHit": false,
+    "shortfall": {
+      "pagesNotExtracted": 0,
+      "eventsNotReverified": 0,
+      "queriesNotSearched": 0,
+      "leadsNotFollowed": 0,
+      "eventsNotCurated": 0,
+      "ownPagesNotRead": 0
+    },
+    "modelCalls": [
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 12759,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509832-0IAoQogBnqWAN2i63RX4"
+        },
+        "costUsd": 0.002508175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 13463,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509832-9vrIQqnLjHPBaxPUAFUz"
+        },
+        "costUsd": 0.0021943
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14904,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509832-zIVqZsgVR3Mf9Uy83nn3"
+        },
+        "costUsd": 0.00276405
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 25263,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509829-F7ypESCBeNKTtM0lqGei"
+        },
+        "costUsd": 0.004555925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 16939,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509848-JqTwjTkRnr9aPxoOjclU"
+        },
+        "costUsd": 0.0035283
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 18614,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509847-UCud9GfghCGV67vD3hn4"
+        },
+        "costUsd": 0.0026803
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 6566,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509866-AHOae3Tvg5pVTQyyXDvB"
+        },
+        "costUsd": 0.0021473
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 17963,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509856-AXhRWgNoIxLR4BmEflKk"
+        },
+        "costUsd": 0.00267705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 30483,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509847-sJPCMygMjlMrFsWFCGXH"
+        },
+        "costUsd": 0.00571705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 15740,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509867-AxkzzqKTpQ1YtZeI5mAV"
+        },
+        "costUsd": 0.00268305
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 6044,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509884-bBl8EeymmTnx5PdlarwA"
+        },
+        "costUsd": 0.001949175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 13984,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509882-VzLVhdFw9rrGuy3OmcZL"
+        },
+        "costUsd": 0.002086175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14901,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509882-rZGxvCtoebwTGBXzZ4DF"
+        },
+        "costUsd": 0.0025963
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 5810,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509892-NR4sssBOU6tkiiLl78X7"
+        },
+        "costUsd": 0.001615925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 30605,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509882-uEfrR3rX2UdqIS3YHi13"
+        },
+        "costUsd": 0.00487605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 15481,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509901-ACXgAOsY2ddPIItDWZXB"
+        },
+        "costUsd": 0.00259455
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 20587,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509897-7dHtFhSNpII2oduRVvtj"
+        },
+        "costUsd": 0.00263955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 8534,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509914-jTTdhfzBLglzQ8vasZX5"
+        },
+        "costUsd": 0.002207175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 20907,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509902-NZcBvzJzfNiTBBIHISb5"
+        },
+        "costUsd": 0.002982425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 7956,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509924-CRuryDSsnviVUVZW6AHD"
+        },
+        "costUsd": 0.00195905
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 16748,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509924-CccGMr6Teu3bXaY5vVDM"
+        },
+        "costUsd": 0.003318675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 11323,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509933-xyrkT6ZAEfIrbP0pd7Tl"
+        },
+        "costUsd": 0.00268255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 26454,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509924-N16DlVt2kJwjB3XMsDoL"
+        },
+        "costUsd": 0.004108925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 34695,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509924-sGVN60kjGlLnqqrcVzmj"
+        },
+        "costUsd": 0.0047513
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 13692,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509953-lNvzZMmJwcqjIAjerTFf"
+        },
+        "costUsd": 0.002542925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 22113,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509949-UmxWVftmUlFAYg5FdKam"
+        },
+        "costUsd": 0.003138675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 29186,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509942-jS4AJ1kIt1ZkzXFUa9Ae"
+        },
+        "costUsd": 0.0037693
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 6645,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509968-Fx2Fl29jth83jXdSYmML"
+        },
+        "costUsd": 0.0017768
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 23437,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509960-zod7Y4Uk2MWSD1jRJrYv"
+        },
+        "costUsd": 0.0031093
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 12539,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509972-ddJ4rMxhwzZLLC9J4FiF"
+        },
+        "costUsd": 0.00229155
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14184,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509976-QVHqypRkMaKPDeb4tinb"
+        },
+        "costUsd": 0.003205175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 19138,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509974-f5bTKx9h4EbC0b4FMufO"
+        },
+        "costUsd": 0.00307605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 4517,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509990-9NC6V8feYjlP4bK9Rh9s"
+        },
+        "costUsd": 0.00171255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 8664,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509989-dzUrxGGRG3ldaxGexyAQ"
+        },
+        "costUsd": 0.0019898
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14100,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797510000-LEHcbo0TwojUbEyB1agq"
+        },
+        "costUsd": 0.002483675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 29042,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797509989-DzuhJqQPQdZ3ZVOgHRaT"
+        },
+        "costUsd": 0.003756425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 30803,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1797510000-vhJOX7ZHv0vod8noh58Z"
+        },
+        "costUsd": 0.003374095
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 2616,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Google",
+          "generationId": "gen-1797510033-LE18fdPlfgCE0Jq61VUB"
+        },
+        "costUsd": 0.012968
+      }
+    ]
+  },
+  "discovery": {
+    "enabled": false,
+    "queries": 0,
+    "aggregatorPages": 0,
+    "pagesExtracted": 0,
+    "problems": [],
+    "leadsOnExcludedSources": [],
+    "leadsOnSuggestedHosts": 0,
+    "notRun": {
+      "reason": "midweek"
+    }
+  },
+  "reverification": {
+    "pagesRead": 37,
+    "problems": [
+      "\"Make 3D Printed Accessories & Jewelry\" on https://artsjoco.org/acjc/calendar-of-events/ named Thu as its days, which its date quote does not state; no days taken",
+      "\"Kansas City Mavericks vs Idaho Steelheads\" on https://kcmavericks.com/ quoted \"Friday, December 18th, 2026 Idaho Steelheads @ Kansas City Mavericks 1,500 Christmas Stocking Giveaway Puck Drops: 7:05 PM CT Cable Dahmer Arena IDH Idaho Steelheads at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details … Saturday, December 19th, 2026 Star Wars Night Star Wars Night returns to Cable Dahmer Arena on Dec. 19. Fans can expect Star Wars-themed entertainment and elements throughout the game as the Mavericks host the Idaho Steelheads. 2,500 Lightsaber Giveaway Puck Drops: 6:05 PM CT Cable Dahmer Arena IDH Idaho Steelheads at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Kansas City Mavericks vs Wichita Thunder\" on https://kcmavericks.com/ quoted \"Saturday, December 26th, 2026 Wichita Thunder @ Kansas City Mavericks Puck Drops: 6:05 PM CT Cable Dahmer Arena WIC Wichita Thunder at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details … Sunday, December 27th, 2026 Sensory Sunday Puck Drops: 4:05 PM CT Cable Dahmer Arena WIC Wichita Thunder at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Kansas City Mavericks vs Tulsa Oilers\" on https://kcmavericks.com/ quoted \"Thursday, December 31st, 2026 New Year's Eve Night Ring in the New Year with the Mavericks at Cable Dahmer Arena. Kansas City will host the Tulsa Oilers on New Year's Eve, with puck drop scheduled for 7:05 p.m. Puck Drops: 7:05 PM CT Cable Dahmer Arena TUL Tulsa Oilers at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details … Friday, January 1st, 2027 Tulsa Oilers @ Kansas City Mavericks Puck Drops: 7:05 PM CT Cable Dahmer Arena TUL Tulsa Oilers at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Kansas City Mavericks vs Toledo Walleye\" on https://kcmavericks.com/ quoted \"Friday, January 15th, 2027 Toledo Walleye @ Kansas City Mavericks Puck Drops: 7:05 PM CT Cable Dahmer Arena TOL Toledo Walleye at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details … Saturday, January 16th, 2027 Scout Night Scout Night is coming to Cable Dahmer Arena! Local Scouts and families are invited to join the Mavericks as they take on Toledo and celebrate Scouts from across the KC area. Puck Drops: 6:05 PM CT Cable Dahmer Arena TOL Toledo Walleye at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "a candidate on https://kcmavericks.com/ ran past the 500-character cap on dateEvidence and was dropped",
+      "\"Annual BRW “Winter Wonderland” Holiday Display\" on https://kcparks.org/events/ quoted \"December 15 @ 10:00 am - December 19 @ 6:00 pm Annual BRW “Winter Wonderland” Holiday Display … January 5 @ 10:00 am - January 9 @ 6:00 pm Annual BRW “Winter Wonderland” Holiday Display\" for its date, which is not on the page, and was held unverified",
+      "\"Aha! Cabaret: Thanks, We’ll Call You\" on https://follytheater.org/events/ quoted \"January 22, 2027 @ 7:30 pm - January 24, 2027 @ 7:30 pm Aha! Cabaret: Thanks, We’ll Call You … January 24 @ 3:30 pm Aha! Cabaret: Thanks, We’ll Call You\" for its date, which is not on the page, and was held unverified"
+    ]
+  },
+  "curation": {
+    "calls": 1,
+    "judged": 4,
+    "flagged": 0,
+    "close": 2,
+    "rejudgedForPrompt": 0,
+    "problems": [],
+    "datedWhyLines": [],
+    "picks": [
+      {
+        "id": "evt_44e13d0ef17a",
+        "title": "City Market’s 9th Annual Merry Market!",
+        "venue": "City Market",
+        "kind": "festivals/markets",
+        "start": "2026-11-28T10:00:00-06:00",
+        "end": "2026-12-20T16:00:00-06:00",
+        "primaryUrl": "https://www.artgardenkc.org/events",
+        "reason": "tradition",
+        "whyLine": "A downtown open-air holiday market in its ninth year, with over 100 local makers each season.",
+        "marks": []
+      },
+      {
+        "id": "evt_85c33d2453a6",
+        "title": "The Nutcracker",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2026-11-28",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "major-run",
+        "whyLine": "The holiday ballet staple staged in the Kauffman Center's hall, the production many families plan a December night around.",
+        "marks": []
+      },
+      {
+        "id": "evt_185de5c79494",
+        "title": "GloWild",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "festivals/markets",
+        "start": "2026-12-01",
+        "end": "2026-12-27",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "reason": "unusual",
+        "whyLine": "A nighttime walk along a mile of lighted lantern sculptures at the zoo, built around a hidden-treasure theme.",
+        "marks": []
+      },
+      {
+        "id": "evt_0c944fc5d860",
+        "title": "Christmas Festival",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-17T19:00:00-06:00",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "tradition",
+        "whyLine": "The Kansas City Symphony and Chorus's yearly Christmas program at the Kauffman Center, a fixture of the city's holiday season, with a visit from Santa.",
+        "marks": []
+      },
+      {
+        "id": "evt_cdcd52e9628c",
+        "title": "2026 Hall of Fame Classic",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2026-12-18T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "reason": "occasion",
+        "whyLine": "A neutral-site college basketball doubleheader downtown, with Iowa State and Missouri State drawing regional fans to the T-Mobile Center.",
+        "marks": []
+      },
+      {
+        "id": "evt_8a5b99ee5d8c",
+        "title": "Trans-Siberian Orchestra",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2026-12-29",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "reason": "big-name",
+        "whyLine": "A holiday rock-opera act known well outside rock circles, filling arenas with lasers and pyrotechnics every winter.",
+        "marks": []
+      },
+      {
+        "id": "evt_cd5a32c404ce",
+        "title": "The Bodyguard",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2027-01-05T19:30:00-06:00",
+        "end": "2027-01-10",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "major-run",
+        "whyLine": "A touring production of the stage musical built on the hit film and its Whitney Houston songbook, with one Kansas City stop at the Kauffman Center.",
+        "marks": []
+      },
+      {
+        "id": "evt_69ba9f306290",
+        "title": "The Band That Fell To Earth",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-23",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "reason": "tradition",
+        "whyLine": "An annual Bowie tribute by more than a dozen Kansas City musicians, with four shows across a week, each with its own set list and guests.",
+        "marks": []
+      },
+      {
+        "id": "evt_8193dd962a59",
+        "title": "Kenny G",
+        "venue": "The Midland",
+        "kind": "other",
+        "start": "2027-01-17T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "reason": "big-name",
+        "whyLine": "A saxophonist whose smooth-jazz records have sold tens of millions, known even to people who own no jazz albums.",
+        "marks": []
+      },
+      {
+        "id": "evt_6be98a9ff665",
+        "title": "Art of the Piano: Sir Stephen Hough",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-01-30T19:00:00-06:00",
+        "primaryUrl": "https://chambermusic.org/concerts-events/",
+        "reason": "rare",
+        "whyLine": "A recital by a pianist of international standing, in a program built around the short piano piece and ending with his own Mary Poppins arrangement.",
+        "marks": []
+      }
+    ],
+    "closeCalls": [
+      {
+        "id": "evt_9c2f23daed28",
+        "title": "Winter Magic",
+        "venue": "Platte Purchase Park",
+        "kind": "festivals/markets",
+        "start": "2026-11-04T18:00:00-06:00",
+        "end": "2027-01-02T20:00:00-06:00",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition as a seasonal light drive, but nothing says it is annual or how long it has run."
+      },
+      {
+        "id": "evt_49471a113486",
+        "title": "Crown Center Ice Terrace (2026 - 2027 Season)",
+        "venue": "Crown Center Square",
+        "kind": "sports",
+        "start": "2026-11-06",
+        "end": "2027-03-14",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition, with fifty-plus winters of skating, but it is a season-long rink rather than a dated annual event."
+      },
+      {
+        "id": "evt_0b8038698719",
+        "title": "The Pigeon Gets a Big Time Holiday Extravaganza!",
+        "venue": "The Coterie",
+        "kind": "theater/dance",
+        "start": "2026-11-10",
+        "end": "2026-12-31",
+        "primaryUrl": "https://thecoterie.org/2026-2027-season/",
+        "closeNote": "Nearly a major run as a new holiday musical from a resident company, but nothing shows it is more than the theater's seasonal family slot."
+      },
+      {
+        "id": "evt_5d21e317aea8",
+        "title": "The Words that Bind Us",
+        "venue": "National WWI Museum and Memorial",
+        "kind": "art/exhibitions",
+        "start": "2026-11-11",
+        "end": "2027-05-31",
+        "primaryUrl": "https://www.theworldwar.org/exhibitions/words-bind-us?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFJVHVNN09USDEwM0RvSHc0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH5tA1mR2fQS1g7moaHjGaAk3l9BCKuEEbM5mSSmjpoCfGGXf1cOP6JexTsHG_aem_7Vfpac0n5j4abw5ruTp55A",
+        "closeNote": "Nearly a major run, but nothing says the exhibition was assembled from elsewhere or is exceptional in scale."
+      },
+      {
+        "id": "evt_ec7c2f64ad03",
+        "title": "Winterland: A Holiday Cirque Experience",
+        "venue": "Crown Center",
+        "kind": "theater/dance",
+        "start": "2026-11-20",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly unusual for its cirque-and-music format in a holiday setting, but nothing shows it is more than a seasonal stage show."
+      },
+      {
+        "id": "evt_74dba6f15912",
+        "title": "Hallmark Christmas Experience",
+        "venue": "Crown Center",
+        "kind": "festivals/markets",
+        "start": "2026-11-27T12:00:00-06:00",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly big-name for the Hallmark connection, but the page names no stars and does not say it is annual."
+      },
+      {
+        "id": "evt_2c4c003881ca",
+        "title": "Kingdom's Greetings",
+        "venue": "Arrowhead Stadium",
+        "kind": "festivals/markets",
+        "start": "2026-11-27",
+        "end": "2026-12-29",
+        "primaryUrl": "https://www.arrowheadstadiumkc.com/events",
+        "closeNote": "Nearly unusual as a holiday light village at a stadium, but nothing says it is annual or unlike other light shows."
+      },
+      {
+        "id": "evt_d449b3b96637",
+        "title": "Knights of Lights",
+        "venue": "Kansas City Renaissance Festival",
+        "kind": "festivals/markets",
+        "start": "2026-11-27",
+        "end": "2026-12-31",
+        "primaryUrl": "https://kcknightsoflights.com/",
+        "closeNote": "Nearly a tradition, but nothing says it is annual, and a Renaissance festival's winter lights event is not clearly a citywide season marker."
+      },
+      {
+        "id": "evt_e2d457694e13",
+        "title": "Santa Visits at Destination North Pole",
+        "venue": "Crown Center Shops",
+        "kind": "outdoors/community",
+        "start": "2026-11-27",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition as a Crown Center holiday exhibit, but the page does not say it returns every year."
+      },
+      {
+        "id": "evt_e36d42041e7d",
+        "title": "Holiday Choirs",
+        "venue": "Crown Center Shops",
+        "kind": "music",
+        "start": "2026-11-30",
+        "end": "2026-12-18",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition, with more than 80 choirs through the season at Crown Center, but nothing says it is annual."
+      },
+      {
+        "id": "evt_74a642feb5ee",
+        "title": "David Koechner",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2026-12-18T19:00:00-06:00",
+        "end": "2026-12-20",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly big-name, since Anchorman and The Office roles are widely known, but this is an ordinary club weekend of stand-up."
+      },
+      {
+        "id": "evt_0e8d817ff985",
+        "title": "Evergy Festival of Lights",
+        "venue": "Powell Gardens",
+        "kind": "festivals/markets",
+        "start": "2026-12-18",
+        "end": "2026-12-23",
+        "primaryUrl": "https://powellgardens.org/",
+        "closeNote": "Nearly a tradition or unusual as a lighted garden walk, but the page does not say it is annual."
+      },
+      {
+        "id": "evt_75da0b746c39",
+        "title": "Love Smiles Dreams v3",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "theater/dance",
+        "start": "2026-12-18T20:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual as a no-camera performer and DJ night, but the description gives too little about its form."
+      },
+      {
+        "id": "evt_33fd561076b5",
+        "title": "For King + Country",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2026-12-19T19:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, with a Grammy-winning duo and a full-production arena Christmas show, but its recognition outside Christian music is uncertain."
+      },
+      {
+        "id": "evt_0aeea79b2608",
+        "title": "Nirvanna The Band The Show The Movie... The Commentary Track",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-19T13:10:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual, since the screening carries a live-made commentary track by the filmmakers, but the page does not say they attend in person."
+      },
+      {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "outdoors/community",
+        "start": "2026-12-19T11:00:00-06:00",
+        "end": "2027-02-28",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "closeNote": "Nearly unusual, since penguins parading through a plaza is distinctive, but it is a daily zoo activity within regular admission."
+      },
+      {
+        "id": "evt_c52347fe4d41",
+        "title": "The Swingles: Together for the Holidays",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-19T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly rare, as a long-established vocal group seldom heard here, but nothing says it rarely visits Kansas City."
+      },
+      {
+        "id": "evt_72f19e3900a6",
+        "title": "Wreaths Across America",
+        "venue": "Memorial Courtyard",
+        "kind": "outdoors/community",
+        "start": "2026-12-19T11:00:00-06:00",
+        "primaryUrl": "https://www.theworldwar.org/events",
+        "closeNote": "Nearly a tradition, since Wreaths Across America is an annual December ceremony, but the page doesn't say it is annual here or how large it is."
+      },
+      {
+        "id": "evt_858217c94719",
+        "title": "Winter Solstice Sound Meditation",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "outdoors/community",
+        "start": "2026-12-20T18:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual as a solstice sound bath with Tibetan bowls in a distinctive West Bottoms installation, but the form is a common wellness format."
+      },
+      {
+        "id": "evt_abb35195c66f",
+        "title": "It's a Wonderful Life",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-21T18:15:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly a tradition as a holiday classic, but nothing says this screening is annual or that Screenland has kept it up."
+      },
+      {
+        "id": "evt_618ad5c4fe89",
+        "title": "Handel’s Messiah by Candlelight",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2026-12-23T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly unusual for period instruments by candlelight, but Messiah is a standard holiday program and nothing says it is annual here."
+      },
+      {
+        "id": "evt_1eab48023145",
+        "title": "The Polar Express in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-23T19:00:00-06:00",
+        "end": "2026-12-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual or tradition as a holiday film with live score, but nothing says it is annual or that the form is rare here."
+      },
+      {
+        "id": "evt_e9f5d8e6a976",
+        "title": "Home for the Holidays",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2026-12-26T18:00:00-06:00",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly an occasion or tradition for its homecoming-for-the-holidays theme, but nothing says it is annual or large."
+      },
+      {
+        "id": "evt_019916a4f3d0",
+        "title": "Rumble Mouth",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2026-12-26T20:30:00-06:00",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly unusual for its pro-wrestling format, but it is still a comedy club's one-night show with a themed gimmick."
+      },
+      {
+        "id": "evt_a554528dc2cc",
+        "title": "Mannheim Steamroller Christmas",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2026-12-27T15:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name or tradition, but the touring show comes most holiday seasons and nothing says it is annual here."
+      },
+      {
+        "id": "evt_582977b8c27a",
+        "title": "The Phantom Carriage",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2026-12-27T13:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual as a silent film, but the page mentions no live score."
+      },
+      {
+        "id": "evt_71fe5ef40eed",
+        "title": "Echo Base",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "music",
+        "start": "2026-12-31T20:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly an occasion as a New Year's Eve party, but it is one club's party with no sign of citywide turnout."
+      },
+      {
+        "id": "evt_0fa0ab4f6f32",
+        "title": "New Year's Eve at Palm Tree",
+        "venue": "Palm Tree KC",
+        "kind": "other",
+        "start": "2026-12-31T15:00:00-06:00",
+        "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+        "closeNote": "Nearly an occasion for its view of the KC Live! Block fireworks, but it is one venue's ticketed dinner party, not the citywide gathering."
+      },
+      {
+        "id": "evt_73b96d2c7e73",
+        "title": "NYE Live!",
+        "venue": "KC Live!",
+        "kind": "festivals/markets",
+        "start": "2026-12-31T19:00:00-06:00",
+        "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+        "closeNote": "Nearly an occasion with fireworks and a midnight ball drop, but nothing says how large the crowd is or that it is annual."
+      },
+      {
+        "id": "evt_a84b599876db",
+        "title": "Zoo Year's Eve",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "outdoors/community",
+        "start": "2026-12-31T10:00:00-06:00",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "closeNote": "Nearly a tradition as a New Year's Eve countdown at noon, but the page doesn't say it is annual or large."
+      },
+      {
+        "id": "evt_7e57fa80c221",
+        "title": "Begotten (New Remaster)",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-01T12:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare as a newly remastered cult film on a big screen, but a scene-only draw and no sign it is a one-off."
+      },
+      {
+        "id": "evt_f3559f821fda",
+        "title": "Cameron Winter at Carnegie Hall",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-08T19:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare, a 35mm concert film, but the artist is known mainly within one scene and it is an ordinary screening."
+      },
+      {
+        "id": "evt_1d3421cdc624",
+        "title": "Sleepaway Camp: The Midnight Mass Experience",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-12T19:30:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual for the live drag show, cast conversation and costume contest, but the draw is a niche cult-horror crowd."
+      },
+      {
+        "id": "evt_66f166304990",
+        "title": "On Stage with Blake Pouliot",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-14T20:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly rare as a touring soloist's recital, but nothing says he seldom appears in Kansas City."
+      },
+      {
+        "id": "evt_498481843ea1",
+        "title": "Monster Jam",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-17T12:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, since the title is widely known, but it is a touring arena show that returns regularly and nothing marks this stop as special."
+      },
+      {
+        "id": "evt_af855f890ad2",
+        "title": "Macbeth",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "theater/dance",
+        "start": "2027-01-17T18:30:00-06:00",
+        "end": "2027-01-31",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual, since an immersive, video game-styled Macbeth is a distinctive form, but the page gives too little on the staging to be sure."
+      },
+      {
+        "id": "evt_95a84379b476",
+        "title": "Mucha’s Muses: Sarah Bernhardt and the Spirit of Art Nouveau",
+        "venue": "The Nelson-Atkins Museum of Art",
+        "kind": "art/exhibitions",
+        "end": "2027-01-17",
+        "primaryUrl": "https://www.nelson-atkins.org/art/exhibitions/",
+        "closeNote": "Nearly a major run, with Mucha and Bernhardt as draws and a local angle, but it reads as a focus show, not a large loan exhibition."
+      },
+      {
+        "id": "evt_5e5cdb8c49d6",
+        "title": "2001: A Space Odyssey 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-22T18:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare for the 70mm format, but nothing says the print is a one-time showing here or that it won't return."
+      },
+      {
+        "id": "evt_bded8e88bfda",
+        "title": "Classical Celebration: Mozart & Haydn",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-22",
+        "end": "2027-01-24",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly a major run as a resident-orchestra program at the Kauffman Center, but the page gives no description or soloist."
+      },
+      {
+        "id": "evt_1dbbd7462291",
+        "title": "Iliza Shlesinger",
+        "venue": "The Midland",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name for her specials, but her fame outside comedy audiences is uncertain, and it is a routine touring date."
+      },
+      {
+        "id": "evt_d914b711caee",
+        "title": "Lord of the Rings Extended Marathon",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-23T09:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly a tradition since it is called annual, but nothing ties it to a season or says how long it has run."
+      },
+      {
+        "id": "evt_f55e61b01533",
+        "title": "Marc Maron",
+        "venue": "The Truman",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.thetrumankc.com/shows",
+        "closeNote": "Nearly big-name for his podcast and specials, but he is best known to comedy and podcast followers, and it is an ordinary tour stop."
+      },
+      {
+        "id": "evt_6785d80b2508",
+        "title": "Winter Jam 2027",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2027-01-23T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly an occasion, as a large arena Christian tour with many acts, but it is a touring package that returns yearly."
+      },
+      {
+        "id": "evt_cbaf30fed43b",
+        "title": "Disney On Ice",
+        "venue": "T-Mobile Center",
+        "kind": "theater/dance",
+        "start": "2027-01-28T19:00:00-06:00",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name for the Disney characters, but it is a touring family ice show that returns often, so neither big-name nor rare is clearly met."
+      },
+      {
+        "id": "evt_52d9e4175c7b",
+        "title": "Harry Potter and the Prisoner of Azkaban in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-28",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual, a film screened with live orchestra, and a famous title, but the format is now common and the page says nothing more."
+      },
+      {
+        "id": "evt_54326df1d1c4",
+        "title": "Marty Stuart and His Fabulous Superlatives",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-29T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name, a country-music veteran with a long career, but the name is better known inside country than to a general crowd."
+      },
+      {
+        "id": "evt_e3ba532efa2b",
+        "title": "Andrea Gibson's Love Letter from the Afterlife",
+        "venue": "The Midland",
+        "kind": "other",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly unusual for its mix of film and live orchestra, but it is a touring format and the poet's name is known mostly within poetry."
+      },
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "film",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual, since a film with a live band is a distinct form, but live-to-film concerts at this hall are a familiar format."
+      },
+      {
+        "id": "evt_16af887103b5",
+        "title": "WIN for KC - Women’s Sports Awards",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-02-03T11:30:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly a tradition as an annual awards event, but it is a daytime luncheon with a narrow audience and no named season."
+      },
+      {
+        "id": "evt_b621c742913c",
+        "title": "Joe List",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2027-02-04T19:00:00-06:00",
+        "end": "2027-02-06",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly big-name for a podcast-famous comic, but his name is mostly known within comedy and podcast audiences."
+      },
+      {
+        "id": "evt_2e63ab8f2951",
+        "title": "Beethoven & Beyond: Piano Concerto No. 4",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-05",
+        "end": "2027-02-07",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly a major run as a symphony program with a Beethoven concerto, but the page names no soloist and it is a routine subscription slot."
+      },
+      {
+        "id": "evt_6b87ce8972e5",
+        "title": "Missouri Big Buck & Hunting Show",
+        "venue": "Bartle Hall",
+        "kind": "other",
+        "start": "2027-02-05T12:00:00-06:00",
+        "end": "2027-02-07T16:00:00-06:00",
+        "primaryUrl": "https://kcconvention.com/events/",
+        "closeNote": "Nearly a tradition or occasion as a large convention-hall show, but nothing says it is annual or draws the wider city."
+      },
+      {
+        "id": "evt_f857cc385450",
+        "title": "Nat & Alex Wolff",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-02-05T19:00:00-06:00",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "closeNote": "Nearly big-name, as the brothers are known from film and the band Nat & Alex Wolff, but a recordBar date is otherwise an ordinary booking."
+      },
+      {
+        "id": "evt_e31d898b22e8",
+        "title": "Classic Albums Live: The Eagles - Hotel California",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-06T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name for the Eagles album, but it is a tribute act performing the record, not the band."
+      },
+      {
+        "id": "evt_6ac8b72f0113",
+        "title": "Espressivo! Piano Quartet",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-02-06T19:00:00-06:00",
+        "primaryUrl": "https://chambermusic.org/concerts-events/",
+        "closeNote": "Nearly rare for its four-player lineup of established chamber musicians, but it is a regular chamber series date with no wider draw."
+      },
+      {
+        "id": "evt_f54b9349a2b4",
+        "title": "La La Land 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-02-06T15:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare because of the new 70mm print, but it is a single repertory screening and the format alone is not the draw."
+      },
+      {
+        "id": "evt_a5f6fca7bcdb",
+        "title": "Romantasy Fae Ball",
+        "venue": "Central Resource Library",
+        "kind": "other",
+        "start": "2027-02-06T13:00:00-06:00",
+        "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+        "closeNote": "Nearly unusual as an immersive fae-themed ball at a library, but it is a small themed program, not clearly unlike anything else."
+      },
+      {
+        "id": "evt_acb6662561f3",
+        "title": "The Rocky Horror Picture Show",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-02-06",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual as a participatory cult screening, but the page gives no time or description and does not say there is a shadow cast."
+      },
+      {
+        "id": "evt_59b4c32ce50c",
+        "title": "The Legend of Korra in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-07T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual as an animated series scored live, but the page gives no detail and its appeal is mostly to fans of the show."
+      }
+    ],
+    "moved": [
+      {
+        "id": "evt_9daa4da3f33b",
+        "title": "TubaChristmas 2026!",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_80a7a3a2ca5a",
+        "title": "Hip Hop Nutcracker",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_1f134d39b8cf",
+        "title": "Bach's Musical Offering",
+        "primaryUrl": "https://follytheater.org/events/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      }
+    ],
+    "byKind": [
+      {
+        "name": "music",
+        "count": 4
+      },
+      {
+        "name": "festivals/markets",
+        "count": 2
+      },
+      {
+        "name": "theater/dance",
+        "count": 2
+      },
+      {
+        "name": "other",
+        "count": 1
+      },
+      {
+        "name": "sports",
+        "count": 1
+      }
+    ],
+    "byReason": [
+      {
+        "name": "tradition",
+        "count": 3
+      },
+      {
+        "name": "big-name",
+        "count": 2
+      },
+      {
+        "name": "major-run",
+        "count": 2
+      },
+      {
+        "name": "occasion",
+        "count": 1
+      },
+      {
+        "name": "rare",
+        "count": 1
+      },
+      {
+        "name": "unusual",
+        "count": 1
+      }
+    ],
+    "handPicks": {
+      "applied": 0,
+      "stale": [
+        {
+          "id": "evt_6cd4351a5d05",
+          "title": "Messiah",
+          "note": "expired"
+        }
+      ],
+      "changed": []
+    }
+  },
+  "sources": [],
+  "ownPages": [],
+  "failingSources": [],
+  "offListNeighborhoods": [],
+  "venueNeighborhoods": [
+    {
+      "venue": "Bruce R. Watkins Cultural Heritage Center",
+      "placed": "Swope Park",
+      "events": 1
+    }
+  ],
+  "venuesWithoutRow": [
+    {
+      "venue": "Cable Dahmer Arena",
+      "events": 6
+    },
+    {
+      "venue": "Mosaic Ultra Lounge",
+      "events": 3
+    },
+    {
+      "venue": "Clock Tower Landing - Pavilion",
+      "events": 2
+    },
+    {
+      "venue": "Downtown Overland Park",
+      "events": 2
+    },
+    {
+      "venue": "Kansas City Power & Light District",
+      "events": 2
+    },
+    {
+      "venue": "Leawood Pioneer Library (Johnson County Library)",
+      "events": 2
+    },
+    {
+      "venue": "Merriam Plaza Library",
+      "events": 2
+    },
+    {
+      "venue": "Nelson Atkins",
+      "events": 2
+    },
+    {
+      "venue": "New Theatre & Restaurant",
+      "events": 2
+    },
+    {
+      "venue": "The Coterie",
+      "events": 2
+    },
+    {
+      "venue": "Tim Murphy Art Gallery",
+      "events": 2
+    },
+    {
+      "venue": "Unicorn Theatre",
+      "events": 2
+    },
+    {
+      "venue": "American Royal Complex",
+      "events": 1
+    },
+    {
+      "venue": "Bunker Center for The Arts",
+      "events": 1
+    },
+    {
+      "venue": "Corinth Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Four Chapter Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Frantze Family Black Box",
+      "events": 1
+    },
+    {
+      "venue": "Frost Studio Theater, Todd Bolender Center for Dance & Creativity",
+      "events": 1
+    },
+    {
+      "venue": "Harry S. Truman Library & Museum",
+      "events": 1
+    },
+    {
+      "venue": "Harry S. Truman Library and Museum",
+      "events": 1
+    },
+    {
+      "venue": "Johnson County Arts & Heritage Center",
+      "events": 1
+    },
+    {
+      "venue": "Jones Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Art Institute",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City North Community Center",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Renaissance Festival",
+      "events": 1
+    },
+    {
+      "venue": "Lakeside Nature Center",
+      "events": 1
+    },
+    {
+      "venue": "Leawood United Methodist Church",
+      "events": 1
+    },
+    {
+      "venue": "Lenexa City Center Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Lenexa City Hall",
+      "events": 1
+    },
+    {
+      "venue": "Meadowbrook Park Clubhouse",
+      "events": 1
+    },
+    {
+      "venue": "Memorial Courtyard",
+      "events": 1
+    },
+    {
+      "venue": "Palm Tree KC",
+      "events": 1
+    },
+    {
+      "venue": "Platte Purchase Park",
+      "events": 1
+    },
+    {
+      "venue": "R.G. Endres Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Strang Park",
+      "events": 1
+    },
+    {
+      "venue": "Tinsel Tavern",
+      "events": 1
+    }
+  ],
+  "unmappableNeighborhoods": [
+    {
+      "eventId": "evt_bebb5a6a1a8e",
+      "eventTitle": "Matinees for Schools",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_53dd647902a7",
+      "eventTitle": "A Christmas Carol 2026",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_187192e4503c",
+      "eventTitle": "Witches Tea",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_95e75830c0ab",
+      "eventTitle": "Sugarplum Festival",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_04afdcdcacef",
+      "eventTitle": "Bonner Springs Farmers' Market",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_da3410f8c9da",
+      "eventTitle": "Cars and Coffee",
+      "venue": "Fuel House",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_2b5505f4c7f4",
+      "eventTitle": "Candy Cane Hunt",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_bc27629d772f",
+      "eventTitle": "Memory Lane Christmas Light Display",
+      "venue": "Pleasant Ridge Farm",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_cc54324ae864",
+      "eventTitle": "New Moves",
+      "venue": "Frost Studio Theater, Todd Bolender Center for Dance & Creativity",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_e36c970c1231",
+      "eventTitle": "Hallmark Christmas Experience 2026 Weekend 4",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_f74ac5fa40c8",
+      "eventTitle": "Kurt Allen Band",
+      "venue": "The Thirsty Gnome",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_e5a0e068ffc2",
+      "eventTitle": "Mudflap Mafia",
+      "venue": "Thirsty Bull Saloon",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_b8420316c41b",
+      "eventTitle": "Jingram",
+      "venue": "In The Lowest Ferns",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_f8310cb2d43e",
+      "eventTitle": "A Taste of Autumn",
+      "venue": "Southeast Branch Library",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_8bc3f1fede50",
+      "eventTitle": "Spectacle of Lights",
+      "venue": "Revive Church KC",
+      "listedBefore": true
+    }
+  ],
+  "promotionSuggestions": [],
+  "heldForPromotion": [],
+  "releasedForPromotion": [],
+  "outageLimited": [],
+  "uncitableReadings": [
+    {
+      "title": "The Unseen",
+      "primaryUrl": "https://www.nermanmuseum.org/exhibitions/"
+    },
+    {
+      "title": "Carlos Rolón: All We Have Is Right Now",
+      "primaryUrl": "https://www.nermanmuseum.org/exhibitions/"
+    },
+    {
+      "title": "Annual BRW “Winter Wonderland” Holiday Display",
+      "primaryUrl": "https://kcparks.org/events/"
+    }
+  ],
+  "keptOnStoredCitation": [
+    {
+      "title": "Kansas City Mavericks vs Wichita Thunder",
+      "primaryUrl": "https://kcmavericks.com/",
+      "failedQuote": "quoted \"Saturday, December 26th, 2026 Wichita Thunder @ Kansas City Mavericks Puck Drops: 6:05 PM CT Cable Dahmer Arena WIC Wichita Thunder at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details … Sunday, December 27th, 2026 Sensory Sunday Puck Drops: 4:05 PM CT Cable Dahmer Arena WIC Wichita Thunder at KC Kansas City Mavericks Cable Dahmer Arena Tickets Game Details\" for its date"
+    }
+  ],
+  "keptOpening": [
+    {
+      "title": "The Nutcracker",
+      "primaryUrl": "https://www.kauffmancenter.org/events/",
+      "id": "evt_85c33d2453a6",
+      "storedStart": "2026-11-28",
+      "readStart": "2026-12-17"
+    },
+    {
+      "title": "Winter Magic",
+      "primaryUrl": "https://kcparks.org/events/",
+      "id": "evt_9c2f23daed28",
+      "storedStart": "2026-11-04",
+      "readStart": "2026-12-15"
+    }
+  ],
+  "cancellationsFromElsewhere": [],
+  "skippedAsExpired": [],
+  "identityChurn": [
+    {
+      "title": "For King + Country",
+      "primaryUrl": "https://www.t-mobilecenter.com/events",
+      "was": {
+        "title": "for King + Country",
+        "primaryUrl": "https://www.t-mobilecenter.com/events"
+      }
+    },
+    {
+      "title": "Radkey Xmas Evil Eve",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "was": {
+        "title": "RADKEY XMAS EVIL Eve",
+        "primaryUrl": "https://www.therecordbar.com/shows"
+      }
+    }
+  ],
+  "kindChanges": [],
+  "likelyDuplicates": [
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_4420493be369",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-26",
+        "end": "2026-12-27"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_43f9ed1c83dd",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-01-02",
+        "end": "2027-01-03"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_177cd5a70723",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-01-09",
+        "end": "2027-01-10"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_caa27d2795ee",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-01-16",
+        "end": "2027-01-17"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_952fea6449a2",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-01-23",
+        "end": "2027-01-24"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_3827722537ab",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-01-30",
+        "end": "2027-01-31"
+      }
+    },
+    {
+      "a": {
+        "id": "evt_8ff0c94d8602",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2026-12-19",
+        "end": "2027-02-28"
+      },
+      "b": {
+        "id": "evt_3d7860bb53ab",
+        "title": "Penguin March",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "firstDay": "2027-02-06",
+        "end": "2027-02-07"
+      }
+    }
+  ],
+  "changes": {
+    "comparedWith": "2026-12-14T06:31:23-06:00",
+    "newPicks": [],
+    "moved": [],
+    "gone": []
+  }
+}
