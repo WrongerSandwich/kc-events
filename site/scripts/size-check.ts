@@ -103,8 +103,9 @@ export const BUDGETS: { page: string; budget: number; build: "real" | "fixture" 
   // the day it can next be gone to, its closing day when none of its weekdays is left, open or still to open (measured 51
   // against a 57,049 build), and 700 for the Deco direction's shared pieces (#293): the display capitals on the page's
   // heading, the thick and thin rules, the stepped shapes' tokens and the footer's sunburst (measured 681 against a
-  // 57,079 build)
-  { page: "explore.html", budget: 57_900, build: "fixture" },
+  // 57,079 build), and 2,700 for Svelte's own runtime (5.57.3 to 5.60.2: its chunk went from 16,772 bytes to 19,402 when
+  // its batching was reworked in 5.58.1, with none of this site's code changed; measured 2,716 against a 57,737 build)
+  { page: "explore.html", budget: 60_600, build: "fixture" },
   // The real explorer, the week's events and all: about 190 KB at the raw-payload guard, so this trips only on a jump.
   { page: "explore.html", budget: 200_000, build: "real" },
   // A page with no island of its own loads no Svelte runtime: the header's Saved link and staleness banner are plain
