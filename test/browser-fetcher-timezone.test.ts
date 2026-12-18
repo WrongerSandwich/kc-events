@@ -66,7 +66,9 @@ function rendered(body: string, id: string): string | undefined {
   return new RegExp(`<p id="${id}">([^<]*)</p>`).exec(body)?.[1];
 }
 
-describe.skipIf(!browser)("browser fetcher in a real Chromium, under TZ=UTC", () => {
+// Each test launches a real browser, which on a loaded runner can take longer than the 5 s a test gets by default
+// (the first of them timed out once in CI, 2026-12-18); the launch above is given 30 s for the same reason.
+describe.skipIf(!browser)("browser fetcher in a real Chromium, under TZ=UTC", { timeout: 30_000 }, () => {
   let server: Server;
   let url: string;
 
