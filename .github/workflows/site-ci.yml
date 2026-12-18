@@ -4,11 +4,14 @@
 # What guards a data commit is scripts/weekly-run.sh: it builds the site and runs `pnpm test:data` on
 # the new data before committing, and after the push waits on Vercel's status for the commit.
 #
-# Order matters: the real build and its size check run before the tests, because the built-output
-# tests read dist/ and fail in CI when it is missing. The end-to-end build (dist-e2e/) also runs before
-# the size check, which budgets the explorer and the front page on its fixed fixture data so those
-# budgets track code, not the week's events and picks (the real explorer gets only a generous
-# ceiling); Playwright rebuilds it for the end-to-end tests.
+# Order matters: the real build runs before the tests, because the built-output tests read dist/ and
+# fail in CI when it is missing. The size check comes last, and runs whether or not the tests passed,
+# as long as both builds did: for three weeks a dependency's runtime over budget stopped the job at the
+# size check before any test ran, so nobody could see that the bump passed them (2026-12-18). It
+# budgets the explorer and the front page on the end-to-end build's fixed fixture data (dist-e2e/), so
+# those budgets track code, not the week's events and picks (the real explorer gets only a generous
+# ceiling); Playwright rebuilds dist-e2e/ for the end-to-end tests with the same command, so what the
+# check measures after them is the same build.
 # The size check runs here and not in `pnpm build`, which is Vercel's build command: a page going over
 # budget should fail CI, not stop the weekly data commit from deploying.
 name: Site
@@ -42,10 +45,11 @@ jobs:
       - run: pnpm -r typecheck
       # Built as of the last run's day, as the tests generate it, so the built-output tests read the same events on any day.
       - run: pnpm --filter kc-events-site build
+        id: build
         env:
           SITE_TODAY: last-run
       - run: pnpm --filter kc-events-site build:e2e
-      - run: pnpm --filter kc-events-site size
+        id: build-e2e
       # Before the tests: the job's real-Chromium test (#322) needs a browser as well as e2e, and fails in CI without one.
       - run: pnpm --filter kc-events-site exec playwright install chromium
       # The tests, with coverage: reported for reading, with no threshold to fail on.
@@ -71,3 +75,6 @@ jobs:
             site/playwright-report
             site/test-results
           if-no-files-found: ignore
+      # Last, and whatever the tests did: a page over budget and a failing test are each seen in the same run.
+      - run: pnpm --filter kc-events-site size
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.build-e2e.outcome == 'success' }}
