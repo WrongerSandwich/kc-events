@@ -8,6 +8,7 @@ import { venues } from "../src/generated/venues";
 import { hasStartDay, isDated } from "../src/lib/events";
 import { kindLanding, landingRange, regionLanding } from "../src/lib/landing";
 import { moreLikeThis } from "../src/lib/more-like-this";
+import { venueFacts } from "../src/lib/venue-page";
 import { venueSlug } from "../src/lib/venues";
 import { faviconSvg } from "../src/lib/mark";
 import { slugify } from "../src/lib/slugs";
@@ -198,8 +199,16 @@ describe("built output", () => {
       expect(busy, "the generated dataset has a venue with an event that has a start day").toBeDefined();
       const html = read(`v/${busy!.slug}.html`);
       expect(html).toMatch(/<title>[^<]* events(, [^<]+)? · KC This Week<\/title>/);
-      expect(html).toMatch(/<p class="venue-facts"[^>]*>[^<]*\d+ events? (this week|through)/);
       expect(ld(html)).toEqual(["Place", "BreadcrumbList", "ItemList"]);
+      // The facts count the events inside the horizon, so the venue for them is chosen by what venueFacts says, not by
+      // having a dated event: one whose only event starts past the horizon lists it and counts nothing (the American
+      // Royal Complex after the 2026-12-17 run, the first venue with a dated event once the 1900 Building's had passed).
+      const facts = (slug: string) => venueFacts(events.filter((e) => venueSlug(e.venue) === slug), meta.buildToday, about.horizonWeeks);
+      const counted = venues.find((v) => facts(v.slug).some((fact) => /\d+ events? (this week|through)/.test(fact)));
+      expect(counted, "the generated dataset has a venue with an event inside the horizon").toBeDefined();
+      expect(read(`v/${counted!.slug}.html`)).toMatch(/<p class="venue-facts"[^>]*>[^<]*\d+ events? (this week|through)/);
+      const factless = venues.find((v) => facts(v.slug).length === 0);
+      if (factless !== undefined) expect(read(`v/${factless.slug}.html`)).not.toContain('class="venue-facts"');
       const quiet = venues.find((v) => !events.some((e) => venueSlug(e.venue) === v.slug));
       if (quiet !== undefined) expect(ld(read(`v/${quiet.slug}.html`))).toEqual(["Place", "BreadcrumbList"]);
       const startless = venues.find((v) => events.some((e) => isDated(e) && venueSlug(e.venue) === v.slug) && !events.some((e) => hasStartDay(e) && venueSlug(e.venue) === v.slug));
