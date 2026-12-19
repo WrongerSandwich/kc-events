@@ -19,10 +19,11 @@ function stubNetwork(table: Routes) {
   requested = routes(table).urls;
 }
 
-function fetcher(addresses: Record<string, string> = {}) {
+function fetcher(addresses: Record<string, string> = {}, hostPauseSeconds: Record<string, number> = {}) {
   const lookups: string[] = [];
   const lookup = resolvesTo(addresses);
   const plain = createFetcher({
+    hostPauseSeconds,
     lookup: (hostname) => {
       lookups.push(hostname);
       return lookup(hostname);
@@ -265,6 +266,61 @@ describe("fetch policy: pace", () => {
     await plain.fetch("https://venue.test/b");
 
     expect(slept).toEqual(expected);
+  });
+
+  it("waits a host's own pause from the config between two requests to it, past the cap on a robots.txt's, and a second elsewhere (#349)", async () => {
+    stubNetwork({
+      "https://tickets.venue.test/robots.txt": NO_ROBOTS,
+      "https://tickets.venue.test/overview/1": html("a"),
+      "https://tickets.venue.test/overview/2": html("b"),
+      "https://www.venue.test/robots.txt": NO_ROBOTS,
+      "https://www.venue.test/events": html("list"),
+    });
+    const { plain } = fetcher({}, { "tickets.venue.test": 30 });
+
+    await plain.fetch("https://tickets.venue.test/overview/1");
+    await plain.fetch("https://www.venue.test/events");
+    await plain.fetch("https://tickets.venue.test/overview/2");
+
+    // The ticket host: robots.txt, a page 30 s later, the next 30 s after that, less the second the other host took.
+    expect(slept).toEqual([30_000, 1000, 29_000]);
+  });
+
+  it.each([
+    ["the robots.txt crawl delay when it is the longer", "8", 5, 8000],
+    ["the host's pause when it is the longer", "3", 5, 5000],
+  ])("waits %s", async (_, delay, pause, expected) => {
+    stubNetwork({
+      "https://venue.test/robots.txt": robots(`User-agent: *\nCrawl-delay: ${delay}\n`),
+      "https://venue.test/a": html("a"),
+      "https://venue.test/b": html("b"),
+    });
+    const { plain } = fetcher({}, { "venue.test": pause });
+
+    await plain.fetch("https://venue.test/a");
+    await plain.fetch("https://venue.test/b");
+
+    // The crawl delay is not known until robots.txt is read, so the first page waits the host's pause alone.
+    expect(slept).toEqual([pause * 1000, expected]);
+  });
+
+  it("keeps a host's pause between its http and https origins, whatever case the config names the host in", async () => {
+    const policy = createFetchPolicy({
+      now: () => clock,
+      sleep: async (ms) => {
+        slept.push(ms);
+        clock += ms;
+      },
+      hostPauseSeconds: { "Tickets.Venue.test": 30 },
+    });
+
+    await policy.pace(new URL("http://tickets.venue.test/a"));
+    await policy.pace(new URL("https://tickets.venue.test/a"));
+    await policy.pace(new URL("https://www.venue.test/a"));
+    await policy.pace(new URL("http://www.venue.test/a"));
+
+    // The ticket host's second origin waits its pause; a host with none paces each origin on its own, as before.
+    expect(slept).toEqual([30_000]);
   });
 
   it("keeps the delay between requests started together", async () => {

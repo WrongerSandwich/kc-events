@@ -104,6 +104,14 @@ const discoverySchema = z.strictObject({
   platformWaitFor: z.record(z.string().min(1), z.string().min(1)).default({}),
 });
 
+/** A hostname as `URL.hostname` gives one: dot-separated labels of letters, digits and hyphens. */
+const HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+/**
+ * The longest pause a host may be given (#349). The own-page pass waits it once for every page on the host, so one a
+ * typo made of minutes (3000 for 30) would run the weekly job past its 90-minute limit.
+ */
+export const MAX_HOST_PAUSE_SECONDS = 120;
+
 /**
  * The run config: a typed object loaded from the committed config file.
  * Strict, so a secret pasted into the file is rejected; secrets come from env only.
@@ -182,6 +190,18 @@ export const configSchema = z
    * publishes nothing at one, ended pages, redirects and venue pages included.
    */
   optedOutVenues: z.array(z.string().min(1)).default([]),
+  /**
+   * A host to the seconds between two requests to it (#349), for a host whose owner asked for a pace by other means
+   * than a robots.txt `Crawl-delay`: the fetch policy waits the longer of this and the crawl delay, and this is not held
+   * to the crawl delay's cap. The key is a hostname as a URL gives it, with no scheme, port or path, since anything else
+   * would match no request and pause nothing.
+   */
+  hostPauseSeconds: z
+    .record(
+      z.string().regex(HOSTNAME, { message: "a host is a hostname alone (tickets.example.org), with no scheme, port or path" }),
+      z.number().positive().max(MAX_HOST_PAUSE_SECONDS),
+    )
+    .default({}),
 })
   .superRefine((config, ctx) => {
     for (const place of config.outsidePlaces) {

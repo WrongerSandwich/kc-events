@@ -6,7 +6,8 @@ import { setTimeout as delay } from "node:timers/promises";
 // before every request, redirect hops included: http(s) only, and never a host on the machine's
 // own network, so a link a discovered page carries cannot point the job at the home LAN. A body
 // is read within a byte budget, only in a content type the job can read, and decoded in the
-// charset it declares. Requests to one origin are spaced by its robots.txt `Crawl-delay`.
+// charset it declares. Requests to one origin are spaced by its robots.txt `Crawl-delay`, and requests
+// to a host the config gives a pause of its own by that, when it is the longer.
 
 /**
  * A request the fetch policy refused, thrown in place of the request. The run counts it as an
@@ -60,6 +61,11 @@ export type Lookup = (hostname: string) => Promise<{ address: string; family: nu
 
 export interface FetchPolicyOptions {
   lookup?: Lookup;
+  /**
+   * A host to the seconds between two requests to it (the config's `hostPauseSeconds`, #349): a pace its owner asked
+   * for by other means than robots.txt, so it is not held to the cap on a crawl delay.
+   */
+  hostPauseSeconds?: Record<string, number>;
   /** Waits the given milliseconds; tests pass one that only records. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -68,7 +74,10 @@ export interface FetchPolicyOptions {
 export interface FetchPolicy {
   /** Throws `FetchRefused` unless the URL may be requested: its scheme, its host, and every address the host resolves to. */
   check(url: URL): Promise<void>;
-  /** Waits until a request to the URL's origin keeps the crawl delay since the last one, and books this one. */
+  /**
+   * Waits until a request to the URL's origin keeps the crawl delay since the last one, and books this one. A host
+   * with a pause of its own keeps the longer of the two since the last request to the host, whatever the scheme or port.
+   */
   pace(url: URL): Promise<void>;
   /** The origin's robots.txt crawl delay in seconds, once read; none means the default. */
   setCrawlDelay(origin: string, seconds: number | undefined): void;
@@ -84,12 +93,14 @@ export interface FetchPolicy {
  */
 export function createFetchPolicy({
   lookup = (hostname) => dnsLookup(hostname, { all: true, verbatim: true }),
+  hostPauseSeconds = {},
   sleep = (ms) => delay(ms),
   now = Date.now,
 }: FetchPolicyOptions = {}): FetchPolicy {
   const hosts = new Map<string, Promise<void>>();
   const nextSlot = new Map<string, number>();
   const crawlDelays = new Map<string, number>();
+  const hostPauses = new Map(Object.entries(hostPauseSeconds).map(([host, seconds]) => [host.toLowerCase(), seconds * 1000]));
 
   async function checkHost(hostname: string): Promise<void> {
     if (isIP(hostname)) throw new FetchRefused(`fetch policy refuses ${hostname}: a literal IP address`);
@@ -118,8 +129,12 @@ export function createFetchPolicy({
     },
     async pace(url) {
       // The slot is booked before waiting, so two requests started together still go one delay apart.
-      const at = Math.max(now(), nextSlot.get(url.origin) ?? 0);
-      nextSlot.set(url.origin, at + (crawlDelays.get(url.origin) ?? DEFAULT_CRAWL_DELAY_MS));
+      const crawlDelay = crawlDelays.get(url.origin) ?? DEFAULT_CRAWL_DELAY_MS;
+      const hostPause = hostPauses.get(url.hostname);
+      // A host's own pause is between any two requests to the host, so its http and https origins share one slot.
+      const paced = hostPause === undefined ? url.origin : url.hostname;
+      const at = Math.max(now(), nextSlot.get(paced) ?? 0);
+      nextSlot.set(paced, at + Math.max(crawlDelay, hostPause ?? 0));
       const wait = at - now();
       if (wait > 0) await sleep(wait);
     },

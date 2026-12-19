@@ -127,6 +127,17 @@ outsidePlaces:
 optedOutVenues:
   - Midwest Trust Center # asked 2026-12-01 (#335)
 
+# A host to the seconds between two requests to it (#349), for a host whose owner asked for a pace by other means than
+# a robots.txt Crawl-delay. The fetch policy waits the longer of this and the crawl delay (1 s when robots.txt names
+# none), for both fetchers, and a page's own time limit starts once the wait is over. A hostname alone, 120 at most.
+# The own-page pass waits it once for every page on the host, so 17 pages at 30 s are about eight and a half minutes.
+hostPauseSeconds:
+  # The Kauffman Center's ticket host answers with a bot challenge after about five pages in a run (#344). The
+  # protection is its ticketing provider's and the center cannot change it; Tim Hawks suggested a request every 30
+  # seconds or more (2026-12-18, #58), unsure of the threshold. If a report's Own pages section still has a challenge
+  # line for this host, the pace is no help at this length.
+  tickets.kauffmancenter.org: 30
+
 # The discovery lane: web searches (Tavily, basic depth, one credit each; needs TAVILY_API_KEY) for
 # events outside the registry. One query per kind but "other", naming the place and the horizon's
 # months. Every result is a lead: a primary page is fetched and extracted under the same rules as a

@@ -83,11 +83,12 @@ export interface Adapters {
 }
 
 /**
- * The real adapters. The browser fetcher renders pages in the config's time zone (#322);
+ * The real adapters. Both fetchers keep the config's pause for a host that asked for one (#349), through the one
+ * fetch policy they share. The browser fetcher renders pages in the config's time zone (#322);
  * BROWSER_CHANNEL=chrome has it use an installed Chrome instead of Playwright's Chromium.
  */
 export function realAdapters(config: RunConfig, env: Env): Adapters {
-  const fetcher = createFetcher();
+  const fetcher = createFetcher({ hostPauseSeconds: config.hostPauseSeconds });
   const browserFetcher = createBrowserFetcher(fetcher, { timezone: config.timezone, channel: env.BROWSER_CHANNEL || undefined });
   return {
     ports: {

@@ -26,6 +26,23 @@ describe("config", () => {
     expect(config.geography).toBe("Kansas City metro on both sides of the state line");
   });
 
+  it("takes a pause for a host that asked for one, and none by default (#349)", () => {
+    expect(parseConfig({}).hostPauseSeconds).toEqual({});
+    expect(parseConfig({ hostPauseSeconds: { "tickets.kauffmancenter.org": 30 } }).hostPauseSeconds).toEqual({ "tickets.kauffmancenter.org": 30 });
+  });
+
+  it.each([
+    ["no pause at all", { "tickets.venue.test": 0 }],
+    ["a negative pause", { "tickets.venue.test": -30 }],
+    ["a pause in words", { "tickets.venue.test": "30s" }],
+    ["a pause long enough to stall a run", { "tickets.venue.test": 3000 }],
+    ["a URL where a host goes", { "https://tickets.venue.test/overview/": 30 }],
+    ["a host with its port", { "tickets.venue.test:443": 30 }],
+    ["a path under the host", { "tickets.venue.test/overview": 30 }],
+  ])("refuses %s for a host", (_, hostPauseSeconds) => {
+    expect(() => parseConfig({ hostPauseSeconds })).toThrow(/hostPauseSeconds/);
+  });
+
   it("rejects a secret written into the config file", () => {
     expect(() => parseConfig({ openRouterApiKey: "sk-or-123" })).toThrow();
   });
