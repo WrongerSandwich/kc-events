@@ -85,7 +85,8 @@ export interface FetchPolicy {
 
 /**
  * One run's policy: host checks are cached by hostname (a host's addresses do not change within a
- * run that matters) and pacing is per origin across both fetchers.
+ * run that matters) and pacing is per origin across both fetchers, or per host for one the config
+ * gives a pause of its own.
  *
  * The address check is made on our own lookup, not on the connection undici makes, so a host that
  * answers differently the second time (DNS rebinding) could slip through; that takes a hostile DNS
@@ -130,9 +131,11 @@ export function createFetchPolicy({
     async pace(url) {
       // The slot is booked before waiting, so two requests started together still go one delay apart.
       const crawlDelay = crawlDelays.get(url.origin) ?? DEFAULT_CRAWL_DELAY_MS;
-      const hostPause = hostPauses.get(url.hostname);
+      // A trailing dot names the same host, as in `check`.
+      const hostname = url.hostname.replace(/\.$/, "");
+      const hostPause = hostPauses.get(hostname);
       // A host's own pause is between any two requests to the host, so its http and https origins share one slot.
-      const paced = hostPause === undefined ? url.origin : url.hostname;
+      const paced = hostPause === undefined ? url.origin : hostname;
       const at = Math.max(now(), nextSlot.get(paced) ?? 0);
       nextSlot.set(paced, at + Math.max(crawlDelay, hostPause ?? 0));
       const wait = at - now();

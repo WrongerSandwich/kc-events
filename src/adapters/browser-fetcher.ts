@@ -47,7 +47,8 @@ export interface BrowserFetcherOptions {
  * navigation the page's script makes, at every redirect hop of one, and for the URL the page ends on
  * (what the page itself loads, its scripts and data, is not a page the job asked for). The plain
  * fetcher's policy holds too: no request the page makes goes to a host on the machine's own network,
- * the load waits its origin's crawl delay, and a rendered page over the byte budget is refused. It
+ * the load waits its origin's crawl delay or its host's own pause (after the plain walk's requests
+ * have each waited theirs), and a rendered page over the byte budget is refused. It
  * identifies itself with the job's user agent, not a stock browser's, and runs every page in the
  * config's time zone, not the machine's: a calendar that formats its dates in script (the Kemper
  * Museum's) dates them a day early on a machine set to UTC, as the GitHub fallback runner is (#322).

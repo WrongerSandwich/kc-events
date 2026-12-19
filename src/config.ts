@@ -204,6 +204,14 @@ export const configSchema = z
     .default({}),
 })
   .superRefine((config, ctx) => {
+    // A host is matched whatever its case, so two spellings of one would leave which pause holds to the file's order.
+    const paused = new Set<string>();
+    for (const host of Object.keys(config.hostPauseSeconds)) {
+      if (paused.has(host.toLowerCase())) {
+        ctx.addIssue({ code: "custom", path: ["hostPauseSeconds", host], message: `"${host}" is listed twice, in two spellings` });
+      }
+      paused.add(host.toLowerCase());
+    }
     for (const place of config.outsidePlaces) {
       const key = normalizeName(place);
       if (key === normalizeName(ELSEWHERE_IN_THE_METRO)) {

@@ -304,7 +304,7 @@ describe("fetch policy: pace", () => {
     expect(slept).toEqual([pause * 1000, expected]);
   });
 
-  it("keeps a host's pause between its http and https origins, whatever case the config names the host in", async () => {
+  it("keeps a host's pause between its http and https origins and its name with a trailing dot, whatever case the config names the host in", async () => {
     const policy = createFetchPolicy({
       now: () => clock,
       sleep: async (ms) => {
@@ -316,11 +316,12 @@ describe("fetch policy: pace", () => {
 
     await policy.pace(new URL("http://tickets.venue.test/a"));
     await policy.pace(new URL("https://tickets.venue.test/a"));
+    await policy.pace(new URL("https://tickets.venue.test./b"));
     await policy.pace(new URL("https://www.venue.test/a"));
     await policy.pace(new URL("http://www.venue.test/a"));
 
-    // The ticket host's second origin waits its pause; a host with none paces each origin on its own, as before.
-    expect(slept).toEqual([30_000]);
+    // Each further request to the ticket host waits its pause; a host with none paces each origin on its own, as before.
+    expect(slept).toEqual([30_000, 30_000]);
   });
 
   it("keeps the delay between requests started together", async () => {

@@ -39,6 +39,7 @@ describe("config", () => {
     ["a URL where a host goes", { "https://tickets.venue.test/overview/": 30 }],
     ["a host with its port", { "tickets.venue.test:443": 30 }],
     ["a path under the host", { "tickets.venue.test/overview": 30 }],
+    ["one host in two spellings", { "tickets.venue.test": 30, "Tickets.Venue.test": 60 }],
   ])("refuses %s for a host", (_, hostPauseSeconds) => {
     expect(() => parseConfig({ hostPauseSeconds })).toThrow(/hostPauseSeconds/);
   });

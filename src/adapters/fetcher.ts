@@ -19,12 +19,13 @@ const robotsParser = createRequire(import.meta.url)("robots-parser") as (url: st
  * identifies itself, times out, and caches by URL so each page is requested at most once per
  * run. One attempt only: a failure is cached too, and the next run is the retry. Every request,
  * robots.txt and redirect hops included, goes through the fetch policy (`fetch-policy.ts`): it is
- * refused unless its host is public, it waits its origin's crawl delay, and a page's body is read
+ * refused unless its host is public, it waits its origin's crawl delay (or its host's own pause from
+ * the config, when that is the longer), and a page's body is read
  * within a byte budget, in a readable content type, and in its own charset.
  *
  * Build one per run; the cache lives as long as the fetcher. The browser fetcher asks this one
  * whether robots.txt allows a URL, so both share one robots.txt cache, and uses its policy, so both
- * share one per-origin pace.
+ * share one pace.
  */
 export function createFetcher(options: FetchPolicyOptions = {}): PlainFetcher {
   const policy = createFetchPolicy(options);
