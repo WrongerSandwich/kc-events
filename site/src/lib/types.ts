@@ -27,6 +27,8 @@ export type PublishedEvent = {
   eventUrl?: string;
   /** The price as the event's own page stated it ("Free", "$25–$45"), when a read of it gave one (#133). */
   price?: string;
+  /** Its own page says it is free to anyone who comes (#101); absent when it does not say so, which is not to say it costs. */
+  free?: true;
   /** The age limit as the event's own page stated it ("21+", "All ages"), when a read of it gave one (#133). */
   ages?: string;
   /**

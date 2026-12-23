@@ -185,6 +185,18 @@ test("the explorer's picks=1 shows only the picks, under a Picks pill, and write
   await expect(page).toHaveURL(/[?&]picks=1(&|$)/);
 });
 
+test("Free only lists the events whose own page says free, under a Free pill, and writes free=1 (#101)", async ({ page }) => {
+  await on(page, BUILD_DAY, "/explore?when=all");
+  const free = page.getByRole("checkbox", { name: "Free only", exact: true });
+  await expect(free).toHaveAccessibleDescription("Events whose own page says so");
+  await free.check();
+  await expect(page).toHaveURL(/[?&]free=1(&|$)/);
+  await expect(page.locator(".results article.row h3")).toHaveText(["Friday night jazz"]);
+  await page.getByRole("list", { name: "Active filters" }).getByRole("button", { name: "Remove Free" }).click();
+  await expect(free).not.toBeChecked();
+  await expect(page.locator(".results article.row").nth(1)).toBeVisible();
+});
+
 /**
  * Scrolls far down the results. The fixture's list is a screen or two, short enough that a browser clamps the scroll
  * back by itself when the list shrinks, so padding stands in for a real week's 500 rows.

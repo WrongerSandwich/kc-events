@@ -17,6 +17,7 @@ const filters: fc.Arbitrary<Filters> = fc.record({
   kinds: fc.shuffledSubarray(known.kinds),
   regions: fc.shuffledSubarray(known.regions),
   dontMiss: fc.boolean(),
+  free: fc.boolean(),
   recurring: fc.boolean(),
   saved: fc.boolean(),
   q: fc.string({ unit: "grapheme" }).map((s) => s.trim()),

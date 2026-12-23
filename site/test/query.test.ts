@@ -36,12 +36,13 @@ describe("query state", () => {
   });
 
   it("parses every filter, with repeated keys for multi-values", () => {
-    const f = parse("when=weekend&kind=music&kind=theater-dance&region=kansas-city-kansas&picks=1&recurring=1&saved=1&q=jazz%20night&sort=venue");
+    const f = parse("when=weekend&kind=music&kind=theater-dance&region=kansas-city-kansas&picks=1&free=1&recurring=1&saved=1&q=jazz%20night&sort=venue");
     expect(f).toEqual<Filters>({
       when: { preset: "weekend" },
       kinds: ["music", "theater/dance"],
       regions: ["Kansas City, Kansas"],
       dontMiss: true,
+      free: true,
       recurring: true,
       saved: true,
       q: "jazz night",
@@ -138,7 +139,7 @@ describe("query state", () => {
   });
 
   it("lists every key the query string can carry, for the page's before-hydration check", () => {
-    const all: Filters = { when: { preset: "7d" }, kinds: ["music"], regions: ["Central KC"], dontMiss: true, recurring: true, saved: true, q: "jazz", sort: "venue", ids: ["evt_a1"] };
+    const all: Filters = { when: { preset: "7d" }, kinds: ["music"], regions: ["Central KC"], dontMiss: true, free: true, recurring: true, saved: true, q: "jazz", sort: "venue", ids: ["evt_a1"] };
     expect([...new URLSearchParams(toQuery(all)).keys()].sort()).toEqual([...QUERY_KEYS].sort());
   });
 
@@ -147,14 +148,15 @@ describe("query state", () => {
     expect(filterPills({ ...DEFAULT_FILTERS, when: EVERY_DATE })).toEqual([{ label: "Every date", when: true, without: DEFAULT_FILTERS }]);
     // The default week narrows too, so it has a pill, which widens to every date.
     expect(filterPills(DEFAULT_FILTERS)).toEqual([{ label: "This week", when: true, without: { ...DEFAULT_FILTERS, when: EVERY_DATE } }]);
-    const f: Filters = { ...DEFAULT_FILTERS, when: { preset: "weekend" }, kinds: ["music", "film"], regions: ["Northland"], dontMiss: true, recurring: true, saved: true, q: "jazz", sort: "venue" };
+    const f: Filters = { ...DEFAULT_FILTERS, when: { preset: "weekend" }, kinds: ["music", "film"], regions: ["Northland"], dontMiss: true, free: true, recurring: true, saved: true, q: "jazz", sort: "venue" };
     const pills = filterPills(f);
-    expect(pills.map((p) => p.label)).toEqual(["This week", "Music", "Film", "Northland", "Picks", "Always there", "Saved only", "“jazz”"]);
+    expect(pills.map((p) => p.label)).toEqual(["This week", "Music", "Film", "Northland", "Picks", "Free", "Always there", "Saved only", "“jazz”"]);
     const without = Object.fromEntries(pills.map((p) => [p.label, p.without]));
     expect(without["This week"]).toEqual({ ...f, when: { preset: "all" } });
     expect(without["Music"]).toEqual({ ...f, kinds: ["film"] });
     expect(without["Northland"]).toEqual({ ...f, regions: [] });
     expect(without["Picks"]).toEqual({ ...f, dontMiss: false });
+    expect(without["Free"]).toEqual({ ...f, free: false });
     expect(without["Always there"]).toEqual({ ...f, recurring: false });
     expect(without["Saved only"]).toEqual({ ...f, saved: false });
     expect(without["“jazz”"]).toEqual({ ...f, q: "" });

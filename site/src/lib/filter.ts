@@ -136,6 +136,7 @@ export function matches(e: PublishedEvent, f: Filters, today: string, saved: Rea
   if (f.kinds.length > 0 && !f.kinds.includes(e.kind)) return false;
   if (f.regions.length > 0 && !f.regions.includes(e.region)) return false;
   if (f.dontMiss && !e.dontMiss) return false;
+  if (f.free && !e.free) return false;
   if (f.saved && !saved.has(e.id)) return false;
   const terms = fold(f.q).split(" ").filter((t) => t !== "");
   if (terms.length > 0) {
