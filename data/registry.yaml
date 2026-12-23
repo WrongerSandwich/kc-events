@@ -194,6 +194,36 @@ sources:
     waitFor: "#swPerformanceList .pl-item"
     status: active
 
+  - name: Warehouse on Broadway
+    urls: [https://www.warehouseonbroadway.com/events]
+    kind: music
+    neighborhood: Westport
+    checkHints: >-
+      Concert club at 3951 Broadway Blvd with two rooms, the Main Stage and Sound Bite; the line above each title names
+      the room ("sound bite at warehouse on broadway", "KCRG Presents at Sound Bite Social"). The venue is Warehouse on
+      Broadway for both; quote that line as its evidence. A line saying a show moved ("Moved To The Truman") names its
+      venue instead. The date and time under a title belong to that title.
+      Many listings are the club's own nights, which are promotions whatever their date or ticket: themed DJ and
+      dance nights and raves (Two Rooms One Night, DARKSIDE, BODY AND BASS, Kawaii Rave, Video Game Rave, KPOP Club Night,
+      Can't Feel My Face, Shuffle After Midnight, JUICEBOX, Black Light Mass), trivia, and Comedy Inflation. Skip them.
+      Keep a concert by a named act or a touring artist, a named DJ or producer headlining on their own ticket included.
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call; discovery had suggested it since October, when its club nights were published as events. Plain fetch, the whole list on one page (42 listings, 5,000 characters). Its ticket links are etix.com; the View Event link is the own page."
+
+  - name: VooDoo at Harrah's
+    urls: [https://www.caesars.com/harrahs-kansas-city/shows]
+    kind: music
+    neighborhood: North Kansas City
+    checkHints: >-
+      The VooDoo Lounge at Harrah's casino, 1 Riverboat Dr; each card under Upcoming Shows names its room, "Voodoo
+      Lounge", so give the venue "VooDoo at Harrah's" and quote that. A card's category is its kind: Concert is music,
+      Comedy is comedy. A date is given only in a card's own sentence ("on January 30, 2027", "on February 4th"), some
+      without a year, which is the nearest one ahead, and never with a time. A card whose sentence gives no date cannot
+      be used; never borrow one from the card beside it. Hotel packages, VIP tables and the lounge's own card are not
+      events.
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Plain fetch: from the machine the job runs on, 200 three times of three that day, though the site's bot protection (Imperva) answered a cloud machine 403 three times of four; if it starts refusing the job, exclude it (ADR 0011). The text dates 6 of the 10 shows listed. The other 4 have their dates only in the page's script data, which readPage does not read, and the browser fetch timed out twice, so it is no way around that. Ticket links go to ticketmaster.com."
+
   # --- Theater and dance -------------------------------------------------------------------------
 
   - name: Kansas City Ballet
@@ -264,6 +294,20 @@ sources:
     checkHints: The homepage is the festival's front page. Annual festival in July across several venues, plus smaller events through the year; read the venue from each listing.
     status: excluded
     reason: Off-season. Nothing dated on the page three runs running (checked 2026-10-10). Activate it again in May 2027.
+
+  - name: White Theatre at The J
+    urls: [https://www.thejkc.org/buy-tickets]
+    kind: theater/dance
+    neighborhood: Overland Park
+    checkHints: >-
+      The Lewis & Shirley White Theatre at the Jewish Community Center, 5801 W 115th St. The season is under "Our 26/27
+      Season", each show's title followed by its dates; everything there is at the White Theatre, so give the venue
+      "White Theatre at The J" and quote the page's sentence naming The Lewis & Shirley White Theatre. A show with a span
+      ("Jan. 30-Feb. 21, 2027") is a limited run; a concert or sing-along with one date is a one-off. Titles can break
+      across lines ("Kinnor Philharmonic / New Year's Day Concert"). The shows listed last, with no Learn more link, are
+      over. Subscriptions, group tickets, classes, camps and the menu's other programs are not events.
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Plain fetch; robots.txt asks for a 5-second delay. The page is one season's: check in August that it has moved to the next, and change the season in the hint."
 
   # --- Comedy ------------------------------------------------------------------------------------
 
@@ -468,6 +512,21 @@ sources:
     status: active
     notes: Until 2026-10-08 the registry pointed at kccurrent.com, which is another publication's site; the 403 there was its user-agent rule, not the club's.
 
+  - name: Cable Dahmer Arena
+    urls: [https://www.cabledahmerarena.com/events]
+    kind: other
+    neighborhood: Independence
+    checkHints: >-
+      Arena at 19100 E Valley View Pkwy; the venue is Cable Dahmer Arena for every listing. Read the kind from each: a
+      concert is music, a comedy tour is comedy, wrestling is sports. Skip a team or league listed as one season-long
+      span, with no days of its games (Kansas City Mavericks "Dec. 26 - Apr. 4", Kansas City Comets, MASL Women's National
+      Challenge Cup): it is not a run, and the Mavericks source carries their games. Skip "Private Event". Dates give no
+      year; each is the nearest one ahead.
+    fetch: browser
+    eventPageWaitFor: .event_detail
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Browser fetch because an own-page address answered the plain fetcher HTTP 406, as on the other Carbonhouse sites. The list has no selector: it goes network-quiet in about 5 seconds, and T-Mobile Center's selector timed out here, since this list loads 12 at a time, held 8, and leaves its Load More button disabled. If it passes 12 events, check that the rest arrive. The Comets' own page (/events/detail/kccomets) lists each home game, dates and opponents apart."
+
   # --- Festivals, markets, community -------------------------------------------------------------
 
   - name: Power & Light District
@@ -492,6 +551,21 @@ sources:
     checkHints: Public shows and conventions; most of the calendar is business the public cannot attend, such as Jack Henry Connect (a client conference), EDspaces, the PACEshow, the KOA Convention & Expo and the Grassroots Connect Show (trade shows), and the United Soccer Coaches Convention. Keep what sells to the public, such as consumer shows (boat, home and flower, bridal, hunting, pet), fan and game conventions, fairs, auctions, and sports. A booking that has published no time is given the calendar's day block, 8:00 am to 5:00 pm (UMKC Basketball vs Montana State, "Info TBD"); a listing that starts at 8:00 am and ends at 5:00 pm, on one day or across several, has no time, so give its dates alone, unless its text gives those hours in words. Skip the touring Broadway shows at the Music Hall; the American Theatre Guild source carries each with its full run.
     status: active
     notes: ICS feed at https://kcconvention.com/events/?ical=1
+
+  - name: Overland Park Convention Center
+    urls: [https://opconventioncenter.com/events/]
+    kind: other
+    neighborhood: Overland Park
+    checkHints: >-
+      Convention center at 6000 College Blvd; the venue is Overland Park Convention Center for every listing. The page
+      says it lists public events only, but some are not for the public: skip galas and fundraisers (Wabash CannonBall
+      Gala, Caring for Kids Gala, Shrimp Bingo), job fairs, and trade or professional conferences and training (VISION
+      Hi-Tech, Kansas City IT Symposium, SecureWorld). Keep consumer shows (home and garden, boat, golf, bridal, crafts)
+      and fan conventions such as Naka-Kon. Never take a start time from the page's event data: its clock times are
+      hours early (a daytime bridal show "starts 05:00"). Take a time only from hours written in words ("Hours Friday
+      9:30 AM to 8:00 PM"); otherwise give the dates alone.
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Plain fetch; robots.txt asks for a 10-second delay. The page shows the next 12 events, about three months, past the horizon."
 
   - name: City Market
     urls: [https://thecitymarketkc.org/events/]
