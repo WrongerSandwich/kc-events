@@ -1,0 +1,22 @@
+---
+import { meta } from "../generated/meta";
+import { slugify } from "../lib/slugs";
+import type { PublishedVenue } from "../lib/types";
+import { artColours, venueSymbol } from "../lib/venue-art";
+// The front page's venue drawings (#149), once per page as symbols, as IconSprite has the icons: the picks (an island,
+// which must not carry the drawings in its script) and Around town draw them with <use>. Each in one colour, its venue's
+// top kind: side by side, a second and third colour on small marks read as noise. Whoever draws one sets --art-line, the
+// line's width in the drawing's units (134 to its width), so it comes out about 2 px at every size.
+interface Props { venues: readonly PublishedVenue[] }
+const symbols = Astro.props.venues.flatMap((v) => {
+  const art = venueSymbol(v.slug);
+  return art === undefined ? [] : [{ ...art, kind: artColours(v.kindCounts ?? {}, meta.kinds).base }];
+});
+---
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+  {symbols.map((s) => (
+    <symbol id={s.id} viewBox={s.viewBox}>
+      <g class={`kind-${slugify(s.kind)}`} fill="none" stroke-linecap="round" stroke-linejoin="round" style={`stroke:var(--hue);stroke-width:calc(var(--art-line)/${s.scale})`} set:html={s.shapes} />
+    </symbol>
+  ))}
+</svg>

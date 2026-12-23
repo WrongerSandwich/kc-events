@@ -37,6 +37,20 @@ describe("DontMissList", () => {
     state.onNow = false;
   });
 
+  it("draws the venue on the cards and rows of picks at a venue with a drawing, hidden from a screen reader, and on no other", async () => {
+    vi.useFakeTimers({ now: new Date("2026-10-05T12:00:00Z") }); // Monday
+    const { container, unmount: remove } = render(DontMissList, { drawn: ["recordbar"] });
+    await tick();
+    const art = [...container.querySelectorAll("svg.venue-art")];
+    expect(art.length).toBe(container.querySelectorAll("article.card, ul.later > li").length);
+    expect(new Set(art.map((a) => a.querySelector("use")!.getAttribute("href")))).toEqual(new Set(["#venue-art-recordbar"]));
+    expect(art.every((a) => a.getAttribute("aria-hidden") === "true")).toBe(true);
+    remove();
+    const other = render(DontMissList, { drawn: ["folly-theater"] });
+    await tick();
+    expect(other.container.querySelectorAll("svg.venue-art, ul.later.art")).toHaveLength(0);
+  });
+
   it("moves runs open all week and past Sunday out of This week into On now's rows, soonest close first", async () => {
     state.onNow = true;
     vi.useFakeTimers({ now: new Date("2026-10-05T12:00:00Z") }); // Monday

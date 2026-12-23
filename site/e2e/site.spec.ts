@@ -694,6 +694,19 @@ test("an event page draws the venue beside its name when it has a drawing (#149)
   await expect(venue.locator("svg.venue-art")).toHaveCount(0);
 });
 
+test("the front page draws the ten venues, each to its page, in one color each, with a count only when something is coming up (#149)", async ({ page }) => {
+  await on(page, BUILD_DAY, "/");
+  const town = page.getByRole("region", { name: "Around town" });
+  const links = town.getByRole("listitem").getByRole("link");
+  await expect(links).toHaveCount(10);
+  // Every <use> finds its symbol, so no venue is an empty box.
+  expect(await page.locator("svg.venue-art use").evaluateAll((els) => els.filter((u) => document.querySelector(u.getAttribute("href")!) === null).length)).toBe(0);
+  await expect(town.getByRole("link", { name: "Nelson-Atkins Museum" })).toHaveText(/Nelson-Atkins Museum\s*1 event$/);
+  await expect(town.getByRole("link", { name: "Folly Theater" })).toHaveText("Folly Theater");
+  await town.getByRole("link", { name: "Folly Theater" }).click();
+  await expect(page).toHaveURL(/\/v\/folly-theater$/);
+});
+
 test("the price and age limit an own page gave show on the card and the event page, and in its offers (#133)", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
   await expect(page.locator("#pick-evt_e2e000000001 .admission")).toHaveText("$20–$25 · 21+");
