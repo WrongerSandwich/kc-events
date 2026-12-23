@@ -185,7 +185,7 @@ describe("eventJsonLd", () => {
 
   it("offers a stated price: free, one price, or a range, in dollars (#133)", () => {
     const at = { eventUrl: "https://www.therecordbar.com/shows/a-show" };
-    expect(eventJsonLd(event({ ...at, price: "Free" }), opts)).toMatchObject({
+    expect(eventJsonLd(event({ ...at, price: "Free with RSVP", free: true }), opts)).toMatchObject({
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: "https://www.therecordbar.com/shows/a-show" },
     });
     expect(eventJsonLd(event({ ...at, price: "$30 advance" }), opts)).toMatchObject({ offers: { "@type": "Offer", price: 30, priceCurrency: "USD" } });
@@ -195,7 +195,7 @@ describe("eventJsonLd", () => {
   });
 
   it("offers nothing for no price, or one it cannot state as a number", () => {
-    for (const price of [undefined, "Pay what you can", "Free with museum admission", "€20"]) {
+    for (const price of [undefined, "Pay what you can", "Free", "Free with museum admission", "€20"]) {
       expect(eventJsonLd(event(price === undefined ? {} : { price }), opts)).not.toHaveProperty("offers");
     }
   });

@@ -143,13 +143,11 @@ export function postalAddress(e: PublishedEvent): { addressLocality?: string; ad
   return { addressLocality: inKansasCity ? "Kansas City" : e.neighborhood, addressRegion: region.state };
 }
 
-/** A price stated as nothing but free: "Free", "Free admission", "FREE!"; "Free with museum admission" is not. */
-const FREE = /^free(?: admission| entry| event)?[.!]?$/i;
 /** A dollar amount in a stated price: "$25", "$25.50", "$1,200". */
 const DOLLARS = /\$\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)/g;
 
 /**
- * schema.org offers for the price the event's own page stated (#133): free as a zero price, one dollar amount as an
+ * schema.org offers for the price the event's own page stated (#133): free (e.free, #101) as a zero price, one dollar amount as an
  * Offer, two or more as an AggregateOffer from the lowest to the highest. Undefined for no price, or one that states
  * no number ("Pay what you can", "Free with museum admission"), which an offer would have to invent.
  */
@@ -157,7 +155,7 @@ export function eventOffers(e: PublishedEvent): object | undefined {
   if (e.price === undefined) return undefined;
   const base = { priceCurrency: "USD", url: detailsUrl(e) };
   const amounts = [...e.price.matchAll(DOLLARS)].map((m) => Number(m[1]!.replace(/,/g, "")));
-  if (amounts.length === 0) return FREE.test(e.price.trim()) ? { "@type": "Offer", price: 0, ...base } : undefined;
+  if (amounts.length === 0) return e.free ? { "@type": "Offer", price: 0, ...base } : undefined;
   const [low, high] = [Math.min(...amounts), Math.max(...amounts)];
   return low === high ? { "@type": "Offer", price: low, ...base } : { "@type": "AggregateOffer", lowPrice: low, highPrice: high, ...base };
 }

@@ -70,6 +70,8 @@
       "venue": "Olathe Jazz Hall",
       "neighborhood": "Olathe",
       "primaryUrl": "https://example.com/olathe/jazz",
+      "eventUrl": "https://example.com/olathe/jazz",
+      "price": "Free",
       "kind": "music",
       "recurrence": "one-off",
       "dontMiss": false,
@@ -83,7 +85,11 @@
       },
       "evidence": {
         "date": "Fri Oct 9, 8pm",
-        "venue": "Olathe Jazz Hall"
+        "venue": "Olathe Jazz Hall",
+        "price": {
+          "page": "https://example.com/olathe/jazz",
+          "quote": "Free and open to the public"
+        }
       }
     },
     {

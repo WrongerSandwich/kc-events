@@ -18,9 +18,9 @@ describe("exportName (#190)", () => {
   });
 
   it("adds the regions, the picks, a shortlist, and the search, in the pills' order", () => {
-    expect(name({ kinds: ["comedy"], regions: ["Johnson County"], dontMiss: true, q: " jazz " })).toEqual({
-      calendarName: "KC This Week · Comedy · Johnson County · Picks · “jazz”",
-      filename: "kc-this-week-comedy-johnson-county-picks-jazz.ics",
+    expect(name({ kinds: ["comedy"], regions: ["Johnson County"], dontMiss: true, free: true, q: " jazz " })).toEqual({
+      calendarName: "KC This Week · Comedy · Johnson County · Picks · Free · “jazz”",
+      filename: "kc-this-week-comedy-johnson-county-picks-free-jazz.ics",
     });
     expect(name({ ids: ["evt_a", "evt_b"] })).toEqual({ calendarName: "KC This Week · Shortlist", filename: "kc-this-week-shortlist.ics" });
   });

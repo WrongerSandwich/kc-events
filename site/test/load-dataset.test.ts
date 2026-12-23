@@ -144,6 +144,39 @@ venueAliases:
     expect(JSON.stringify(p.events[0])).not.toContain("Tickets");
   });
 
+  describe("the free flag (#101)", () => {
+    const page = "https://kansascityzoo.org/event/penguin-march";
+    const priced = (n: number, price: string, quote: string, at = page) =>
+      activeEvent({ id: `evt_00000000000${n}`, primaryUrl: at, eventUrl: at, price, evidence: { ...activeEvent().evidence, price: { page: at, quote } } });
+    const load = (...events: unknown[]) => loadPublished(write(dataset(events))).events;
+
+    it("is on an event whose price and quote say free with no condition, and the price is as the page has it", () => {
+      expect(load(priced(1, "Free with RSVP", "Free with RSVP | Auditorium"))[0]).toMatchObject({ price: "Free with RSVP", free: true });
+    });
+
+    it("is off, with no word that it costs, for an event with no price, a price to pay, or a condition the price states", () => {
+      const [none, paid, conditional] = load(activeEvent(), priced(2, "$15", "Adults $15, Youth 16 & under are free!"), priced(3, "Free with Admission", "Free with Admission"));
+      for (const e of [none, paid, conditional]) expect(e).not.toHaveProperty("free");
+      expect(none).not.toHaveProperty("price");
+      expect(paid).toMatchObject({ price: "$15" });
+      expect(conditional).toMatchObject({ price: "Free with Admission" });
+    });
+
+    it("is off, and a stored Free is not printed, when its quote or another from the same page puts a condition on it", () => {
+      const events = load(
+        priced(1, "FREE", "FREE"),
+        priced(2, "Free", "Penguin Marches are FREE with zoo admission!"),
+        priced(3, "Free", "All events listed in the calendar are free unless noted.", "https://www.trumanlibrary.gov/events/83975"),
+        priced(4, "Free", "Free", "https://www.nelson-atkins.org/art/exhibitions/personal-best/"),
+      );
+      for (const e of events.slice(0, 3)) {
+        expect(e).not.toHaveProperty("free");
+        expect(e).not.toHaveProperty("price");
+      }
+      expect(events[3]).toMatchObject({ price: "Free", free: true });
+    });
+  });
+
   it("carries a pick's reason, and a non-pick carries none (#272, ADR 0014)", () => {
     const p = loadPublished(write(dataset([activeEvent({ dontMiss: true, pickReason: "big-name", whyLine: "A big name." }), activeEvent({ id: "evt_000000000002" })])));
     expect(p.events[0]).toMatchObject({ dontMiss: true, pickReason: "big-name", whyLine: "A big name." });
@@ -164,9 +197,9 @@ venueAliases:
   it.each(["javascript:alert(1)", "data:text/html,hi", "https://www.therecordbar.com/a\nb"])("refuses %j as a link, in the dataset and in the projection", (url) => {
     expect(() => loadPublished(write(dataset([activeEvent({ eventUrl: url })])))).toThrow(/http/);
     const e = { ...activeEvent(), consecutiveOutages: 0 } as Event;
-    expect(() => project({ ...e, primaryUrl: url }, parseConfig({}))).toThrow(/http or https/);
-    expect(() => project({ ...e, eventUrl: url }, parseConfig({}))).toThrow(/http or https/);
-    expect(project(e, parseConfig({})).primaryUrl).toBe(e.primaryUrl);
+    expect(() => project({ ...e, primaryUrl: url }, parseConfig({}), new Map())).toThrow(/http or https/);
+    expect(() => project({ ...e, eventUrl: url }, parseConfig({}), new Map())).toThrow(/http or https/);
+    expect(project(e, parseConfig({}), new Map()).primaryUrl).toBe(e.primaryUrl);
   });
 
   it("refuses a duplicate id among active events even when one is past", () => {
