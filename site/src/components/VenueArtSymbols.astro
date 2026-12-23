@@ -2,20 +2,20 @@
 import { meta } from "../generated/meta";
 import { slugify } from "../lib/slugs";
 import type { PublishedVenue } from "../lib/types";
-import { ART_ROLES, artColours, venueSymbol } from "../lib/venue-art";
+import { ART_ROLES, artColours, venueDrawing } from "../lib/venue-art";
 // The front page's venue drawings (#149), once per page as symbols, as IconSprite has the icons: the picks (an island,
-// which must not carry the drawings in its script) and Around town draw them with <use>. The large drawings, in the
+// which must not carry the drawings in its script) and Around town draw them with <use>. In the
 // colours of the venue's top three kinds, as on its own page. Whoever draws one sets --art-line, the line's width in the
 // drawing's units (134 to its width), so it comes out about 1 px at every size: any heavier and the detail closes up.
 interface Props { venues: readonly PublishedVenue[] }
 const symbols = Astro.props.venues.flatMap((v) => {
-  const art = venueSymbol(v.slug);
-  return art === undefined ? [] : [{ art, colours: artColours(v.kindCounts ?? {}, meta.kinds) }];
+  const art = venueDrawing(v.slug, "shared");
+  return art === undefined ? [] : [{ id: `venue-art-${v.slug}`, art, colours: artColours(v.kindCounts ?? {}, meta.kinds) }];
 });
 ---
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
-  {symbols.map(({ art, colours }) => (
-    <symbol id={art.id} viewBox={art.viewBox}>
+  {symbols.map(({ id, art, colours }) => (
+    <symbol id={id} viewBox={art.viewBox}>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round" style={`stroke-width:calc(var(--art-line)/${art.scale})`}>
         {ART_ROLES.map((role) => <g class={`kind-${slugify(colours[role])}`} style="stroke:var(--hue)" set:html={art[role]} />)}
       </g>
