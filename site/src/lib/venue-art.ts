@@ -1,12 +1,13 @@
 /**
  * Venue drawings (#149): Joseph Schmitz's line art of ten Kansas City buildings, coloured by what each venue hosts.
  * The drawings are outside the repository's MIT License (src/art/venues/LICENSE); the About page credits him.
- * The files in src/art/venues/ are as the artist delivered them, so a revision is dropped in under the same name. Each holds
- * two drawings of the building, a large one (`l-`, about 150 px, on the venue's page) and a small one (`s-`, 48 px, in
- * the venue directory and on event pages, and 36 to 56 px on the front page), and each drawing is three groups of strokes: `base` the building's form, `accent` its main
- * features, `detail` the small marks. The file's black and its stroke widths are left behind: VenueArt.astro colours
- * the groups by the venue's kinds, ranked over every record at it (PublishedVenue.kindCounts), and sets
- * the widths. Strokes only, no fill, so one drawing serves the light and dark schemes.
+ * The files in src/art/venues/ are as the artist delivered them, so a revision is dropped in under the same name.
+ * Each holds two drawings of the building, a large one (`l-`, about 150 px on the venue's page, and 52 to 96 px on
+ * the front page) and a small one (`s-`, 48 px, in the venue directory and on event pages), and each drawing is
+ * three groups of strokes: `base` the building's form, `accent` its main features, `detail` the small marks. The
+ * file's black and its stroke widths are left behind: VenueArt.astro and VenueArtSymbols.astro colour the groups by
+ * the venue's kinds, ranked over every record at it (PublishedVenue.kindCounts), and set the widths. Strokes only,
+ * no fill, so one drawing serves the light and dark schemes.
  */
 export type ArtRole = "base" | "accent" | "detail";
 export type ArtSize = "large" | "small";
@@ -54,7 +55,7 @@ export function artGroup(svg: string, id: string): string {
 
 /** Every drawing's frame is this many units wide, so all ten come out at one scale and one stroke weight. */
 export const ART_WIDTH = 134;
-/** The small drawings' shared frame height: the tallest, the Folly, with its stroke. */
+/** The frame height the small drawings share, and the front page's symbols: the tallest, the Folly, with its stroke. */
 export const SMALL_HEIGHT = 124;
 /** Room past a shape's edge for half its stroke and a pixel's rounding: the strokes are 2 large and 5.5 small (VenueArt.astro). */
 const LARGE_EDGE = 1.5;

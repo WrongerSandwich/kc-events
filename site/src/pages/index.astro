@@ -131,6 +131,8 @@ const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta
     .town .count { align-self: start; margin-top: 0; }
     .town .name:last-child { grid-row: 1 / span 2; align-self: center; }
   }
+  /* The narrowest phones: a smaller drawing, so the longest name keeps to two lines. */
+  @media (max-width: 24rem) { .town a { column-gap: var(--space-2); } .town svg { width: 52px; --art-line: 2.6px; } }
   .explore { margin-top: var(--space-12); font-size: var(--text-lg); font-weight: var(--weight-strong); }
   /* The lists: a muted line with a chevron that turns, as Which to use and the started fold. */
   .lists { margin: var(--space-2) 0 var(--space-6); font-size: var(--text-sm); color: var(--fg-muted); }
