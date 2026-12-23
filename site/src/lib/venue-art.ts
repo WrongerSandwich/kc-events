@@ -55,10 +55,10 @@ export function artGroup(svg: string, id: string): string {
 /** Every drawing's frame is this many units wide, so all ten come out at one scale and one stroke weight. */
 export const ART_WIDTH = 134;
 /** The small drawings' shared frame height: the tallest, the Folly, with its stroke. */
-export const SMALL_HEIGHT = 122;
-/** Room for half a stroke past a shape's edge: the large drawings' 2, the small ones' 5.5 (VenueArt.astro). */
+export const SMALL_HEIGHT = 124;
+/** Room past a shape's edge for half its stroke and a pixel's rounding: the strokes are 2 large and 5.5 small (VenueArt.astro). */
 const LARGE_EDGE = 1.5;
-const SMALL_EDGE = 2.75;
+const SMALL_EDGE = 4;
 
 /**
  * Where each drawing sits in its file: the x its frame starts at, and the top and bottom of its shapes, by size. The

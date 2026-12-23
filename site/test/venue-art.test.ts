@@ -71,7 +71,7 @@ describe("venueDrawing", () => {
 
   it("gives the small drawings one frame size, so they stand level in a list", () => {
     const frames = Object.keys(ART_PLACEMENTS).map((slug) => venueDrawing(slug, "small")!.viewBox.split(" ").slice(2).join(" "));
-    expect(new Set(frames)).toEqual(new Set(["134 122"]));
+    expect(new Set(frames)).toEqual(new Set(["134 124"]));
   });
 
   it("is undefined for a venue with none", () => {
