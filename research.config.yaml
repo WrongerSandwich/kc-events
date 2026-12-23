@@ -261,6 +261,10 @@ venueAliases:
   # #197: spellings as pages give them. A name with no other names files only the same words in other
   # capitals or punctuation ("worlds of fun") under it.
   Worlds of Fun: []
+  # Venue scouting 2026-12-23: its list names the room, and the season page and the own pages word the theatre differently.
+  Warehouse on Broadway: [Sound Bite at Warehouse on Broadway, Main Stage at Warehouse on Broadway, Both Rooms at Warehouse on Broadway, Sound Bite Social]
+  VooDoo at Harrah's: [VooDoo Lounge, VooDoo Lounge at Harrah's, VooDoo Lounge at Harrah's Kansas City, VooDoo]
+  White Theatre at The J: [The Lewis & Shirley White Theatre, Lewis & Shirley White Theatre, The White Theatre]
   Rainy Day Books: [Rainy Day Books- Fairway]
   Midwest Trust Center: [Yardley Hall, Polsky Theatre, Midwest Trust Center at Johnson County Community College]
   Kansas City Power & Light District: [Kansas City Power & Light, PBR Big Sky]
