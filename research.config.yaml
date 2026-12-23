@@ -139,6 +139,8 @@ hostPauseSeconds:
   # five pages, as at one a second. 60 is Evan's trial for the 2026-12-28 run (#330): five again means the host counts
   # pages whatever the pace.
   tickets.kauffmancenter.org: 60
+  # Its robots.txt asks for one request a minute (Request-rate: 1/60), which the fetcher does not read; its Crawl-delay is 10.
+  thewritersplace.wildapricot.org: 60
 
 # The discovery lane: web searches (Tavily, basic depth, one credit each; needs TAVILY_API_KEY) for
 # events outside the registry. One query per kind but "other", naming the place and the horizon's
