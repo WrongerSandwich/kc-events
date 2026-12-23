@@ -184,6 +184,34 @@ sources:
     status: active
     notes: "Added 2026-11-04 at Evan's request. Plain fetch; a WordPress Events Calendar list (about 1,000 characters of listings). Its .ics export is at /events/?ical=1."
 
+  - name: Fountain City Brass Band
+    urls: [https://fcbb.net/appearances/]
+    kind: music
+    neighborhood: Lee's Summit
+    checkHints: >-
+      A brass band whose Pops at the Pavilion series is at the Pavilion at John Knox Village in Lee's Summit;
+      read the venue from each listing. The calendar also lists contests and festivals in other states
+      (Lebanon, Illinois; Fort Wayne, Indiana; Amana, Iowa), which are outside the geography. The page shows
+      the first events a second time in a block below the list: the same events, not more. A listing can carry
+      another event's description (the Folly Theater gala's is an Iowa festival's); where the text is plainly
+      about something else, leave the description null.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher; a WordPress Events Calendar list."
+
+  - name: Choral Foundation
+    urls: [https://www.choralfoundation.org/concerts]
+    kind: music
+    neighborhood: Elsewhere in the metro
+    checkHints: >-
+      Presents several ensembles; the Kansas City ones are the William Baker Festival Singers and Kansas City
+      Bronze (handbells). Each listing gives the date, the ensemble, the concert's name, then the church and
+      its city: read the venue and city from it. Title a concert with its ensemble ("Kansas City Bronze: Winter
+      Concert I"), since its name alone says little. Listings in Atlanta, Decatur, Charleston, Chicago, Iowa and
+      Lawrence are outside the geography. A Mass or a church service at which a choir sings (Vigil Mass at the
+      Cathedral of the Immaculate Conception) is worship, not a concert: skip it.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher; the whole season is on the page."
+
   - name: Knuckleheads
     urls: [https://tickets.knuckleheadskc.com/]
     kind: music
@@ -225,6 +253,21 @@ sources:
     checkHints: Family theatre; the season page lists each production with its run. A production with no venue named plays The Coterie's theatre, whose address is the page's footer (2450 Grand Blvd, Crown Center). Some runs play elsewhere for part or all of their dates, and the text then says where and when; where the text and the date badge differ, the text is right. A stretch "for students and educators" is a school run, not public, so Electric Poe is its public run only, Oct 14 – Nov 1 at Union Cemetery. "Venues & Dates Announcing Soon" has no dates yet.
     status: active
     notes: Added for #127; Crown Center listed Electric Poe at the shops over both its school and public runs.
+
+  - name: Spinning Tree Theatre
+    urls:
+      - https://www.spinningtreetheatre.com/2026-27-season/charlie-brown
+      - https://www.spinningtreetheatre.com/2026-27-season/romeo-and-juliet
+      - https://www.spinningtreetheatre.com/2026-27-season/the-secret-garden
+    kind: theater/dance
+    neighborhood: Overland Park
+    checkHints: >-
+      Each page is one production's limited run at the Johnson County Arts & Heritage Center, 8788 Metcalf Ave.,
+      Overland Park: give the span under the title, not one event per performance. The "Coming up" list at the
+      foot of every page names the season's other productions with no venue; they have pages of their own, so
+      list only the production the page is about.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher. The homepage and the season page give no venue for most productions, so each production's page is listed; replace them every season."
 
   - name: Kansas City Actors Theatre
     urls: [https://www.kcactors.org/all-shows/]
@@ -295,6 +338,17 @@ sources:
     checkHints: Microcinema at 1662 Broadway Blvd. Each screening is a one-off; a series listed by its dates is one event per date span.
     status: active
     notes: Discovery read seven events from it before it was a source (2026-10-10).
+
+  - name: Kansas City PBS
+    urls: [https://events.kansascitypbs.org/]
+    kind: film
+    neighborhood: Midtown
+    checkHints: >-
+      The public television station's events: screenings at the station (125 E 31st St) and elsewhere, among them
+      the Reel Black Film Fest at the Boone Theater (18th & Vine). Read the venue from each listing. Skip virtual
+      events and the station's tours abroad ("Mexico Made With Love Artisan Tour").
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher; about 1,500 characters. The host has no robots.txt of its own (its address answers with the events page)."
 
   - name: Screenland Armour
     urls: [https://www.screenland.com/coming-soon]
@@ -408,6 +462,30 @@ sources:
     neighborhood: Independence
     checkHints: Presidential library at 500 W US Hwy 24, Independence; some talks are held in Kansas City, so read the venue from each listing. Skip online programs.
     status: active
+
+  - name: The Moth in Kansas City
+    urls: [https://themoth.org/kansascity]
+    kind: talks/readings
+    neighborhood: East Bottoms
+    checkHints: >-
+      The Moth's storytelling shows. Despite its address the page lists every city's shows, each as a type
+      (StorySLAM), a date, a city, a theme and a venue: list only those whose city line is "Kansas City, MO", and
+      leave the other cities out altogether. Title a show "The Moth StorySLAM: <theme>". A StorySLAM is a
+      ticketed show at a venue The Moth hires (Knuckleheads), so it is an event though the page labels it
+      "Open-Mic". Dates give no year: they are the next ones to come.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher. The page lists the coming weeks only, so a monthly show appears about a month ahead."
+
+  - name: The Writers Place
+    urls: [https://thewritersplace.wildapricot.org/events]
+    kind: talks/readings
+    neighborhood: Midtown
+    checkHints: >-
+      A literary center at 31 W 31st St; its reading series are there unless a listing's Location says otherwise.
+      A Location of "TBD" is no venue. Skip its open mic nights, and everything under "Past events", which runs
+      for most of the page.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day with the job's fetcher. Its robots.txt asks for one request a minute (Request-rate), which the fetcher does not read, so the config's hostPauseSeconds gives the host 60."
 
   - name: Heartland Book Festival
     urls: [https://www.heartlandbookfest.org/schedule]
