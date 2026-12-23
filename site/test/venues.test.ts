@@ -121,7 +121,7 @@ describe("readVenueTable", () => {
 
 describe("buildVenues", () => {
   const build = (over: Partial<Parameters<typeof buildVenues>[0]> = {}) =>
-    buildVenues({ rows: [], events: [], recordVenues: [], aliases, ...over });
+    buildVenues({ rows: [], events: [], records: [], aliases, ...over });
 
   it("makes a page for every venue a published event is at, by name, from its events alone", () => {
     const venues = build({
@@ -154,8 +154,23 @@ describe("buildVenues", () => {
   });
 
   it("makes a page for a row whose venue has nothing coming up", () => {
-    const venues = build({ rows: [{ name: "recordBar", address: kauffman.address }], recordVenues: ["recordBar"] });
-    expect(venues).toEqual([{ slug: "recordbar", name: "recordBar", address: kauffman.address }]);
+    const venues = build({ rows: [{ name: "recordBar", address: kauffman.address }], records: [{ venue: "recordBar", kind: "music" }] });
+    expect(venues).toEqual([{ slug: "recordbar", name: "recordBar", address: kauffman.address, kindCounts: { music: 1 } }]);
+  });
+
+  it("counts every record at a venue by kind, under its display name (#149)", () => {
+    const venues = build({
+      rows: [kauffman],
+      records: [
+        { venue: "Kauffman Center", kind: "music" },
+        { venue: "Helzberg Hall", kind: "music" },
+        { venue: "KAUFFMAN CENTER FOR THE PERFORMING ARTS", kind: "theater/dance" },
+        { venue: "recordBar", kind: "music" },
+      ],
+    });
+    // recordBar has a record and no page: no published event, no row.
+    expect(venues.map((v) => [v.slug, v.kindCounts])).toEqual([["kauffman-center-for-the-performing-arts", { music: 2, "theater/dance": 1 }]]);
+    expect(build({ rows: [kauffman] })[0]!.kindCounts).toBeUndefined();
   });
 
   it("takes a row for a venueAliases entry no event is at", () => {
@@ -163,7 +178,7 @@ describe("buildVenues", () => {
   });
 
   it("knows a venue by any record in the dataset, as the site names it", () => {
-    expect(build({ rows: [{ ...kauffman }], recordVenues: ["Helzberg Hall"], aliases: { [kauffman.name]: ["Helzberg Hall"] } })).toHaveLength(1);
+    expect(build({ rows: [{ ...kauffman }], records: [{ venue: "Helzberg Hall", kind: "music" }], aliases: { [kauffman.name]: ["Helzberg Hall"] } })).toHaveLength(1);
   });
 
   it("keeps a row for a venue no record in the dataset names, with a warning, so an archived venue cannot refuse a deploy", () => {
@@ -171,7 +186,7 @@ describe("buildVenues", () => {
     // weekly data commit's build. Its page lists nothing until an event appears.
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
-      const venues = build({ rows: [{ ...kauffman, name: "Knuckleheads" }], recordVenues: ["recordBar"] });
+      const venues = build({ rows: [{ ...kauffman, name: "Knuckleheads" }], records: [{ venue: "recordBar", kind: "music" }] });
       expect(venues.map((v) => v.name)).toEqual(["Knuckleheads"]);
       expect(warned).toHaveBeenCalledWith(expect.stringMatching(/^site: venue table row "Knuckleheads" names no venue a record in the dataset is at/));
     } finally {
@@ -180,12 +195,12 @@ describe("buildVenues", () => {
   });
 
   it("refuses a row spelled other than the site spells the venue", () => {
-    expect(() => build({ rows: [{ ...kauffman, name: "the truman" }], recordVenues: ["The Truman"] })).toThrow('venue table row "the truman" is spelled other than the site spells "The Truman"; key the row on "The Truman"');
+    expect(() => build({ rows: [{ ...kauffman, name: "the truman" }], records: [{ venue: "The Truman", kind: "music" }] })).toThrow('venue table row "the truman" is spelled other than the site spells "The Truman"; key the row on "The Truman"');
   });
 
   it("refuses two rows for one page", () => {
     const rows = [{ ...kauffman, name: "The Truman" }, { ...kauffman, name: "Truman" }];
-    expect(() => build({ rows, recordVenues: ["The Truman", "Truman"] })).toThrow('venue table rows "The Truman" and "Truman" are one venue page, /v/truman; keep one');
+    expect(() => build({ rows, records: [{ venue: "The Truman", kind: "music" }, { venue: "Truman", kind: "music" }] })).toThrow('venue table rows "The Truman" and "Truman" are one venue page, /v/truman; keep one');
   });
 
   it("refuses a venue name with nothing to make a slug from", () => {
@@ -278,7 +293,7 @@ describe("venue page lifetime", () => {
   it("keeps the page of a venue whose last event passed 100 days ago, from the archive, listing nothing", () => {
     const paths = withArchive([activeEvent()], [expired("evt_00000000000a", "Knuckleheads", 100, "past", { neighborhood: "Northland" })]);
     const p = loadPublished(paths);
-    expect(p.venues.find((v) => v.slug === "knuckleheads")).toEqual({ slug: "knuckleheads", name: "Knuckleheads", neighborhood: "Northland", region: "Northland" });
+    expect(p.venues.find((v) => v.slug === "knuckleheads")).toEqual({ slug: "knuckleheads", name: "Knuckleheads", neighborhood: "Northland", region: "Northland", kindCounts: { music: 1 } });
     expect(p.events.map((e) => e.venue)).toEqual(["recordBar"]);
   });
 

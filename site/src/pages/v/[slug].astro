@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import UiIcon from "../../components/UiIcon.svelte";
+import VenueArt from "../../components/VenueArt.astro";
 import VenueEvents from "../../components/VenueEvents.svelte";
 import { origin } from "../../build/origin";
 import { about } from "../../generated/about";
@@ -29,15 +30,18 @@ const map = mapUrl(venue);
 ---
 <Base title={title} description={description} jsonLd={jsonLd} wide>
   <header class="venue-head">
-    <h1>{venue.name}</h1>
-    {venue.address !== undefined && <p>{addressLine(venue.address)}</p>}
-    {hood !== undefined && <p class="venue-hood">{hood}</p>}
-    {(map !== undefined || venue.url !== undefined) && (
-      <p class="venue-links">
-        {map !== undefined && <a href={map}><UiIcon name="map-pin" />Map</a>}
-        {venue.url !== undefined && <a href={venue.url}><UiIcon name="link" />{hostOf(venue.url)}</a>}
-      </p>
-    )}
+    <VenueArt venue={venue} size="large" />
+    <div>
+      <h1>{venue.name}</h1>
+      {venue.address !== undefined && <p>{addressLine(venue.address)}</p>}
+      {hood !== undefined && <p class="venue-hood">{hood}</p>}
+      {(map !== undefined || venue.url !== undefined) && (
+        <p class="venue-links">
+          {map !== undefined && <a href={map}><UiIcon name="map-pin" />Map</a>}
+          {venue.url !== undefined && <a href={venue.url}><UiIcon name="link" />{hostOf(venue.url)}</a>}
+        </p>
+      )}
+    </div>
   </header>
   {facts.length > 0 && <p class="venue-facts">{facts.join(" · ")}</p>}
   <section aria-label={`Events at ${venue.name}`}>

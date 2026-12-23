@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import VenueArt from "../components/VenueArt.astro";
 import { events } from "../generated/events";
 import { meta } from "../generated/meta";
 import { venues } from "../generated/venues";
@@ -25,6 +26,7 @@ const groups = venueDirectory(venues, events, meta.regions);
               <a href={`/v/${venue.slug}`}>{venue.name}</a>
               <span class="detail">{[count > 0 ? `${count} ${count === 1 ? "event" : "events"}` : undefined, venue.neighborhood !== undefined && !samePlace(venue.neighborhood, venue.name) && venue.neighborhood].filter(Boolean).join(" · ")}</span>
               {venue.address !== undefined && <span class="detail">{addressLine(venue.address)}</span>}
+              <VenueArt venue={venue} size="small" />
             </li>
           ))}
         </ul>
