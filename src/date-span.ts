@@ -63,8 +63,15 @@ export function quotedSpan(quote: string, today: string): QuotedSpan | undefined
  */
 const MONTH_DAY = new RegExp(String.raw`\b${MONTH}\s+${DAY}(?:${JOIN}${DAY}${NOT_A_TIME})?|\b${DAY}\s+(?:of\s+)?${MONTH}(?![a-z])`, "gi");
 
-/** Whether the text names this `YYYY-MM-DD` date by its month and day in words, a span's closing day included (#234). */
+/** A date in figures, as the reader writes a page's event data ("starts 2027-01-08 18:00", eventDataLine), its time or none after it. */
+const FIGURE_DATE = /(?<![\d-])\d{4}-\d{2}-\d{2}(?![\d-])/g;
+
+/**
+ * Whether the text names this `YYYY-MM-DD` date: by its month and day in words, a span's closing day included (#234),
+ * or in figures, year and all, as the lines the reader makes of a page's event data give it (#337).
+ */
 export function statesMonthDay(text: string, date: string): boolean {
+  if ([...text.matchAll(FIGURE_DATE)].some(([figures]) => figures === date)) return true;
   const [, month, day] = date.split("-").map(Number) as [number, number, number];
   return [...text.matchAll(MONTH_DAY)].some(([, monthName, firstDay, closingDay, dayFirst, monthAfter]) =>
     monthName !== undefined
