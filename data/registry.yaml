@@ -302,6 +302,19 @@ sources:
     status: excluded
     reason: Off-season. Nothing dated on the page three runs running (checked 2026-10-10). Activate it again in May 2027.
 
+  - name: Owen/Cox Dance Group
+    urls: [https://www.owencoxdance.org/]
+    kind: theater/dance
+    neighborhood: Elsewhere in the metro
+    checkHints: >-
+      Contemporary dance company with no home stage; read the venue from each listing (the Nelson-Atkins, City
+      Stage at Union Station). The homepage lists the 2026-27 season, August 2026 to June 2027, mostly without
+      years, and names its next shows twice in different words: list each once. A run of dates is one limited run.
+      Its shows and showcases in Salina, Joplin and New York are outside the geography, and the New York
+      trip it sells is not an event.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day from the home server with the job's fetcher. A cloud address gets a Cloudflare challenge (403), so a GitHub Actions fallback run counts an outage; that is not a change in the page. The season's years in the hints need updating every season."
+
   # --- Comedy ------------------------------------------------------------------------------------
 
   - name: The Comedy Club of Kansas City
@@ -539,6 +552,18 @@ sources:
     checkHints: NWSL club. Each home match is its own one-off, titled with both clubs ("Kansas City Current vs. Washington Spirit"), and a theme day (Fan Appreciation Day) belongs in its description. Home matches are at CPKC Stadium on the Berkley Riverfront; the schedule lists away matches at other clubs' stadiums too, which are outside the geography, and watch parties for them, which are not events. Past matches show a result; playoff rounds dated as a range with "TBD" have no confirmed date or venue yet.
     status: active
     notes: Until 2026-10-08 the registry pointed at kccurrent.com, which is another publication's site; the 403 there was its user-agent rule, not the club's.
+
+  - name: Kansas City Roller Warriors
+    urls: [https://www.kcrollerwarriors.org/season-schedule.html]
+    kind: sports
+    neighborhood: Kansas City, Kansas
+    checkHints: >-
+      Roller derby league. Each numbered night is one event holding two games on one ticket, not two events; name
+      the teams in its description. The venue and times are given once for the whole season, not beside each night:
+      Memorial Hall, 600 N 7th St Trafficway, Kansas City, Kansas (at the foot of the page), doors 5 PM, first game
+      6 PM (at the top). Past nights show scores and a replay link.
+    status: active
+    notes: "Added 2026-12-23 at Evan's request, from the organization scouting. Plain fetch, checked that day from the home server with the job's fetcher. A cloud address gets a Cloudflare challenge (403), so a GitHub Actions fallback run counts an outage; that is not a change in the page."
 
   # --- Festivals, markets, community -------------------------------------------------------------
 
