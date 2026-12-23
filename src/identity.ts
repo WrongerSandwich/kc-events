@@ -461,14 +461,32 @@ export function nearDates(a: EventIdentity, b: EventIdentity): boolean {
 /**
  * A nearby date, the same or shortened title (or, on the same date, that title with a series name in
  * front), and the same venue. Dates are compared first, as the cheapest test: folding compares every
- * pair of records.
+ * pair of records. Two listings one page links to own pages of their own are not one (listedApart).
  */
 function sameEventFuzzily(a: EventIdentity, b: EventIdentity, aliases: VenueAliases): boolean {
   if (a.venue === undefined || b.venue === undefined || a.start === undefined || b.start === undefined) return false;
   return (
     nearDates(a, b) &&
     (sameOrShortenedTitle(a.title, b.title) || (calendarDate(a.start) === calendarDate(b.start) && sameTitleWithSeries(a.title, b.title))) &&
-    sameVenue(a.venue, b.venue, aliases)
+    sameVenue(a.venue, b.venue, aliases) &&
+    !listedApart(a, b)
+  );
+}
+
+/**
+ * Whether one page lists the two as separate things (#352): under two titles, on two dates, each linking an own page
+ * of its own. A comic's New Year's Eve show ("J. Chris Newberg Comedy & Jazz NYE", Dec 31) and their own nights after
+ * it ("J. Chris Newberg", Jan 1–2) are two events, though one title is the other cut short and the dates are a day
+ * apart. The same title, one date, one own page, or a record with none leaves it to the fuzzy match.
+ */
+function listedApart(a: EventIdentity, b: EventIdentity): boolean {
+  return (
+    onSamePage(a, b) &&
+    !sameName(a.title, b.title) &&
+    calendarDate(a.start) !== calendarDate(b.start) &&
+    a.eventUrl !== undefined &&
+    b.eventUrl !== undefined &&
+    !sameOwnPage(a, b)
   );
 }
 
