@@ -30,13 +30,13 @@
   /* A pressed filter that is not a kind: a grey tint under ink, the same shape as a pressed kind's tint and shade. */
   --pressed-tint: oklch(0.94 0 0);
   /* The kinds */
-  --kind-talks-readings: oklch(0.47 0.14 20); --kind-talks-readings-tint: oklch(0.945 0.045 20);
+  --kind-sports: oklch(0.47 0.14 20); --kind-sports-tint: oklch(0.945 0.045 20);
   --kind-food-drink: oklch(0.47 0.14 56); --kind-food-drink-tint: oklch(0.945 0.045 56);
   --kind-comedy: oklch(0.47 0.14 88); --kind-comedy-tint: oklch(0.945 0.045 88);
   --kind-festivals-markets: oklch(0.47 0.14 130); --kind-festivals-markets-tint: oklch(0.945 0.045 130);
   --kind-outdoors-community: oklch(0.47 0.14 165); --kind-outdoors-community-tint: oklch(0.945 0.045 165);
   --kind-art-exhibitions: oklch(0.47 0.14 205); --kind-art-exhibitions-tint: oklch(0.945 0.045 205);
-  --kind-sports: oklch(0.47 0.14 245); --kind-sports-tint: oklch(0.945 0.045 245);
+  --kind-talks-readings: oklch(0.47 0.14 245); --kind-talks-readings-tint: oklch(0.945 0.045 245);
   --kind-film: oklch(0.47 0.14 278); --kind-film-tint: oklch(0.945 0.045 278);
   --kind-music: oklch(0.47 0.14 308); --kind-music-tint: oklch(0.945 0.045 308);
   --kind-theater-dance: oklch(0.47 0.14 345); --kind-theater-dance-tint: oklch(0.945 0.045 345);
@@ -76,13 +76,13 @@
     --accent: oklch(0.94 0 0); --accent-fg: oklch(0.17 0 0); --focus: oklch(0.75 0.13 235);
     --flag-red: oklch(0.68 0.19 27);
     --pressed-tint: oklch(0.30 0 0);
-    --kind-talks-readings: oklch(0.82 0.11 20); --kind-talks-readings-tint: oklch(0.31 0.06 20);
+    --kind-sports: oklch(0.82 0.11 20); --kind-sports-tint: oklch(0.31 0.06 20);
     --kind-food-drink: oklch(0.82 0.11 56); --kind-food-drink-tint: oklch(0.31 0.06 56);
     --kind-comedy: oklch(0.82 0.11 88); --kind-comedy-tint: oklch(0.31 0.06 88);
     --kind-festivals-markets: oklch(0.82 0.11 130); --kind-festivals-markets-tint: oklch(0.31 0.06 130);
     --kind-outdoors-community: oklch(0.82 0.11 165); --kind-outdoors-community-tint: oklch(0.31 0.06 165);
     --kind-art-exhibitions: oklch(0.82 0.11 205); --kind-art-exhibitions-tint: oklch(0.31 0.06 205);
-    --kind-sports: oklch(0.82 0.11 245); --kind-sports-tint: oklch(0.31 0.06 245);
+    --kind-talks-readings: oklch(0.82 0.11 245); --kind-talks-readings-tint: oklch(0.31 0.06 245);
     --kind-film: oklch(0.82 0.11 278); --kind-film-tint: oklch(0.31 0.06 278);
     --kind-music: oklch(0.82 0.11 308); --kind-music-tint: oklch(0.31 0.06 308);
     --kind-theater-dance: oklch(0.82 0.11 345); --kind-theater-dance-tint: oklch(0.31 0.06 345);
