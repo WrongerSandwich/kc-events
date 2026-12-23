@@ -5,6 +5,11 @@ export function hasTime(iso: string | undefined): boolean {
   return iso !== undefined && iso.length > 10;
 }
 
+/** Whether a start and end, both with a time, are under a day apart: one night that runs past midnight, not two days. */
+export function isOvernight(start: string, end: string): boolean {
+  return hasTime(start) && hasTime(end) && Date.parse(end) - Date.parse(start) < DAY_MS;
+}
+
 /** Formats an instant as ISO 8601 with the given IANA timezone's offset, e.g. 2026-10-02T22:15:00-05:00. */
 export function toLocalIso(instant: Date, timeZone: string): string {
   const parts = Object.fromEntries(

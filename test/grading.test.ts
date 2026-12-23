@@ -18,6 +18,7 @@ function report(overrides: Partial<RunReport> = {}): RunReport {
     curation: { calls: 2, judged: 38, flagged: 5, close: 0, rejudgedForPrompt: 0, problems: [], datedWhyLines: [], picks: [], closeCalls: [], moved: [], byKind: [], byReason: [], handPicks: { applied: 0, stale: [], changed: [] } },
     sources: [],
     ownPages: [],
+    calledOffOnOwnPage: [],
     failingSources: [],
     offListNeighborhoods: [],
     venueNeighborhoods: [],

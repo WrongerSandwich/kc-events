@@ -1,13 +1,13 @@
 /**
  * Expiry: how an event stops being publishable. It stays in the dataset as expired, with the
  * reason: past (its last date is behind us), two-strike (two consecutive strikes), cancelled
- * (its page says so), index-page (its primary page is an index page, which is never read),
+ * (its page says so, the primary page or its own page, #340), index-page (its primary page is an index page, which is never read),
  * duplicate (another record is the same event and was seen first; see foldDuplicates in run),
  * promotion or not-public (what extraction skips now, stored before it did; see skip), stale
  * (no reading ever verified it and no page has listed it for four runs; see ageUnsighted), or
  * outside-geography (it is stored in a place the config puts outside the geography, ADR 0015), or
  * opted-out (it is at a venue that asked not to be listed, ADR 0018). A
- * postponement is a date change, not this. An outage never expires an event; enough of them in a
+ * postponement is a date change, not this; one only the event's own page gives leaves it unverified (#340). An outage never expires an event; enough of them in a
  * row make it unverified.
  */
 import type { RunConfig } from "./config.js";
@@ -165,8 +165,8 @@ export function outage(event: Event): Event {
 
 /**
  * Whether an event was verified once and has been hidden since: the outage limit (ADR 0008) or an
- * uncitable re-reading of a page that still lists it made it unverified, not a reading that never
- * met cite-or-drop. Those are the only paths from active to unverified, so it is the unverified
+ * uncitable re-reading of a page that still lists it, or its own page calling it postponed (#340), made it unverified, not a
+ * reading that never met cite-or-drop. Those are the only paths from active to unverified, so it is the unverified
  * event with a last-verified date; a strike since, which zeroes the outage count, does not change it.
  * Re-verification re-checks these each run, so the event can come back.
  */

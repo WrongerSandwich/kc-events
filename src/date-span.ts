@@ -80,6 +80,11 @@ export function statesMonthDay(text: string, date: string): boolean {
   );
 }
 
+/** Whether the text names any day by its month and day in words. */
+export function namesMonthDay(text: string): boolean {
+  return text.search(MONTH_DAY) !== -1;
+}
+
 /** The `YYYY-MM-DD` date some months after another. */
 function monthsAhead(date: string, months: number): string {
   const [year, month, day] = date.split("-").map(Number) as [number, number, number];

@@ -35,6 +35,14 @@ describe("past event pages", () => {
     }
   });
 
+  it("gives an event its own page called postponed, whose old date has passed, neither: it did not end (#340)", () => {
+    const own = "https://venue.test/event/show";
+    const postponed = (daysAgo: number) =>
+      expired("evt_00000000000a", "recordBar", daysAgo, "past", { primaryUrl: "https://venue.test/calendar", eventUrl: own, ownPageRead: { page: own, on: "2026-09-01", notice: { says: "postponed", quote: "POSTPONED" } } });
+    expect(ended(write(dataset([activeEvent(), postponed(3)])))).toEqual([]);
+    expect(redirects(write(dataset([activeEvent(), postponed(60)])))).toEqual({});
+  });
+
   it("gives a record that passed without ever being verified, so was never published, nothing", () => {
     const never = (daysAgo: number) => expired("evt_00000000000a", "recordBar", daysAgo, "past", { lastVerified: undefined, verificationFailures: 1 });
     expect(ended(write(dataset([activeEvent(), never(3)])))).toEqual([]);

@@ -1,6 +1,7 @@
 /**
  * An event's own page read (#123, #133, #254; ADR 0009 amended): every upcoming event with an own page
- * has it read once, before curation, for the time, the price, the age limit, and a description. The list stays the primary page; the own
+ * has it read once, before curation, for the time, the price, the age limit, a description, and whether the page calls it
+ * cancelled or postponed (#340, own-page-notice). The list stays the primary page; the own
  * page's quotes are kept beside the date and venue quotes.
  */
 import { z } from "zod";
@@ -9,6 +10,7 @@ import { MAX_AGES, MAX_PRICE, WEEKDAYS, type Event, type Weekday } from "./datas
 import { comparable, EXTRACTION_TIMEOUT_MS, localIso, MAX_DESCRIPTION, MAX_QUOTE, MAX_VENUE, quotableText, quotedOn, withoutLinkMarkers, type PageReading } from "./extraction.js";
 import { freeWithTicket, NO_FEE, plainlyFree } from "./free.js";
 import { calendarDate } from "./identity.js";
+import { statedNotice, type OwnPageNotice } from "./own-page-notice.js";
 import { strictResponseFormat, thisRunLines } from "./model-request.js";
 import type { CompletionRequest, FetchResult } from "./ports.js";
 import { givesDays, orderedDays } from "./weekdays.js";
@@ -58,6 +60,14 @@ export const ownPageReplySchema = z.object({
     .string()
     .nullable()
     .describe("One or two plain sentences on what the event is, from the page's own text only. Null when the page says nothing about it beyond its title."),
+  notice: z
+    .enum(["none", "cancelled", "postponed"])
+    .describe("Whether this page says this event is cancelled, or postponed off the calendar's date. none when it says neither, and for a policy on cancelled events."),
+  noticeEvidence: z.string().nullable().describe("The exact text from the page body that says it is cancelled or postponed. Null when notice is none."),
+  noticeDate: z
+    .string()
+    .nullable()
+    .describe("When the notice is about one date among several (one performance of a run): that date, YYYY-MM-DD. Null when it is about the whole event, or notice is none."),
 });
 
 /**
@@ -68,6 +78,15 @@ export const ownPageVenueReplySchema = ownPageReplySchema.extend({
   venue: z.string().nullable().describe("The place this event is held, as the page names it in this event's own details. Null when the page names none for it."),
   venueEvidence: z.string().nullable().describe("The exact text from the page body the venue was read from. Null when there is no venue."),
 });
+
+/** A reply as it is read: one without the notice fields (an older fake, a model leaving them out) gives no notice. */
+const noticeDefaults = {
+  notice: ownPageReplySchema.shape.notice.default("none"),
+  noticeEvidence: ownPageReplySchema.shape.noticeEvidence.default(null),
+  noticeDate: ownPageReplySchema.shape.noticeDate.default(null),
+};
+const readReplySchema = ownPageReplySchema.extend(noticeDefaults);
+const readVenueReplySchema = ownPageVenueReplySchema.extend(noticeDefaults);
 
 const ownPageResponseFormat = strictResponseFormat("event_page_details", ownPageReplySchema);
 const ownPageVenueResponseFormat = strictResponseFormat("event_page_details", ownPageVenueReplySchema);
@@ -112,7 +131,7 @@ export function buildOwnPageRequest(
         : [`- The calendar's date: ${calendarDate(event.start)}`]),
     ...(event.end !== undefined ? [`- The calendar's last day: ${calendarDate(event.end)}`] : []),
     ...(kind === "venue" ? [`- The calendar names no venue for this event: give its venue (venue, venueEvidence) as this page names it.`] : []),
-    ...(kind === "ticket" ? [`- This page: the run's ticket page, linked from its own page, read for the weekdays it plays (days); leave the other fields null.`] : []),
+    ...(kind === "ticket" ? [`- This page: the run's ticket page, linked from its own page, read for the weekdays it plays (days); leave the other fields null, and notice "none".`] : []),
   ].join("\n");
   return {
     model: config.models.extraction,
@@ -141,10 +160,14 @@ export interface Quoted<T = string> {
  * time, so a run already on (alreadyOn: no start, #323, or one opened before today, #336) takes none, and its page's date is not read; a price or an age limit only with a quote on the page that states it (ADR 0002). One that
  * fails that, a time that does not exist, or a value past its cap, is left out. A description, written
  * as the list's is, carries no quote. A venue is read only when asked for (wantsVenue, #267), and taken only with a
- * quote on the page that names it; one asked for and not taken is a line.
+ * quote on the page that names it; one asked for and not taken is a line. A page that says the event is cancelled or
+ * postponed (statedNotice, #340) gives that and nothing else: a cancellation only on the list's date, since a page giving
+ * another may be about another night, and a postponement whatever date the page now gives, since a new one is the point.
+ * A disagreement carries the line for a notice not taken.
  */
 export type OwnPageReading =
-  | { kind: "disagrees"; date: string }
+  | { kind: "disagrees"; date: string; problem?: string }
+  | { kind: "called-off"; notice: OwnPageNotice }
   | { kind: "unreadable" }
   | { kind: "read"; start?: Quoted; price?: Quoted; ages?: Quoted; venue?: Quoted; days?: Quoted<Weekday[]>; ticketPage?: string; description?: string; problems: string[] };
 
@@ -155,16 +178,23 @@ export function readOwnPageReply(
   { timezone, today }: { timezone: string; today: string },
   wantsVenue = false,
 ): OwnPageReading {
-  const parsed = (wantsVenue ? ownPageVenueReplySchema : ownPageReplySchema).safeParse(value);
+  const parsed = (wantsVenue ? readVenueReplySchema : readReplySchema).safeParse(value);
   if (!parsed.success) return { kind: "unreadable" };
-  const venueReply = wantsVenue ? (parsed.data as z.infer<typeof ownPageVenueReplySchema>) : undefined;
+  const venueReply = wantsVenue ? (parsed.data as z.infer<typeof readVenueReplySchema>) : undefined;
   const reply = parsed.data;
   // A run already on (#323, #336) has no list date to disagree with or to set a time on: its page's date and time are not taken.
   const day = alreadyOn(event, today) ? undefined : reply.date?.trim();
-  if (day && day !== calendarDate(event.start)) return { kind: "disagrees", date: day };
+  const disagrees = day !== undefined && day !== "" && day !== calendarDate(event.start);
   const quotable = quotableText(reading);
   const unmarked = unmarkedIn(reading);
-  const problems: string[] = [];
+  const noticed = statedNotice({ says: reply.notice, quote: unmarked(reply.noticeEvidence), date: reply.noticeDate?.trim() || undefined }, event, quotable);
+  if (noticed.notice !== undefined) {
+    const aboutThisDate = !disagrees || noticed.notice.says === "postponed" || reply.noticeDate?.trim() === calendarDate(event.start);
+    if (aboutThisDate) return { kind: "called-off", notice: noticed.notice };
+    return { kind: "disagrees", date: day!, problem: `says "${noticed.notice.quote}", but for another date; the event stands` };
+  }
+  if (disagrees) return { kind: "disagrees", date: day!, ...(noticed.problem !== undefined ? { problem: noticed.problem } : {}) };
+  const problems: string[] = noticed.problem !== undefined ? [noticed.problem] : [];
 
   const time = day ? ownPageTime(reply.time, unmarked(reply.timeEvidence), day, quotable, timezone) : {};
   if (time.problem !== undefined) problems.push(`${time.problem}; no time taken`);
@@ -217,7 +247,7 @@ export function readOwnPageReply(
  * line for each problem worth one. Its date, time, price and the rest are the own page's to give, so they are not read.
  */
 export function readTicketPageReply(value: unknown, reading: PageReading): { kind: "unreadable" } | { kind: "read"; days?: Quoted<Weekday[]>; problems: string[] } {
-  const parsed = ownPageReplySchema.safeParse(value);
+  const parsed = readReplySchema.safeParse(value);
   if (!parsed.success) return { kind: "unreadable" };
   const problems: string[] = [];
   const unmarked = unmarkedIn(reading);

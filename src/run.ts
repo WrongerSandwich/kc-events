@@ -11,6 +11,7 @@ import {
   readTicketPageReply,
   type Quoted,
 } from "./own-page.js";
+import type { OwnPageNotice } from "./own-page-notice.js";
 import { splitArchived } from "./archive.js";
 import { runChanges } from "./changes.js";
 import { ageUnsighted, expire, expireIndexCited, expireOptedOut, expireOutside, expirePast, expireSkipped, hiddenSinceVerified, isPast, outage, startsAfterHorizon, startsAfterListing, strike } from "./expiry.js";
@@ -336,6 +337,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
     keptOnStoredCitation: kept.map((e) => ({ ...titleAndUrl(e), failedQuote: keptOn.get(e.id)! })),
     keptOpening: keptOpening.map((e) => ({ ...titleAndUrl(e), id: e.id, storedStart: calendarDate(e.start)!, readStart: laterStarts.get(e.id)! })),
     cancellationsFromElsewhere: merged.cancellationsFromElsewhere,
+    calledOffOnOwnPage: calledOffOnOwnPage(events, new Set([...merged.stillCalledOff, ...reverified.stillCalledOff]), today),
     skippedAsExpired: merged.skippedAsExpired,
     identityChurn: identityChurn(dataset.events, events),
     kindChanges: kindChanges(dataset.events, events),
@@ -1028,6 +1030,8 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
   /** Runs that kept their opening (#336), with the later day the reading gave. */
   const laterStarts = new Map<string, string>();
   const awaitingVenue = new Set<string>();
+  /** Events a list still gives on the date their own page called off (#340), left as they were. */
+  const stillCalledOff = new Set<string>();
   const cancellationsFromElsewhere: RunReport["cancellationsFromElsewhere"] = [];
   const skippedAsExpired = new Map<string, RunReport["skippedAsExpired"][number]>();
   const tally = noTally();
@@ -1095,8 +1099,11 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     touched.add(known.id);
     const applied = applySighting(known, sighting, standing, rule, { nowIso, today }, aliases);
     // A reading kept on its own page's venue (#267) is verified too.
-    if ((event.status === "active" || applied.refreshed) && rule !== "month") readVerified.add(known.id);
+    // One left called off (#340) is not read verified, so a later page giving it a new date still brings it back.
+    if ((event.status === "active" || applied.refreshed) && !applied.calledOff && rule !== "month") readVerified.add(known.id);
     events[events.indexOf(known)] = applied.event;
+    if (applied.calledOff) stillCalledOff.add(known.id);
+    else stillCalledOff.delete(known.id);
     if (applied.awaitsVenue) awaitingVenue.add(known.id);
     if (applied.refreshed && !created.has(known.id)) refreshed.add(known.id);
     if (applied.uncitable) uncitable.add(known.id);
@@ -1114,6 +1121,7 @@ export function mergeSightings(existing: Event[], sightings: Sighting[], { today
     kept,
     laterStarts,
     awaitingVenue,
+    stillCalledOff,
     cancellationsFromElsewhere,
     tally,
     skippedAsExpired: [...skippedAsExpired.values()],
@@ -1221,7 +1229,9 @@ function matchable(event: Event): boolean {
  * A reading of its own primary page held only for want of a venue (wantsVenue, #267) stands with the
  * venue the event's own page gave it while it gives the same date and own page (keepsOwnPageVenue),
  * and is a verified reading; otherwise an event not expired takes the reading, unverified and with no
- * venue, for the own-page pass to read its venue (awaitsVenue).
+ * venue, for the own-page pass to read its venue (awaitsVenue). An event its own page called off (#340) stays as that
+ * left it, whatever else the reading says, while the reading gives the date it was called off on (staysCalledOff); a
+ * cancellation here still expires one only postponed.
  */
 function applySighting(
   known: Event,
@@ -1230,13 +1240,18 @@ function applySighting(
   rule: MatchRule,
   { nowIso, today }: { nowIso: string; today: string },
   aliases: VenueAliases,
-): { event: Event; refreshed: boolean; uncitable: boolean; keptOn?: string; keptOpening?: string; awaitsVenue?: true } {
+): { event: Event; refreshed: boolean; uncitable: boolean; keptOn?: string; keptOpening?: string; awaitsVenue?: true; calledOff?: true } {
   const { cancelled } = sighting;
   const fromOwnPage = standing === "own-page";
   const confirmsOnly = rule === "month";
   const event = fromOwnPage && !confirmsOnly && keepsOwnPageVenue(known, sighting) ? withStoredVenue(known, sighting.event, nowIso) : sighting.event;
   const mayCancel = !confirmsOnly && (fromOwnPage || event.status === "active");
   if (cancelled && mayCancel) return { event: known.status === "expired" ? known : expire(known, "cancelled"), refreshed: false, uncitable: false };
+  if (!confirmsOnly && staysCalledOff(known, sighting, fromOwnPage, today)) {
+    // The list still gives it, so it is not missing: a postponed event takes no strike for it.
+    const event = known.status === "expired" ? known : { ...known, verificationFailures: 0, consecutiveOutages: 0 };
+    return { event, refreshed: false, uncitable: false, calledOff: true };
+  }
   if (event.status === "active" && !confirmsOnly) {
     // A run that has opened keeps its opening over a verified reading dating it from a later performance (#336): the day the reading gave, for the report.
     const keptOpening = keepsOpening(known, event, today) ? { keptOpening: calendarDate(event.start)! } : {};
@@ -1254,6 +1269,32 @@ function applySighting(
   }
   const cleared = known.verificationFailures === 0 && known.consecutiveOutages === 0;
   return { event: cleared ? known : listed, refreshed: false, uncitable: false };
+}
+
+/**
+ * Whether an event its own page called off (#340, ownPageRead.notice) stays so over a reading: while a list goes on giving
+ * the date the page called off, that the list still shows it is what was already known. The event's own primary page
+ * brings it back with another date or another own page, the terms any own-page read is kept on (keepsOwnPageRead), but not
+ * by naming no own page, which a reading can do on an unchanged list. Any other page brings it back only with another
+ * date, since its own link says nothing about the page that was read.
+ */
+function staysCalledOff(known: Event, { event, page }: Sighting, fromPrimary: boolean, today: string): boolean {
+  if (known.ownPageRead?.notice === undefined) return false;
+  if (!fromPrimary) return sameEnd(event, known) || sameDay(event, known);
+  const reading = page !== undefined ? withStoredOwnPage(known, event, page) : event;
+  return keepsOwnPageRead(known, { ...reading, eventUrl: reading.eventUrl ?? known.ownPageRead.page }, today);
+}
+
+/**
+ * The events their own page has off the site, for the report (#340): those called off this run, and those called off
+ * before that a list still gives on the date (`still`).
+ */
+function calledOffOnOwnPage(events: Event[], still: Set<string>, today: string): RunReport["calledOffOnOwnPage"] {
+  return events.flatMap((e) => {
+    const { notice, page, on } = e.ownPageRead ?? {};
+    if (notice === undefined || page === undefined || on === undefined || (on !== today && !still.has(e.id))) return [];
+    return [{ ...titleAndUrl(e), id: e.id, says: notice.says, page, quote: notice.quote, on }];
+  });
 }
 
 /**
@@ -1330,7 +1371,8 @@ export function foldDuplicates(events: Event[], aliases: VenueAliases): { events
     const [kept, duplicate] = pair;
     // A recurring record keeps its own reading against a dated month's, even when hidden: the month's
     // dates would make it dated. Re-verification checks a hidden one against its page this run.
-    const takesReading = kept.status !== "active" && duplicate.status === "active" && (kept.recurrence !== "recurring" || duplicate.recurrence === "recurring");
+    // Nor does one its own page postponed (#340) come back by a duplicate that has not heard.
+    const takesReading = kept.ownPageRead?.notice === undefined && kept.status !== "active" && duplicate.status === "active" && (kept.recurrence !== "recurring" || duplicate.recurrence === "recurring");
     byId.set(kept.id, withLaterJudgment(withFullerSchedule(takesReading ? refresh(kept, duplicate) : kept, duplicate), duplicate));
     byId.set(duplicate.id, { ...expire(duplicate, "duplicate"), duplicateOf: kept.id });
     foldedInto.set(duplicate.id, kept.id);
@@ -1419,8 +1461,15 @@ function refresh(known: Event, sighting: Event, rule?: MatchRule, reread?: Rerea
   const refreshed = refreshReading(known, sighting, reread, today);
   const opening = today !== undefined && keepsOpening(known, sighting, today);
   // A run's opening read from another page keeps the page and quotes that cite it, as keepsStart's does.
-  if (keepsStart(known, sighting, rule) || (opening && !samePage(sighting.primaryUrl, known.primaryUrl))) return withStoredStart(known, refreshed);
-  return opening ? withOpening(known, refreshed) : refreshed;
+  const storedStart = keepsStart(known, sighting, rule) || (opening && !samePage(sighting.primaryUrl, known.primaryUrl));
+  const record = storedStart ? withStoredStart(known, refreshed) : opening ? withOpening(known, refreshed) : refreshed;
+  // A reading that brings back an event its own page called off (#340) starts its own page over: it is read again.
+  return known.ownPageRead?.notice !== undefined ? withoutOwnPageRead(record) : record;
+}
+
+/** A record with no own-page read, so its own page is read again (#340). */
+function withoutOwnPageRead({ ownPageRead: _ownPageRead, ...event }: Event): Event {
+  return event;
 }
 
 /** A refreshed record with the stored start and the page, quotes and own-page read that cite it (#120, keepsStart). */
@@ -1675,8 +1724,8 @@ function refreshFields(known: Event, sighting: Event, today?: string): Event {
 
 /**
  * Re-verification: every active event neither lane sighted is checked against its primary page,
- * and so is every event hidden since it was verified (by outages, ADR 0008, or an uncitable
- * re-reading), each run until it is past. A hidden event a lane sighted is checked too when the
+ * and so is every event hidden since it was verified (by outages, ADR 0008, an uncitable
+ * re-reading, or its own page calling it postponed, #340), each run until it is past. A hidden event a lane sighted is checked too when the
  * lanes did not try its primary page: a lane's reading is keyed to the page it read, so an event
  * keyed to another page that the lane's reading did not match stays as it was. An event citing an index page has already
  * expired, so none is fetched here. A page either lane already tried this run is not fetched
@@ -1834,6 +1883,7 @@ async function reverify(
   const kept = new Map<string, string>();
   const laterStarts = new Map<string, string>();
   const awaitingVenue = new Set<string>();
+  const stillCalledOff = new Set<string>();
   const matchableEvents = events.filter(matchable);
   const matches = new Map<Sighting, Match<Event>>();
   const matchOf = (sighting: Sighting) => {
@@ -1876,6 +1926,7 @@ async function reverify(
     if (applied.keptOn !== undefined) kept.set(event.id, applied.keptOn);
     if (applied.keptOpening !== undefined) laterStarts.set(event.id, applied.keptOpening);
     if (applied.awaitsVenue) awaitingVenue.add(event.id);
+    if (applied.calledOff) stillCalledOff.add(event.id);
     return applied.event;
   });
   return {
@@ -1896,6 +1947,7 @@ async function reverify(
     kept,
     laterStarts,
     awaitingVenue,
+    stillCalledOff,
     sightings: [...sightingsAt.values()].flat(),
     problems,
   };
@@ -2258,7 +2310,8 @@ function ownPagesLine(source: string): OwnPagesReport {
  * page's call (readTicketPage) follows its own page's reply and keeps no turn. Through a robots gate
  * (the pass's, #254), a page its host's robots.txt already refused this run is neither fetched nor
  * counted, and a refusal is counted as a failure whose line the gate gives. A read asking for the venue (#267) that
- * gives one, quoted on this page, makes the event active with that venue and its quote, which names this page.
+ * gives one, quoted on this page, makes the event active with that venue and its quote, which names this page. A page that
+ * says the event is cancelled or postponed takes it off the site instead, and gives nothing else (calledOff, #340).
  */
 async function readOwnPage(
   event: Event,
@@ -2301,8 +2354,10 @@ async function readOwnPage(
   if (outcome.kind === "disagrees") {
     line.dateDisagreements++;
     line.problems.push(`"${event.title}": ${url} gives ${outcome.date}, the list ${calendarDate(event.start)}; nothing taken`);
+    if (outcome.problem !== undefined) line.problems.push(`"${event.title}": ${url} ${outcome.problem}`);
     return event;
   }
+  if (outcome.kind === "called-off") return calledOff(event, { page: url, on: today, notice: outcome.notice }, context.nowIso);
   for (const problem of outcome.problems) line.problems.push(`"${event.title}": ${url} ${problem}`);
   const { start, price, ages, venue, description } = outcome;
   // Days the list's own date line gave (#196) stand unless this page gives its own; its ticket page is not followed for them.
@@ -2357,6 +2412,17 @@ async function readOwnPage(
       ...(days ? { days: { page: days.page, quote: days.quote } } : {}),
     },
   };
+}
+
+/**
+ * An event its own page says is cancelled or postponed (#340), with that page's words on its read: a cancelled one
+ * expires, and a postponed one is unverified, hidden until its list gives a new date, since the date it was listed on is
+ * off and only the list's page may give another (ADR 0009). Nothing else is taken from the page. The read stands while
+ * the list gives the same date (staysCalledOff). Its change is stamped here, since the picks' pass runs after markChanged.
+ */
+function calledOff(event: Event, ownPageRead: NonNullable<Event["ownPageRead"]> & { notice: OwnPageNotice }, nowIso: string): Event {
+  const read = { ...event, ownPageRead, lastChanged: nowIso };
+  return ownPageRead.notice.says === "cancelled" ? expire(read, "cancelled") : { ...read, status: "unverified" };
 }
 
 /**
