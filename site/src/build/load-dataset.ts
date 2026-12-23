@@ -8,6 +8,7 @@ import { parse as parseYaml } from "yaml";
 import { PRODUCT, USER_AGENT } from "../../../src/adapters/identity.ts";
 import { ELSEWHERE_IN_THE_METRO, parseConfig, type RunConfig } from "../../../src/config.ts";
 import { DATASET_SCHEMA_VERSION, parseArchive, parseDataset, WEEKDAYS, type Event, type PickReason as JobPickReason, type Weekday } from "../../../src/dataset.ts";
+import { plainlyFree } from "../../../src/free.ts";
 import { genericVenueName, streetAddress, throughDuplicates, venueAndRoom } from "../../../src/identity.ts";
 import { optedOutVenue, outsidePlace, regionOf } from "../../../src/taxonomy.ts";
 import { toLocalDate } from "../../../src/time.ts";
@@ -114,8 +115,24 @@ export function daysPhrase(days: readonly Weekday[]): string {
   return runs.at(-1)!.length >= 3 ? parts.join(", ") : `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
 }
 
+/**
+ * Whether an event's price says free (#101): the price as stored and the quote behind it each say so with no condition
+ * (plainlyFree), and so does every other quote read from the same page (`onItsPage`): the zoo gives each Penguin March a
+ * record, one quoted "FREE" from the page's table and the next "FREE with zoo admission!" from the sentence above it.
+ */
+function saysFree(e: Event, onItsPage: readonly string[]): boolean {
+  return e.price !== undefined && [e.price, ...onItsPage].every(plainlyFree);
+}
+
+/** The price quotes stored from each own page, by its URL. */
+function priceQuotes(events: readonly Event[]): Map<string, string[]> {
+  const quotes = new Map<string, string[]>();
+  for (const { evidence: { price } } of events) if (price !== undefined) quotes.set(price.page, [...(quotes.get(price.page) ?? []), price.quote]);
+  return quotes;
+}
+
 /** The non-null assertions on venue and lastVerified hold because the job schema's refine (src/dataset.ts) requires both on every active event. */
-export function project(e: Event, config: RunConfig): PublishedEvent {
+export function project(e: Event, config: RunConfig, quotes: ReadonlyMap<string, readonly string[]>): PublishedEvent {
   const { venue, room } = venueAndRoom(e.venue!, config.venueAliases);
   const out: PublishedEvent = {
     id: e.id,
@@ -136,7 +153,10 @@ export function project(e: Event, config: RunConfig): PublishedEvent {
   if (e.schedule !== undefined) out.schedule = e.schedule;
   if (e.pickReason !== undefined) out.pickReason = e.pickReason;
   if (e.whyLine !== undefined) out.whyLine = e.whyLine;
-  if (e.price !== undefined) out.price = e.price;
+  // "Free" that its evidence does not bear out is no price at all: the site says neither free nor paid (#101).
+  const free = saysFree(e, quotes.get(e.evidence.price?.page ?? "") ?? []);
+  if (free) out.free = true;
+  if (e.price !== undefined && (free || !plainlyFree(e.price))) out.price = e.price;
   if (e.ages !== undefined) out.ages = e.ages;
   if (e.days !== undefined) {
     out.days = e.days.map((d) => (WEEKDAYS.indexOf(d) + 1) % 7);
@@ -208,14 +228,14 @@ type PastEvent = { e: Event; out: PublishedEvent; daysAgo: number };
  * isPast reckons it), so an overnight event counts from its first night and its page is never a 404 between the two.
  * The first of two records with one id, the dataset's ahead of the archive's, stands.
  */
-function pastEvents(records: readonly Event[], config: RunConfig, today: string): PastEvent[] {
+function pastEvents(records: readonly Event[], config: RunConfig, today: string, quotes: ReadonlyMap<string, readonly string[]>): PastEvent[] {
   const seen = new Set<string>();
   return records.flatMap((e) => {
     if (seen.has(e.id)) return [];
     seen.add(e.id);
     // An old record the pages cannot render (a kind since dropped from the config) keeps its 404 rather than fail the build.
     if (!oncePublished(e) || e.venue === undefined || outsidePlace(e.neighborhood, config) || unrenderable(e, config) !== undefined) return [];
-    const out = project(e, config);
+    const out = project(e, config, quotes);
     const last = lastDay(out);
     if (last === undefined || last >= today) return [];
     const daysAgo = daysBetween(last, today);
@@ -293,7 +313,8 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     seen.add(e.id);
     assertRenderable(e, config);
   }
-  const published = active.map((e) => ({ e, out: project(e, config) })).filter(({ out }) => !isPast(out, today));
+  const quotes = priceQuotes(dataset.events);
+  const published = active.map((e) => ({ e, out: project(e, config, quotes) })).filter(({ out }) => !isPast(out, today));
   if (active.length > 0 && published.length === 0) {
     throw new Error(`the dataset has ${active.length} active events but none from ${today} on: no event to publish; check SITE_TODAY or the weekly run`);
   }
@@ -328,7 +349,7 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
 
   const archived = readArchive(opts.archiveDir ?? join(dirname(opts.datasetPath), "archive"), config).filter((e) => !atOptedOut(e));
   const records = [...dataset.events, ...archived];
-  const past = pastEvents(records, config, today);
+  const past = pastEvents(records, config, today, priceQuotes(records));
   const endedPast = past.filter((p) => p.daysAgo <= ENDED_PAGE_DAYS);
   for (const { e } of endedPast) if (e.description !== undefined) descriptions[e.id] = e.description;
   const ended = endedPast.map(({ out }) => out);

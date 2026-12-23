@@ -25,6 +25,8 @@ export type Filters = {
   regions: string[];
   /** The picks only; `picks=1` in the URL, the reader's word (#185). */
   dontMiss: boolean;
+  /** Events whose own page says they are free (#101). */
+  free: boolean;
   recurring: boolean;
   saved: boolean;
   q: string;
@@ -34,14 +36,14 @@ export type Filters = {
 };
 
 /** Every key toQuery can write; the explore page checks for them before the explorer hydrates. */
-export const QUERY_KEYS = ["ids", "when", "kind", "region", "picks", "recurring", "saved", "q", "sort"] as const;
+export const QUERY_KEYS = ["ids", "when", "kind", "region", "picks", "free", "recurring", "saved", "q", "sort"] as const;
 
 /** What the explorer opens on (#183): today through Sunday, the front page's first horizon; omitted from URLs. */
 export const DEFAULT_WHEN = { preset: "weekend" } as const satisfies When;
 /** Every date: the "all" preset, written out as `when=all` since the default is the week. */
 export const EVERY_DATE = { preset: "all" } as const satisfies When;
 
-export const DEFAULT_FILTERS: Filters = { when: DEFAULT_WHEN, kinds: [], regions: [], dontMiss: false, recurring: false, saved: false, q: "", sort: "date", ids: [] };
+export const DEFAULT_FILTERS: Filters = { when: DEFAULT_WHEN, kinds: [], regions: [], dontMiss: false, free: false, recurring: false, saved: false, q: "", sort: "date", ids: [] };
 
 /** `ids`, the published events' ids, drops a shortlisted id that is not one; without it any well-formed id is kept. */
 export type Known = { kinds: readonly string[]; regions: readonly string[]; ids?: readonly string[] };
@@ -99,6 +101,7 @@ export function parseQuery(params: URLSearchParams, known: Known): Filters {
     kinds: fromSlugs("kind", kinds),
     regions: fromSlugs("region", regions),
     dontMiss: params.get("picks") === "1",
+    free: params.get("free") === "1",
     recurring: params.get("recurring") === "1",
     saved,
     q: (params.get("q") ?? "").trim(),
@@ -115,6 +118,7 @@ export function toQuery(f: Filters): string {
   for (const k of f.kinds) p.append("kind", slugify(k));
   for (const r of f.regions) p.append("region", slugify(r));
   if (f.dontMiss) p.set("picks", "1");
+  if (f.free) p.set("free", "1");
   if (f.recurring) p.set("recurring", "1");
   if (f.saved) p.set("saved", "1");
   if (f.q.trim() !== "") p.set("q", f.q.trim());
@@ -149,6 +153,7 @@ export function filterPills(f: Filters): FilterPill[] {
   for (const k of f.kinds) out.push({ label: kindLabel(k), kind: k, without: { ...f, kinds: f.kinds.filter((x) => x !== k) } });
   for (const r of f.regions) out.push({ label: r, without: { ...f, regions: f.regions.filter((x) => x !== r) } });
   if (f.dontMiss) out.push({ label: "Picks", without: { ...f, dontMiss: false } });
+  if (f.free) out.push({ label: "Free", without: { ...f, free: false } });
   if (f.recurring) out.push({ label: "Always there", without: { ...f, recurring: false } });
   if (f.saved) out.push({ label: "Saved only", without: { ...f, saved: false } });
   if (f.q.trim() !== "") out.push({ label: `“${f.q.trim()}”`, without: { ...f, q: "" } });

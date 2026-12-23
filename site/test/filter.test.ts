@@ -159,6 +159,9 @@ describe("matches", () => {
   it("filters don't-miss and saved", () => {
     expect(matches(show, f({ dontMiss: true }), today, none)).toBe(false);
     expect(matches(flagged, f({ dontMiss: true }), today, none)).toBe(true);
+    // Free is only what a page says is free: no price, a price, and a condition are each left out (#101).
+    expect(matches(event({ free: true }), f({ free: true }), today, none)).toBe(true);
+    for (const over of [{}, { price: "$20" }, { price: "Free with Admission" }]) expect(matches(event(over), f({ free: true }), today, none)).toBe(false);
     expect(matches(show, f({ saved: true }), today, none)).toBe(false);
     expect(matches(show, f({ saved: true }), today, new Set([show.id]))).toBe(true);
   });

@@ -27,6 +27,7 @@ export const EVENTS_JSON_FIELDS: Record<keyof DatasetEvent, string> = {
   primaryUrl: "the venue's or organizer's page the date and venue were read from",
   eventUrl: "the event's own page, when one was linked; where details and tickets are",
   price: "as the event's own page stated it",
+  free: "true when the event's own page says it is free to anyone who comes; absent when it does not say so, which does not mean it costs",
   ages: "the age limit as the event's own page stated it",
   days: "a limited run's weekdays, 0 for Sunday, when it does not play every day of its span",
   daysLine: "those days in words (\"Fri–Sun\"), present exactly when days is",
@@ -101,7 +102,7 @@ Cite as: ${i.siteName}, ${i.origin.replace(/\/$/, "")} (data under CC BY 4.0)
 ## Pages
 
 - ${at("/")} : the picks by horizon, then recurring events
-- ${at("/explore")} : active events, filterable by date, kind, region, picks, and search (filters are in the query string, applied in the browser); its HTML lists today through Sunday whatever the query, so read every event from /events.json below
+- ${at("/explore")} : active events, filterable by date, kind, region, picks, free, and search (filters are in the query string, applied in the browser); its HTML lists today through Sunday whatever the query, so read every event from /events.json below
 - ${pattern("/e/<id>")} : one event; add .ics for a calendar file
 - ${at("/about")} : how the site is made and where to report a wrong listing
 - ${at("/about/how-it-works")} : how the weekly research run works, step by step: what it reads, how a date and venue are checked against their page, how events are matched, kept, struck and picked
@@ -133,6 +134,7 @@ ${at("/explore")}?<key>=<value>&..., read in the browser; a missing or unknown v
 - kind: a kind's slug, repeatable (any of them): ${kindSlugs.join(", ")}
 - region: a region's slug, repeatable (any of them): ${regionSlugs.join(", ")}
 - picks=1: the picks only
+- free=1: only events whose own page says they are free; one with no stated price is left out
 - recurring=1: include recurring events, which are left out by default
 - saved=1: the events the visitor saved, kept in their own browser
 - q: search words, all of which must appear in the title, venue, room, neighborhood, region, kind, or a pick's reason

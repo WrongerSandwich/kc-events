@@ -49,6 +49,12 @@
 <!-- A chip's count: a bare figure on screen, "Film, 7 events" to a screen reader. -->
 {#snippet tally(n: number)}<span class="n" aria-hidden="true">{n}</span><span class="visually-hidden">, {n} {n === 1 ? "event" : "events"}</span>{/snippet}
 
+<!-- A Show switch, and the line under it that says what it does. -->
+{#snippet toggle(key: "dontMiss" | "free" | "recurring" | "saved", label: string, hint: string)}
+  <label><input type="checkbox" aria-describedby={`show-${key}`} checked={filters[key]} onchange={() => onchange({ ...filters, [key]: !filters[key] })} /> {label}</label>
+  <p class="hint" id={`show-${key}`}>{hint}</p>
+{/snippet}
+
 <div class="rail">
   <fieldset>
     <legend>When</legend>
@@ -96,12 +102,10 @@
        like the others (the 2026-10-25 critique), named for the set, since each pick's tag says its own reason (#273). -->
   <fieldset class="show">
     <legend>Show</legend>
-    <label><input type="checkbox" aria-describedby="show-picks" checked={filters.dontMiss} onchange={() => onchange({ ...filters, dontMiss: !filters.dontMiss })} /> Picks only</label>
-    <p class="hint" id="show-picks">The front page's picks, each tagged with its reason</p>
-    <label><input type="checkbox" aria-describedby="show-always" checked={filters.recurring} onchange={() => onchange({ ...filters, recurring: !filters.recurring })} /> Always there</label>
-    <p class="hint" id="show-always">Adds recurring events, after the days</p>
-    <label><input type="checkbox" aria-describedby="show-saved" checked={filters.saved} onchange={() => onchange({ ...filters, saved: !filters.saved })} /> Saved only</label>
-    <p class="hint" id="show-saved">Kept in this browser, no account</p>
+    {@render toggle("dontMiss", "Picks only", "The front page's picks, each tagged with its reason")}
+    {@render toggle("free", "Free only", "Events whose own page says so")}
+    {@render toggle("recurring", "Always there", "Adds recurring events, after the days")}
+    {@render toggle("saved", "Saved only", "Kept in this browser, no account")}
   </fieldset>
 </div>
 

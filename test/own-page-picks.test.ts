@@ -198,6 +198,26 @@ describe("a pick's own page read for its time, price, and ages (#133)", () => {
     else expect(report.ownPages[0]!.problems).toEqual([expect.stringContaining(problem)]);
   });
 
+  // #101: a wrong "Free" is a wrong price. The page's own condition is looked for, since a quote of "FREE" alone hides it.
+  const priced = (words: string) => ({ [OWN_URL]: { ...OWN_PAGE, body: OWN_PAGE.body.replace("</body>", `<p>${words}</p></body>`) } });
+  it.each([
+    ["on a condition its quote gives", "All events are free unless noted.", { price: "Free", priceEvidence: "All events are free unless noted." }, "does not say it is free to everyone"],
+    ["on a condition the page gives elsewhere", "Price FREE. Marches are FREE with zoo admission!", { price: "FREE", priceEvidence: "Price FREE" }, 'the page says "FREE with zoo admission"'],
+  ])("a price of Free %s is dropped, and the report says so", async (_, words, overrides, problem) => {
+    const { dataset, report } = await runAt(WEEK_1, { pages: priced(words), completions: [listed(), ownPage(overrides)] });
+    expect(dataset.events[0]).not.toHaveProperty("price");
+    expect(report.ownPages[0]!.problems).toEqual([expect.stringContaining(problem)]);
+  });
+
+  it.each([
+    ["Free", "This show is free and open to all.", "free and open to all"],
+    ["FREE with zoo admission", "Marches are FREE with zoo admission!", "FREE with zoo admission"],
+  ])("a price of %s that the page bears out is taken", async (price, words, priceEvidence) => {
+    const { dataset, report } = await runAt(WEEK_1, { pages: priced(words), completions: [listed(), ownPage({ price, priceEvidence })] });
+    expect(dataset.events[0]).toMatchObject({ price, evidence: { price: { quote: priceEvidence } } });
+    expect(report.ownPages[0]!.problems).toEqual([]);
+  });
+
   it("a description the list already gave in full stands", async () => {
     const long = "A band whose third record moved from post-punk toward chamber pop, playing with Dagmar Zuniga, an Austin songwriter, opening the night.";
     const { dataset, report } = await runAt(WEEK_1, { completions: [listed({ description: long }), ownPage()] });

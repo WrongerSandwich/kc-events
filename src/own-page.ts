@@ -7,6 +7,7 @@ import { z } from "zod";
 import type { RunConfig } from "./config.js";
 import { MAX_AGES, MAX_PRICE, WEEKDAYS, type Event, type Weekday } from "./dataset.js";
 import { comparable, EXTRACTION_TIMEOUT_MS, localIso, MAX_DESCRIPTION, MAX_QUOTE, MAX_VENUE, quotableText, quotedOn, withoutLinkMarkers, type PageReading } from "./extraction.js";
+import { freeWithTicket, NO_FEE, plainlyFree } from "./free.js";
 import { calendarDate } from "./identity.js";
 import { strictResponseFormat, thisRunLines } from "./model-request.js";
 import type { CompletionRequest, FetchResult } from "./ports.js";
@@ -185,7 +186,10 @@ export function readOwnPageReply(
     problems.push(`${problem}; no ${noun} taken`);
     return undefined;
   };
-  const price = stated(reply.price, reply.priceEvidence, MAX_PRICE, "price");
+  const statedPrice = stated(reply.price, reply.priceEvidence, MAX_PRICE, "price");
+  const condition = statedPrice && freeCondition(statedPrice, reading.text);
+  if (condition !== undefined) problems.push(`${condition}; no price taken`);
+  const price = condition === undefined ? statedPrice : undefined;
   const ages = stated(reply.ages, reply.agesEvidence, MAX_AGES, "age limit");
   const venue = venueReply && stated(venueReply.venue, venueReply.venueEvidence, MAX_VENUE, "venue");
   // A venue given and not held has its line from stated; one not given at all gets this one.
@@ -285,8 +289,17 @@ export function statesValue(quote: string, value: string): boolean {
   return bare(quote).includes(bare(value));
 }
 
-/** A quote saying an event costs nothing to get into, never one about a service fee or an extra charge. */
-const NO_FEE = /\bno\s+(?:(?:entry|admission|entrance|cover|registration)\s+)?(?:fee|charge)s?\b/i;
+/**
+ * Why a price of plain "Free" does not hold (#101), or undefined when it does or the price says something else: its own
+ * quote puts a condition on it ("free unless noted"), or the page does elsewhere, where a quote of "FREE" alone hides
+ * it ("FREE with zoo admission"). A price that carries its condition ("Free with zoo admission") is what the page says.
+ */
+function freeCondition(price: Quoted, text: string): string | undefined {
+  if (!plainlyFree(price.value)) return undefined;
+  if (!plainlyFree(price.quote)) return `quoted "${price.quote}" for its price, which does not say it is free to everyone`;
+  const withTicket = freeWithTicket(text);
+  return withTicket === undefined ? undefined : `quoted "${price.quote}" for its price, but the page says "${withTicket}"`;
+}
 
 /**
  * Whether a quote gives a clock time (HH:MM, 24-hour) as a page would write it: the hour on a
