@@ -83,6 +83,53 @@ describe("a two-part date quote", () => {
     expect(report.sources[0]!.detail).toContain(why);
   });
 
+  /** The Comedy Club's list on 2026-12-21: the dates are in its event data, one line per show, which the reader writes in figures. */
+  describe("over a page's event data", () => {
+    const club = source("The Comedy Club of Kansas City", { urls: ["https://www.thecomedyclubkc.com/events"], neighborhood: "East Bottoms" });
+    const show = (name: string, startDate: string) => ({ "@type": "ComedyEvent", name, startDate, location: { name: "The Comedy Club of Kansas City" } });
+    const shows = [
+      show("Emma Willmann", "2027-01-08T18:00:00-06:00"),
+      show("Emma Willmann", "2027-01-08T20:30:00-06:00"),
+      show("Emma Willmann", "2027-01-09T18:00:00-06:00"),
+      show("Emma Willmann", "2027-01-09T20:30:00-06:00"),
+    ];
+    const page: CannedPage = { status: 200, body: `<html><body><p>Comedy</p><script type="application/ld+json">${JSON.stringify(shows)}</script></body></html>` };
+    const quote = "Emma Willmann | starts 2027-01-08 18:00 … Emma Willmann | starts 2027-01-09 20:30";
+    const willmann = (overrides: Record<string, unknown> = {}) =>
+      candidateAt(club, {
+        title: "Emma Willmann",
+        startDate: "2027-01-08",
+        startTime: "18:00",
+        endDate: "2027-01-09",
+        venue: "The Comedy Club of Kansas City",
+        dateEvidence: quote,
+        venueEvidence: "at The Comedy Club of Kansas City",
+        ...overrides,
+      });
+    const read = (candidate: Record<string, unknown>) =>
+      runWith(new Date("2026-12-21T12:15:00Z"), emptyDataset(), { sources: [club], pages: { [club.urls[0]!]: page }, completions: [reply(candidate)], pagesCarryQuotes: false });
+
+    it("cites a weekend whose rows give their dates in figures", async () => {
+      const { dataset, report } = await read(willmann());
+
+      expect(report.counts.quoteNotOnPage).toBe(0);
+      expect(dataset.events).toHaveLength(1);
+      expect(dataset.events[0]).toMatchObject({ title: "Emma Willmann", status: "active", end: "2027-01-09", evidence: { date: quote } });
+    });
+
+    it.each([
+      ["start", { startDate: "2027-01-07" }],
+      ["end", { endDate: "2027-01-10" }],
+      ["year", { startDate: "2026-01-08" }],
+    ])("is still refused when the figures are not its %s", async (_, overrides) => {
+      const { dataset, report } = await read(willmann(overrides));
+
+      expect(report.counts.quoteNotOnPage).toBe(1);
+      expect(report.sources[0]!.detail).toContain("not its first and last dates");
+      expect(dataset.events.filter((e) => e.status === "active")).toHaveLength(0);
+    });
+  });
+
   it("is held to the cap part by part, not as a whole", async () => {
     const filler = "x".repeat(MAX_QUOTE - 40);
     const first = `Jan 17, 2027\nMACBETH ${filler}`;
