@@ -2,7 +2,7 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { venues } from "../src/generated/venues";
-import { ART_CUTOFF, ART_MIN_RECORDS, ART_PLACEMENTS, ART_ROLES, artColours, artGroup, venueDrawing, venueSymbol } from "../src/lib/venue-art";
+import { ART_CUTOFF, ART_MIN_RECORDS, ART_PLACEMENTS, ART_ROLES, artColours, artGroup, venueDrawing } from "../src/lib/venue-art";
 
 const order = ["music", "theater/dance", "comedy", "art/exhibitions", "festivals/markets", "food/drink", "sports", "film", "talks/readings", "outdoors/community", "other"];
 
@@ -54,12 +54,12 @@ describe("artGroup", () => {
 });
 
 describe("venueDrawing", () => {
-  it("has both sizes for every placed venue, each keyed on a page the site makes", () => {
+  it("has a drawing for every placed venue, each keyed on a page the site makes", () => {
     for (const slug of Object.keys(ART_PLACEMENTS)) {
       expect(venues.map((v) => v.slug), slug).toContain(slug);
-      for (const size of ["large", "small"] as const) {
-        const art = venueDrawing(slug, size)!;
-        for (const role of ART_ROLES) expect(art[role], `${slug} ${size} ${role}`).toMatch(/^</);
+      for (const frame of ["own", "shared"] as const) {
+        const art = venueDrawing(slug, frame)!;
+        for (const role of ART_ROLES) expect(art[role], `${slug} ${frame} ${role}`).toMatch(/^<.*\/>$/s);
       }
     }
   });
@@ -69,31 +69,19 @@ describe("venueDrawing", () => {
     expect(Object.values(ART_PLACEMENTS).map((p) => p.file).sort()).toEqual(files.sort());
   });
 
-  it("gives the small drawings one frame size, so they stand level in a list", () => {
-    const frames = Object.keys(ART_PLACEMENTS).map((slug) => venueDrawing(slug, "small")!.viewBox.split(" ").slice(2).join(" "));
-    expect(new Set(frames)).toEqual(new Set(["134 124"]));
-  });
-
-  it("is undefined for a venue with none", () => {
-    expect(venueDrawing("recordbar", "large")).toBeUndefined();
-    expect(venueDrawing("constructor", "large")).toBeUndefined();
-  });
-});
-
-describe("venueSymbol", () => {
-  it("keeps every drawing's box in one proportion, whatever its scale, so they share a ground line", () => {
+  it("keeps the shared frame in one proportion, whatever a drawing's scale, so they share a ground line", () => {
     for (const slug of Object.keys(ART_PLACEMENTS)) {
-      const { viewBox, scale, base, accent, detail } = venueSymbol(slug)!;
+      const { viewBox, scale } = venueDrawing(slug, "shared")!;
       const [, y, width, height] = viewBox.split(" ").map(Number) as [number, number, number, number];
       expect(width / height, slug).toBeCloseTo(134 / 124, 2);
       expect(width * scale, slug).toBeCloseTo(134, 0);
       // The ground sits one line's half-width over the foot of the box, in the box's own terms.
-      expect((y + height - ART_PLACEMENTS[slug]!.large[1]) * scale, slug).toBeCloseTo(4, 0);
-      for (const group of [base, accent, detail]) expect(group).toMatch(/^<.*\/>$/s);
+      expect((y + height - ART_PLACEMENTS[slug]!.y[1]) * scale, slug).toBeCloseTo(4, 0);
     }
   });
 
   it("is undefined for a venue with none", () => {
-    expect(venueSymbol("recordbar")).toBeUndefined();
+    expect(venueDrawing("recordbar", "own")).toBeUndefined();
+    expect(venueDrawing("constructor", "own")).toBeUndefined();
   });
 });
