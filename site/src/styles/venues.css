@@ -5,13 +5,6 @@
  * explorer's weight. Imported by those pages only; the classes are prefixed to keep them theirs.
  */
 .venue-head { margin: var(--space-8) 0 var(--space-4); }
-/* A venue's drawing (#149): strokes in each group's kind, from the kind-<slug> class on it. The widths are in the
-   drawing's own units, 134 to its width: about 2 px on the venue's page, 1.25 px at the directory's 24. */
-.venue-art { display: block; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.venue-art g { stroke: var(--hue); }
-.venue-art.large { width: 9.375rem; stroke-width: 2; }
-.venue-art.small { width: 1.5rem; stroke-width: 7; }
-@media (forced-colors: active) { .venue-art g { stroke: CanvasText; } }
 /* On the venue's page it stands left of the words, on their foot; over them on phones, where a name needs the width. */
 .venue-head:has(.venue-art) { display: flex; align-items: flex-end; gap: var(--space-6); }
 @media (max-width: 40rem) { .venue-head:has(.venue-art) { flex-direction: column; align-items: flex-start; gap: var(--space-4); } }

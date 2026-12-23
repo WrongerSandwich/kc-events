@@ -2,10 +2,10 @@
  * Venue drawings (#149): Joseph Schmitz's line art of ten Kansas City buildings, coloured by what each venue hosts.
  * The drawings are outside the repository's MIT License (src/art/venues/LICENSE); the About page credits him.
  * The files in src/art/venues/ are as the artist delivered them, so a revision is dropped in under the same name. Each holds
- * two drawings of the building, a large one (`l-`, about 150 px, on the venue's page) and a small one (`s-`, 24 px, in
- * the venue directory), and each drawing is three groups of strokes: `base` the building's form, `accent` its main
+ * two drawings of the building, a large one (`l-`, about 150 px, on the venue's page) and a small one (`s-`, 48 px, in
+ * the venue directory and on event pages), and each drawing is three groups of strokes: `base` the building's form, `accent` its main
  * features, `detail` the small marks. The file's black and its stroke widths are left behind: VenueArt.astro colours
- * the groups by the venue's kinds, ranked over every record at it (PublishedVenue.kindCounts), and styles/venues.css sets
+ * the groups by the venue's kinds, ranked over every record at it (PublishedVenue.kindCounts), and sets
  * the widths. Strokes only, no fill, so one drawing serves the light and dark schemes.
  */
 export type ArtRole = "base" | "accent" | "detail";
@@ -55,10 +55,10 @@ export function artGroup(svg: string, id: string): string {
 /** Every drawing's frame is this many units wide, so all ten come out at one scale and one stroke weight. */
 export const ART_WIDTH = 134;
 /** The small drawings' shared frame height: the tallest, the Folly, with its stroke. */
-export const SMALL_HEIGHT = 124;
-/** Room for half a stroke past a shape's edge: the large drawings' 2, the small ones' 7 (styles/venues.css). */
+export const SMALL_HEIGHT = 122;
+/** Room for half a stroke past a shape's edge: the large drawings' 2, the small ones' 5.5 (VenueArt.astro). */
 const LARGE_EDGE = 1.5;
-const SMALL_EDGE = 3.5;
+const SMALL_EDGE = 2.75;
 
 /**
  * Where each drawing sits in its file: the x its frame starts at, and the top and bottom of its shapes, by size. The

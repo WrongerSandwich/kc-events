@@ -5,13 +5,17 @@ import type { PublishedVenue } from "../lib/types";
 import { ART_ROLES, artColours, venueDrawing, type ArtSize } from "../lib/venue-art";
 // A venue's drawing (#149): each stroke group classed with its kind, so the kind's .kind-<slug> class gives it the
 // kind's shade in either scheme. Decorative: the venue's name is always beside it. A venue with none renders nothing.
+// Its look is on the markup, not in a <style>: a stylesheet of its own would add a hash to every page's content security
+// policy (styles/venues.css says why that counts), where a style attribute adds nothing to a page with no drawing.
 interface Props { venue: PublishedVenue; size: ArtSize }
 const { venue, size } = Astro.props;
+// The line is in the drawing's own units, 134 to its width, so both sizes draw it about 2 px wide.
+const look = { large: { width: 150, line: 2 }, small: { width: 48, line: 5.5 } }[size];
 const art = venueDrawing(venue.slug, size);
 const colours = artColours(venue.kindCounts ?? {}, meta.kinds);
 ---
 {art !== undefined && (
-  <svg class={`venue-art ${size}`} viewBox={art.viewBox} aria-hidden="true" focusable="false">
-    {ART_ROLES.map((role) => <g class={`kind-${slugify(colours[role])}`} set:html={art[role]} />)}
+  <svg class={`venue-art ${size}`} viewBox={art.viewBox} width={look.width} fill="none" stroke-width={look.line} stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true" focusable="false">
+    {ART_ROLES.map((role) => <g class={`kind-${slugify(colours[role])}`} style="stroke:var(--hue)" set:html={art[role]} />)}
   </svg>
 )}

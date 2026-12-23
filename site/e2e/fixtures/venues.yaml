@@ -1,4 +1,4 @@
-# The end-to-end build's venue table (#137): a venue with events and a full row, and an aliased venue with a row and
+# The end-to-end build's venue table (#137): two venues with events and a full row, the second with a drawing (#149), and an aliased one with a row and
 # nothing coming up. The addresses are the real ones; the build only checks their shape.
 - name: recordBar
   address: 1520 Grand Blvd, Kansas City, MO 64108
@@ -10,3 +10,8 @@
   lat: 39.0937
   lng: -94.5857
   url: https://www.kauffmancenter.org/
+- name: Nelson-Atkins Museum of Art
+  address: 4525 Oak St, Kansas City, MO 64111
+  lat: 39.045
+  lng: -94.581
+  url: https://www.nelson-atkins.org/

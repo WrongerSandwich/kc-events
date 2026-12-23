@@ -685,6 +685,15 @@ test("an event page gives the venue's address and the way to its page when the v
   await expect(page.getByRole("heading", { name: "The venue" })).toHaveCount(0);
 });
 
+test("an event page draws the venue beside its name when it has a drawing (#149)", async ({ page }) => {
+  const venue = page.getByRole("region", { name: "The venue" });
+  await on(page, BUILD_DAY, "/e/evt_e2e000000006");
+  await expect(venue).toContainText("Nelson-Atkins Museum of Art");
+  await expect(venue.locator("svg.venue-art")).toBeVisible();
+  await on(page, BUILD_DAY, "/e/evt_e2e000000001");
+  await expect(venue.locator("svg.venue-art")).toHaveCount(0);
+});
+
 test("the price and age limit an own page gave show on the card and the event page, and in its offers (#133)", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
   await expect(page.locator("#pick-evt_e2e000000001 .admission")).toHaveText("$20–$25 · 21+");
