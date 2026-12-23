@@ -42,10 +42,10 @@ const rays = Array.from({ length: 11 }, (_, i) => `M${point(54, (i + 1) * 15)}L$
   /* Rays in the strong rule's grey, the mark in ink with its drops in five kinds' hues, as in the header. Decorative. */
   .sunburst { position: absolute; left: 50%; top: 0; width: 11rem; height: 5.5rem; transform: translate(-50%, -100%); overflow: visible; fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
   .mark { fill: var(--fg); stroke: none; }
-  .mark :global(.drop-1) { fill: var(--kind-talks-readings); }
+  .mark :global(.drop-1) { fill: var(--kind-sports); }
   .mark :global(.drop-2) { fill: var(--kind-comedy); }
   .mark :global(.drop-3) { fill: var(--kind-festivals-markets); }
-  .mark :global(.drop-4) { fill: var(--kind-sports); }
+  .mark :global(.drop-4) { fill: var(--kind-talks-readings); }
   .mark :global(.drop-5) { fill: var(--kind-music); }
   .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-6) var(--space-8); }
   div p + p { margin-top: var(--space-1); }

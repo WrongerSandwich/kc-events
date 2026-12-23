@@ -13,8 +13,8 @@ colors:
   pressed-tint: "oklch(0.94 0 0)"
   fountain-blue-focus: "oklch(0.56 0.15 238)"
   flag-carmine: "oklch(0.55 0.2 27)"
-  kind-talks-readings: "oklch(0.47 0.14 20)"
-  kind-talks-readings-tint: "oklch(0.945 0.045 20)"
+  kind-sports: "oklch(0.47 0.14 20)"
+  kind-sports-tint: "oklch(0.945 0.045 20)"
   kind-food-drink: "oklch(0.47 0.14 56)"
   kind-food-drink-tint: "oklch(0.945 0.045 56)"
   kind-comedy: "oklch(0.47 0.14 88)"
@@ -25,8 +25,8 @@ colors:
   kind-outdoors-community-tint: "oklch(0.945 0.045 165)"
   kind-art-exhibitions: "oklch(0.47 0.14 205)"
   kind-art-exhibitions-tint: "oklch(0.945 0.045 205)"
-  kind-sports: "oklch(0.47 0.14 245)"
-  kind-sports-tint: "oklch(0.945 0.045 245)"
+  kind-talks-readings: "oklch(0.47 0.14 245)"
+  kind-talks-readings-tint: "oklch(0.945 0.045 245)"
   kind-film: "oklch(0.47 0.14 278)"
   kind-film-tint: "oklch(0.945 0.045 278)"
   kind-music: "oklch(0.47 0.14 308)"
@@ -152,7 +152,7 @@ components:
 
 **Creative North Star: "The Color-Coded Almanac"**
 
-A reference you scan, not a feed you scroll. The interface is set in true greys, ink on an off-white ground, and the only colour on most screens comes from the eleven kinds of event: talks, food, comedy, festivals, outdoors, art, sports, film, music, theater, other. Each kind is a filing tab in a strong shade and a tint, so a glance down a column of events sorts it before a word is read. The page is calm and dense at once: many events fit a screen, separated by space and the odd hairline, with nothing competing for attention.
+A reference you scan, not a feed you scroll. The interface is set in true greys, ink on an off-white ground, and the only colour on most screens comes from the eleven kinds of event: sports, food, comedy, festivals, outdoors, art, talks, film, music, theater, other. Each kind is a filing tab in a strong shade and a tint, so a glance down a column of events sorts it before a word is read. The page is calm and dense at once: many events fit a screen, separated by space and the odd hairline, with nothing competing for attention.
 
 The system serves PRODUCT.md's "sleek, colorful, honest tool": the delight of a well-made instrument, closer to Fantastical's colour-coded calendar and Linear's exact chrome than to any magazine. Its dress is the city's: Art Deco, for a skyline that mostly is (#293, chosen 2026-11-21, and the style of the venue illustrations commissioned for #149). Headings and small labels are tracked geometric capitals; date tiles are stepped at the shoulders like a setback tower; rules come thick and thin; a sunburst closes the page. All of that ornament is ink or grey. Beside it sit the header's fountain mark (five drops in kind colours, which play once on hover) and the flag's carmine, kept for the single state that is not a kind: a pick. It rejects, by name, ad-laden local aggregators (thumbnails, sponsored slots, undifferentiated volume), ticketing marketplaces (big event images, countdowns, scarcity pressure, buy buttons), social feeds (infinite scroll, engagement bait), and the hand-written newsletter (serif voice type, a curator persona).
 
@@ -175,11 +175,11 @@ A grey interface lit by eleven kind hues and two colours from the city flag.
 - **Ink** (`ink`): text, link colour, and the filled state of a pressed toggle (a saved Save). Links and selection are ink, never a hue, because a hue would read as one more kind.
 
 ### Secondary
-- **Flag Carmine** (`flag-carmine`): the diamond that leads a pick's tag, and the sign on the staleness banner. The carmine of the city's 2023 flag, its lightness set to clear 3:1 on the ground. Never a fill, a tint or the colour of words: at hue 27 it sits seven degrees from talks and readings' brick red, and a red pill beside that chip read as a second kind.
+- **Flag Carmine** (`flag-carmine`): the diamond that leads a pick's tag, and the sign on the staleness banner. The carmine of the city's 2023 flag, its lightness set to clear 3:1 on the ground. Never a fill, a tint or the colour of words: at hue 27 it sits seven degrees from sports' brick red, and a red pill beside that chip read as a second kind.
 - **Fountain Blue** (`fountain-blue-focus`): the focus ring, 2px with a 2px offset. The flag's NCS blue, used only to show where the keyboard is.
 
 ### Tertiary: The Kinds
-Each kind is a pair: a strong shade (lightness 0.47, chroma 0.14) and a tint (0.945, 0.045) on the same hue. Hues run 20 (talks and readings, a brick red) through 56 (food and drink, amber), 88 (comedy, mustard), 130 (festivals and markets, leaf), 165 (outdoors and community, pine), 205 (art and exhibitions, teal), 245 (sports, royal blue), 278 (film, indigo), 308 (music, violet), 345 (theater and dance, magenta), with a neutral grey for other. In the dark scheme the pair inverts: a light shade (0.82, 0.11) on a deep tint (0.31, 0.06). A kind's colours are reached through a `.kind-<slug>` class that sets `--hue` and `--hue-tint` for any element inside it.
+Each kind is a pair: a strong shade (lightness 0.47, chroma 0.14) and a tint (0.945, 0.045) on the same hue. Hues run 20 (sports, a brick red) through 56 (food and drink, amber), 88 (comedy, mustard), 130 (festivals and markets, leaf), 165 (outdoors and community, pine), 205 (art and exhibitions, teal), 245 (talks and readings, royal blue), 278 (film, indigo), 308 (music, violet), 345 (theater and dance, magenta), with a neutral grey for other. In the dark scheme the pair inverts: a light shade (0.82, 0.11) on a deep tint (0.31, 0.06). A kind's colours are reached through a `.kind-<slug>` class that sets `--hue` and `--hue-tint` for any element inside it.
 
 ### Neutral
 - **Ground** (`ground`): the page.

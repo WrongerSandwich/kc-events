@@ -30,13 +30,13 @@ export const PICKS_FEED = slugFeedPath(PICKS_SLUG);
  * colours a subscribed calendar by it. A test holds the keys to the config's kinds.
  */
 export const KIND_CALENDAR_COLORS: Record<string, string> = {
-  "talks/readings": "firebrick",
+  sports: "firebrick",
   "food/drink": "chocolate",
   comedy: "goldenrod",
   "festivals/markets": "olivedrab",
   "outdoors/community": "seagreen",
   "art/exhibitions": "teal",
-  sports: "royalblue",
+  "talks/readings": "royalblue",
   film: "slateblue",
   music: "darkorchid",
   "theater/dance": "mediumvioletred",
