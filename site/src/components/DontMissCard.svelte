@@ -64,7 +64,7 @@
   .body { min-width: 0; }
   .mark { display: grid; justify-items: center; }
   .mark > :global(.tile) { justify-self: stretch; }
-  .venue-art { width: 48px; height: auto; margin-top: var(--space-3); --art-line: 5.5px; }
+  .venue-art { width: 100%; height: auto; margin-top: var(--space-3); --art-line: 2.2px; }
   h3 { font-size: var(--text-lg); letter-spacing: -0.01em; line-height: var(--leading-tight); text-wrap: pretty; }
   h3 a { color: inherit; }
   .info { margin-top: var(--space-1); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--text-sm); color: var(--fg-muted); font-variant-numeric: tabular-nums; }

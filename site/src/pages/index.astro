@@ -120,13 +120,13 @@ const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta
   /* The drawings stand in rows, each over its venue's name; on phones, beside it, two to a row. */
   .town { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
   .town a { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--fg); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-tight); text-wrap: balance; }
-  .town svg { flex: none; width: 56px; height: auto; margin-bottom: var(--space-2); --art-line: 5px; }
+  .town svg { flex: none; width: 96px; max-width: 100%; height: auto; margin-bottom: var(--space-2); --art-line: 1.8px; }
   .town .count { margin-top: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--fg-muted); }
   .venues { margin-top: var(--space-6); }
   @media (max-width: 34rem) {
     .town { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
     .town a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-content: center; align-items: center; justify-items: start; text-align: left; min-height: 3.5rem; }
-    .town svg { grid-row: 1 / span 2; width: 44px; margin: 0; --art-line: 6px; }
+    .town svg { grid-row: 1 / span 2; width: 64px; margin: 0; --art-line: 2.2px; }
     .town .name { align-self: end; }
     .town .count { align-self: start; margin-top: 0; }
     .town .name:last-child { grid-row: 1 / span 2; align-self: center; }

@@ -324,11 +324,13 @@
   .later .lead { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
   /* A list with a drawing in it gives the drawings a column of their own before the venues, so the venues still start in
      one column whether or not a row has one. */
-  .later.art { grid-template-columns: 7.5rem minmax(0, 1fr) 36px minmax(0, max-content); }
+  .later.art { grid-template-columns: 7.5rem minmax(0, 1fr) 56px minmax(0, max-content); }
   /* Narrower than in a list without drawings, by about their column, so the titles keep their room. */
   .later.art .where { grid-column: 4; max-width: 14rem; }
   /* Centred on the venue's first line, not on a row its date and tag make taller. */
-  .venue-art { grid-column: 3; grid-row: 1; align-self: start; margin-top: -5px; width: 36px; height: auto; --art-line: 7.4px; }
+  .venue-art { grid-column: 3; grid-row: 1; align-self: start; margin-top: 0; width: 100%; height: auto; --art-line: 2.4px; }
+  /* A drawn row is as tall as its drawing: on one line, everything centres on it. */
+  @media (min-width: 34.01rem) { .later.art .drawn { align-items: center; } .later .drawn .venue-art { align-self: center; } }
   @media (max-width: 34rem) {
     /* The date column holds the widest pick tag ("Major run" and its diamond, 94 px); the venue drops under the title. */
     .later { grid-template-columns: 6rem minmax(0, 1fr); }
@@ -336,7 +338,7 @@
     /* The date and tag span both lines, so a tall date never pushes the venue off its title. */
     .later .lead { grid-row: 1 / span 2; }
     /* The drawing ends the row, over both lines; a row without one keeps the width. */
-    .later.art { grid-template-columns: 6rem minmax(0, 1fr) 36px; }
+    .later.art { grid-template-columns: 6rem minmax(0, 1fr) 52px; }
     .later.art a, .later.art .where { grid-column: 2 / -1; max-width: none; }
     .later.art .drawn a, .later.art .drawn .where { grid-column: 2; }
     .venue-art { grid-row: 1 / span 2; align-self: center; margin-top: 0; }

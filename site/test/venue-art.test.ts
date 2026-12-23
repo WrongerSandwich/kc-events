@@ -83,13 +83,13 @@ describe("venueDrawing", () => {
 describe("venueSymbol", () => {
   it("keeps every drawing's box in one proportion, whatever its scale, so they share a ground line", () => {
     for (const slug of Object.keys(ART_PLACEMENTS)) {
-      const { viewBox, scale, shapes } = venueSymbol(slug)!;
+      const { viewBox, scale, base, accent, detail } = venueSymbol(slug)!;
       const [, y, width, height] = viewBox.split(" ").map(Number) as [number, number, number, number];
       expect(width / height, slug).toBeCloseTo(134 / 124, 2);
       expect(width * scale, slug).toBeCloseTo(134, 0);
       // The ground sits one line's half-width over the foot of the box, in the box's own terms.
-      expect((y + height - ART_PLACEMENTS[slug]!.small[1]) * scale, slug).toBeCloseTo(4, 0);
-      expect(shapes).toMatch(/^<.*\/>$/s);
+      expect((y + height - ART_PLACEMENTS[slug]!.large[1]) * scale, slug).toBeCloseTo(4, 0);
+      for (const group of [base, accent, detail]) expect(group).toMatch(/^<.*\/>$/s);
     }
   });
 

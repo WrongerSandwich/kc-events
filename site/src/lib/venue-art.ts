@@ -102,19 +102,19 @@ export function venueDrawing(slug: string, size: ArtSize): VenueDrawing | undefi
   return { viewBox: `${x} ${round(y)} ${ART_WIDTH} ${round(height)}`, base: group("base"), accent: group("accent"), detail: group("detail") };
 }
 
-/** A small drawing as the front page's symbol: one <symbol> a venue, which the picks and Around town both draw with <use>. */
-export type VenueSymbol = { id: string; viewBox: string; scale: number; shapes: string };
+/** A drawing as the front page's symbol: one <symbol> a venue, which the picks and Around town both draw with <use>. */
+export type VenueSymbol = { id: string; viewBox: string; scale: number } & Record<ArtRole, string>;
 
 /**
- * A venue's small drawing for the front page: its three groups as one, for one colour, at the set's evened-out scale.
+ * A venue's large drawing for the front page, its three groups apart for their colours, at the set's evened-out scale.
  * The frame grows as the drawing shrinks, keeping its proportions, its middle and its ground line, so every symbol fills the
  * same box; the caller divides the line's width by the scale, so the line stays one weight across the set.
  */
 export function venueSymbol(slug: string): VenueSymbol | undefined {
-  const art = venueDrawing(slug, "small");
+  const art = venueDrawing(slug, "large");
   if (art === undefined) return undefined;
-  const { scale = 1, x = 0, small } = ART_PLACEMENTS[slug]!;
+  const { scale = 1, x = 0, large } = ART_PLACEMENTS[slug]!;
   const [width, height] = [ART_WIDTH / scale, SMALL_HEIGHT / scale];
-  const viewBox = [x + ART_WIDTH / 2 - width / 2, small[1] + SMALL_EDGE / scale - height, width, height].map(round).join(" ");
-  return { id: `venue-art-${slug}`, viewBox, scale, shapes: ART_ROLES.map((role) => art[role]).join("") };
+  const viewBox = [x + ART_WIDTH / 2 - width / 2, large[1] + SMALL_EDGE / scale - height, width, height].map(round).join(" ");
+  return { id: `venue-art-${slug}`, viewBox, scale, base: art.base, accent: art.accent, detail: art.detail };
 }
