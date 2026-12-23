@@ -213,12 +213,15 @@ sources:
     urls: [https://www.caesars.com/harrahs-kansas-city/shows]
     kind: music
     neighborhood: North Kansas City
-    status: excluded
-    reason: >-
-      The site's bot protection (Imperva Incapsula) refuses the job. On 2026-12-23, from a cloud machine, the job's
-      fetcher was answered once and then refused (HTTP 403), and two more requests under its user agent were refused
-      too, though robots.txt allows the page. Not yet tried from the machine the job runs on. If it answers there,
-      note that several shows give no date or no year, and that the only own pages are on ticketmaster.com.
+    checkHints: >-
+      The VooDoo Lounge at Harrah's casino, 1 Riverboat Dr; each card under Upcoming Shows names its room, "Voodoo
+      Lounge", so give the venue "VooDoo at Harrah's" and quote that. A card's category is its kind: Concert is music,
+      Comedy is comedy. A date is given only in a card's own sentence ("on January 30, 2027", "on February 4th"), some
+      without a year, which is the nearest one ahead, and never with a time. A card whose sentence gives no date cannot
+      be used; never borrow one from the card beside it. Hotel packages, VIP tables and the lounge's own card are not
+      events.
+    status: active
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Plain fetch: from the machine the job runs on, 200 three times of three that day, though the site's bot protection (Imperva) answered a cloud machine 403 three times of four; if it starts refusing the job, exclude it (ADR 0011). The text dates 6 of the 10 shows listed. The other 4 have their dates only in the page's script data, which readPage does not read, and the browser fetch timed out twice, so it is no way around that. Ticket links go to ticketmaster.com."
 
   # --- Theater and dance -------------------------------------------------------------------------
 
@@ -514,10 +517,9 @@ sources:
       Challenge Cup): it is not a run, and the Mavericks source carries their games. Skip "Private Event". Dates give no
       year; each is the nearest one ahead.
     fetch: browser
-    waitFor: "#loadMoreEvents:not([disabled]), body.event-lazyload-no-more-events"
     eventPageWaitFor: .event_detail
     status: active
-    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Browser fetch as for the other Carbonhouse sites (Midland, T-Mobile Center): the plain page holds only the first 8 events, the rest load by script, and an own-page address answered the plain fetcher HTTP 406. The browser fetch itself was not tried before adding; check its first run."
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Browser fetch because an own-page address answered the plain fetcher HTTP 406, as on the other Carbonhouse sites. The list has no selector: it goes network-quiet in about 5 seconds, and T-Mobile Center's selector timed out here, since this list loads 12 at a time, held 8, and leaves its Load More button disabled. If it passes 12 events, check that the rest arrive. The Comets' own page (/events/detail/kccomets) lists each home game, dates and opponents apart."
 
   # --- Festivals, markets, community -------------------------------------------------------------
 

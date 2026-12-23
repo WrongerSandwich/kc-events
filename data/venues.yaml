@@ -225,16 +225,29 @@
   lat: 39.101504
   lng: -94.601311
   url: https://nomada-us.com/projects/in-the-lowest-ferns/
-# Added 2026-12-23 with their registry sources; addresses from each venue's own page.
+# Added 2026-12-23 with their registry sources; addresses from each venue's own page, coordinates from Nominatim.
 - name: Warehouse on Broadway
   address: 3951 Broadway Blvd, Kansas City, MO 64111
+  lat: 39.0548147
+  lng: -94.5905987
   url: https://www.warehouseonbroadway.com/
 - name: Overland Park Convention Center
   address: 6000 College Blvd, Overland Park, KS 66211
+  lat: 38.9284928
+  lng: -94.6550916
   url: https://opconventioncenter.com/
 - name: White Theatre at The J
   address: 5801 W 115th St, Overland Park, KS 66211
+  lat: 38.9182715
+  lng: -94.6531406
   url: https://www.thejkc.org/white-theatre/
 - name: Cable Dahmer Arena
   address: 19100 E Valley View Pkwy, Independence, MO 64055
+  lat: 39.0398613
+  lng: -94.3574967
   url: https://www.cabledahmerarena.com/
+- name: VooDoo at Harrah's
+  address: 1 Riverboat Dr, North Kansas City, MO 64116
+  lat: 39.1422462
+  lng: -94.5438821
+  url: https://www.caesars.com/harrahs-kansas-city/shows
