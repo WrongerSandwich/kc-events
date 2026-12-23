@@ -15,3 +15,44 @@
   lat: 39.045
   lng: -94.581
   url: https://www.nelson-atkins.org/
+# The other venues with a drawing, so the front page's Around town, and its size, are the real ones.
+- name: Arrowhead Stadium
+  address: 1 Arrowhead Dr, Kansas City, MO 64129
+  lat: 39.048936
+  lng: -94.483999
+  url: https://www.arrowheadstadiumkc.com/
+- name: Central Library (Kansas City Public Library)
+  address: 14 W 10th St, Kansas City, MO 64105
+  lat: 39.102581
+  lng: -94.583883
+  url: https://kclibrary.org/locations/central
+- name: Folly Theater
+  address: 300 W 12th St, Kansas City, MO 64105
+  lat: 39.100310
+  lng: -94.587292
+  url: https://follytheater.org/
+- name: The Midland
+  address: 1228 Main St, Kansas City, MO 64105
+  lat: 39.098867
+  lng: -94.583720
+  url: https://www.midlandkc.com/
+- name: National WWI Museum and Memorial
+  address: 2 Memorial Dr, Kansas City, MO 64108
+  lat: 39.080675
+  lng: -94.586076
+  url: https://www.theworldwar.org/
+- name: Screenland Armour
+  address: 408 Armour Rd, North Kansas City, MO 64116
+  lat: 39.142541
+  lng: -94.575702
+  url: https://www.screenland.com/
+- name: T-Mobile Center
+  address: 1407 Grand Blvd, Kansas City, MO 64106
+  lat: 39.097295
+  lng: -94.579950
+  url: https://www.t-mobilecenter.com/
+- name: Union Station Kansas City
+  address: 30 W Pershing Rd, Kansas City, MO 64108
+  lat: 39.085304
+  lng: -94.585770
+  url: https://www.unionstation.org/

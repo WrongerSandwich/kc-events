@@ -2,7 +2,7 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { venues } from "../src/generated/venues";
-import { ART_CUTOFF, ART_MIN_RECORDS, ART_PLACEMENTS, ART_ROLES, artColours, artGroup, venueDrawing } from "../src/lib/venue-art";
+import { ART_CUTOFF, ART_MIN_RECORDS, ART_PLACEMENTS, ART_ROLES, artColours, artGroup, venueDrawing, venueSymbol } from "../src/lib/venue-art";
 
 const order = ["music", "theater/dance", "comedy", "art/exhibitions", "festivals/markets", "food/drink", "sports", "film", "talks/readings", "outdoors/community", "other"];
 
@@ -77,5 +77,23 @@ describe("venueDrawing", () => {
   it("is undefined for a venue with none", () => {
     expect(venueDrawing("recordbar", "large")).toBeUndefined();
     expect(venueDrawing("constructor", "large")).toBeUndefined();
+  });
+});
+
+describe("venueSymbol", () => {
+  it("keeps every drawing's box in one proportion, whatever its scale, so they share a ground line", () => {
+    for (const slug of Object.keys(ART_PLACEMENTS)) {
+      const { viewBox, scale, base, accent, detail } = venueSymbol(slug)!;
+      const [, y, width, height] = viewBox.split(" ").map(Number) as [number, number, number, number];
+      expect(width / height, slug).toBeCloseTo(134 / 124, 2);
+      expect(width * scale, slug).toBeCloseTo(134, 0);
+      // The ground sits one line's half-width over the foot of the box, in the box's own terms.
+      expect((y + height - ART_PLACEMENTS[slug]!.large[1]) * scale, slug).toBeCloseTo(4, 0);
+      for (const group of [base, accent, detail]) expect(group).toMatch(/^<.*\/>$/s);
+    }
+  });
+
+  it("is undefined for a venue with none", () => {
+    expect(venueSymbol("recordbar")).toBeUndefined();
   });
 });

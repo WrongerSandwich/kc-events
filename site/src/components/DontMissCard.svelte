@@ -12,7 +12,8 @@
   import SaveButton from "./SaveButton.svelte";
   import UiIcon from "./UiIcon.svelte";
 
-  let { event, today, now }: { event: PublishedEvent; today: string; now?: string } = $props();
+  // art: the symbol of the venue's drawing (VenueArtSymbols.astro), when it has one.
+  let { event, today, now, art }: { event: PublishedEvent; today: string; now?: string; art?: string } = $props();
   let tile = $derived(dateTile(event, today, now));
   // Every event the last run reached was verified that day, which the header already says; a card speaks up only
   // when its own check is older than that.
@@ -24,7 +25,11 @@
 <!-- The kind's colour fills the date tile and the chip; everything else on the card is ink. The id is the week
      strip's jump target. -->
 <article class={`card kind-${slugify(event.kind)}`} id={`pick-${event.id}`}>
-  <DateTile {tile} id={event.id} />
+  <div class="mark">
+    <DateTile {tile} id={event.id} />
+    <!-- The venue's drawing (#149) under the date, in the room the words leave; decorative, the venue is named beside it. -->
+    {#if art}<svg class="venue-art" viewBox="0 0 134 124" aria-hidden="true" focusable="false"><use href={`#${art}`} /></svg>{/if}
+  </div>
   <div class="body">
     <h3 style={`view-transition-name: title-${event.id}`}><a href={`/e/${event.id}`}>{event.title}</a></h3>
     <p class="info">
@@ -57,6 +62,9 @@
     margin-top: var(--space-4); scroll-margin-top: var(--space-4);
   }
   .body { min-width: 0; }
+  .mark { display: grid; justify-items: center; }
+  .mark > :global(.tile) { justify-self: stretch; }
+  .venue-art { width: 100%; height: auto; margin-top: var(--space-3); --art-line: 2.2px; }
   h3 { font-size: var(--text-lg); letter-spacing: -0.01em; line-height: var(--leading-tight); text-wrap: pretty; }
   h3 a { color: inherit; }
   .info { margin-top: var(--space-1); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--text-sm); color: var(--fg-muted); font-variant-numeric: tabular-nums; }

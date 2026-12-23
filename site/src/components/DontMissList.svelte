@@ -8,6 +8,7 @@
   import { anchorDate, bucketDontMiss, horizonBounds, horizonHeading, HORIZONS } from "../lib/horizon";
   import { kindName, kindWords } from "../lib/landing";
   import { hashId, kindLabel, slugify } from "../lib/slugs";
+  import { venueSlug } from "../lib/venues";
   import { dateTile } from "../lib/tile";
   import type { PublishedEvent } from "../lib/types";
   import DontMissCard from "./DontMissCard.svelte";
@@ -17,6 +18,14 @@
   import UiIcon from "./UiIcon.svelte";
   import WeekStrip from "./WeekStrip.svelte";
   import { islandClock } from "./clock.svelte";
+
+  // The slugs of the venues with a drawing (#149), whose symbols the page carries (VenueArtSymbols.astro).
+  let { drawn = [] }: { drawn?: readonly string[] } = $props();
+  /** The symbol of a pick's venue's drawing, when it has one. */
+  function artOf(e: PublishedEvent): string | undefined {
+    const slug = venueSlug(e.venue);
+    return drawn.includes(slug) ? `venue-art-${slug}` : undefined;
+  }
 
   const emptyLines = {
     "through-sunday": "Nothing picked between now and Sunday.",
@@ -168,12 +177,15 @@
   <!-- Date, title, venue; the pick tag under the date, at every width, so the titles start in one column and keep
        their line (the front page critique of 2026-11-24). -->
   <!-- A day's number keeps to its month ("Dec 27"), so a wrapped date never strands it. -->
-  <li class={`kind-${slugify(event.kind)}`}>
+  {@const art = artOf(event)}
+  <li class={[`kind-${slugify(event.kind)}`, art && "drawn"]}>
     <span class="lead">
       <span class="when">{#each when as line, i (line)}{i > 0 ? " " : ""}<span>{line.replace(/ (\d)/g, " $1")}</span>{/each}</span>
       <PickTag reason={event.pickReason} />
     </span>
     <a href={`/e/${event.id}`}><span class="icon"><KindIcon kind={event.kind} /></span>{event.title}<span class="visually-hidden">, {kindName(event.kind).toLowerCase()}</span></a>
+    <!-- The venue's drawing beside its name (#149); decorative, as on a card. -->
+    {#if art}<svg class="venue-art" viewBox="0 0 134 124" aria-hidden="true" focusable="false"><use href={`#${art}`} /></svg>{/if}
     <span class="where">{venueLine(event)}</span>
   </li>
 {/snippet}
@@ -194,11 +206,11 @@
              the weekend reaches into the days after it (soon). Each row keeps its pick tag, the one part of the why
              that fits a line: without it a row says when and where and never why it is here. -->
         {#each buckets[h].filter((e) => soon.has(e.id)) as event (event.id)}
-          <div class="pick"><DontMissCard {event} {today} {now} /></div>
+          <div class="pick"><DontMissCard {event} {today} {now} art={artOf(event)} /></div>
         {/each}
         {@const rows = buckets[h].filter((e) => !soon.has(e.id))}
         {#if rows.length > 0}
-        <ul class="later">
+        <ul class="later" class:art={rows.some(artOf)}>
           {#each rows as event (event.id)}{@render row(event, [rowWhen(event, today)])}{/each}
         </ul>
         {/if}
@@ -245,7 +257,7 @@
         <!-- Named while a filter moves them (toggle), so its view transition slides the kept cards into place. -->
         {#each upcoming as event (event.id)}
           <div class="pick" style={moving ? `view-transition-name: pick-${event.id}` : undefined}>
-            <DontMissCard {event} {today} {now} />
+            <DontMissCard {event} {today} {now} art={artOf(event)} />
           </div>
         {/each}
         {#if started.length > 0}
@@ -270,7 +282,7 @@
       <!-- Runs on all week and past Sunday, after the week they would crowd: a row each, its weekdays over its close. -->
       <section aria-labelledby="heading-on-now">
         <h2 id="heading-on-now" class="section-heading">On now</h2>
-        <ul class="later">
+        <ul class="later" class:art={onNow.some(artOf)}>
           {#each onNow as event (event.id)}{@render row(event, [...(event.daysLine ? [event.daysLine] : []), `Closes ${formatShort(lastDay(event)!)}`])}{/each}
         </ul>
       </section>
@@ -310,18 +322,34 @@
   /* The pick tag (base.css's, in PickTag's markup, so global here) straight under the date, in the room a wrapped
      title or venue leaves; the started fold's rows have none, since nothing there is left to choose between. */
   .later .lead { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  /* A list with a drawing in it gives the drawings a column of their own before the venues, so the venues still start in
+     one column whether or not a row has one. */
+  .later.art { grid-template-columns: 7.5rem minmax(0, 1fr) 56px minmax(0, max-content); }
+  /* Narrower than in a list without drawings, by about their column, so the titles keep their room. */
+  .later.art .where { grid-column: 4; max-width: 14rem; }
+  .venue-art { grid-column: 3; grid-row: 1; align-self: center; width: 100%; height: auto; --art-line: 2.4px; }
+  /* A drawn row is as tall as its drawing: on one line, everything centres on it. */
+  @media (min-width: 34.01rem) { .later.art .drawn { align-items: center; } }
   @media (max-width: 34rem) {
     /* The date column holds the widest pick tag ("Major run" and its diamond, 94 px); the venue drops under the title. */
     .later { grid-template-columns: 6rem minmax(0, 1fr); }
     .later .where { grid-column: 2; grid-row: 2; max-width: none; }
     /* The date and tag span both lines, so a tall date never pushes the venue off its title. */
     .later .lead { grid-row: 1 / span 2; }
+    /* The drawing ends the row, over both lines; a row without one keeps the width. */
+    .later.art { grid-template-columns: 6rem minmax(0, 1fr) 52px; }
+    .later.art a, .later.art .where { grid-column: 2 / -1; max-width: none; }
+    .later.art .drawn a, .later.art .drawn .where { grid-column: 2; }
+    .venue-art { grid-row: 1 / span 2; }
   }
   /* The narrowest phones: date over title, so the title gets the whole line; the tag rides the date line. */
   @media (max-width: 24rem) {
     .later .lead { grid-column: 1 / -1; grid-row: 1; flex-flow: row wrap; align-items: baseline; gap: 0 var(--space-3); }
     .later a { grid-column: 1 / -1; grid-row: 2; }
     .later .where { grid-column: 1 / -1; grid-row: 3; }
+    .later.art a, .later.art .where { grid-column: 1 / -1; }
+    .later.art .drawn a, .later.art .drawn .where { grid-column: 1 / 3; }
+    .venue-art { grid-row: 2 / span 2; }
   }
   .more { margin-top: var(--space-3); }
   /* Under a run of cards, the link stands off them as far as one card stands off the next. */
