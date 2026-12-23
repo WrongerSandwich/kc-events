@@ -137,6 +137,9 @@ describe("a pick's own page read for its time, price, and ages (#133)", () => {
       "daysEvidence",
       "daysLink",
       "description",
+      "notice",
+      "noticeEvidence",
+      "noticeDate",
     ]);
   });
 

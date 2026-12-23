@@ -93,6 +93,9 @@ describe("an event's own page read for its time (#123)", () => {
       "daysEvidence",
       "daysLink",
       "description",
+      "notice",
+      "noticeEvidence",
+      "noticeDate",
     ]);
   });
 

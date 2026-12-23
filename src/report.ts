@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { OwnPageNotice } from "./own-page-notice.js";
 import { EXPIRY_REASONS, type ExpiryReason } from "./dataset.js";
 import { ARCHIVE_AFTER_WEEKS } from "./archive.js";
 import type { HandPicksReport } from "./hand-picks.js";
@@ -271,6 +272,12 @@ export interface RunReport {
    */
   cancellationsFromElsewhere: (EventRef & { reportedBy: string })[];
   /**
+   * Events off the site because their own page calls them cancelled (expired) or postponed (unverified), though the list
+   * did not (#340): those read so this run (`on` is the run date), and those read so before whose list still gives the
+   * date, each with the words it rests on, so a wrong one can be undone by hand.
+   */
+  calledOffOnOwnPage: (ChangeRef & { says: OwnPageNotice["says"]; page: string; quote: string; on: string })[];
+  /**
    * Records expired as a promotion or as not public (#216), as outside the geography (ADR 0015), or as opted-out (ADR 0018), that a page
    * listed again this run, each once: left expired, the sightings counted under the skips or with the readings
    * dropped as outside, named here so a wrong call, or a wrong match, can be undone by hand.
@@ -465,6 +472,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
   keptOnStoredCitation: listSince(eventRef.extend({ failedQuote: z.string() })),
   keptOpening: listSince(changeRef.extend({ storedStart: z.iso.date(), readStart: z.iso.date() })),
   cancellationsFromElsewhere: listSince(eventRef.extend({ reportedBy: z.string() })),
+  calledOffOnOwnPage: listSince(changeRef.extend({ says: z.enum(["cancelled", "postponed"]), page: z.string(), quote: z.string(), on: z.iso.date() })),
   skippedAsExpired: listSince(eventRef.extend({ reason: z.enum([...SKIP_REASONS, "outside-geography", "opted-out"]) })),
   identityChurn: listSince(eventRef.extend({ was: eventRef })),
   kindChanges: listSince(eventRef.extend({ was: z.string(), now: z.string() })),
@@ -629,6 +637,15 @@ ${markdownList(report.keptOpening.map((e) => `${e.title} (${e.id}): opened ${e.s
 ## Cancellations from elsewhere
 
 ${markdownList(report.cancellationsFromElsewhere.map((c) => `${c.reportedBy} says ${c.title} (${c.primaryUrl}) is cancelled; the event was left as it was`))}
+
+## Called off on their own page
+
+${markdownList(
+  report.calledOffOnOwnPage.map(
+    (c) =>
+      `${c.title} (${c.id}): ${c.page} says "${c.quote}"; ${c.says === "cancelled" ? "expired as cancelled" : "postponed, so hidden until its list gives a new date"}${c.on === report.runDate ? "" : `, since ${c.on}; its list still gives the date`}`,
+  ),
+)}
 
 ## Skipped: expired as a promotion, not public, outside the geography or opted out
 

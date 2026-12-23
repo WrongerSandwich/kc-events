@@ -161,6 +161,10 @@ const full: RunReport = {
   keptOnStoredCitation: [{ title: "Steady Night", primaryUrl: "https://venue.test/calendar", failedQuote: 'quoted "Fri · Buy Tickets" for its date' }],
   keptOpening: [{ title: "The Nutcracker", id: "evt_85c33d2453a6", primaryUrl: "https://venue.test/calendar", storedStart: "2026-11-28", readStart: "2026-12-03" }],
   cancellationsFromElsewhere: [{ title: "Big Show", primaryUrl: "https://venue.test/calendar", reportedBy: "https://blog.test/news" }],
+  calledOffOnOwnPage: [
+    { title: "Winter Gala", id: "evt_00000000000a", primaryUrl: "https://venue.test/calendar", says: "cancelled", page: "https://venue.test/gala", quote: "This event has been cancelled", on: "2026-10-16" },
+    { title: "Late Set", id: "evt_00000000000b", primaryUrl: "https://venue.test/calendar", says: "postponed", page: "https://venue.test/late", quote: "POSTPONED", on: "2026-09-25" },
+  ],
   skippedAsExpired: [{ title: "Speed Dating", primaryUrl: "https://venue.test/calendar", reason: "promotion" }],
   identityChurn: [{ title: "Big Show: Encore", primaryUrl: "https://venue.test/calendar", was: { title: "Big Show", primaryUrl: "https://venue.test/old" } }],
   kindChanges: [{ title: "Late Laughs", primaryUrl: "https://venue.test/calendar", was: "other", now: "comedy" }],
@@ -348,6 +352,11 @@ describe("the run report", () => {
       ## Cancellations from elsewhere
 
       - https://blog.test/news says Big Show (https://venue.test/calendar) is cancelled; the event was left as it was
+
+      ## Called off on their own page
+
+      - Winter Gala (evt_00000000000a): https://venue.test/gala says "This event has been cancelled"; expired as cancelled
+      - Late Set (evt_00000000000b): https://venue.test/late says "POSTPONED"; postponed, so hidden until its list gives a new date, since 2026-09-25; its list still gives the date
 
       ## Skipped: expired as a promotion, not public, outside the geography or opted out
 

@@ -15,7 +15,7 @@ So a past event's URL now outlives the event in two stages.
 - one whose chain loops or leaves the records;
 - one from before the job kept the pointer.
 
-**Every other expiry reason keeps its 404:** cancelled, two-strike, index page, promotion, not public, stale, outside the geography. So does a record never verified, which was never on the site.
+**Every other expiry reason keeps its 404** (and so does an event its own page called postponed whose old date has passed, which did not end, #340)**:** cancelled, two-strike, index page, promotion, not public, stale, outside the geography. So does a record never verified, which was never on the site.
 
 **Why not the alternatives.**
 - **Redirects in `vercel.json`.** It holds at most 2,048 routes, a few months of past events.

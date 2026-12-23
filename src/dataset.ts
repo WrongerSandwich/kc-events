@@ -96,10 +96,12 @@ const eventFields = z.strictObject({
    * The event's own page and the run that read it (#133): present from a read on the list's date until the list
    * gives another date or another own page, so a pick's page is read again only when one of them changes. `empty`
    * counts the reads in a row that took nothing from the page (#339), which is read again at the next run until
-   * EMPTY_READS_KEPT of them; `near` marks the one read made again as the date neared, after a read made long before it.
+   * EMPTY_READS_KEPT of them; `near` marks the one read made again as the date neared, after a read made long before it. `notice`
+   * is what the page said when it called the event off (#340), with the words that say so: the event is then expired as
+   * cancelled, or unverified when postponed, and stays so while a list goes on giving the date the page was read on.
    */
   ownPageRead: z
-    .strictObject({ page: httpUrl, on: z.iso.date(), empty: z.number().int().positive().optional(), near: z.literal(true).optional() })
+    .strictObject({ page: httpUrl, on: z.iso.date(), empty: z.number().int().positive().optional(), near: z.literal(true).optional(), notice: z.strictObject({ says: z.enum(["cancelled", "postponed"]), quote: z.string().min(1) }).optional() })
     .optional(),
   kind: z.string().min(1),
   recurrence: z.enum(RECURRENCE_CLASSES),
@@ -281,6 +283,9 @@ export const eventSchemaFor = (platformHosts: readonly string[]) =>
           (e.eventUrl !== undefined && (samePage(e.evidence.days.page, e.eventUrl) || ownPageAllowed(e.evidence.days.page, e.primaryUrl, platformHosts)))),
       { message: "a run's days carry their quote, from its primary page, its own page, or a page of performances on its site or a ticketing platform, and a days quote its days" },
     )
+    .refine((e) => e.ownPageRead?.notice === undefined || e.status !== "active", {
+      message: "an event its own page calls cancelled or postponed is not active",
+    })
     .refine((e) => e.unplaced === undefined || e.neighborhood === ELSEWHERE_IN_THE_METRO, {
       message: "only an event in the elsewhere-in-the-metro catch-all is marked unplaced",
     });

@@ -165,11 +165,12 @@ export function readArchive(dir: string, config: RunConfig): Event[] {
 
 /**
  * A record the site published at some point: active, or expired as past having once been verified (the job expires an
- * unverified record as past too, which was never on the site). What keeps a venue page up (ADR 0016) and a past event's
+ * unverified record as past too, which was never on the site), and not one its own page called off (#340): a postponed
+ * event whose old date has passed did not end. What keeps a venue page up (ADR 0016) and a past event's
  * URL alive (ADR 0017).
  */
 function oncePublished(e: Event): boolean {
-  return e.status === "active" || (e.status === "expired" && e.expiryReason === "past" && e.lastVerified !== undefined);
+  return e.status === "active" || (e.status === "expired" && e.expiryReason === "past" && e.lastVerified !== undefined && e.ownPageRead?.notice === undefined);
 }
 
 /**
