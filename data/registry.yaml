@@ -586,6 +586,24 @@ sources:
     status: active
     notes: ICS feed at https://kcmavericks.com/schedule-home.ics
 
+  - name: Kansas City Comets
+    urls: [https://www.cabledahmerarena.com/events/detail/kccomets]
+    kind: sports
+    neighborhood: Independence
+    checkHints: >-
+      Indoor soccer club; this is the arena's page for its season, and every game on it is a home game at Cable Dahmer
+      Arena. Each game is its own one-off, never one run for the season's span ("Nov. 28 - Apr. 2"). The page gives the
+      games twice: a list of dates with start times ("Jan. 17 / Sunday 4:00 PM"), and under Event Info the same dates
+      with opponents ("Jan 17 - SUN - vs. Tacoma"). Join them by date, quoting the line with the time as the date's
+      evidence. Title each with both clubs' full names, "Kansas City Comets vs St. Louis Ambush": the others are
+      Milwaukee Wave, Tacoma Stars, Empire Strykers, Utica City FC, Baltimore Blast, Lehigh Valley Spirits and San Diego
+      Sockers. Dates give no year; November and December are the season's first year, January to April its second.
+    fetch: browser
+    waitFor: .event_detail
+    eventPageWaitFor: .event_detail
+    status: active
+    notes: "Added 2026-12-23 at Evan's request. Browser fetch for the reason Cable Dahmer Arena's is; the page answered it 200 from the home machine that day, with 11 games left. The club's own site, kccomets.com, was not usable (its schedule page did not load for a web reader), so opponents' full names are from the league's schedule release. If next season's games are at a new address, change it."
+
   - name: Sporting Kansas City
     urls: [https://www.sportingkc.com/schedule/]
     kind: sports
@@ -611,12 +629,12 @@ sources:
       Arena at 19100 E Valley View Pkwy; the venue is Cable Dahmer Arena for every listing. Read the kind from each: a
       concert is music, a comedy tour is comedy, wrestling is sports. Skip a team or league listed as one season-long
       span, with no days of its games (Kansas City Mavericks "Dec. 26 - Apr. 4", Kansas City Comets, MASL Women's National
-      Challenge Cup): it is not a run, and the Mavericks source carries their games. Skip "Private Event". Dates give no
+      Challenge Cup): it is not a run, and the Mavericks and Comets sources carry their games. Skip "Private Event". Dates give no
       year; each is the nearest one ahead.
     fetch: browser
     eventPageWaitFor: .event_detail
     status: active
-    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Browser fetch because an own-page address answered the plain fetcher HTTP 406, as on the other Carbonhouse sites. The list has no selector: it goes network-quiet in about 5 seconds, and T-Mobile Center's selector timed out here, since this list loads 12 at a time, held 8, and leaves its Load More button disabled. If it passes 12 events, check that the rest arrive. The Comets' own page (/events/detail/kccomets) lists each home game, dates and opponents apart."
+    notes: "Added 2026-12-23 from the venue scouting, Evan's call. Browser fetch because an own-page address answered the plain fetcher HTTP 406, as on the other Carbonhouse sites. The list has no selector: it goes network-quiet in about 5 seconds, and T-Mobile Center's selector timed out here, since this list loads 12 at a time, held 8, and leaves its Load More button disabled. If it passes 12 events, check that the rest arrive."
 
   - name: Kansas City Roller Warriors
     urls: [https://www.kcrollerwarriors.org/season-schedule.html]
