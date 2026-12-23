@@ -65,7 +65,7 @@ describe("venueDrawing", () => {
   });
 
   it("places every delivered file once", () => {
-    const files = readdirSync(new URL("../src/art/venues/", import.meta.url)).map((f) => f.replace(/\.svg$/, ""));
+    const files = readdirSync(new URL("../src/art/venues/", import.meta.url)).filter((f) => f.endsWith(".svg")).map((f) => f.replace(/\.svg$/, ""));
     expect(Object.values(ART_PLACEMENTS).map((p) => p.file).sort()).toEqual(files.sort());
   });
 

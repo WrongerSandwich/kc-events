@@ -149,6 +149,10 @@ describe("built output", () => {
       }
     });
 
+    it("credits the venue drawings' artist on the about page, and says they are not open source (#149)", () => {
+      expect(read("about.html")).toMatch(/by Joseph Schmitz.*not open source/);
+    });
+
     it("names the dataset's license on the about page and in llms.txt (#167)", () => {
       expect(read("about.html")).toMatch(/<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"[^>]*>CC BY 4\.0<\/a>/);
       expect(read("llms.txt")).toContain("CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)");

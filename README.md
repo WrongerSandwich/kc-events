@@ -50,5 +50,6 @@ The repository is two packages: the research job in `src/` (one pure `run` funct
 
 ## Licenses
 
-- The code is under the [MIT License](LICENSE).
+- The code is under the [MIT License](LICENSE), which does not cover the venue drawings below.
 - The data in [`data/`](data/) and the published `/events.json` are under [CC BY 4.0](data/LICENSE): reuse them freely, crediting KC This Week with a link to [www.kcthisweek.com](https://www.kcthisweek.com) and saying if you changed them. Text quoted from venue and organizer pages (the evidence quotes, and the price and age lines quoted from event pages) stays its publishers'.
+- The venue drawings in [`site/src/art/venues/`](site/src/art/venues/) are by Joseph Schmitz and are [not under either license](site/src/art/venues/LICENSE): all rights reserved. Leave them out of a copy of the site.

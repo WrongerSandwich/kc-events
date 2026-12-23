@@ -1,5 +1,6 @@
 /**
- * Venue drawings (#149): line art of ten Kansas City buildings, commissioned for the site and coloured by what each venue hosts.
+ * Venue drawings (#149): Joseph Schmitz's line art of ten Kansas City buildings, coloured by what each venue hosts.
+ * The drawings are outside the repository's MIT License (src/art/venues/LICENSE); the About page credits him.
  * The files in src/art/venues/ are as the artist delivered them, so a revision is dropped in under the same name. Each holds
  * two drawings of the building, a large one (`l-`, about 150 px, on the venue's page) and a small one (`s-`, 24 px, in
  * the venue directory), and each drawing is three groups of strokes: `base` the building's form, `accent` its main
