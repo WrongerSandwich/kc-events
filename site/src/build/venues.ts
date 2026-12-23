@@ -63,9 +63,18 @@ function mostCommon(values: readonly string[]): string | undefined {
  * dataset is at only warns: the job archives expired records eight weeks on, so a quiet venue's row would otherwise
  * refuse the weekly data commit's build, and the site would stop refreshing (audit 2026-10-21, E2).
  */
-export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; recordVenues: readonly string[]; aliases: VenueAliases; recent?: readonly RecentVenue[] }): PublishedVenue[] {
+export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; records: readonly { venue: string; kind: string }[]; aliases: VenueAliases; recent?: readonly RecentVenue[] }): PublishedVenue[] {
   // The display names exactly as the site shows them, so a row also keeps a venue's spelling: "the truman" is no name.
-  const known = new Set([...opts.recordVenues.map((n) => venueAndRoom(n, opts.aliases).venue), ...Object.keys(opts.aliases)]);
+  const records = opts.records.map((r) => ({ venue: venueAndRoom(r.venue, opts.aliases).venue, kind: r.kind }));
+  const known = new Set([...records.map((r) => r.venue), ...Object.keys(opts.aliases)]);
+  // Every record at the venue by kind, whatever its status: what it generally hosts, which colours its drawing (#149).
+  const kindCounts = new Map<string, Record<string, number>>();
+  for (const r of records) {
+    const slug = venueSlug(r.venue);
+    const counts = kindCounts.get(slug) ?? {};
+    counts[r.kind] = (counts[r.kind] ?? 0) + 1;
+    kindCounts.set(slug, counts);
+  }
   const knownBySlug = new Map([...known].map((name) => [venueSlug(name), name]));
   const rows = new Map<string, VenueRow>();
   for (const row of opts.rows) {
@@ -106,6 +115,7 @@ export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; 
       ...(row?.geo !== undefined && { geo: row.geo }),
       ...(row?.url !== undefined && { url: row.url }),
       ...(neighborhood !== undefined && { neighborhood, region: events.find((e) => e.neighborhood === neighborhood)!.region }),
+      ...(kindCounts.has(slug) && { kindCounts: kindCounts.get(slug) }),
     };
   });
   return venues.sort((a, b) => a.name.localeCompare(b.name));

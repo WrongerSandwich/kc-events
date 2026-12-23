@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 117.19">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        stroke-width: 9.38px;
+      }
+    </style>
+  </defs>
+  <g id="t-mobile-center">
+    <g id="s-base">
+      <path id="Vector" class="cls-2" d="M6.39,39.52c0-8.36,27.17-14.63,60.61-14.63s60.61,6.27,60.61,14.63v43.89c0,8.36-27.17,14.63-60.61,14.63s-60.61-6.27-60.61-14.63v-43.89Z"/>
+      <path id="Vector_2" data-name="Vector 2" class="cls-2" d="M76.2,96.01v-16.55h-18.4v16.55"/>
+    </g>
+    <g id="s-accent">
+      <path id="Vector_3" data-name="Vector 3" class="cls-2" d="M7.43,55.19c25.08,13.59,94.05,13.59,119.13,0"/>
+    </g>
+    <g id="s-detail">
+      <path id="Vector_4" data-name="Vector 4" class="cls-2" d="M44.01,25.94v71.04M67,24.89v40.49M25.45,29.69v64.43M108.7,28.81v65.31M127.61,45.13H6.39M89.99,25.94v70.07"/>
+    </g>
+    <g id="l-base">
+      <path id="Vector_5" data-name="Vector 5" class="cls-1" d="M6.39,39.52c0-8.36,27.17-14.63,60.61-14.63s60.61,6.27,60.61,14.63v43.89c0,8.36-27.17,14.63-60.61,14.63s-60.61-6.27-60.61-14.63v-43.89Z"/>
+      <path id="Vector_6" data-name="Vector 6" class="cls-1" d="M6.39,39.52c0,8.36,27.17,14.63,60.61,14.63s60.61-6.27,60.61-14.63"/>
+    </g>
+    <g id="l-accent">
+      <path id="Vector_7" data-name="Vector 7" class="cls-1" d="M6.39,55.19c24.04,14.63,97.19,14.63,121.22,0"/>
+      <path id="Vector_8" data-name="Vector 8" class="cls-1" d="M6.39,69.82c11.5,6.27,26.13,9.41,41.8,10.45M85.81,80.27c15.68-1.05,30.31-4.18,41.8-10.45"/>
+      <path id="Vector_9" data-name="Vector 9" class="cls-1" d="M6.39,83.41c10.45,6.27,26.13,9.4,41.8,10.45M85.81,93.86c15.68-1.05,31.35-4.18,41.8-10.45"/>
+      <path id="Vector_10" data-name="Vector 10" class="cls-1" d="M48.19,96.99v-24.04c12.54,1.39,25.08,1.39,37.62,0v24.04M54.46,96.99v-15.68h25.08v15.68M67,81.32v16.72"/>
+    </g>
+    <g id="l-detail">
+      <path id="Vector_11" data-name="Vector 11" class="cls-1" d="M24.15,30.11v63.75M40.87,26.98v69.68M58.64,25.93v47.03M75.36,25.93v47.03M93.13,26.98v69.68M109.85,30.11v63.75"/>
+    </g>
+  </g>
+</svg>

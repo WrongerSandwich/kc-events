@@ -358,7 +358,7 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
   const venues = buildVenues({
     rows: readVenueTable(opts.venuesPath, config).filter((row) => !optedOutVenue(row.name, config)),
     events,
-    recordVenues: records.flatMap((e) => (e.venue === undefined ? [] : [e.venue])),
+    records: records.flatMap((e) => (e.venue === undefined ? [] : [{ venue: e.venue, kind: e.kind }])),
     aliases: config.venueAliases,
     recent: recentVenues(records, config, today),
   });

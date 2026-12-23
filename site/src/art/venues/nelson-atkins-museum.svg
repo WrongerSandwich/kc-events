@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 117.19">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        stroke-width: 9.38px;
+      }
+    </style>
+  </defs>
+  <g id="nelson-atkins-museum">
+    <g id="s-base">
+      <path id="Vector" class="cls-2" d="M34.66,42.1H7.53v45.91h118.94v-45.91h-27.13M34.66,42.1v-20.87h64.68v20.87M34.66,42.1h64.68M29.44,104.69h75.12"/>
+    </g>
+    <g id="s-accent">
+      <path id="Vector_2" data-name="Vector 2" class="cls-2" d="M46.13,42.1v45.91M67,42.1v45.91M87.87,42.1v45.91"/>
+    </g>
+    <g id="s-detail">
+      <path id="Vector_3" data-name="Vector 3" class="cls-2" d="M24.22,61.92v6.26M109.78,61.92v6.26"/>
+    </g>
+    <g id="l-base">
+      <path id="Vector_4" data-name="Vector 4" class="cls-1" d="M3.36,46.27v45.91h30.26M3.36,46.27v-7.3h31.3M3.36,46.27h31.3M34.66,38.97v-14.61h64.68v14.61M34.66,38.97v3.13h64.68v-3.13M99.34,38.97h31.3v7.3M130.64,46.27v45.91h-30.26M130.64,46.27h-31.3M33.61,92.17h66.77M33.61,92.17v6.26M100.39,92.17v6.26M33.61,98.43h66.77M33.61,98.43h-5.22v6.26h77.2v-6.26h-5.22"/>
+    </g>
+    <g id="l-accent">
+      <path id="Vector_5" data-name="Vector 5" class="cls-1" d="M39.87,45.23v46.95M50.72,45.23v46.95M61.57,45.23v46.95M72.43,45.23v46.95M83.28,45.23v46.95M94.13,45.23v46.95M53.44,92.17v-16.69h5.22v16.69M64.39,92.17v-16.69h5.22v16.69M75.35,92.17v-16.69h5.22v16.69"/>
+    </g>
+    <g id="l-detail">
+      <path id="Vector_6" data-name="Vector 6" class="cls-1" d="M37.27,45.23h5.22M48.12,45.23h5.22M58.97,45.23h5.22M69.82,45.23h5.22M80.67,45.23h5.22M91.52,45.23h5.22M11.71,60.88h5.22v12.52h-5.22v-12.52ZM23.18,60.88h5.22v12.52h-5.22v-12.52ZM105.6,60.88h5.22v12.52h-5.22v-12.52ZM117.08,60.88h5.22v12.52h-5.22v-12.52Z"/>
+    </g>
+  </g>
+</svg>

@@ -194,6 +194,11 @@ export type PublishedVenue = {
   /** The neighborhood most of its published events give; absent when it has none. */
   neighborhood?: string;
   region?: string;
+  /**
+   * How many records are at the venue, by kind, every status and the archive counted (#149): what the venue generally
+   * hosts, which colours its drawing. Absent when no record names it.
+   */
+  kindCounts?: Record<string, number>;
 };
 
 /**

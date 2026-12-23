@@ -1047,6 +1047,19 @@ test("a venue with a row and nothing coming up still has its page (#137)", async
   await expect(page.getByText("Nothing listed right now.")).toBeVisible();
 });
 
+test("a venue with a drawing shows it on its page and in the directory, hidden from a screen reader; one without shows none (#149)", async ({ page }) => {
+  await on(page, BUILD_DAY, "/v/kauffman-center-for-the-performing-arts");
+  const art = page.locator(".venue-head svg.venue-art");
+  await expect(art).toBeVisible();
+  await expect(art).toHaveAttribute("aria-hidden", "true");
+  await on(page, BUILD_DAY, "/venues");
+  const row = (name: string) => page.getByRole("listitem").filter({ has: page.getByRole("link", { name, exact: true }) });
+  await expect(row("Kauffman Center for the Performing Arts").locator("svg.venue-art")).toBeVisible();
+  await expect(row("recordBar").locator("svg")).toHaveCount(0);
+  await on(page, BUILD_DAY, "/v/recordbar");
+  await expect(page.locator("svg.venue-art")).toHaveCount(0);
+});
+
 test("the venue directory lists every venue by region, a row's venue with nothing coming up last, from a venue page (#137)", async ({ page }) => {
   await on(page, BUILD_DAY, "/v/kauffman-center-for-the-performing-arts");
   await page.getByRole("link", { name: "All venues" }).click();

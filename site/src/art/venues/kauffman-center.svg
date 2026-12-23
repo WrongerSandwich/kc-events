@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 117.19">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        stroke-width: 9.38px;
+      }
+    </style>
+  </defs>
+  <g id="kauffman-center">
+    <g id="s-base">
+      <path id="Vector" class="cls-2" d="M10.75,99.71c0-43.75,6.25-75,25-93.75,11.25,14.38,20.62,26.25,31.25,34.38,6.25-10.62,12.5-18.12,18.75-18.75,12.5,15.62,25,28.12,37.5,37.5l-6.25,34.38c-31.25,15.62-68.75,15.62-106.25,6.25Z"/>
+      <path id="Vector_2" data-name="Vector 2" class="cls-2" d="M10.75,99.71c4.38-25,18.75-50,37.5-40.62,25,18.75,56.25,15.62,75,0M67,40.34c10,9.38,18.75,15.62,31.25,18.75"/>
+    </g>
+    <g id="s-accent">
+      <path id="Vector_4" data-name="Vector 4" class="cls-2" d="M14.5,66.53c3.75-20.62,13.12-33.75,25-38.12,11.25,14.38,21.97,36.85,44.09,43.54"/>
+      <path id="Vector_5" data-name="Vector 5" class="cls-2" d="M76,46.46c3.12-1.88,7.25-8.06,11-7.44,8.12,8.75,27.12,16.31,34.62,20.06"/>
+    </g>
+    <g id="s-detail">
+      <path id="Vector_8" data-name="Vector 8" class="cls-2" d="M42.56,62.84l-5.39,39.62"/>
+      <path id="Vector_7" data-name="Vector 7" class="cls-2" d="M98.12,70.96l-4.25,31.25"/>
+      <path id="Vector_6" data-name="Vector 6" class="cls-2" d="M68.78,69.46l-4.9,35.56"/>
+    </g>
+    <g id="l-base">
+      <path id="Vector_8-2" data-name="Vector 8" class="cls-1" d="M6,101.96c0-41,7-75,29-92,11,13,21,26,33,34,5-10,11-17,19-20,12,14,25,27,41,36,3,11-2,24-13,33-14,12-36,19-58,19l-51-6v-4Z"/>
+      <path id="Vector_9" data-name="Vector 9" class="cls-1" d="M6,101.96c7-30,26-49,51-35v45"/>
+      <path id="Vector_10" data-name="Vector 10" class="cls-1" d="M35,9.96c15,22,32,41,50,53,12,10-10,12-28,4"/>
+      <path id="Vector_11" data-name="Vector 11" class="cls-1" d="M68,43.96c12,9,25,17,38,18,12,1,14-3,8-7"/>
+    </g>
+    <g id="l-accent">
+      <path id="Vector_13" data-name="Vector 13" class="cls-1" d="M7,82.96C12,50.96,24,31.96,41,24.96c13,17,27,31,40,40"/>
+      <path id="Vector_14" data-name="Vector 14" class="cls-1" d="M6,93.96c8-30,23-47,43-52,11,11,21,19,29,25"/>
+      <path id="Vector_15" data-name="Vector 15" class="cls-1" d="M72,37.96c5-3,10-4,15-4,8,10,16,18,24,23"/>
+      <path id="Vector_16" data-name="Vector 16" class="cls-1" d="M72,46.96c6-4,12-4,19-1,6.47,5.59,11,10,16,13"/>
+      <path id="Vector_17" data-name="Vector 17" class="cls-1" d="M57,74.96c22,11,57,4,71-15"/>
+    </g>
+    <g id="l-detail">
+      <path id="Vector_18" data-name="Vector 18" class="cls-1" d="M64.98,78.15l-2.98,32.81M76,79.96l-2.83,30.75M87,79.96l-2.93,28.46M97.97,78.15l-2.69,26.51M108.92,74.45l-2.8,24.84M118.83,68.96l-2.52,22.88"/>
+      <path id="Vector_19" data-name="Vector 19" class="cls-1" d="M84.1,108.17l.9-9.21,11.24-3.75-.96,9.45M90.57,97.17l-.75,9.22"/>
+    </g>
+  </g>
+</svg>

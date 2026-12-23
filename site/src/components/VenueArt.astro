@@ -1,0 +1,17 @@
+---
+import { meta } from "../generated/meta";
+import { slugify } from "../lib/slugs";
+import type { PublishedVenue } from "../lib/types";
+import { ART_ROLES, artColours, venueDrawing, type ArtSize } from "../lib/venue-art";
+// A venue's drawing (#149): each stroke group classed with its kind, so the kind's .kind-<slug> class gives it the
+// kind's shade in either scheme. Decorative: the venue's name is always beside it. A venue with none renders nothing.
+interface Props { venue: PublishedVenue; size: ArtSize }
+const { venue, size } = Astro.props;
+const art = venueDrawing(venue.slug, size);
+const colours = artColours(venue.kindCounts ?? {}, meta.kinds);
+---
+{art !== undefined && (
+  <svg class={`venue-art ${size}`} viewBox={art.viewBox} aria-hidden="true" focusable="false">
+    {ART_ROLES.map((role) => <g class={`kind-${slugify(colours[role])}`} set:html={art[role]} />)}
+  </svg>
+)}

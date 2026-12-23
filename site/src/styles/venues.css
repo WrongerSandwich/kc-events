@@ -5,6 +5,16 @@
  * explorer's weight. Imported by those pages only; the classes are prefixed to keep them theirs.
  */
 .venue-head { margin: var(--space-8) 0 var(--space-4); }
+/* A venue's drawing (#149): strokes in each group's kind, from the kind-<slug> class on it. The widths are in the
+   drawing's own units, 134 to its width: about 2 px on the venue's page, 1.25 px at the directory's 24. */
+.venue-art { display: block; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.venue-art g { stroke: var(--hue); }
+.venue-art.large { width: 9.375rem; stroke-width: 2; }
+.venue-art.small { width: 1.5rem; stroke-width: 7; }
+@media (forced-colors: active) { .venue-art g { stroke: CanvasText; } }
+/* On the venue's page it stands left of the words, on their foot; over them on phones, where a name needs the width. */
+.venue-head:has(.venue-art) { display: flex; align-items: flex-end; gap: var(--space-6); }
+@media (max-width: 40rem) { .venue-head:has(.venue-art) { flex-direction: column; align-items: flex-start; gap: var(--space-4); } }
 /* A place's name, or a list's, in the page heading's capitals: a size down, since a venue's name runs long. */
 .venue-head h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
 @media (max-width: 30rem) { .venue-head h1 { font-size: 1.25rem; } }
@@ -24,6 +34,11 @@
 .directory li { display: grid; gap: 2px; padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
 .directory li a { font-weight: var(--weight-medium); color: var(--fg); }
 .directory .detail { font-size: var(--text-sm); color: var(--fg-muted); }
+
+/* The drawing at the row's end, so the names keep one column whether or not a venue has one. */
+.directory li:has(.venue-art) { grid-template-columns: 1fr auto; column-gap: var(--space-4); }
+.directory li:has(.venue-art) > :not(.venue-art) { grid-column: 1; }
+.directory .venue-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
 .landing-more { margin-top: var(--space-12); font-size: var(--text-sm); color: var(--fg-muted); }
 .landing-more p { margin: 0 0 var(--space-2); }
