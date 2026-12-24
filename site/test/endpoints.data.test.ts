@@ -68,7 +68,9 @@ describe("the build of the committed dataset", () => {
     expect(html).toContain('"@type":"Event"');
     expect(html).toContain('"eventStatus":"https://schema.org/EventScheduled"');
     expect(html).toContain('"addressCountry":"US"');
-    expect(html).toContain("/og.png");
+    // Its own card (share-card.ts), in the share tags and the JSON-LD, and in the build.
+    expect(html.split(`/e/${pick!.id}.png`).length - 1).toBe(2);
+    expect(has(`e/${pick!.id}.png`)).toBe(true);
     expect(html).toContain('<meta property="og:image:width" content="1200">');
     // Verified from the page linked above when the list is the event's own page, else from the list it was read from (#53).
     expect(html).toMatch(/Date and venue verified .* from (the page linked above|<a [^>]*>the list at [^<]+<\/a>)\./);
