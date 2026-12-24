@@ -18,10 +18,13 @@ export function isProductionBuild(env: NodeJS.ProcessEnv = process.env): boolean
  */
 export const origin: string = knownOrigin() ?? "http://localhost:4321";
 
-/** public/og.png, the one share card (scripts/share-image.html), for the share tags and the Event JSON-LD: where, its size, and what it says. */
-export const shareImage = {
+/** A page's share card, for the share tags and the Event JSON-LD: where, its size, and what it says. */
+export type ShareImage = { url: string; width: number; height: number; alt: string };
+
+/** public/og.png, the site's card (scripts/share-image.html): every page's but a published event's, which has its own (share-card.ts). */
+export const shareImage: ShareImage = {
   url: new URL("/og.png", origin).toString(),
   width: 1200,
   height: 630,
   alt: `${siteConfig.name}: ${siteConfig.tagline}`,
-} as const;
+};

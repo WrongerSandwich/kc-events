@@ -3,7 +3,7 @@ import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import { siteConfig } from "../site.config";
-import { origin, shareImage } from "../build/origin";
+import { origin, shareImage, type ShareImage } from "../build/origin";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import StalenessBanner from "../components/StalenessBanner.astro";
@@ -16,10 +16,11 @@ import display from "../fonts/display-700.woff2?url";
 
 /** noindex: a page no search engine should list (the 404), which then names no canonical URL either. */
 /** jsonLd: one object, or several, each in a script of its own (an event page's Event and its BreadcrumbList). */
+/** image: what a link to the page shows in a chat; the site's card unless the page has its own (an event's). */
 /** dataset: link /events.json as the page's JSON alternate, for crawlers and agents (#304). The front page and /about
     alone: on every page it would spend what the largest pages' size budgets have left, and llms.txt names it too. */
-interface Props { title: string; description: string; canonical?: string; jsonLd?: object | object[]; wide?: boolean; noindex?: boolean; dataset?: boolean }
-const { title, description, canonical, jsonLd, wide = false, noindex = false, dataset = false } = Astro.props;
+interface Props { title: string; description: string; canonical?: string; jsonLd?: object | object[]; wide?: boolean; noindex?: boolean; dataset?: boolean; image?: ShareImage }
+const { title, description, canonical, jsonLd, wide = false, noindex = false, dataset = false, image = shareImage } = Astro.props;
 const ldBlocks = jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
 // build.format "file" yields /e/<id>.html and /index.html; the public URLs are extensionless.
@@ -51,12 +52,12 @@ const url = canonical ?? new URL(publicPath, origin).toString();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={url} />}
-    <meta property="og:image" content={shareImage.url} />
-    <meta property="og:image:width" content={String(shareImage.width)} />
-    <meta property="og:image:height" content={String(shareImage.height)} />
-    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image:alt" content={shareImage.alt} />
+    <meta name="twitter:image:alt" content={image.alt} />
     <link rel="sitemap" href="/sitemap.xml" />
     {dataset && <link rel="alternate" type="application/json" href="/events.json" />}
     {ldBlocks.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />)}

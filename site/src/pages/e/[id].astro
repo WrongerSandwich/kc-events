@@ -55,7 +55,9 @@ const written = modelNote(event.whyLine, description);
 const venue = venueNamed(venues, event.venue);
 // An ended page sends the reader on: to the venue's page when it has one (a street address has none), then the kind's.
 const kindLink = { href: kindPath(event.kind), label: `More ${kindName(event.kind).toLowerCase()}` };
-const eventLd = eventJsonLd(event, { origin, today: meta.buildToday, description, image: shareImage.url, ...(venue !== undefined && { venue }) });
+// Its own card (e/[id].png.ts), whose words are the alt text; an ended event's page shows the site's.
+const image = isEnded ? shareImage : { ...shareImage, url: `${origin}/e/${event.id}.png`, alt: [event.title, line, venueLine(event)].filter(Boolean).join(", ") };
+const eventLd = eventJsonLd(event, { origin, today: meta.buildToday, description, image: image.url, ...(venue !== undefined && { venue }) });
 const jsonLd = [...(eventLd === undefined ? [] : [eventLd]), breadcrumbJsonLd(event, origin)];
 // Google Calendar on Android opens no .ics, so its template link is the second way in Add to calendar (#188).
 const google = isDated(event) && !isEnded ? googleCalendarUrl(locatedForCalendar(venues, event), siteConfig.name, meta.buildToday) : undefined;
@@ -64,7 +66,7 @@ const google = isDated(event) && !isEnded ? googleCalendarUrl(locatedForCalendar
 const located = venue?.address === undefined ? undefined : { venue, name: venue.name, address: addressLine(venue.address), map: mapUrl(venue) };
 ---
 {/* An ended page is noindex (a searcher landing on a finished event is a poor result), its links still followed. */}
-<Base title={eventPageTitle(event, events)} description={metaDescription} jsonLd={jsonLd} noindex={isEnded}>
+<Base title={eventPageTitle(event, events)} description={metaDescription} jsonLd={jsonLd} noindex={isEnded} image={image}>
   <article class={`event kind-${slugify(event.kind)}`}>
     {isEnded ? (
       // Said in the page itself: an ended page has no island, and a crawler reads it before any script runs.
