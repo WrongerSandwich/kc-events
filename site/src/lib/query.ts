@@ -90,7 +90,8 @@ export function withSearch(f: Filters, q: string): Filters {
   return isImpliedWhen(f) ? { ...next, when: impliedWhen(isListOrSearch(next)) } : next;
 }
 
-function parseWhen(raw: string | null, implied: When): When {
+/** The date filter a URL's `when` names: a preset, or "from..to"; `implied` for none or a malformed one. */
+export function parseWhen(raw: string | null, implied: When): When {
   if (raw === null) return implied;
   if ((WHEN_PRESETS as readonly string[]).includes(raw)) return { preset: raw as WhenPreset };
   const [from, to, ...rest] = raw.split("..");

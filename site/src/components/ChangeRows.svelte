@@ -5,7 +5,7 @@
 
   // A list on the changes page (#135): the explorer's rows, each with its day since the list has no day headings, and a
   // moved event's line saying what its date was. Rendered at build only, as of the build's day, so the page ships no
-  // script: the row's Save, which renders once mounted, is left to the event's own page. Hydrating it here would split
+  // script: the row's Save is left to the event's own page. Hydrating it here would split
   // the CSS the front page and the explorer share with it into more pieces, past the front page's budget.
   let { rows }: { rows: { event: PublishedEvent; was?: string }[] } = $props();
 </script>
@@ -13,7 +13,7 @@
 <ul class="rows">
   {#each rows as { event, was } (event.id)}
     <li>
-      <ResultRow {event} today={meta.buildToday} withDay />
+      <ResultRow {event} today={meta.buildToday} withDay save="none" />
       {#if was}<p class="was">{was}</p>{/if}
     </li>
   {/each}

@@ -58,5 +58,6 @@
 /* Links in a run of text must not rely on colour alone (axe link-in-text-block). */
 .landing-more a { text-decoration: underline; }
 
-/* The rows here ship no script, so they have no Save (VenueEvents.svelte says why): no column is kept for it (#181). */
-.row { --row-save-width: 0px; }
+/* A row's Save holds its place, unseen, until list-saves.ts has read the visitor's saves and set its pressed state; for
+   good without JavaScript, where it would do nothing. */
+[data-save]:not([aria-pressed]) { visibility: hidden; }

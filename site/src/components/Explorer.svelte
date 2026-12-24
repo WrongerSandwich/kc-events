@@ -5,11 +5,11 @@
   import { downloadText } from "../lib/download";
   import { exportName } from "../lib/export-name";
   import { isDated, isPast, lastDay } from "../lib/events";
-  import { facetCounts, keepGoing, matches, shownPreset } from "../lib/filter";
-  import { formatDay } from "../lib/dates";
-  import { groupResults, isTrailingGroup, PASSED_GROUP, resultEvents, SHORTLIST_GROUP } from "../lib/group";
+  import { dayPresets, facetCounts, keepGoing, matches, railPresets, shownPreset } from "../lib/filter";
+  import { formatDay, formatRange, shortWeekday } from "../lib/dates";
+  import { groupDay, groupResults, isTrailingGroup, PASSED_GROUP, resultEvents, SHORTLIST_GROUP } from "../lib/group";
   import { toIcs } from "../lib/ics";
-  import { DEFAULT_FILTERS, EVERY_DATE, filterPills, isDefault, isImpliedWhen, parseQuery, shortlistQuery, toQuery, WHEN_LABELS, withSearch, type Filters } from "../lib/query";
+  import { DEFAULT_FILTERS, EVERY_DATE, filterPills, isDefault, isImpliedWhen, parseQuery, parseWhen, shortlistQuery, toQuery, WHEN_LABELS, withSearch, type Filters } from "../lib/query";
   import { saves } from "../lib/saves";
   import { shortcutsOn } from "../lib/shortcuts";
   import { kindLabel, slugify } from "../lib/slugs";
@@ -116,7 +116,8 @@
   // before it, or search when none is left.
   async function removePill(index: number, without: Filters) {
     await change(without);
-    const left = pillList?.querySelectorAll("button") ?? [];
+    // The date's pill is not shown on phones, whose bar has the date menu.
+    const left = [...(pillList?.querySelectorAll("li") ?? [])].filter((li) => getComputedStyle(li).display !== "none").map((li) => li.querySelector("button")!);
     (left[Math.min(index, left.length - 1)] ?? search).focus();
   }
 
@@ -128,6 +129,29 @@
     await tick();
     // The first shown (the sheet's controls vary with the day and the width).
     [...document.querySelectorAll<HTMLElement>("#filter-sheet button")].find((b) => b.offsetParent !== null)?.focus();
+  }
+
+  // The phone bar's date menu: the rail's When group as one native select, so "Today" is a tap and a pick, not a trip to
+  // the sheet. The rail's presets and day chips in its order, then the range in force when it is none of them; Custom
+  // dates opens the sheet on its two fields.
+  const CUSTOM = "custom";
+  let whenKey = $derived("from" in filters.when ? `${filters.when.from}..${filters.when.to}` : shownPreset(filters.when, today)!);
+  let dateOptions = $derived.by(() => {
+    const days = dayPresets(today).map((d) => ({ key: `${d}..${d}`, label: shortWeekday(d) }));
+    const options = railPresets(today).flatMap((p) => [{ key: p as string, label: WHEN_LABELS[p] }, ...(p === "today" ? days : [])]);
+    if ("from" in filters.when && !options.some((o) => o.key === whenKey)) {
+      const { from, to } = filters.when;
+      options.push({ key: whenKey, label: from === to ? formatDay(from) : formatRange(from, to) });
+    }
+    return options;
+  });
+  let customDates = $state(false);
+  async function pickDates(select: HTMLSelectElement) {
+    if (select.value !== CUSTOM) return change({ ...filters, when: parseWhen(select.value, filters.when) });
+    select.value = whenKey; // the menu goes on naming the dates in force until two are picked
+    sheetOpen = customDates = true;
+    await tick();
+    document.querySelector<HTMLElement>("#filter-sheet input[type=date]")?.focus();
   }
 
   // The phone sheet's Show button: close the sheet, bring the results' top up under the bar, and focus them, so the
@@ -210,9 +234,9 @@
     if (chip.right > row.right || chip.left < row.left) barKinds.scrollLeft += chip.left - row.left - 4;
   }
   let sliceText = $derived(impliedWhen === undefined ? countText : `${countText} ${impliedWhen.label.toLowerCase()}`);
-  // The filters set in the sheet; search is in the bar, above it, and so are the kinds on phones (wide windows have no
+  // The filters set in the sheet; search is in the bar, above it, and so are the dates and the kinds on phones (wide windows have no
   // Filters button).
-  let sheetCount = $derived(pills.filter((p) => p.without.q === filters.q && p.kind === undefined).length);
+  let sheetCount = $derived(pills.filter((p) => p.without.q === filters.q && p.when !== true && p.kind === undefined).length);
   // Each kind's and region's chip, counted for the rest of the filters (facetCounts).
   let counts = $derived(facetCounts(events, filters, today, saved));
   // Nothing matches: each filter whose removal alone lists something, the most first, at most three (the empty state).
@@ -274,7 +298,7 @@
     {#if count > 0}<a class="skip" href="#past-results">Skip past results</a>{/if}
     <!-- Phones: the kinds are the lens (the 2026-10-25 critique, as Evan turned it: the list is in date order already,
          and the picks are the front page's), a row of the rail's kind toggles that swipes sideways, Filters at its end;
-         the sheet keeps the dates, regions and switches. Wide windows have the rail's Kind group in view instead. -->
+         the sheet keeps the regions, the switches and the dates, which the date menu in the line below has too. Wide windows have the rail's Kind group in view instead. -->
     <!-- A chip tabbed to half past the row's edge is brought fully in, clear of the fade (Chromium leaves a partly
          visible one where it is). -->
     <div class="bar-kinds" role="group" aria-label="Kinds" bind:this={barKinds} onfocusin={(e) => (e.target as HTMLElement).scrollIntoView({ block: "nearest", inline: "nearest" })}>
@@ -287,12 +311,14 @@
     <!-- Phones: the end of the bar's second line, whatever room the kinds leave. -->
     <span class="break" aria-hidden="true"></span>
     <div class="slice">
-      <p class="count" aria-hidden="true">{sliceText}</p>
+      <!-- Phones: the date menu stands where the count's own words for the dates, or the date's pill, do on wide windows. -->
+      <p class="count" aria-hidden="true">{countText}{#if impliedWhen !== undefined}<span class="count-when">{` ${impliedWhen.label.toLowerCase()}`}</span>{/if}</p>
+      <label class="dates"><span class="visually-hidden">Dates</span><select value={whenKey} onchange={(e) => pickDates(e.currentTarget)}>{#each dateOptions as o (o.key)}<option value={o.key}>{o.label}</option>{/each}<option value={CUSTOM}>Custom dates…</option></select></label>
       {#if pills.length > 0}
         <ul class="pills" aria-label="Active filters" bind:this={pillList}>
           <!-- Keyed by what removing the pill leaves, which differs per pill even if a kind and a region share a name. -->
           {#each pills as p, i (toQuery(p.without))}
-            <li><button type="button" class={p.kind === undefined ? "pill" : `pill kind kind-${slugify(p.kind)}`} aria-label={`Remove ${p.label}`} onclick={() => removePill(i, p.without)}>{#if p.kind !== undefined}<KindIcon kind={p.kind} />{/if}{p.label}<UiIcon name="x" /></button></li>
+            <li class:date={p.when === true}><button type="button" class={p.kind === undefined ? "pill" : `pill kind kind-${slugify(p.kind)}`} aria-label={`Remove ${p.label}`} onclick={() => removePill(i, p.without)}>{#if p.kind !== undefined}<KindIcon kind={p.kind} />{/if}{p.label}<UiIcon name="x" /></button></li>
           {/each}
         </ul>
       {/if}
@@ -311,7 +337,7 @@
 
   <aside class="rail" aria-label="Filters">
     <div class="sheet" class:open={sheetOpen} id="filter-sheet" onfocusin={clearShowResults}>
-      <FilterRail {filters} {today} onchange={change} kinds={meta.kinds} regions={meta.regions} {counts} />
+      <FilterRail {filters} {today} onchange={change} kinds={meta.kinds} regions={meta.regions} {counts} bind:custom={customDates} />
       <!-- Phones: the sheet pushes the results a screen down, so a chip changes nothing in view; this stays at the
            screen's foot while the sheet is open, says what the filters list, and closes it onto the results. -->
       <button type="button" class="control show-results" onclick={showResults}>Show {countText}</button>
@@ -343,7 +369,7 @@
     <!-- A row carries its day where no day heading does: the venue sort, and the saved view's passed saves. -->
     {#snippet rows(g: typeof groups[number])}
       {#each g.events as event (event.id)}
-        <ResultRow {event} {today} withDay={filters.sort === "venue" || g.key === PASSED_GROUP || g.key === SHORTLIST_GROUP} />
+        <ResultRow {event} {today} day={groupDay(g, today)} withDay={filters.sort === "venue" || g.key === PASSED_GROUP || g.key === SHORTLIST_GROUP} />
       {/each}
     {/snippet}
     <!-- Keep going (#183): the days after the range, or every date. Links, so they work without JavaScript; hydrated,
@@ -474,7 +500,8 @@
   .pill :global(.ui-icon) { width: 0.95em; height: 0.95em; margin-right: -0.15em; }
   /* The sort, as small as the bar's buttons, on the raised surface the search field has: Chromium's dark-scheme select
      is grey (#6b6b6b), under 4.5:1 with --fg. */
-  .sort select {
+  .dates { display: none; }
+  .sort select, .dates select {
     min-height: 1.75rem; font-size: var(--text-xs); padding: 0 var(--space-1);
     background: var(--bg-raised); color: var(--fg); border: 1px solid var(--control-border); border-radius: var(--radius); cursor: pointer;
   }
@@ -535,7 +562,11 @@
     .sheet-toggle { display: inline-flex; gap: var(--space-2); flex: none; }
     .break { display: block; flex-basis: 100%; height: 0; }
     .slice { flex: 1 1 0; margin-right: auto; }
-    .count, .pills, .pill { flex: none; }
+    .count, .dates, .pills, .pill { flex: none; }
+    .dates { display: block; }
+    /* As wide as the dates it says, where the browser can, not as its longest option, so the pills keep the room. */
+    .dates select { field-sizing: content; }
+    .count-when, .pills .date { display: none; }
     .pills { flex-wrap: nowrap; }
     /* Clear, and the saved view's Share and Export, are their icons beside the pills, their words their names (WCAG
        2.5.3 holds: the name has no visible words to match), so the line never wraps. */

@@ -11,9 +11,10 @@
   import SaveButton from "./SaveButton.svelte";
 
   // withDay: the list has no day headings (the venue sort, or the saved view's passed group), so the date line carries
-  // the day. hide: what every row of the page would repeat, the kind on a kind's page, the venue on a venue's (#182).
-  let { event, today, withDay = false, hide }: { event: PublishedEvent; today: string; withDay?: boolean; hide?: "kind" | "venue" } = $props();
-  let date = $derived(rowDate(event, today, withDay));
+  // the day. day: the day the row is listed under, so a span's last says so. hide: what every row of the page would repeat, the kind on a kind's page, the venue on a venue's (#182).
+  // save: "plain" in a list rendered at build whose page wires it (list-saves.ts); "none" where the page has none.
+  let { event, today, withDay = false, day, hide, save = "island" }: { event: PublishedEvent; today: string; withDay?: boolean; day?: string; hide?: "kind" | "venue"; save?: "island" | "plain" | "none" } = $props();
+  let date = $derived(rowDate(event, today, withDay, day));
   // Every event the last run reached was verified that day, which the header already says; a row speaks up only when
   // its own check is older than that, like a pick's card (#182).
   const runDay = localDate(meta.lastSuccessfulRun);
@@ -43,7 +44,7 @@
   <!-- The chip is the link it looks like, to the kind's page, out of the Tab order like the venue (#181). -->
   {#if hide !== "kind"}<KindChip kind={event.kind} href={kindPath(event.kind)} tabindex={-1} />{/if}
   {#if checked < runDay}<span class="verified" title={verifiedLine}><span aria-hidden="true">✓ {formatShort(checked)}</span><span class="visually-hidden">{verifiedLine}</span></span>{/if}
-  <SaveButton id={event.id} title={event.title} last={lastDay(event)} when={daysSaid(event)} />
+  {#if save !== "none"}<SaveButton id={event.id} title={event.title} last={lastDay(event)} when={daysSaid(event)} plain={save === "plain"} />{/if}
   {#if event.whyLine}<p class="why">{event.whyLine}</p>{/if}
 </article>
 
@@ -120,12 +121,12 @@
   }
 
   /* 1024-1279 px: two lines, the date and the title on the first, the details under the title. */
-  /* The date column holds the widest dated line on one line: "Fri–Sun, through Mon May 20", about 175 px at this size; with the
-     day first (the venue sort), "Mon May 20, 10:00 am–Mon May 20", 239 px. Every row of a list has the same flag, so
+  /* The date column holds the widest dated line on one line: "10:00 am · through Mon May 20", 204 px at this size; with the
+     day first (the venue sort), "Mon May 20–Mon May 20, 10:00 am", 236 px. Every row of a list has the same flag, so
      the column stays aligned. */
   @media (min-width: 1024px) {
     .row {
-      --when-width: 11.25rem;
+      --when-width: 13rem;
       gap: 0 var(--space-2);
       grid-template-columns: var(--when-width) minmax(0, 1fr) auto auto auto;
       grid-template-areas: "when title title title title" ". where chip verified save" ". why why why why";
@@ -155,12 +156,11 @@
      rule), and a long title takes a second line rather than an ellipsis (#182). The date is set small, like the other
      details, so the title (--title-max where the room allows, never under 14rem) and the venue and neighborhood (at
      least 12rem, then the rest) share the room. The title's column is the same width on every row, whatever its
-     words, so the venues start on one line down the list (the 2026-10-24 critique), not where each title ends. The widest dated lines at this size are 169 px ("11:30 am · through Sun Oct 25", on the 10-23 run), and 206 px with the day first. The trailing
+     words, so the venues start on one line down the list (the 2026-10-24 critique), not where each title ends. The widest dated lines at this size are 175 px ("10:00 am · through Mon May 20"), and 202 px with the day first. The trailing
      columns have fixed widths, so the kind chips, stamps and Save buttons each make a column down the list, whatever a
      row's title or venue: the widest chip ("Outdoors/community", sentence case since the 2026-10-24 critique) is 141 px, the widest stamp ("✓ Sep 30") about 50 px,
-     and Save, its bookmark and "Saved", within its 80 px column. A list that ships no script (a venue, kind, region or
-     changes page) has no Save, and its stylesheet sets --row-save-width to 0, so all that is left where Save would be
-     is one column gap (#181); a kind's page has no chip, so its column is 0 px, likewise one gap. */
+     and Save, its bookmark and "Saved", within its 80 px column. The changes page's list has no Save, and its
+     stylesheet sets --row-save-width to 0, so all that is left where Save would be is one column gap (#181); a kind's page has no chip, so its column is 0 px, likewise one gap. */
   @media (min-width: 1280px) {
     /* One line, so rows sit about 26 px apart and a slim target's 24 px circle overlaps no other row's: 2.5.8's
        spacing exception holds. */
@@ -170,7 +170,7 @@
     .row :global(.chip) { min-height: auto; justify-self: start; }
     .row :global(button.save) { min-height: auto; justify-self: stretch; }
     .row {
-      --when-width: 10.75rem;
+      --when-width: 11.25rem;
       --chip-width: 9rem; --verified-width: 3.5rem; --save-width: var(--row-save-width, 5rem);
       padding: 2px 0;
       --title-max: 19rem;

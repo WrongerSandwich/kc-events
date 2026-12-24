@@ -296,12 +296,17 @@ After This week's cards, a pick is one row: the date in the caps label with the 
 In a week with fewer than four picks through Sunday, Also this week (Also this weekend from Thursday) follows: up to six of the week's other one-off events in the same rows, soonest first, the hour under the date and no pick tag, since nothing there was judged, then a link to the whole week.
 
 ### Result Row (explorer)
-One shape on every row: the date line, the title, the kind chip leading the venue and neighbourhood, Save spanning them at the row's end, and the why line full width beneath. Below 1024px Save is the bookmark alone, quiet in muted ink with its 44px target, so a screen of rows is not a column of boxes and the venue keeps the room; the neighbourhood gives way before the venue. From 1024px it collapses to one line. Rows are divided by a hairline and nothing else.
+One shape on every row: the date line, the title, the kind chip leading the venue and neighbourhood, Save spanning them at the row's end, and the why line full width beneath. Below 1024px Save is the bookmark alone, quiet in muted ink with its 44px target, so a screen of rows is not a column of boxes and the venue keeps the room; the neighbourhood gives way before the venue. From 1024px it collapses to one line. Rows are divided by a hairline and nothing else. The venue, kind and region pages' rows are the same, Save included. A dash in the date line joins two days, never an hour and a day: a span is "7:30 pm · through Sat Nov 14", and "7:30 pm · last day" on its last.
 
 Today's events that have begun fold into one line after the rest of today, "Earlier today · n events", the same disclosure as On now; it is open when it is all the list has, and the saved view never folds.
 
+On phones the count is followed by the date menu, a native select of the rail's dates, where wide windows have the dates in words or their pill; Custom dates… in it opens the filter sheet on its two fields.
+
 ### Venue Directory
 The venues with something on, by region, under a name search and a line of links to the regions; the rest, most of the table, behind one disclosure under Nothing listed right now, which a search opens. The search needs a script and is hidden without one.
+
+### Share Card
+The picture a chat shows for an event's link, 1200 by 630, drawn at build in the light scheme (`src/build/share-card.ts`): the header's mark, name and thick and thin rule; the date tile in the kind's tint and shade; the kind, then the title in Geist at 46 to 84px by its length; the date and venue at the foot; the venue's drawing at the lower right when it has one. Colours are read from `tokens.css`. Every other page, an ended event's among them, shares the site's card, `public/og.png`.
 
 ### Inputs / Fields
 - **Style:** raised surface, 1px faint-ink edge, 4px radius, meta-size text. Search, sort and the date range share it.

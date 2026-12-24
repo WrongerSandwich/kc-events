@@ -1,8 +1,8 @@
-import { addDays, formatDay, formatTime, isDateOnly } from "./dates";
+import { addDays, formatDay, formatTime, isDateOnly, isValidDate } from "./dates";
 import { firstDay, hasBegun, isDated, isMultiDay, isOnNow, isOpen, isPast, lastDay, nextRunDay } from "./events";
 import { dateRange, matches } from "./filter";
-import { throughLine } from "./horizon";
 import type { Filters } from "./query";
+import { spanDetail } from "./tile";
 import type { PublishedEvent } from "./types";
 
 /** The saved view's last group: saves that have passed, listed with their days since no day heading carries them. */
@@ -33,12 +33,14 @@ export type RowDate = { line: string; datetime?: string };
  * A row's date line under its group heading: a start time or "No time listed"; for a run on now, "Closes Tue Oct 20", under
  * "On now"; for a run not yet open, "Closes Sat Nov 14" under its opening day, or "Fri–Sun, through Sun Nov 1" under the
  * first of its weekdays; for a
- * multi-day one-off, under each of its days, "8:30 pm · through Sat Oct 10" or "Through Sun Oct 11" (throughLine); a recurring event's
+ * multi-day one-off, under each of its days, "8:30 pm · through Sat Oct 10" or "Through Sun Oct 11", and under its last
+ * "8:30 pm · last day" (spanDetail, as on a tile; `day` is the day it is listed under); a recurring event's
  * schedule phrase. Kept short so the explorer's date column stays narrow; the front page's cards say more (closingLine).
  * With `withDay` (the venue sort, which has no day headings), the day comes first: "Fri Oct 9 · 7:00 pm",
- * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", "Thu Oct 29, 6:00 pm–Sat Oct 31".
+ * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", "Thu Oct 29–Sat Oct 31, 6:00 pm". A dash joins two days only,
+ * never an hour and a day, which reads as a time range.
  */
-export function rowDate(e: PublishedEvent, today: string, withDay = false): RowDate {
+export function rowDate(e: PublishedEvent, today: string, withDay = false, day = today): RowDate {
   if (!isDated(e)) return { line: e.schedule ?? "" };
   const start = e.start!;
   if (isMultiDay(e)) {
@@ -49,14 +51,19 @@ export function rowDate(e: PublishedEvent, today: string, withDay = false): RowD
     // A run read after it opened has no start: no time, and nothing before its last day to name.
     if (e.start === undefined) return closes(e.daysLine !== undefined ? `${e.daysLine}, through ${last}` : withDay ? `Through ${last}` : `Closes ${last}`);
     const time = isDateOnly(start) ? undefined : formatTime(start);
-    if (withDay) return { line: `${formatDay(firstDay(e)!)}${time ? `, ${time}` : ""}–${last}`, datetime: start };
-    if (e.recurrence !== "limited-run") return time ? { line: throughLine(e), datetime: start } : closes(throughLine(e));
+    if (withDay) return { line: `${formatDay(firstDay(e)!)}–${last}${time ? `, ${time}` : ""}`, datetime: start };
+    if (e.recurrence !== "limited-run") return time ? { line: spanDetail(e, day, today), datetime: start } : closes(spanDetail(e, day, today));
     if (e.daysLine !== undefined) return closes(`${e.daysLine}, through ${last}`);
-    return time ? { line: `${time}–${last}`, datetime: start } : closes(`Closes ${last}`);
+    return time ? { line: `${time} · through ${last}`, datetime: start } : closes(`Closes ${last}`);
   }
   // A date-only start means the page gave no time (a concert, a screening), not that the event runs all day.
   if (!withDay) return { line: isDateOnly(start) ? "No time listed" : formatTime(start), datetime: start };
   return { line: `${formatDay(firstDay(e)!)} · ${isDateOnly(start) ? "no time listed" : formatTime(start)}`, datetime: start };
+}
+
+/** The day a group's rows are read under: a day group's own, else today (Earlier today's, On now's). */
+export function groupDay(g: ResultGroup, today: string): string {
+  return isValidDate(g.key) ? g.key : today;
 }
 
 /** The full start (date-only before timed on one day); a start-less run sorts by its last day, a recurring event first. */

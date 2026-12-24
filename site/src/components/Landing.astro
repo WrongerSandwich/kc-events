@@ -1,12 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
+import ListSaves from "./ListSaves.astro";
 import LandingEvents from "./LandingEvents.svelte";
 import UiIcon from "./UiIcon.svelte";
 import { meta } from "../generated/meta";
 import { kindName, kindPath, regionPath, type Landing } from "../lib/landing";
 import "../styles/venues.css";
 
-// A kind or region page (#138), with no script: the heading, the dates it covers, its events by day, a way into the
+// A kind or region page (#138), with no island: the heading, the dates it covers, its events by day, a way into the
 // explorer with the same filter, and the other kind and region pages, so each is a link from all the others.
 /** jsonLd: landingJsonLd of the page, made by the page, since only a page may read the build-only origin. hide: "kind" on
     a kind's page, whose every row would carry its chip (#182). */
@@ -31,6 +32,7 @@ const regions = others(meta.regions, regionPath, (r) => r);
   <section aria-label="Events">
     <LandingEvents groups={page.groups} hide={hide} />
   </section>
+  <ListSaves />
   <nav class="landing-more" aria-label="More lists">
     <p>By kind: {kinds.map((l, i) => <>{i > 0 && " · "}<a href={l.href}>{l.label}</a></>)}</p>
     <p>By region: {regions.map((l, i) => <>{i > 0 && " · "}<a href={l.href}>{l.label}</a></>)}</p>
