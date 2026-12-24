@@ -1,7 +1,7 @@
 <script lang="ts">
   import { meta } from "../generated/meta";
   import { formatShort, localDate } from "../lib/dates";
-  import { daysSaid, isPast, lastDay, neighborhoodShown, venueLine, verifiedLabel } from "../lib/events";
+  import { daysSaid, isPast, lastDay, neighborhoodShown, shortVenueLine, venueLine, verifiedLabel } from "../lib/events";
   import { rowDate } from "../lib/group";
   import { kindPath } from "../lib/landing";
   import { venuePath } from "../lib/venues";
@@ -19,6 +19,8 @@
   // its own check is older than that, like a pick's card (#182).
   const runDay = localDate(meta.lastSuccessfulRun);
   let checked = $derived(localDate(event.lastVerified));
+  // The venue by its short name, which the column has room for; the line's title has the whole.
+  let place = $derived(shortVenueLine(event));
   let hood = $derived(neighborhoodShown(event));
   let verifiedLine = $derived(`${verifiedLabel(event)} ${formatShort(checked)}`);
   // Only a save is listed once it has passed (the saved view keeps it), and it says so.
@@ -37,7 +39,7 @@
        too, and the source, which the row leaves to it (#182). The link's name says whose venue it is, so a list of
        links does not read "recordBar" forty times (#181). On the venue's own page only the room is left. -->
   {#if hide !== "venue"}
-    <span class="where" title={[venueLine(event), hood].filter(Boolean).join(" · ")}><a class="venue" href={venuePath(event.venue)} tabindex="-1" aria-label={`${venueLine(event)}, venue of ${event.title}`}>{venueLine(event)}</a>{#if hood}<span class="hood">{` · ${hood}`}</span>{/if}</span>
+    <span class="where" title={[venueLine(event), hood].filter(Boolean).join(" · ")}><a class="venue" href={venuePath(event.venue)} tabindex="-1" aria-label={`${place}, venue of ${event.title}`}>{place}</a>{#if hood}<span class="hood">{` · ${hood}`}</span>{/if}</span>
   {:else if event.room}
     <span class="where">{event.room}</span>
   {/if}
@@ -97,18 +99,16 @@
   }
   /* A sentence that wraps, so it has the page's leading, not the row's, and a reading line's length on a wide row. */
   .why { grid-area: why; max-width: 70ch; margin: 0; font-size: var(--text-sm); line-height: var(--leading); color: var(--fg); }
-  /* Venue and neighborhood give way, the neighborhood first below 1024 px; from 1024 px only the venue does. */
+  /* Venue and neighborhood give way, the neighborhood all the way before the venue, which is what a reader looks for. */
   .where { grid-area: where; display: flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   /* A 12 px line at the row's 1.25 leading is 15 px, so 4.5 px above and below make 24. */
   .venue { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: 4.5px; }
   /* The venue link reads as the detail it is, in the line's colour; base.css underlines it on hover. */
   a.venue { color: inherit; }
-  .hood { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  .hood { flex-shrink: 9999; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
   /* A kind's page has no chip, so its venue line starts where the chip would (#182). */
   @media (max-width: 1023px) {
     .row.no-chip .where { grid-column-start: 1; }
-    /* Short of room, the neighbourhood gives way well before the venue does, which is what a reader looks for. */
-    .hood { flex-shrink: 20; }
   }
   /* Below 800 px the verified stamp leaves the row; the event page keeps it. */
   .verified { grid-area: verified; display: none; }
@@ -142,7 +142,6 @@
     /* An always-there schedule phrase may run longer than any dated line, so it wraps, and those rows are exempt from
        the one-line rule. */
     .row:not(.always) .when { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hood { flex: none; overflow: visible; }
     /* A title past two lines is cut there, its whole in the link's title (#182). The clamp is on the link, so its
        focus ring, drawn outside its box, is not clipped with the text. A wrapped title fills its first line rather
        than base.css's balance, which leaves a gap between a short line and a pick tag beside it. */

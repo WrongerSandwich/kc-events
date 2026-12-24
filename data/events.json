@@ -42597,8 +42597,7 @@
       "firstSeen": "2026-11-30T11:13:07-06:00",
       "lastVerified": "2026-12-21T06:17:12-06:00",
       "lastChanged": "2026-11-30T11:13:07-06:00",
-      "lastJudged": "2026-11-30T11:13:07-06:00",
-      "judgedWith": "8713cc922674",
+      "lastJudged": "2026-12-21T06:17:12-06:00",
       "status": "active",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
@@ -42613,7 +42612,8 @@
           "page": "https://musictheaterheritage.com/project/on_the_road_nye/",
           "quote": "Saturday, December 26 @ 7:30pm"
         }
-      }
+      },
+      "judgedWith": "8713cc922674"
     },
     {
       "id": "evt_65a1d67f425e",
@@ -47849,7 +47849,7 @@
       "lastChanged": "2026-12-07T06:17:06-06:00",
       "lastJudged": "2026-12-07T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -47867,7 +47867,9 @@
           "page": "https://kccrossroads.org/crossroads-events/the-secret-show-18/",
           "quote": "Recommended for ages 17+"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_3315efd211a4"
     },
     {
       "id": "evt_d93a1a200a32",
@@ -56100,7 +56102,7 @@
       "lastChanged": "2026-12-21T06:17:12-06:00",
       "lastJudged": "2026-12-21T06:17:12-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -56110,7 +56112,9 @@
       "evidence": {
         "date": "Dec 26 - Dec 31",
         "venue": "The Music Theater Heritage"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_0bf7b178866e"
     },
     {
       "id": "evt_4ea2a4a71e79",

@@ -8,6 +8,10 @@ import SavedLink from "./SavedLink.astro";
 // One width on every page (#181): the explorer's wide column, so the name and nav sit in the same place wherever the
 // reader goes, and a measure page's text sits centred under them.
 const runDay = localDate(meta.lastSuccessfulRun);
+// Which of the nav's pages this is, said to a screen reader and ruled under: "true" on a page under About. The saved view
+// is the explorer with a query, so the explorer moves the mark to Saved itself (Explorer.svelte).
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const aboutCurrent = path === "/about" ? "page" : path.startsWith("/about/") ? "true" : undefined;
 ---
 <header class="site-header">
   <a class="skip" href="#main">Skip to content</a>
@@ -15,9 +19,9 @@ const runDay = localDate(meta.lastSuccessfulRun);
     <div class="top">
       <a class="name" href="/"><Mark class="mark" /><span class="words">{siteConfig.name}</span></a>
       <nav aria-label="Site">
-        <a href="/explore">Explore</a>
+        <a href="/explore" aria-current={path === "/explore" ? "page" : undefined}>Explore</a>
         <SavedLink />
-        <a href="/about">About</a>
+        <a href="/about" aria-current={aboutCurrent}>About</a>
       </nav>
     </div>
     <p class="stamp">Researched weekly, last on <time datetime={runDay}>{formatDay(runDay)}</time></p>
@@ -65,6 +69,7 @@ const runDay = localDate(meta.lastSuccessfulRun);
   nav { display: flex; flex-wrap: wrap; margin-right: calc(-1 * var(--space-2)); }
   nav :global(a) { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-2); font-size: var(--text-sm); color: var(--fg-muted); }
   nav :global(a:hover) { color: var(--fg); text-decoration: none; }
+  nav :global([aria-current]) { color: var(--fg); box-shadow: inset 0 -2px; }
   .stamp { font-size: var(--text-xs); color: var(--fg-faint); }
   /* "KC This Week" is three words: on a phone the name sets smaller and tighter so the nav keeps its row, with room
      to spare while the fallback faces (wider than Josefin and Geist) stand in, or the nav would wrap and then jump. */

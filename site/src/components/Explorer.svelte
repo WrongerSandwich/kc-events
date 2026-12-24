@@ -56,6 +56,8 @@
   let pillList: HTMLElement | undefined = $state();
   let results: HTMLElement;
   let keepBlock: HTMLElement | undefined = $state();
+  // The collapsed groups that are open, by key: kept here so that coming back to the page can open them again.
+  let opened = $state<string[]>([]);
 
   onMount(() => {
     // A shortlist keeps only the ids of events still to come, so its pill counts what it can show.
@@ -66,11 +68,46 @@
     // The explorer has every event, so it brings each save's last day up to this build's (a migrated save has none).
     saves().refresh(new Map(events.map((e) => [e.id, lastDay(e)])));
     const unsubscribe = saves().subscribe((s) => { saved = new Set(s.keys()); });
+    const left = (history.state as { left?: Left } | null)?.left;
+    if (left !== undefined) opened = left.opened;
+    results.addEventListener("click", rememberPlace);
     shortcut = shortcutsOn();
     mounted = true;
     // The explore page hides a filtered link's explorer until its own slice is on screen; show it once this render lands.
-    void tick().then(() => { delete document.documentElement.dataset.slice; showLinkedKind(); });
-    return unsubscribe;
+    void tick().then(() => { delete document.documentElement.dataset.slice; showLinkedKind(); if (left !== undefined) returnTo(left); });
+    return () => { unsubscribe(); results.removeEventListener("click", rememberPlace); };
+  });
+
+  // Leaving by a row inside an open group (On now): the browser puts the scroll back on return, but to a page whose
+  // groups are closed again. So the click leaves the open groups, the row and where it stood on this history entry, and
+  // the mount after a return opens them and puts the row back there.
+  type Left = { opened: string[]; row: string; top: number };
+  function rememberPlace(e: MouseEvent) {
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
+    const row = link?.closest<HTMLElement>("details .row");
+    if (!row) return;
+    const left: Left = { opened: [...opened], row: row.querySelector("h3 a")!.getAttribute("href")!, top: row.getBoundingClientRect().top };
+    history.replaceState({ left }, "");
+  }
+  // Rows off screen hold an estimated height until drawn (content-visibility), so the first jump lands a little off:
+  // a few frames, each correcting the last.
+  function returnTo(left: Left, frames = 6) {
+    const row = results?.querySelector(`h3 a[href="${left.row}"]`)?.closest(".row");
+    if (!row) return;
+    window.scrollBy({ top: row.getBoundingClientRect().top - left.top, behavior: "instant" });
+    if (frames > 1) requestAnimationFrame(() => returnTo(left, frames - 1));
+  }
+
+  // The saved view has its own link in the header and its own name, so the heading and the header's mark follow it, by
+  // link or by the rail's switch.
+  $effect(() => {
+    if (!mounted) return;
+    const heading = document.querySelector("h1");
+    if (heading !== null) heading.textContent = filters.saved ? "Saved" : "Explore";
+    for (const link of document.querySelectorAll(".site-header nav a[href^='/explore']")) {
+      if (link.hasAttribute("data-saved-link") === filters.saved) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
   });
 
   function setFilters(next: Filters) {
@@ -116,7 +153,7 @@
   // before it, or search when none is left.
   async function removePill(index: number, without: Filters) {
     await change(without);
-    // The date's pill is not shown on phones, whose bar has the date menu.
+    // The date's pill and Saved only are not shown on phones, whose bar has the date menu and whose heading says Saved.
     const left = [...(pillList?.querySelectorAll("li") ?? [])].filter((li) => getComputedStyle(li).display !== "none").map((li) => li.querySelector("button")!);
     (left[Math.min(index, left.length - 1)] ?? search).focus();
   }
@@ -318,7 +355,7 @@
         <ul class="pills" aria-label="Active filters" bind:this={pillList}>
           <!-- Keyed by what removing the pill leaves, which differs per pill even if a kind and a region share a name. -->
           {#each pills as p, i (toQuery(p.without))}
-            <li class:date={p.when === true}><button type="button" class={p.kind === undefined ? "pill" : `pill kind kind-${slugify(p.kind)}`} aria-label={`Remove ${p.label}`} onclick={() => removePill(i, p.without)}>{#if p.kind !== undefined}<KindIcon kind={p.kind} />{/if}{p.label}<UiIcon name="x" /></button></li>
+            <li class:date={p.when === true} class:saved={p.without.saved !== filters.saved}><button type="button" class={p.kind === undefined ? "pill" : `pill kind kind-${slugify(p.kind)}`} aria-label={`Remove ${p.label}`} onclick={() => removePill(i, p.without)}>{#if p.kind !== undefined}<KindIcon kind={p.kind} />{/if}{p.label}<UiIcon name="x" /></button></li>
           {/each}
         </ul>
       {/if}
@@ -332,7 +369,7 @@
     {/if}
     <!-- The bar's buttons are one kind (#181): base.css's small control, an icon and words, like Share saved. On phones
          the words are sized to nothing beside the pills (font-size 0), the × left and the words its name. -->
-    {#if !isDefault(filters)}<button type="button" class="control small clear" onclick={() => change(DEFAULT_FILTERS)}><UiIcon name="x" />Clear filters</button>{/if}
+    {#if !isDefault(filters)}<button type="button" class="control small clear" class:only-saved={filters.saved && pills.length === 1} onclick={() => change(DEFAULT_FILTERS)}><UiIcon name="x" />Clear filters</button>{/if}
   </div>
 
   <aside class="rail" aria-label="Filters">
@@ -397,7 +434,7 @@
         <!-- A native disclosure, so it opens without JS and announces its state; closed, it is one line. The summary is
              plain text, since some screen readers flatten a heading inside it (audit A15); the group's heading is inside
              the group, for heading navigation once it is open. -->
-        <details class="collapsed">
+        <details class="collapsed" open={opened.includes(g.key)} ontoggle={(e) => { opened = e.currentTarget.open ? [...new Set([...opened, g.key])] : opened.filter((k) => k !== g.key); }}>
           <summary data-group={g.key}><span class="heading">{g.heading}</span> · {g.events.length} {g.events.length === 1 ? "event" : "events"}</summary>
           <h2 class="visually-hidden">{g.heading}</h2>
           {@render rows(g)}
@@ -566,7 +603,9 @@
     .dates { display: block; }
     /* As wide as the dates it says, where the browser can, not as its longest option, so the pills keep the room. */
     .dates select { field-sizing: content; }
-    .count-when, .pills .date { display: none; }
+    .count-when, .pills :is(.date, .saved) { display: none; }
+    /* The plain saved view: the date menu needs the room Clear would take, and the header's Explore is the way out. */
+    .clear.only-saved { display: none; }
     .pills { flex-wrap: nowrap; }
     /* Clear, and the saved view's Share and Export, are their icons beside the pills, their words their names (WCAG
        2.5.3 holds: the name has no visible words to match), so the line never wraps. */

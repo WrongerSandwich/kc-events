@@ -14,12 +14,14 @@ const noJsStyle = ".explorer :is(.sheet-toggle, .search, .sort, .dates, .bar-kin
 // The kind and region pages list three weeks without JavaScript, and each links to the others, so one of each leads to all.
 const [firstKind] = meta.kinds;
 const [firstRegion] = meta.regions;
+// The saved view's heading is set before the page is drawn, so "Explore" never flashes over it; the explorer keeps it after.
 const sliceScript = `const keys = ${JSON.stringify(QUERY_KEYS)};
 const params = new URLSearchParams(location.search);
 if (keys.some((k) => params.has(k))) {
   document.documentElement.dataset.slice = "pending";
   setTimeout(() => { delete document.documentElement.dataset.slice; }, 3000);
-}`;
+}
+if (params.get("saved") === "1") document.querySelector("h1").textContent = "Saved";`;
 Astro.csp?.insertStyleHash(cspHash(noJsStyle));
 Astro.csp?.insertScriptHash(cspHash(sliceScript));
 ---

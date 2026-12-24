@@ -67,6 +67,9 @@ export type PublishedDescriptions = Record<string, string>;
  */
 export type PublishedRedirects = Record<string, string>;
 
+/** A venue page's old slug, from before the job filed its name under another venue's, to the page the venue is on now. */
+export type MovedVenues = Record<string, string>;
+
 /** The public /events.json: the published events, each with its description when it has one. */
 export type PublishedDataset = {
   schemaVersion: number;
@@ -204,7 +207,7 @@ export type PublishedVenue = {
 /**
  * What loadPublished returns; the generator writes `events` to src/generated/events.ts, `ended` to ended.ts,
  * `redirects` to redirects.ts, `descriptions` to descriptions.ts, `about` to about.ts, `changes` to changes.ts, `venues`
- * to venues.ts, `howItWorks` to how-it-works.ts, and the rest to meta.ts. `ended` is the past events whose page stays
+ * and `movedVenues` to venues.ts, `howItWorks` to how-it-works.ts, and the rest to meta.ts. `ended` is the past events whose page stays
  * up, marked ended, for a while (#303), listed nowhere but their own page.
  */
-export type Published = PublishedMeta & { events: PublishedEvent[]; ended: PublishedEvent[]; redirects: PublishedRedirects; descriptions: PublishedDescriptions; about: PublishedAbout; changes: PublishedChanges; venues: PublishedVenue[]; howItWorks: PublishedHowItWorks };
+export type Published = PublishedMeta & { events: PublishedEvent[]; ended: PublishedEvent[]; redirects: PublishedRedirects; descriptions: PublishedDescriptions; about: PublishedAbout; changes: PublishedChanges; venues: PublishedVenue[]; movedVenues: MovedVenues; howItWorks: PublishedHowItWorks };

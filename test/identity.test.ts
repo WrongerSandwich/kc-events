@@ -18,6 +18,15 @@ describe("event identity", () => {
     expect(normalizeName("Rock & Roll: Live")).toBe(normalizeName("rock roll live"));
   });
 
+  it("an apostrophe inside a word does not split it", () => {
+    expect(normalizeName("New Year\u2019s Bash")).toBe(normalizeName("New Years Bash"));
+    expect(normalizeName("BB's Lawnside")).toBe(normalizeName("BBs Lawnside"));
+    expect(normalizeName("The 'Big' Show")).toBe("big show");
+    const bash = { primaryUrl: CALENDAR, title: "On the Road Again: New Years Bash!", venue: "Music Theater Heritage", start: "2026-12-26T19:30:00-06:00", end: "2026-12-31" };
+    const listed = { ...bash, primaryUrl: "https://district.test/events", title: "On the Road Again! New Year's Bash", start: "2026-12-26" };
+    expect(findMatch(listed, [bash], {})).toBe(bash);
+  });
+
   it("the same primary URL and title match, even when the date moved", () => {
     const moved = { ...known, title: "big show.", start: "2026-11-20T20:00:00-06:00" };
     expect(findMatch(moved, [known], {})).toBe(known);
