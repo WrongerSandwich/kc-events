@@ -293,8 +293,15 @@ Not a box. A three-column grid: the date tile, the words (title, a meta line of 
 ### Front Page Rows and On Now
 After This week's cards, a pick is one row: the date in the caps label with the pick tag under it, the kind's icon and title, then the venue in muted meta type. A list is one grid and each row a subgrid of it, so the titles and the venues each start in one column down the list; on phones the venue drops under the title, and on the narrowest the date and tag share a line over the title. A day's number keeps to its month when a date wraps. On now, a section after This week, holds the picks that are runs already open and staying open past Sunday, in these rows, the soonest to close first, a run's weekdays over its close ("Wed–Sun", "Closes Dec 27"): a run on all week is not the week's news, so This week's cards, kind chips and week strip are left to what happens, opens or closes by Sunday, and a tile never shows a close weeks off.
 
+In a week with fewer than four picks through Sunday, Also this week (Also this weekend from Thursday) follows: up to six of the week's other one-off events in the same rows, soonest first, the hour under the date and no pick tag, since nothing there was judged, then a link to the whole week.
+
 ### Result Row (explorer)
 One shape on every row: the date line, the title, the kind chip leading the venue and neighbourhood, Save spanning them at the row's end, and the why line full width beneath. Below 1024px Save is the bookmark alone, quiet in muted ink with its 44px target, so a screen of rows is not a column of boxes and the venue keeps the room; the neighbourhood gives way before the venue. From 1024px it collapses to one line. Rows are divided by a hairline and nothing else.
+
+Today's events that have begun fold into one line after the rest of today, "Earlier today · n events", the same disclosure as On now; it is open when it is all the list has, and the saved view never folds.
+
+### Venue Directory
+The venues with something on, by region, under a name search and a line of links to the regions; the rest, most of the table, behind one disclosure under Nothing listed right now, which a search opens. The search needs a script and is hidden without one.
 
 ### Inputs / Fields
 - **Style:** raised surface, 1px faint-ink edge, 4px radius, meta-size text. Search, sort and the date range share it.

@@ -1,6 +1,6 @@
-import { dayOfMonth, formatDay, formatShort } from "./dates";
-import { firstDay, isMultiDay, isOpen, isUnderway, lastDay } from "./events";
-import { anchorDate, horizonBounds } from "./horizon";
+import { dayOfMonth, formatDay, formatShort, formatTime, isDateOnly, weekday } from "./dates";
+import { firstDay, hasBegun, isDated, isMultiDay, isPast, isOpen, isUnderway, lastDay } from "./events";
+import { anchorDate, bucketDontMiss, horizonBounds } from "./horizon";
 import type { PublishedEvent } from "./types";
 
 // The front page's alone, apart from horizon.ts, which the explorer's chunk shares: what is here costs the front page
@@ -38,4 +38,50 @@ export function onNowPicks(week: PublishedEvent[], today: string): PublishedEven
   return week
     .filter((e) => isOnNowPick(e, today))
     .sort((a, b) => lastDay(a)!.localeCompare(lastDay(b)!) || a.title.localeCompare(b.title));
+}
+
+/** Fewer picks than this through Sunday, runs on now among them, and the front page fills in with what else is on. */
+export const THIN_WEEK = 4;
+/** The most rows of it. */
+export const ALSO_SHOWN = 6;
+
+/** The day a one-off is next on: its first, or today once a span is underway. */
+const nextDay = (e: PublishedEvent, today: string) => (firstDay(e)! < today ? today : firstDay(e)!);
+
+/**
+ * In a thin week, the one-offs through Sunday that are not picks, soonest first: by date alone, so the list claims no
+ * judgment. Chosen at build, as the page carries no other event: all of today's, since they drop off as they begin
+ * (alsoShown), and enough after them to fill the rows. Only what a row shows is kept. Empty in any other week.
+ */
+export function alsoThisWeek(events: readonly PublishedEvent[], today: string): PublishedEvent[] {
+  if (bucketDontMiss([...events], today)["through-sunday"].length >= THIN_WEEK) return [];
+  const soonest = inOrder(events.filter((e) => isDated(e) && e.recurrence === "one-off" && !e.dontMiss), today);
+  const later = soonest.filter((e) => nextDay(e, today) > today).slice(0, ALSO_SHOWN);
+  return soonest
+    .filter((e) => nextDay(e, today) === today || later.includes(e))
+    .map(({ whyLine: _why, price: _price, ages: _ages, free: _free, eventUrl: _url, ...e }) => e);
+}
+
+/** Those of alsoThisWeek still to be gone to, at most ALSO_SHOWN; `now` is the visitor's clock, unknown at build. */
+export function alsoShown(also: readonly PublishedEvent[], today: string, now?: string): PublishedEvent[] {
+  return inOrder(also, today).filter((e) => now === undefined || !hasBegun(e, now)).slice(0, ALSO_SHOWN);
+}
+
+/** What is on from today through Sunday, by the day it is next on, then the hour, then the title. */
+function inOrder(events: readonly PublishedEvent[], today: string): PublishedEvent[] {
+  const key = (e: PublishedEvent) => `${nextDay(e, today)}${isDateOnly(e.start!) ? "" : e.start!.slice(10, 16)}`;
+  return events
+    .filter((e) => !isPast(e, today) && nextDay(e, today) <= horizonBounds(today).sunday)
+    .sort((a, b) => key(a).localeCompare(key(b)) || a.title.localeCompare(b.title));
+}
+
+/** Such a row's date, its hour on a line of its own when the page gave one. */
+export function alsoWhen(e: PublishedEvent, today: string): string[] {
+  const day = formatDay(nextDay(e, today));
+  return isDateOnly(e.start!) ? [day] : [day, formatTime(e.start!)];
+}
+
+/** "this week" Monday to Wednesday, "this weekend" Thursday to Sunday, as the first section's heading has it. */
+export function weekWords(today: string): string {
+  return weekday(today) === 0 || weekday(today) >= 4 ? "this weekend" : "this week";
 }

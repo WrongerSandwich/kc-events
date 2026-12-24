@@ -18,11 +18,15 @@ test("the front page buckets the fixture's don't-miss events", async ({ page }) 
   await expect(sections.nth(0)).toHaveAccessibleName("This week, Oct 5–11");
   // The exhibition is on now, so it sorts as today, ahead of Tuesday's show.
   await expect(sections.nth(0).getByRole("heading", { level: 3 })).toHaveText(["Closing exhibition", "Fabio Frizzi plays Fulci"]);
+  // A week with fewer than four picks fills in with its other events, by date and with no pick tag.
+  await expect(sections.nth(1)).toHaveAccessibleName("Also this week");
+  await expect(sections.nth(1).getByRole("listitem")).toHaveText([/^Thu Oct.8 6:30.pm.*County fair talk/, /Friday night jazz/, /Saturday comedy hour/]);
+  await expect(sections.nth(1).getByRole("link", { name: "Everything this week" })).toHaveAttribute("href", "/explore");
   // After this week, picks are one line each, not cards (#184).
-  await expect(sections.nth(1).locator("article")).toHaveCount(0);
-  await expect(sections.nth(1).getByRole("listitem")).toHaveText([/Mid-month reading/]);
-  await expect(sections.nth(2)).toHaveAccessibleName("Later, after Oct 19");
-  await expect(sections.nth(2).getByRole("listitem")).toHaveText([/November festival/]);
+  await expect(sections.nth(2).locator("article")).toHaveCount(0);
+  await expect(sections.nth(2).getByRole("listitem")).toHaveText([/Mid-month reading/]);
+  await expect(sections.nth(3)).toHaveAccessibleName("Later, after Oct 19");
+  await expect(sections.nth(3).getByRole("listitem")).toHaveText([/November festival/]);
   // One link to the explorer's picks on the page, under this week's (#184).
   await expect(page.getByRole("link", { name: /in the explorer/ })).toHaveText(["This week's picks in the explorer"]);
   // No hand-kept Always there pick matches the fixture, so the section is left out rather than shown empty.
@@ -123,7 +127,7 @@ test.describe("a section's kind filter", () => {
     await expect(week.getByRole("heading", { level: 3 })).toHaveText(["Fabio Frizzi plays Fulci"]);
     await expect(week.getByRole("status")).toHaveText("Showing 1 music pick");
     await expect(week.getByRole("link", { name: "This week's picks in the explorer" })).toHaveAttribute("href", "/explore?when=weekend&kind=music&picks=1");
-    await expect(page.getByRole("region").nth(1).getByRole("listitem")).toHaveText([/Mid-month reading/]);
+    await expect(page.getByRole("region", { name: /^Next two weeks/ }).getByRole("listitem")).toHaveText([/Mid-month reading/]);
     await music.click();
     await expect(week.getByRole("heading", { level: 3 })).toHaveText(["Closing exhibition", "Fabio Frizzi plays Fulci"]);
     await expect(week.getByRole("link", { name: "This week's picks in the explorer" })).toHaveAttribute("href", "/explore?when=weekend&picks=1");
@@ -1076,6 +1080,7 @@ test("a venue with a drawing shows it on its page and in the directory, hidden f
   await expect(art).toHaveAttribute("aria-hidden", "true");
   await on(page, BUILD_DAY, "/venues");
   const row = (name: string) => page.getByRole("listitem").filter({ has: page.getByRole("link", { name, exact: true }) });
+  await page.getByText(/^\d+ venues?$/).click(); // the fixture has nothing on there, so its row is in the fold
   await expect(row("Kauffman Center for the Performing Arts").locator("svg.venue-art")).toBeVisible();
   await expect(row("recordBar").locator("svg")).toHaveCount(0);
   await on(page, BUILD_DAY, "/v/recordbar");
@@ -1089,6 +1094,19 @@ test("the venue directory lists every venue by region, a row's venue with nothin
   const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
   expect(headings.at(-1)).toBe("Nothing listed right now");
   expect(headings.slice(0, -1).length).toBeGreaterThan(1);
+  // The venues with nothing on are folded; the search opens the fold onto its match, and closes it again when cleared.
+  const quiet = page.getByRole("region", { name: "Nothing listed right now" });
+  const name = (await quiet.locator("li a").first().textContent())!;
+  await expect(quiet.locator("li").first()).toBeHidden();
+  const search = page.getByRole("searchbox", { name: "Search venues" });
+  await search.fill(name);
+  await expect(quiet.getByRole("link", { name, exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "recordBar", exact: true })).toBeHidden();
+  await search.fill("no such venue");
+  await expect(page.getByText("No venue matches")).toBeVisible();
+  await search.fill("");
+  await expect(quiet.locator("li").first()).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Regions" }).getByRole("link", { name: "Central KC" })).toHaveAttribute("href", "#r-central-kc");
   const recordBar = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: "recordBar", exact: true }) });
   await expect(recordBar).toContainText("1 event · Crossroads");
   await expect(recordBar).toContainText("1520 Grand Blvd, Kansas City, MO 64108");

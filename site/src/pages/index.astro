@@ -11,6 +11,7 @@ import { meta } from "../generated/meta";
 import { venues } from "../generated/venues";
 import { origin } from "../build/origin";
 import { frontPageJsonLd } from "../lib/event-meta";
+import { alsoThisWeek } from "../lib/front-rows";
 import { bucketDontMiss, HORIZONS } from "../lib/horizon";
 import { siteConfig } from "../site.config";
 import { alwaysTherePicks } from "../always-there";
@@ -42,7 +43,7 @@ const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta
   </p>
 
   <VenueArtSymbols venues={drawn} />
-  <DontMissList client:load drawn={drawn.map((v) => v.slug)} />
+  <DontMissList client:load drawn={drawn.map((v) => v.slug)} also={alsoThisWeek(events, meta.buildToday)} />
 
   {/* The widest door, everything in the explorer, straight after the picks: a reader whose taste is not theirs finds it
       before the regulars and the calendar (the front page critique of 2026-11-24). */}
