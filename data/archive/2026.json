@@ -20491,6 +20491,3312 @@
         "date": "Tuesday, October 20 on October 20, 2026 , 4:30pm – 5:30pm",
         "venue": "Cedar Roe Library Event location: Cedar Roe Library"
       }
+    },
+    {
+      "id": "evt_f2ab74ceb485",
+      "title": "The Wizard of Oz",
+      "start": "2026-10-16",
+      "end": "2026-10-25",
+      "venue": "Kauffman Center for the Performing Arts",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://kcballet.org/events/the-wizard-of-oz/",
+      "eventUrl": "https://kcballet.org/events/the-wizard-of-oz/",
+      "kind": "theater/dance",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kauffman Center for the Performing Arts"
+      },
+      "evidence": {
+        "date": "October 16-25, 2026",
+        "venue": "Muriel Kauffman Theatre at the Kauffman Center for the Performing Arts"
+      }
+    },
+    {
+      "id": "evt_721d14b1c711",
+      "title": "Interstellar Live",
+      "start": "2026-10-23",
+      "end": "2026-10-25",
+      "venue": "Kauffman Center for the Performing Arts",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.kauffmancenter.org/events/",
+      "eventUrl": "https://tickets.kauffmancenter.org/overview/25068",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kauffman Center for the Performing Arts"
+      },
+      "evidence": {
+        "date": "October 23-25",
+        "venue": "The Kauffman Center for the Performing Arts is a 501(c)(3) nonprofit organization."
+      }
+    },
+    {
+      "id": "evt_b7dd7feda191",
+      "title": "Fountain City Comedy Fest - Jaron Myers",
+      "start": "2026-10-23T18:30:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/fountain-city-comedy-fest-jaron-myers-23-oct",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n23\n6:30 pm",
+        "venue": "recordBar\n1520 Grand Blvd"
+      }
+    },
+    {
+      "id": "evt_5cc16b58e343",
+      "title": "Fountain City Comedy Fest - Zach Noel Towers",
+      "start": "2026-10-23T21:30:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/fountain-city-comedy-fest-zach-noel-towers-23-oct",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n23\n9:30 pm",
+        "venue": "recordBar\n1520 Grand Blvd"
+      }
+    },
+    {
+      "id": "evt_e71c8b998890",
+      "title": "Fountain City Comedy Fest - Olivia Carter",
+      "start": "2026-10-24T18:30:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/fountain-city-comedy-fest-olivia-carter-24-oct",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n24\n6:30 pm",
+        "venue": "recordBar\n1520 Grand Blvd"
+      }
+    },
+    {
+      "id": "evt_e0db00e09c6d",
+      "title": "Fountain City Comedy Fest - Aaron Branch",
+      "start": "2026-10-24T21:30:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/fountain-city-comedy-fest-aaron-branch-24-oct",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n24\n9:30 pm",
+        "venue": "recordBar\n1520 Grand Blvd"
+      }
+    },
+    {
+      "id": "evt_a0c31f6c27e9",
+      "title": "PBR Outlaw Days",
+      "description": "The Kansas City Outlaws' annual PBR Teams league homestand returns for the 2026 season.",
+      "start": "2026-10-23T19:45:00-05:00",
+      "end": "2026-10-25T13:45:00-05:00",
+      "venue": "T-Mobile Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.t-mobilecenter.com/events",
+      "eventUrl": "https://www.t-mobilecenter.com/events/detail/pbr-2026",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "T-Mobile Center"
+      },
+      "evidence": {
+        "date": "PBR Outlaw Days | starts 2026-10-23 19:45 | ends 2026-10-25 13:45",
+        "venue": "T-Mobile Center"
+      }
+    },
+    {
+      "id": "evt_7706f897ae83",
+      "title": "Stars of American Ballet",
+      "description": "A touring ballet company brings together dancers from major ballet companies for performances across the United States and around the world.",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Folly Theater",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://follytheater.org/events/",
+      "eventUrl": "https://follytheater.org/event/stars-of-american-ballet/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Folly Theater"
+      },
+      "evidence": {
+        "date": "October 23 @ 7:00 pm",
+        "venue": "Folly Theater"
+      }
+    },
+    {
+      "id": "evt_c0d09d737ec9",
+      "title": "Silent Ave",
+      "description": "Silent Ave performs with Park3rboy, KEYBOY, Grizz Lee, D-Twist, and Almighty Oz.",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "The Granada",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thegranada.com/events-default/",
+      "eventUrl": "https://thegranada.com/event/silent-ave-country-as-buck-tour/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Granada"
+      },
+      "evidence": {
+        "date": "October 23\nSilent Ave – Country As Buck Tour\nWith Park3rboy, KEYBOY, Grizz Lee, D-Twist, and Almighty Oz All Ages Doors at 7pm // Show at 8pm",
+        "venue": "Events from October 23 – November 14 – The Granada"
+      }
+    },
+    {
+      "id": "evt_0f61679a0f01",
+      "title": "Golden: A K-Pop Kids Party",
+      "start": "2026-10-24T12:00:00-05:00",
+      "venue": "The Granada",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thegranada.com/events-default/",
+      "eventUrl": "https://thegranada.com/event/golden-a-k-pop-kids-party-at-the-granada/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Granada"
+      },
+      "evidence": {
+        "date": "October 24\nGOLDEN: A K-Pop Kids Party at The Granada\nAll Ages Doors at 11am // Show at 12pm",
+        "venue": "The Granada"
+      }
+    },
+    {
+      "id": "evt_56909ff1c756",
+      "title": "Half Tiger Half Bear // Approach // The Frightened Stag",
+      "start": "2026-10-23T18:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/half-tiger-half-bear-approach-the-frightened-stag-6pm-early-show/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 23 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_6121fc425526",
+      "title": "OxyToxin // Horned Wolf // Park Sessions",
+      "start": "2026-10-23T22:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/oxytoxin-horned-wolf-park-sessions/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 23 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_ab8845ef3776",
+      "title": "Scud // Crash // Lard",
+      "start": "2026-10-24T22:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/scud-crash-lard/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 24 @ 10:00 pm – 1:30 am",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_bd318cc59fc0",
+      "title": "Curious George: The Golden Meatball",
+      "description": "A musical adventure featuring Curious George.",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Lied Center of Kansas",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lied.ku.edu/events-all/",
+      "eventUrl": "https://lied.ku.edu/event/curious-george/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lied Center of Kansas"
+      },
+      "evidence": {
+        "date": "October 23, 2026",
+        "venue": "Lied Center of Kansas",
+        "time": {
+          "page": "https://lied.ku.edu/event/curious-george/",
+          "quote": "Friday • October 23, 2026 • 7:00 pm"
+        }
+      }
+    },
+    {
+      "id": "evt_55f880d3105d",
+      "title": "Gayle Singer | Bridging Form",
+      "start": "2026-09-11",
+      "end": "2026-10-24",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/gayle-singer-bridging-form/",
+      "kind": "art/exhibitions",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T19:55:27-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "September 11 @ 5:00 pm\nOctober 24 @ 8:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_4c954a997d43",
+      "title": "Karen Matheis | Migratory Maps",
+      "start": "2026-09-11",
+      "end": "2026-10-24",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/karen-matheis-migratory-maps/",
+      "kind": "art/exhibitions",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T19:55:27-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "September 11 @ 5:00 pm\nOctober 24 @ 8:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_3267969f83b0",
+      "title": "Song for Artists | Group Show",
+      "start": "2026-09-11",
+      "end": "2026-10-24",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/song-for-artists-group-show/",
+      "kind": "art/exhibitions",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T19:55:27-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "September 11 @ 5:00 pm\nOctober 24 @ 8:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_69eea5428791",
+      "title": "Ghosting Lawrence: A Theatrical Tour of Downtown Haunts",
+      "start": "2026-10-24T19:30:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/upcoming-performances-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/2026-ghosting-lawrence-a-theatrical-tour-of-downtown-haunts/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 22 @ 7:00 pm\nOctober 24 @ 7:30 pm",
+        "venue": "Upcoming Performances at Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_d27e6eea94e2",
+      "title": "Freedy Johnston",
+      "start": "2026-10-23T19:30:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/downtown-underground-freedy-johnston-back-on-the-road-to-you/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T10:11:38-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 23 @ 7:30 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_cfa1805ea35c",
+      "title": "The Chubby Smith Collection: Guitar & Audio Sale",
+      "start": "2026-10-24T17:00:00-05:00",
+      "venue": "Lawrence Arts Center",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lawrenceartscenter.org/events-at-lawrence-arts-center/",
+      "eventUrl": "https://lawrenceartscenter.org/event/the-chubby-smith-collection-guitar-audio-sale/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lawrence Arts Center"
+      },
+      "evidence": {
+        "date": "October 24 @ 5:00 pm",
+        "venue": "Lawrence Arts Center"
+      }
+    },
+    {
+      "id": "evt_67b8075aba83",
+      "title": "John Proctor is the Villain",
+      "start": "2026-10-06",
+      "end": "2026-10-25",
+      "venue": "Copaken Stage",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcrep.org/",
+      "eventUrl": "https://kcrep.org/event/john-proctor-is-the-villain/",
+      "kind": "theater/dance",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-10T19:55:27-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 8,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Repertory Theatre"
+      },
+      "evidence": {
+        "date": "Oct 6 - Oct 25, 2026",
+        "venue": "Class is in session at Copaken Stage, October 6th – 25th"
+      }
+    },
+    {
+      "id": "evt_081d01b025b0",
+      "title": "Red Like Fruit",
+      "start": "2026-10-14",
+      "end": "2026-10-25",
+      "venue": "Unicorn Theatre",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://unicorntheatre.org/",
+      "eventUrl": "https://unicorntheatre.org/red-like-fruit-by-hannah-moscovitch/",
+      "kind": "theater/dance",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Unicorn Theatre"
+      },
+      "evidence": {
+        "date": "OCTOBER 14 – 25, 2026",
+        "venue": "3828 Main Street, Kansas City\nMissouri 64111"
+      }
+    },
+    {
+      "id": "evt_fc1f485afa34",
+      "title": "Rachel Feinstein",
+      "description": "Rachel Feinstein has appeared in Trainwreck and I Feel Pretty and voiced characters in Venture Brothers and the Grand Theft Auto video game franchise.",
+      "start": "2026-10-23T19:00:00-05:00",
+      "end": "2026-10-24T21:30:00-05:00",
+      "venue": "The Comedy Club of Kansas City",
+      "neighborhood": "South Kansas City",
+      "primaryUrl": "https://www.thecomedyclubkc.com/events",
+      "eventUrl": "https://www.thecomedyclubkc.com/events/123482",
+      "kind": "comedy",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Comedy Club of Kansas City"
+      },
+      "evidence": {
+        "date": "Fri, Oct 23, 2026\n7:00 PM\n9:30 PM\nSat, Oct 24, 2026\n7:00 PM\n9:30 PM",
+        "venue": "The Comedy Club of Kansas City\n1130 W 103rd St\nKansas City MO 64114"
+      }
+    },
+    {
+      "id": "evt_851ae5e2abcd",
+      "title": "The Princess Bride",
+      "description": "A young woman and her true love are separated, and he must find and save her while battling the evils of the mythical kingdom of Florin.",
+      "start": "2026-10-23T18:37:00-05:00",
+      "venue": "Nelson-Atkins Museum of Art",
+      "neighborhood": "Plaza & Museum District",
+      "primaryUrl": "https://www.nelson-atkins.org/events/tivoli/",
+      "eventUrl": "https://cart.nelson-atkins.org/52928/52988",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T22:25:10-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Tivoli Cinemas"
+      },
+      "evidence": {
+        "date": "Fri, Oct 23 | 6:37 pm",
+        "venue": "Tivoli at the Nelson-Atkins Museum of Art in Kansas City, Missouri"
+      }
+    },
+    {
+      "id": "evt_bd5c3bee2666",
+      "title": "The Wizard of Oz",
+      "start": "2026-10-16",
+      "end": "2026-10-25",
+      "venue": "Kansas City Ballet",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://kccrossroads.org/",
+      "kind": "theater/dance",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-03T16:05:31-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Crossroads Arts District"
+      },
+      "evidence": {
+        "date": "Fri , October 16, 2026 – Sun , October 25, 2026",
+        "venue": "Kansas City Ballet\n500 W. Pershing Road"
+      }
+    },
+    {
+      "id": "evt_de3abc8e9d86",
+      "title": "Dr. DeAngela Burns-Wallace, Made for This",
+      "description": "Local author Dr. DeAngela Burns-Wallace discusses Made for This in conversation with Ebony Reed.",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Rainy Day Books- Fairway",
+      "neighborhood": "Fairway",
+      "primaryUrl": "https://rainydaybooks.com/events",
+      "eventUrl": "https://rainydaybooks.com/event/2026-10-23/dr-deangela-burns-wallace-made",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-09T20:23:42-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Rainy Day Books"
+      },
+      "evidence": {
+        "date": "Date:\nFri, 10/23/2026\nTime:\n7:00pm - 8:00pm",
+        "venue": "Rainy Day Books- Fairway"
+      }
+    },
+    {
+      "id": "evt_a6952f309fb3",
+      "title": "PBR Outlaw Days Festival",
+      "description": "A family-friendly festival featuring bulls, beer and fun.",
+      "start": "2026-10-23T16:00:00-05:00",
+      "end": "2026-10-25",
+      "venue": "Kansas City Power & Light",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+      "eventUrl": "https://powerandlightdistrict.com/Events-and-Entertainment/Events/PBR-OUTLAW-DAYS-FESTIVAL",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Power & Light District"
+      },
+      "evidence": {
+        "date": "OCT\n23\nOCT\n25\nPBR OUTLAW DAYS FESTIVAL\nOctober 23\n4:00 PM",
+        "venue": "Kansas City Power & Light\n50 East 13th Street , Suite 200\nKansas City, MO 64106"
+      }
+    },
+    {
+      "id": "evt_a71809a7efc7",
+      "title": "UMKC Basketball vs Montana State",
+      "start": "2026-10-24",
+      "venue": "Kansas City Convention Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcconvention.com/events/",
+      "eventUrl": "https://kcconvention.com/event/umkc-basketball-vs-montana-state/",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Convention Center"
+      },
+      "evidence": {
+        "date": "October 24 @ 8:00 am - 5:00 pm\nInfo TBD",
+        "venue": "Kansas City Convention Center"
+      }
+    },
+    {
+      "id": "evt_f5e6b6689ed7",
+      "title": "Infinite Scholars Free College & Scholarship Fair 2026",
+      "description": "The Infinite Scholars Program and Scholar Smarts KC host a college and scholarship fair for students and families.",
+      "start": "2026-10-24T10:00:00-05:00",
+      "venue": "Kansas City Convention Center",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcconvention.com/events/",
+      "eventUrl": "https://kcconvention.com/event/infinite-scholars-free-college-scholarship-fair/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Convention Center"
+      },
+      "evidence": {
+        "date": "October 24 @ 10:00 am - 2:00 pm",
+        "venue": "Kansas City Convention Center"
+      }
+    },
+    {
+      "id": "evt_14017912f005",
+      "title": "127th Livestock Show",
+      "description": "A livestock show hosted by the American Royal.",
+      "start": "2026-10-08",
+      "end": "2026-10-25",
+      "venue": "New American Royal Campus",
+      "neighborhood": "Kansas City, Kansas",
+      "primaryUrl": "https://americanroyal.com/calendar/",
+      "eventUrl": "https://americanroyal.com/events/fall-livestock-show/",
+      "kind": "festivals/markets",
+      "recurrence": "limited-run",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-09T20:23:42-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "American Royal"
+      },
+      "evidence": {
+        "date": "October 2026\nFri\n23\n127th Livestock Show\nOctober 8 - October 25",
+        "venue": "New American Royal Campus\n1899 American Royal Way, Kansas City, Kansas"
+      }
+    },
+    {
+      "id": "evt_cc6aec2780e7",
+      "title": "Boo at the Zoo",
+      "start": "2026-10-24",
+      "end": "2026-10-25",
+      "venue": "Kansas City Zoo & Aquarium",
+      "neighborhood": "Swope Park",
+      "primaryUrl": "https://kansascityzoo.org/events",
+      "eventUrl": "https://kansascityzoo.org/event/boo-at-the-zoo",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Zoo & Aquarium"
+      },
+      "evidence": {
+        "date": "October 24 - 25",
+        "venue": "© 2026 Kansas City Zoo & Aquarium. All rights reserved."
+      }
+    },
+    {
+      "id": "evt_d7ff89516205",
+      "title": "Humanist Vampire Seeking Consenting Suicidal Person // Fang Favorites",
+      "description": "Sasha, a young vampire unable to kill, meets a lonely teenager willing to give his life to save hers. Their agreement becomes a nocturnal quest to fulfill his last wishes.",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Stray Cat Film Center",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+      "eventUrl": "https://www.straycatfilmcenter.com/screeningsandevents/humanist-vampire",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T16:05:31-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "film events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "Friday, October 23, 2026\n7:00 PM\n9:00 PM",
+        "venue": "Stray Cat Film Center"
+      }
+    },
+    {
+      "id": "evt_5e68ea97385a",
+      "title": "Sporting Kansas City vs. Austin FC",
+      "start": "2026-10-24T19:30:00-05:00",
+      "venue": "Sporting Park",
+      "neighborhood": "Kansas City, Kansas",
+      "primaryUrl": "https://www.sportingkc.com/schedule/",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T16:05:31-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October 2026"
+      },
+      "evidence": {
+        "date": "10/24\nMLS Regular Season\nSKC Kansas City\n7:30PM\nATX Austin",
+        "venue": "Sporting Park"
+      }
+    },
+    {
+      "id": "evt_d0875e96e3a8",
+      "title": "Outlander in Concert",
+      "start": "2026-10-23T19:30:00-05:00",
+      "venue": "Yardley Hall",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "eventUrl": "https://www.jccc.edu/midwest-trust-center/events/2026-2027/outlander-in-concert.html",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-10T12:46:13-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 0,
+      "consecutiveOutages": 9,
+      "lead": {
+        "lane": "registry",
+        "source": "Midwest Trust Center"
+      },
+      "evidence": {
+        "date": "7:30 p.m. Friday,\nOctober 23, 2026",
+        "venue": "| Yardley Hall"
+      }
+    },
+    {
+      "id": "evt_f11457f1b4cc",
+      "title": "MTC Kids Jam – Matt Heaton",
+      "start": "2026-10-24T11:00:00-05:00",
+      "venue": "Polsky Theatre",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "eventUrl": "https://www.jccc.edu/midwest-trust-center/events/2026-2027/arts-ed-kids-jam-matt-heaton.html",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-10T12:46:13-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T17:01:07-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 0,
+      "consecutiveOutages": 9,
+      "lead": {
+        "lane": "registry",
+        "source": "Midwest Trust Center"
+      },
+      "evidence": {
+        "date": "11 a.m. Saturday,\nOctober 24, 2026",
+        "venue": "| Polsky Theatre"
+      }
+    },
+    {
+      "id": "evt_978e950c4bb6",
+      "title": "INfusion 2026 by Seva Dance",
+      "start": "2026-10-24T19:00:00-05:00",
+      "venue": "Yardley Hall",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "eventUrl": "https://www.jccc.edu/midwest-trust-center/events/2026-2027/infusion.html",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-10T12:46:13-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-07T20:43:52-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 0,
+      "consecutiveOutages": 9,
+      "lead": {
+        "lane": "registry",
+        "source": "Midwest Trust Center"
+      },
+      "evidence": {
+        "date": "7 p.m., Saturday,\nOctober 24, 2026",
+        "venue": "| Yardley Hall"
+      }
+    },
+    {
+      "id": "evt_179e97aeef23",
+      "title": "Dungeons & Dragons Community Gathering!!!",
+      "start": "2026-10-27T18:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/dungeons-dragons-community-gathering-6pm-2/2026-10-27/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T17:01:07-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-03T21:47:36-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "promotion",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 27 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_c3c38e1b1c15",
+      "title": "Silent Film + Live Organ: Dr. Jekyll & Mr. Hyde",
+      "start": "2026-10-28",
+      "venue": "Helzberg Hall",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.kcsymphony.org/upcoming-events/",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "A silent horror film scored live on the hall's organ, one night, a few days before Halloween.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-06T10:11:38-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Symphony"
+      },
+      "evidence": {
+        "date": "October 28, 2026",
+        "venue": "Spend a spooky night of thrills and chills in Helzberg Hall"
+      }
+    },
+    {
+      "id": "evt_d6799be14e8d",
+      "title": "ENDRID",
+      "start": "2026-10-25T18:00:00-05:00",
+      "venue": "recordBar",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.therecordbar.com/shows",
+      "eventUrl": "https://www.therecordbar.com/shows/endrid-poets-mortis-junkyard-royalty-the-medicine-theory-jimmy-peck-25-oct",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "recordBar"
+      },
+      "evidence": {
+        "date": "Oct\n25\n6:00 pm",
+        "venue": "recordBar\n1520 Grand Blvd"
+      }
+    },
+    {
+      "id": "evt_b34af5d89cde",
+      "title": "Christena Graves Band // Flash Floods",
+      "start": "2026-10-25T18:00:00-05:00",
+      "venue": "Replay Lounge",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.replaylounge.com/calendar-full/",
+      "eventUrl": "https://www.replaylounge.com/event/christena-graves-band-flash-floods-6pm-early-show-3/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Replay Lounge"
+      },
+      "evidence": {
+        "date": "October 25 @ 6:00 pm – 9:00 pm",
+        "venue": "Events for October 2026 – Replay Lounge"
+      }
+    },
+    {
+      "id": "evt_d9fffbaceb29",
+      "title": "Trio Azura",
+      "description": "A performance by the ensemble Trio Azura.",
+      "start": "2026-10-25T14:00:00-05:00",
+      "venue": "Lied Center of Kansas",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://lied.ku.edu/events-all/",
+      "eventUrl": "https://lied.ku.edu/event/trio-azura/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Lied Center of Kansas"
+      },
+      "evidence": {
+        "date": "October 25, 2026",
+        "venue": "Lied Center of Kansas",
+        "time": {
+          "page": "https://lied.ku.edu/event/trio-azura/",
+          "quote": "Sunday • October 25, 2026 • 2:00 pm"
+        }
+      }
+    },
+    {
+      "id": "evt_7d2bc2a9d7e2",
+      "title": "The Amazing Life of Jeffrey Deroine: Enslaved Trader, Prairie Diplomat, and Missouri Settler",
+      "description": "Author and historian Greg Olson discusses his book about Deroine and the complexity of pre-Civil War Missouri.",
+      "start": "2026-10-25T14:00:00-05:00",
+      "venue": "Central Library",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kclibrary.org/events",
+      "eventUrl": "https://kclibrary.org/events/amazing-life-jeffrey-deroine-enslaved-trader-prairie-diplomat-and-missouri-settler",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Public Library"
+      },
+      "evidence": {
+        "date": "Sunday, October 25, 2026\n2:00pm",
+        "venue": "Central Library"
+      }
+    },
+    {
+      "id": "evt_5a16cc5f2db6",
+      "title": "The Elements of a Mystery: Chemistry, Agatha Christie and WWI",
+      "description": "The lecture explores how Agatha Christie's wartime work as a nurse and pharmacist influenced the substances and situations in her writing.",
+      "start": "2026-10-25T14:00:00-05:00",
+      "venue": "National WWI Museum and Memorial",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.theworldwar.org/events",
+      "eventUrl": "https://www.theworldwar.org/events/elements-mystery-chemistry-agatha-christie-and-wwi",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "National WWI Museum and Memorial"
+      },
+      "evidence": {
+        "date": "Sunday, Oct. 25, 2026 | 2 p.m. Central",
+        "venue": "National WWI Museum and Memorial"
+      }
+    },
+    {
+      "id": "evt_ee07f0ca6aa2",
+      "title": "Pups on the Patio Howl-O-Ween Costume Party",
+      "description": "The Halloween event features tacos and costumes.",
+      "start": "2026-10-27T16:00:00-05:00",
+      "venue": "Guy Fieri's Dive and Taco Joint",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+      "eventUrl": "https://powerandlightdistrict.com/Events-and-Entertainment/Events/Pups-on-the-Patio-Halloween-2026",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-10T12:46:13-05:00",
+      "lastChanged": "2026-10-11T09:50:49-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Power & Light District"
+      },
+      "evidence": {
+        "date": "October 27, 2026\n4:00 PM",
+        "venue": "Guy Fieri's Dive and Taco Joint"
+      }
+    },
+    {
+      "id": "evt_68529719fc70",
+      "title": "Making Strides Against Breast Cancer",
+      "start": "2026-10-24",
+      "venue": "Crown Center Square",
+      "neighborhood": "Crown Center",
+      "primaryUrl": "https://www.crowncenter.com/events",
+      "eventUrl": "https://www.crowncenter.com/events/making-strides-against-breast-cancer",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "festivals and markets events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Oct 24",
+        "venue": "Crown Center Square"
+      }
+    },
+    {
+      "id": "evt_321406e9fe5e",
+      "title": "BBQ Mentor Guest Chef Dinner",
+      "start": "2026-10-28T18:00:00-05:00",
+      "venue": "Broadmoor Bistro @ The Center for Academic Achievement",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.eventbrite.com/b/mo--kansas-city/food-and-drink/",
+      "kind": "food/drink",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-03T21:47:36-05:00",
+      "lastChanged": "2026-10-05T10:48:03-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Wed, Oct 28 • 6:00 PM",
+        "venue": "Broadmoor Bistro @ The Center for Academic Achievement"
+      }
+    },
+    {
+      "id": "evt_e606f6026b57",
+      "title": "Boozy Book Exchange",
+      "description": "A book exchange for readers of thrillers, romance, memoirs, and other genres.",
+      "start": "2026-10-25T12:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "eventUrl": "https://www.kcwineco.com/events/upcoming-events/boozy-book-exchange-2-4389r-tasb6",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-19T06:17:06-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Sunday, October 25, 2026\n12:00 PM\n3:00 PM",
+        "venue": "KC Wine Co"
+      }
+    },
+    {
+      "id": "evt_51c9231e453e",
+      "title": "Mahjong 101: Beginner Lessons (Copy)",
+      "description": "A beginner-friendly class teaching the basics of Mahjong.",
+      "start": "2026-10-23T18:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "eventUrl": "https://www.kcwineco.com/events/upcoming-events/mahjong-101-beginner-lessons-kanj6-k33zl",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-19T06:17:06-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Friday, October 23, 2026\n6:00 PM\n8:30 PM",
+        "venue": "KC Wine Co"
+      }
+    },
+    {
+      "id": "evt_ab1b7591dcdb",
+      "title": "Holiday Wreath Make & Take",
+      "description": "A beginner-friendly wreath-making workshop.",
+      "start": "2026-10-24T12:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "eventUrl": "https://www.kcwineco.com/events/upcoming-events/fall-wreath-make-take",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Saturday, October 24, 2026\n12:00 PM\n2:00 PM",
+        "venue": "KC Wine Co\n(map)"
+      }
+    },
+    {
+      "id": "evt_fbe4edb8e538",
+      "title": "Char-BOO-uterie Make and Take Workshop",
+      "start": "2026-10-25T12:00:00-05:00",
+      "venue": "KC Wine Co",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://www.kcwineco.com/events/upcoming-events",
+      "eventUrl": "https://www.kcwineco.com/events/upcoming-events/char-booturiere",
+      "kind": "food/drink",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-03T21:47:36-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-03T21:47:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "food and drink events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "Sunday, October 25, 2026\n12:00 PM\n2:00 PM",
+        "venue": "KC Wine Co\n(map)"
+      }
+    },
+    {
+      "id": "evt_f5640946a22a",
+      "title": "Ryan & Ryan 'Kickin’ the Clouds Away'",
+      "start": "2026-10-25T19:00:00-05:00",
+      "venue": "Polsky Theatre",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://www.jccc.edu/midwest-trust-center/events/",
+      "eventUrl": "https://www.jccc.edu/midwest-trust-center/events/2026-2027/ryan-and-ryan.html",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-10T12:46:13-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-07T20:43:52-05:00",
+      "status": "expired",
+      "expiryReason": "opted-out",
+      "verificationFailures": 0,
+      "consecutiveOutages": 9,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "7 p.m. Sunday,\nOctober 25, 2026",
+        "venue": "| Polsky Theatre"
+      }
+    },
+    {
+      "id": "evt_f9f10b8472b4",
+      "title": "Kansas City Symphony’s Mobile Music Box at Lake Olathe",
+      "start": "2026-10-27",
+      "venue": "Lake Olathe",
+      "neighborhood": "Olathe",
+      "primaryUrl": "https://kclivearts.org/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T10:48:03-05:00",
+      "lastVerified": "2026-10-07T20:43:52-05:00",
+      "lastChanged": "2026-10-10T12:46:13-05:00",
+      "lastJudged": "2026-10-05T10:48:03-05:00",
+      "status": "expired",
+      "expiryReason": "index-page",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "27\nKansas City Symphony’s Mobile Music Box at Lake Olathe",
+        "venue": "Kansas City Symphony’s Mobile Music Box at Lake Olathe"
+      }
+    },
+    {
+      "id": "evt_58645013cc77",
+      "title": "A Tale of Three Cities: The Search for a Kansas City Crime Fix",
+      "description": "Filmmaker Michael Price explores crime-reduction programs in Kansas City, Missouri, Kansas City, Kansas, and Omaha, seeking solutions to violent crime.",
+      "start": "2026-10-22T11:30:00-05:00",
+      "end": "2026-10-25",
+      "venue": "Corinthian Hall",
+      "neighborhood": "Northeast",
+      "primaryUrl": "https://museumofkansascity.org/film-series/",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-05T14:47:02-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "film events in Kansas City, October to November 2026"
+      },
+      "evidence": {
+        "date": "OCTOBER 22-25\nA Tale of Three Cities: The Search for a Kansas City Crime Fix\nRunning time – 26:46\n11:30 a.m. Thursday, October 22\n11:30 a.m. Friday, October 23\n2:30 p.m. Saturday, October 24\n1:30 p.m. Sunday, October 25",
+        "venue": "All films will be shown in the JE Dunn Construction Theater on the third floor of Corinthian Hall."
+      }
+    },
+    {
+      "id": "evt_939b89f43df7",
+      "title": "Silent Film + Live Organ: Dr. Jekyll & Mr. Hyde",
+      "start": "2026-10-28",
+      "neighborhood": "Elsewhere in the metro",
+      "primaryUrl": "https://www.kcsymphony.org/",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:11:38-05:00",
+      "lastChanged": "2026-10-06T10:11:38-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "OCT 28"
+      }
+    },
+    {
+      "id": "evt_4609c422bd56",
+      "title": "Thomas Rhett",
+      "start": "2026-10-23T19:30:00-05:00",
+      "venue": "Morton Amphitheater",
+      "neighborhood": "Riverside",
+      "primaryUrl": "https://www.livenation.com/venue/KovZ917ASlK/morton-amphitheater-events",
+      "eventUrl": "https://www.ticketmaster.com/thomas-rhett-the-soundtrack-to-life-kansas-city-missouri-10-23-2026/event/2100646503F75A2B",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Fri, Oct 23 ▪︎ 7:30 PM Thomas Rhett: The Soundtrack to Life Tour",
+        "venue": "at Morton Amphitheater, 6150 NW Music Blvd, Kansas City"
+      }
+    },
+    {
+      "id": "evt_c7f481435970",
+      "title": "Corey Dies In The End",
+      "start": "2026-10-23T17:00:00-05:00",
+      "venue": "Warehouse on Broadway",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.warehouseonbroadway.com/events",
+      "eventUrl": "https://www.warehouseonbroadway.com/events/corey-dies-in-the-end",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-13T22:13:36-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 23, 2026 5:00 PM",
+        "venue": "Sound Bite at Warehouse on Broadway"
+      }
+    },
+    {
+      "id": "evt_45b1462bce72",
+      "title": "KCeMO: KRAPT Halloween Nü Metal",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Warehouse on Broadway",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.warehouseonbroadway.com/events",
+      "eventUrl": "https://www.warehouseonbroadway.com/events/kcemo-krapt-halloween-nu-metal",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-13T22:13:36-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 23, 2026 7:00 PM",
+        "venue": "Main stage at warehouse on broadway"
+      }
+    },
+    {
+      "id": "evt_7738fbeba280",
+      "title": "The High Bank Boys",
+      "start": "2026-10-24T17:00:00-05:00",
+      "venue": "Warehouse on Broadway",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.warehouseonbroadway.com/events",
+      "eventUrl": "https://www.warehouseonbroadway.com/events/the-high-bank-boys",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-13T22:13:36-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24, 2026 5:00 PM",
+        "venue": "Sound bite at warehouse on broadway"
+      }
+    },
+    {
+      "id": "evt_74b0eee5ed3d",
+      "title": "Noche De Gargolas",
+      "start": "2026-10-24T20:30:00-05:00",
+      "venue": "Warehouse on Broadway",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.warehouseonbroadway.com/events",
+      "eventUrl": "https://www.warehouseonbroadway.com/events/noche-de-gargolas",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T10:41:01-05:00",
+      "lastVerified": "2026-10-13T22:13:36-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T10:41:01-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24, 2026 8:30 PM",
+        "venue": "Main Stage at Warehouse on Broadway"
+      }
+    },
+    {
+      "id": "evt_f4d71c740520",
+      "title": "Spirit & Song | Featuring: Lava Dreams",
+      "description": "Lava Dreams performs live music as part of the Zhou Spirit and Song concert series.",
+      "start": "2026-10-23T18:00:00-05:00",
+      "venue": "ZHOU B ART CENTER KC",
+      "neighborhood": "18th & Vine",
+      "primaryUrl": "https://www.zhoubartcenterkc.com/events",
+      "eventUrl": "https://www.zhoubartcenterkc.com/events/spirit-and-song-featuring-lavadreams-zhou-b-art-center-kc-j8g8z",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T22:25:10-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-06T22:25:10-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Zhou B Art Center KC"
+      },
+      "evidence": {
+        "date": "Friday, October 23, 2026\n6:00 PM\n9:00 PM",
+        "venue": "ZHOU B ART CENTER KC"
+      }
+    },
+    {
+      "id": "evt_b66189e417c4",
+      "title": "Create Your Own Ofrenda Items with Mattie Rhodes",
+      "description": "A workshop on creating ofrenda items with Mattie Rhodes.",
+      "start": "2026-10-24T13:00:00-05:00",
+      "venue": "The Museum of Kansas City",
+      "neighborhood": "Northeast",
+      "primaryUrl": "https://museumofkansascity.org/events/",
+      "eventUrl": "https://museumofkansascity.org/events/create-your-own-ofrenda-items-with-mattie-rhodes/",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-06T22:25:10-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "film events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24, 2026\n1:00 pm-3:00 pm",
+        "venue": "The Museum of Kansas City\n3218 Gladstone Blvd."
+      }
+    },
+    {
+      "id": "evt_aa10d0429901",
+      "title": "Razor Blades, Rituals & Rumors: A Most Unusual Hour of Magic",
+      "description": "Carey & Kuhlman present an hour of magic featuring urban legends and mind tricks.",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "Lifted Spirits Distillery",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://kccrossroads.org/",
+      "eventUrl": "https://kccrossroads.org/crossroads-events/razor-blades-rituals-rumors-a-most-unusual-hour-of-magic/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-07T20:43:52-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T19:18:51-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Crossroads Arts District"
+      },
+      "evidence": {
+        "date": "Fri , October 23, 2026 at 8:00 pm",
+        "venue": "Lifted Spirits Distillery\nBars\nDistilleries\nFood and Drink\n1734 Cherry St"
+      }
+    },
+    {
+      "id": "evt_efa557745030",
+      "title": "The Snowy Day & Other Stories",
+      "description": "The adaptation follows Peter and his friends through four stories by Ezra Jack Keats: Whistle for Willie, Goggles!, A Letter to Amy and The Snowy Day.",
+      "start": "2026-10-24T11:00:00-05:00",
+      "venue": "Starlight Theatre",
+      "neighborhood": "Swope Park",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/the-snowy-day-other-stories/",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-07T20:43:52-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T19:18:51-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "theater and dance events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24 @ 11:00 am - 2:00 pm",
+        "venue": "Starlight Theatre"
+      }
+    },
+    {
+      "id": "evt_19d59dea3bac",
+      "title": "Jazz Sundays",
+      "start": "2026-10-25T19:00:00-05:00",
+      "venue": "Liberty Hall",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.liberty-hall.com/upcoming-events",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Liberty Hall"
+      },
+      "evidence": {
+        "date": "Jazz Sundays | starts 2026-10-25 19:00 | ends 2026-10-25 21:00",
+        "venue": "Current Events | Discover Upcoming Events — Liberty Hall"
+      }
+    },
+    {
+      "id": "evt_10efb383fa3b",
+      "title": "Hextravaganza 17 - Macabaret",
+      "description": "A burlesque performance presented by Foxy By Proxy.",
+      "start": "2026-10-24T20:00:00-05:00",
+      "venue": "Liberty Hall",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://www.liberty-hall.com/upcoming-events",
+      "kind": "theater/dance",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Liberty Hall"
+      },
+      "evidence": {
+        "date": "Foxy By Proxy presents: Hextravaganza 17 - Macabaret | starts 2026-10-24 20:00 | ends 2026-10-24 23:00",
+        "venue": "Current Events | Discover Upcoming Events — Liberty Hall"
+      }
+    },
+    {
+      "id": "evt_5edb3a05d203",
+      "title": "Floating Pumpkin Patch",
+      "description": "Children can swim with pumpkins, choose one to decorate, and enjoy candy and games at an indoor trunk-or-treat.",
+      "start": "2026-10-23T17:00:00-05:00",
+      "venue": "Tony Aguirre Community Center",
+      "neighborhood": "Elsewhere in the metro",
+      "unplaced": {
+        "proposed": "Westside"
+      },
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/floating-pumpkin-patch-2/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-12T17:17:57-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 23 @ 5:00 pm - 7:00 pm",
+        "venue": "Tony Aguirre Community Center"
+      }
+    },
+    {
+      "id": "evt_4be907a81bc3",
+      "title": "KCN Night Hoops",
+      "description": "The event offers informal drop-in basketball games in a relaxed and inclusive setting.",
+      "start": "2026-10-23T17:30:00-05:00",
+      "venue": "Kansas City North Community Center",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/kcn-night-hoops/",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-12T17:17:57-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 23 @ 5:30 pm - 8:30 pm",
+        "venue": "Kansas City North Community Center\n3930 N.E. Antioch Road, Kansas City, MO, United States"
+      }
+    },
+    {
+      "id": "evt_a4b1ae719106",
+      "title": "Late Night at KC North",
+      "description": "The program includes pizza, ice cream, an esports lab, a movie, popcorn and art for children ages 6–13.",
+      "start": "2026-10-23T18:00:00-05:00",
+      "venue": "Kansas City North Community Center",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/late-night-at-kc-north/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-12T17:17:57-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 23 @ 6:00 pm - 9:00 pm",
+        "venue": "Kansas City North Community Center"
+      }
+    },
+    {
+      "id": "evt_3ede6312f794",
+      "title": "1890 Midwest Hallowed Event",
+      "description": "The event depicts Halloween as it would have been celebrated in the Midwest in 1890, when simple costumes were worn but trick-or-treating had not begun.",
+      "start": "2026-10-24T10:00:00-05:00",
+      "venue": "Shoal Creek Living History Museum",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/1890-midwest-hallowed-event/",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-12T17:17:57-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24 @ 10:00 am - 3:00 pm",
+        "venue": "Shoal Creek Living History Museum"
+      }
+    },
+    {
+      "id": "evt_89fc47a7e3ce",
+      "title": "Run the Block 5k",
+      "description": "The run brings neighbors, families and friends together and welcomes runners and walkers of all ages and fitness levels.",
+      "start": "2026-10-24T10:00:00-05:00",
+      "venue": "Southeast Community Center",
+      "neighborhood": "South Kansas City",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/run-the-block-5k/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-11T09:50:49-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24 @ 10:00 am - 3:00 pm",
+        "venue": "Southeast Community Center"
+      }
+    },
+    {
+      "id": "evt_dd2c3efdff2b",
+      "title": "Walktober 2026: Truman Courthouse",
+      "description": "The October walking series visits a different trail each Sunday, with this outing at Truman Courthouse.",
+      "start": "2026-10-25T10:00:00-05:00",
+      "venue": "Truman Courthouse",
+      "neighborhood": "Independence",
+      "primaryUrl": "https://kcparks.org/events/month/?place_types=parks&shortcode=550bcfbb",
+      "eventUrl": "https://kcparks.org/event/truman/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-09T20:23:42-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 25 @ 10:00 am - 12:00 pm",
+        "venue": "Walktober 2026: Truman Courthouse"
+      }
+    },
+    {
+      "id": "evt_f2851cf4fca7",
+      "title": "Palace",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "The Truman",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.thetrumankc.com/",
+      "eventUrl": "https://www.thetrumankc.com/events/detail/1414728",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Truman"
+      },
+      "evidence": {
+        "date": "Fri, Oct 23, 2026\nShow\n8:00 PM",
+        "venue": "The Truman\n601 East Truman Road\nKansas City, Missouri 64106"
+      }
+    },
+    {
+      "id": "evt_9670c7cc6180",
+      "title": "Punchis Punchis Banda Rave",
+      "start": "2026-10-24T21:00:00-05:00",
+      "venue": "The Truman",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.thetrumankc.com/",
+      "eventUrl": "https://www.thetrumankc.com/events/detail/1599969",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Truman"
+      },
+      "evidence": {
+        "date": "Sat, Oct 24, 2026\nShow\n9:00 PM",
+        "venue": "The Truman\n601 East Truman Road\nKansas City, Missouri 64106"
+      }
+    },
+    {
+      "id": "evt_d653c56d7ef0",
+      "title": "Andrew's Video Void! Bargain Bin Vampire Mixtape",
+      "description": "A collection of vampire clips from across media, featuring shot-on-video films, commercials, and other oddities.",
+      "start": "2026-10-25T18:30:00-05:00",
+      "venue": "Stray Cat Film Center",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+      "eventUrl": "https://www.straycatfilmcenter.com/screeningsandevents/andrews-video-void-bargain-bin-vampire-mixtape",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T19:55:27-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Stray Cat Film Center"
+      },
+      "evidence": {
+        "date": "Sunday, October 25, 2026\n6:30 PM\n8:30 PM",
+        "venue": "Stray Cat Film Center"
+      }
+    },
+    {
+      "id": "evt_90e5aba2684d",
+      "title": "Artist INC Live WorkShare",
+      "description": "Artist INC Live Fellows give five-minute presentations about their creative practices after an eight-week program focused on the professional aspects of their artistic work.",
+      "start": "2026-10-27T18:00:00-05:00",
+      "venue": "Charlotte Street",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://charlottestreet.org/2026-event-calendar/",
+      "eventUrl": "https://charlottestreet.org/event/2025-artist-inc-live-workshare/",
+      "kind": "art/exhibitions",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-11T09:50:49-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_f86b386f3423",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Charlotte Street Foundation"
+      },
+      "evidence": {
+        "date": "Tuesday, October 27, 2026 from 6:00-9:00 PM",
+        "venue": "at Charlotte Street"
+      }
+    },
+    {
+      "id": "evt_4a66f86ea792",
+      "title": "Toddler Storytime",
+      "description": "Stories, songs, fingerplays and movement activities support early language learning for toddlers and their caregivers.",
+      "schedule": "Every Monday, 9:30am",
+      "venue": "Corinth Library",
+      "neighborhood": "Prairie Village",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b04788e9bf280035f1ce",
+      "kind": "other",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "promotion",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Monday, October 26 on October 26, 2026 , 9:30am – 10:00am 9:30am to 10:00am",
+        "venue": "Corinth Library Event location: Corinth Library"
+      }
+    },
+    {
+      "id": "evt_ac1bfc0edbca",
+      "title": "Baby Storytime",
+      "description": "A lapsit program offers babies and caregivers songs, rhymes and movement activities to support early language learning.",
+      "schedule": "Every Monday, 9:30am",
+      "venue": "Central Resource Library",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b049cca66c2f00a8a343",
+      "kind": "other",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "cancelled",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Monday, October 26 on October 26, 2026 , 9:30am – 10:00am 9:30am to 10:00am",
+        "venue": "Central Resource Library Event location: Central Resource Library"
+      }
+    },
+    {
+      "id": "evt_46fad0346a64",
+      "title": "Family Storytime",
+      "description": "A family storytime features stories, songs, fingerplays, and movement activities that support pre-reading skills.",
+      "start": "2026-10-24T10:00:00-05:00",
+      "venue": "Central Resource Library",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b032cca66c2f00a8a312",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "cancelled",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Saturday, October 24 on October 24, 2026 , 10:00am – 10:30am",
+        "venue": "Central Resource Library Event location: Central Resource Library"
+      }
+    },
+    {
+      "id": "evt_2bc754b2dfa6",
+      "title": "Pop Up with Roots KC",
+      "start": "2026-10-25T13:00:00-05:00",
+      "venue": "The Museum of Kansas City",
+      "neighborhood": "Northeast",
+      "primaryUrl": "https://museumofkansascity.org/events/",
+      "eventUrl": "https://museumofkansascity.org/events/pop-up-with-roots-kc/",
+      "kind": "other",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Museum"
+      },
+      "evidence": {
+        "date": "October 25, 2026\n1:00 pm-4:00 pm",
+        "venue": "The Museum of Kansas City\n3218 Gladstone Blvd."
+      }
+    },
+    {
+      "id": "evt_0aa382439e3e",
+      "title": "Hide-and-Seek Trick or Treat at The Salon",
+      "start": "2026-10-25",
+      "venue": "Nerman Museum of Contemporary Art",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://www.nermanmuseum.org/",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T12:46:13-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-10T12:46:13-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "art and exhibitions events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "EXTENDED! On view through Dec. 13 | Hide-and-Seek Trick or Treat at The Salon Oct. 25",
+        "venue": "Nerman Museum of Contemporary Art"
+      }
+    },
+    {
+      "id": "evt_7139b3a7d3a2",
+      "title": "REANIMATED: An Evening of Ghastly Shorts",
+      "description": "Animation Club presents a collection of spooky animated shorts, ranging from classic to contemporary and goofy to grotesque.",
+      "start": "2026-10-27T19:00:00-05:00",
+      "venue": "Stray Cat Film Center",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.straycatfilmcenter.com/screeningsandevents",
+      "eventUrl": "https://www.straycatfilmcenter.com/screeningsandevents/animatonclub-ghastlyshorts",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-10T19:55:27-05:00",
+      "lastVerified": "2026-10-12T17:17:57-05:00",
+      "lastChanged": "2026-10-12T17:17:57-05:00",
+      "lastJudged": "2026-10-10T19:55:27-05:00",
+      "status": "expired",
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_ad16a9846dee",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Stray Cat Film Center"
+      },
+      "evidence": {
+        "date": "Tuesday, October 27, 2026\n7:00 PM\n9:00 PM",
+        "venue": "Stray Cat Film Center"
+      }
+    },
+    {
+      "id": "evt_d1fb513bb8c0",
+      "title": "Josh Garrels",
+      "start": "2026-10-24T20:00:00-05:00",
+      "venue": "The Bottleneck",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://thebottlenecklive.com/events-default/",
+      "eventUrl": "https://thebottlenecklive.com/event/josh-garrels/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-11T09:50:49-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-11T09:50:49-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "The Bottleneck"
+      },
+      "evidence": {
+        "date": "October 24\n*SOLD OUT* Josh Garrels\nWith Taylor Armstrong All Ages Doors at 7pm // Show at 8pm",
+        "venue": "The Bottleneck"
+      }
+    },
+    {
+      "id": "evt_ee9360c3c48b",
+      "title": "Bonnie Whitmore & The Sad Girls",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?p=3975&a=1&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T06:17:05-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-12T06:17:05-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Fri\n23\nOct\n%PERFORMANCESTARTDATE%\nto\n%PERFORMANCEENDDATE%\nBonnie Whitmore & The Sad Girls\nmore info\nBuy Tickets 8:00 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_9bddc9502bed",
+      "title": "Waxahatchee",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Uptown Theater",
+      "neighborhood": "Midtown",
+      "primaryUrl": "https://www.kansascitymusic.com/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T18:58:48-05:00",
+      "lastVerified": "2026-10-12T18:58:48-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Caleb Heron\nWaxahatchee\n(7p)",
+        "venue": "Uptown Theater\n3700 Broadway St\nKansas City, MO 64111"
+      }
+    },
+    {
+      "id": "evt_00d24155f879",
+      "title": "Interstellar - KC Symphony",
+      "start": "2026-10-23T19:00:00-05:00",
+      "end": "2026-10-25",
+      "venue": "Kauffman Center",
+      "neighborhood": "Crossroads",
+      "primaryUrl": "https://www.kansascitymusic.com/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T18:58:48-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Friday October 23\nInterstellar - KC Symphony\n(7p)\n\n***\nSaturday October 24\nInterstellar - KC Symphony\n(7p)\n\n***\nSunday October 25\nInterstellar - KC Symphony\n(2p)",
+        "venue": "Kauffman Center\n1601 Broadway\nKansas City, MO"
+      }
+    },
+    {
+      "id": "evt_3e644ece96f2",
+      "title": "Use Your Atlas",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "Lemonade Park",
+      "neighborhood": "West Bottoms",
+      "primaryUrl": "https://www.kansascitymusic.com/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T18:58:48-05:00",
+      "lastVerified": "2026-10-12T18:58:48-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Use Your Atlas\nCloud City\nVillage Prairie\n(7p)",
+        "venue": "Lemonade Park\n1628 Wyoming St\nKansas City, MO 64102"
+      }
+    },
+    {
+      "id": "evt_2d4f881beff3",
+      "title": "West End Junction",
+      "start": "2026-10-23T19:00:00-05:00",
+      "venue": "East Forty Brewing",
+      "neighborhood": "Blue Springs",
+      "primaryUrl": "https://www.kansascitymusic.com/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T18:58:48-05:00",
+      "lastVerified": "2026-10-12T18:58:48-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "West End Junction\n(7p)",
+        "venue": "East Forty Brewing\n1201 W Main St\nBlue Springs, MO 64015"
+      }
+    },
+    {
+      "id": "evt_e6e7c2f8a8c5",
+      "title": "Emmit Ricky",
+      "start": "2026-10-24T19:00:00-05:00",
+      "venue": "East Forty Brewing",
+      "neighborhood": "Blue Springs",
+      "primaryUrl": "https://www.kansascitymusic.com/",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-12T18:58:48-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "music events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Saturday October 24\nEmmit Ricky\n(7p)",
+        "venue": "East Forty Brewing\n1201 W Main St\nBlue Springs, MO 64015"
+      }
+    },
+    {
+      "id": "evt_73071b3db2e7",
+      "title": "Suspiria",
+      "start": "2026-10-23",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/suspiria",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 23",
+        "venue": "Screenland Armour\n408 Armour Road"
+      }
+    },
+    {
+      "id": "evt_09e5187df336",
+      "title": "Hedwig and the Angry Inch Live Commentary with John Cameron Mitchell",
+      "description": "A digitally restored screening of Hedwig and the Angry Inch features live commentary and a mini-acoustic performance by writer, director, and star John Cameron Mitchell.",
+      "start": "2026-10-24T14:00:00-05:00",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/hedwig-and-the-angry-inch-25th-movie-tour-with-john-cameron-mitchell",
+      "ownPageRead": {
+        "page": "https://www.screenland.com/movie/hedwig-and-the-angry-inch-25th-movie-tour-with-john-cameron-mitchell",
+        "on": "2026-10-19"
+      },
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "One night of live commentary on Hedwig and the Angry Inch from the film's director and star, John Cameron Mitchell, in person.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 24",
+        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116",
+        "time": {
+          "page": "https://www.screenland.com/movie/hedwig-and-the-angry-inch-25th-movie-tour-with-john-cameron-mitchell",
+          "quote": "Sat, Oct 24, 2026\nAccessible\n·\nCC\n·\nBig Screen\n·\n7.1 Surround Sound\n2:00 PM"
+        }
+      }
+    },
+    {
+      "id": "evt_bcadd9b8374c",
+      "title": "Hedwig and the Angry Inch 25th Movie Tour with John Cameron Mitchell",
+      "description": "The digitally restored film is screened in 4K, followed by a live Q&A, moderated discussion, and mini-acoustic performance by John Cameron Mitchell.",
+      "start": "2026-10-24T18:00:00-05:00",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/hedwig-and-the-angry-inch",
+      "ownPageRead": {
+        "page": "https://www.screenland.com/movie/hedwig-and-the-angry-inch",
+        "on": "2026-10-19"
+      },
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "A 25th-anniversary tour screening of Hedwig, one night on the film's tour, with John Cameron Mitchell in Kansas City in person for a Q&A and a mini acoustic set.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 24",
+        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116",
+        "time": {
+          "page": "https://www.screenland.com/movie/hedwig-and-the-angry-inch",
+          "quote": "Sat, Oct 24, 2026\nAccessible\n·\nCC\n·\nBig Screen\n·\n7.1 Surround Sound\n6:00 PM"
+        }
+      }
+    },
+    {
+      "id": "evt_78c742b55e43",
+      "title": "Universal Monsters: Invisible Man & Frankenstein",
+      "start": "2026-10-24",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/universal-monsters-invisible-man-frankenstein",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 24",
+        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
+      }
+    },
+    {
+      "id": "evt_03cfe6375aa6",
+      "title": "Tim Burton's Frankenweenie",
+      "start": "2026-10-25",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/tim-burtons-frankenweenie",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 25",
+        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
+      }
+    },
+    {
+      "id": "evt_f22e426add1a",
+      "title": "Paperhouse (1988)",
+      "start": "2026-10-25",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/paperhouse-1988",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-13T22:13:36-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 25",
+        "venue": "Screenland Armour\n408 Armour Road\nNorth Kansas City, MO 64116"
+      }
+    },
+    {
+      "id": "evt_176d62b557f8",
+      "title": "Halloween Story Trail",
+      "start": "2026-10-24",
+      "neighborhood": "Elsewhere in the metro",
+      "unplaced": {},
+      "primaryUrl": "https://www.bonnersprings.org/371/Events",
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-13T22:13:36-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "outdoors and community events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "10/24 – Halloween Story Trail (Parks and Recreation)"
+      }
+    },
+    {
+      "id": "evt_1cee737b4c7c",
+      "title": "Kenny Feidler",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?p=3756&a=1&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Fri 23 Oct %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% Kenny Feidler with Special Guest Brennan Scott Greene more info Buy Tickets 8:00 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_d6e6f1add33b",
+      "title": "Outlaw Jim & The Whiskey Benders",
+      "start": "2026-10-23T20:00:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?p=3970&a=1&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Fri 23 Oct %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% Outlaw Jim & The Whiskey Benders with Special Guest Whiskey Hill more info Buy Tickets 8:00 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_d408e9b2ca05",
+      "title": "Blues in the Bottoms",
+      "start": "2026-10-24T19:30:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?p=3954&a=1&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Sat 24 Oct %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% Blues in the Bottoms featuring Southern Avenue, Kent Burnside & Lightnin' Malcolm more info Buy Tickets 7:30 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_5e6da7cc404d",
+      "title": "Big Sandy & His Fly-Rite Boys",
+      "start": "2026-10-24T20:00:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?p=3952&a=1&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Sat 24 Oct %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% Big Sandy & His Fly-Rite Boys more info Buy Tickets 8:00 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_a71afcaa9788",
+      "title": "The Don Henley Experience",
+      "start": "2026-10-24T20:00:00-05:00",
+      "venue": "Knuckleheads",
+      "neighborhood": "East Bottoms",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "eventUrl": "https://tickets.knuckleheadskc.com/ordertickets.asp?p=3844&src=default",
+      "kind": "music",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Knuckleheads"
+      },
+      "evidence": {
+        "date": "Sat 24 Oct %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% Steger Productions Presents: The Don Henley Experience more info Buy Tickets 8:00 PM",
+        "venue": "Knuckleheads Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_34f60804a040",
+      "title": "Looking After: A panel discussion with K-12 educators",
+      "start": "2026-10-25T13:00:00-05:00",
+      "venue": "Spencer Museum of Art",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://spencerart.ku.edu/exhibitions-and-events",
+      "eventUrl": "https://spencerart.ku.edu/exhibitions-and-events/events/event/131489",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Spencer Museum of Art"
+      },
+      "evidence": {
+        "date": "October 25\nTalk\nLooking After: A panel discussion with K-12 educators\n1:00–2:00PM",
+        "venue": "Spencer Museum of Art, Perkins Central Court"
+      }
+    },
+    {
+      "id": "evt_336e62821848",
+      "title": "Marie Antoinette",
+      "start": "2026-10-23",
+      "venue": "Screenland Armour",
+      "neighborhood": "North Kansas City",
+      "primaryUrl": "https://www.screenland.com/coming-soon/",
+      "eventUrl": "https://www.screenland.com/movie/marie-antoinette",
+      "kind": "film",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T06:17:06-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T06:17:06-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 1,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Screenland Armour"
+      },
+      "evidence": {
+        "date": "Oct 23",
+        "venue": "Screenland Armour\n408 Armour Road"
+      }
+    },
+    {
+      "id": "evt_7a4cd8efa83e",
+      "title": "KC Vintage Flea Market",
+      "description": "The market features vintage finds, unique pieces, and local vendors.",
+      "start": "2026-10-24T11:00:00-05:00",
+      "venue": "Zhou B Art Center KC",
+      "neighborhood": "18th & Vine",
+      "primaryUrl": "https://www.zhoubartcenterkc.com/events",
+      "eventUrl": "https://www.zhoubartcenterkc.com/events/kc-vintage-flea-market-9tzgz",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T19:18:51-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Zhou B Art Center KC"
+      },
+      "evidence": {
+        "date": "Saturday, October 24, 2026\n11:00 AM\n4:00 PM",
+        "venue": "Shop vintage finds, unique pieces, and local vendors at KC Vintage Flea Market, October 24th from 11 AM–4 PM at Zhou B Art Center KC."
+      }
+    },
+    {
+      "id": "evt_8fbb9b2834bc",
+      "title": "Mature Workers Roundtable",
+      "description": "A monthly meeting for job seekers 55 and older, attended by mature worker-friendly employers who share information about opportunities.",
+      "schedule": "Every third Wednesday, 10:00–11:00",
+      "venue": "Oak Park Library",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b064c7e02e3d006e4fce",
+      "kind": "talks/readings",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T19:18:51-05:00",
+      "lastVerified": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "two-strike",
+      "verificationFailures": 2,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "The Mature Workers Roundtable is held every third Wednesday from 10 to 11 a.m. for job seekers 55 and older.",
+        "venue": "Oak Park Library Event location: Oak Park Library"
+      }
+    },
+    {
+      "id": "evt_da603c59a250",
+      "title": "Kansas City vs Austin",
+      "start": "2026-10-24T19:30:00-05:00",
+      "venue": "Sporting Park",
+      "neighborhood": "Kansas City, Kansas",
+      "primaryUrl": "https://www.sportingkc.com/schedule/",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T19:18:51-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Sporting Kansas City"
+      },
+      "evidence": {
+        "date": "October 2026\n10/24\nMLS Regular Season\nSKC Kansas City\n7:30PM\nATX Austin",
+        "venue": "Sporting Park"
+      }
+    },
+    {
+      "id": "evt_d936c91f69c4",
+      "title": "Kansas City Current vs. Washington Spirit",
+      "description": "Kansas City Current faces Washington Spirit on Fan Appreciation Day.",
+      "start": "2026-10-25T16:00:00-05:00",
+      "venue": "CPKC Stadium",
+      "neighborhood": "Berkley Riverfront",
+      "primaryUrl": "https://www.kansascitycurrent.com/schedule",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-19T19:18:51-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T19:18:51-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Kansas City Current"
+      },
+      "evidence": {
+        "date": "Oct 25\n4:00 PM CT\nHOME\nWashington Spirit",
+        "venue": "CPKC Stadium Kansas City, MO"
+      }
+    },
+    {
+      "id": "evt_55d3a5832023",
+      "title": "Graveyard 5K",
+      "description": "The run winds through Elmwood Cemetery and supports preservation and maintenance efforts. The event also includes a one-mile fun run and age-group awards.",
+      "start": "2026-10-24T08:00:00-05:00",
+      "venue": "Elmwood Cemetery",
+      "neighborhood": "Northeast",
+      "primaryUrl": "https://kcparks.org/events/",
+      "eventUrl": "https://kcparks.org/event/graveyard-5k/",
+      "ownPageRead": {
+        "page": "https://kcparks.org/event/graveyard-5k/",
+        "on": "2026-10-19"
+      },
+      "kind": "outdoors/community",
+      "recurrence": "one-off",
+      "dontMiss": true,
+      "whyLine": "The ninth annual 5K through historic Elmwood Cemetery, with proceeds going to the cemetery's preservation.",
+      "pickReason": "rare",
+      "firstSeen": "2026-10-19T19:18:51-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-19T19:18:51-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "KC Parks and Recreation"
+      },
+      "evidence": {
+        "date": "October 24 @ 8:00 am - 12:00 pm",
+        "venue": "Elmwood Cemetery"
+      }
+    },
+    {
+      "id": "evt_1ea43a2da303",
+      "title": "Slow Art Sunday: Nocturnal Passage",
+      "start": "2026-10-25T14:00:00-05:00",
+      "venue": "Spencer Museum of Art",
+      "neighborhood": "Lawrence",
+      "primaryUrl": "https://spencerart.ku.edu/exhibitions-and-events",
+      "eventUrl": "https://spencerart.ku.edu/exhibitions-and-events/events/event/131490",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Spencer Museum of Art"
+      },
+      "evidence": {
+        "date": "October 25\nTalk\nSlow Art Sunday: Nocturnal Passage\n2:00–3:00PM",
+        "venue": "Spencer Museum of Art, Perkins Central Court"
+      }
+    },
+    {
+      "id": "evt_cb56c19b1dc6",
+      "title": "The Princess in Black Story Time & Meet and Greet",
+      "description": "A story time celebrating the newest Princess in Black book includes a reading by the princess and a meet and greet.",
+      "start": "2026-10-24T14:00:00-05:00",
+      "venue": "Rainy Day Books- Fairway",
+      "neighborhood": "Fairway",
+      "primaryUrl": "https://rainydaybooks.com/events",
+      "eventUrl": "https://rainydaybooks.com/event/2026-10-24/princess-black-story-time-meet-and-greet",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Rainy Day Books"
+      },
+      "evidence": {
+        "date": "Date:\nSat, 10/24/2026\nTime:\n2:00pm - 3:00pm",
+        "venue": "Rainy Day Books- Fairway"
+      }
+    },
+    {
+      "id": "evt_139b59475cec",
+      "title": "Medicare Enrollment Review for Current Medicare Beneficiaries",
+      "description": "The session explains the Medicare Annual Open Enrollment Period and helps beneficiaries review and compare their healthcare coverage options.",
+      "start": "2026-10-24T09:30:00-05:00",
+      "venue": "Central Resource Library",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b1270d65ac360044d2d5",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Saturday, October 24 on October 24, 2026 , 9:30am – 11:00am",
+        "venue": "Central Resource Library Event location: Central Resource Library"
+      }
+    },
+    {
+      "id": "evt_12b62928879a",
+      "title": "Honoring Día de los Muertos",
+      "description": "The program explores Día de los Muertos, its signs and symbols, and ways to prepare for the celebration.",
+      "start": "2026-10-24T14:00:00-05:00",
+      "venue": "Central Resource Library",
+      "neighborhood": "Overland Park",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b1230d65ac360044d2d3",
+      "kind": "talks/readings",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Saturday, October 24 on October 24, 2026 , 2:00pm – 4:00pm",
+        "venue": "Central Resource Library Event location: Central Resource Library"
+      }
+    },
+    {
+      "id": "evt_c83176403b60",
+      "title": "Preschool Storytime",
+      "description": "Stories, songs, fingerplays and movement activities encourage pre-reading skills for preschoolers and their caregivers.",
+      "schedule": "Every Monday, 9:30am",
+      "venue": "Lenexa City Center Library",
+      "neighborhood": "Lenexa",
+      "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+      "eventUrl": "https://jocolibrary.bibliocommons.com/v2/events/6a74b046cca66c2f00a8a336",
+      "kind": "other",
+      "recurrence": "recurring",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-26T06:17:08-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "promotion",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "registry",
+        "source": "Johnson County Library"
+      },
+      "evidence": {
+        "date": "Monday, October 26 on October 26, 2026 , 9:30am – 10:00am 9:30am to 10:00am",
+        "venue": "Lenexa City Center Library Event location: Lenexa City Center Library"
+      }
+    },
+    {
+      "id": "evt_4022996ed9fc",
+      "title": "Kansas City Roos vs Montana State",
+      "start": "2026-10-24T11:30:00-05:00",
+      "neighborhood": "Elsewhere in the metro",
+      "unplaced": {},
+      "primaryUrl": "https://kcroos.com/calendar",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "sports events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24\n11:30 AM\nvs\nMen's Basketball\nMontana State (Exh.)\nTickets"
+      }
+    },
+    {
+      "id": "evt_6698e380c809",
+      "title": "Kansas City Roos vs Newman",
+      "start": "2026-10-24T13:30:00-05:00",
+      "venue": "Municipal",
+      "neighborhood": "Downtown",
+      "primaryUrl": "https://kcroos.com/calendar",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "sports events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 24\n1:30 PM (Municipal)\nvs\nWomen's Basketball\nNewman (Exh.)",
+        "venue": "1:30 PM (Municipal)"
+      }
+    },
+    {
+      "id": "evt_eb506d87d005",
+      "title": "Kansas City Roos vs Massachusetts",
+      "start": "2026-10-25T12:00:00-05:00",
+      "neighborhood": "Elsewhere in the metro",
+      "unplaced": {},
+      "primaryUrl": "https://kcroos.com/calendar",
+      "kind": "sports",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "sports events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "October 25\n12:00 PM\nvs\nMen's Soccer\nMassachusetts"
+      }
+    },
+    {
+      "id": "evt_e38678e5341c",
+      "title": "KC Mystic Fair",
+      "description": "A three-day spiritual and metaphysical fair featuring readers, healers, classes, spirit galleries, crystals, and other metaphysical products.",
+      "start": "2026-10-23T15:00:00-05:00",
+      "end": "2026-10-25T18:00:00-05:00",
+      "venue": "Ameristar Casino Hotel Kansas City",
+      "neighborhood": "Northland",
+      "primaryUrl": "https://www.eventbrite.com/e/kc-mystic-fair-october-2026-tickets-1999406869770",
+      "kind": "festivals/markets",
+      "recurrence": "one-off",
+      "dontMiss": false,
+      "firstSeen": "2026-10-23T12:32:11-05:00",
+      "lastVerified": "2026-10-23T12:32:11-05:00",
+      "lastChanged": "2026-10-26T06:17:08-05:00",
+      "lastJudged": "2026-10-23T12:32:11-05:00",
+      "status": "expired",
+      "expiryReason": "past",
+      "verificationFailures": 0,
+      "consecutiveOutages": 0,
+      "lead": {
+        "lane": "discovery",
+        "query": "talks and readings events in Kansas City, October to December 2026"
+      },
+      "evidence": {
+        "date": "Friday, October 23rd, 3pm - 8pm.\nSaturday, October 24th, 11am - 7pm.\nSunday, October 25th, 11am - 6pm.",
+        "venue": "Ameristar Casino Hotel Kansas City\n3200 North Ameristar Drive\nKansas City, MO 64161"
+      }
     }
   ]
 }
