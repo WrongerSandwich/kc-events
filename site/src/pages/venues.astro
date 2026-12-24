@@ -1,36 +1,83 @@
 ---
 import Base from "../layouts/Base.astro";
-import VenueArt from "../components/VenueArt.astro";
+import UiIcon from "../components/UiIcon.svelte";
+import VenueRow from "../components/VenueRow.astro";
 import { events } from "../generated/events";
 import { meta } from "../generated/meta";
 import { venues } from "../generated/venues";
-import { addressLine, venueDirectory } from "../lib/venues";
-import { samePlace } from "../lib/events";
+import { cspHash } from "../build/csp";
+import { NOTHING_LISTED, venueDirectory } from "../lib/venues";
 import { slugify } from "../lib/slugs";
 import "../styles/venues.css";
 
-// Every venue page (#137), by region; built with no script, like the venue pages themselves.
+// Every venue page (#137), by region, then the venues with nothing coming up, folded: they are most of the list.
 const groups = venueDirectory(venues, events, meta.regions);
+const regions = groups.filter((g) => g.heading !== NOTHING_LISTED);
+const quiet = groups.find((g) => g.heading === NOTHING_LISTED);
+const busy = regions.reduce((n, g) => n + g.venues.length, 0);
+// The name search, plain script so the page loads no Svelte runtime. Hidden until this runs, since it could do nothing
+// without it. It matches a row's words (name, neighborhood, address), accents and punctuation dropped so "bbs" finds
+// B.B.'s, hides the regions left empty, and opens the fold while there is a search. The count waits for a pause in the
+// typing, so a screen reader hears one, not one a letter.
+const searchScript = `const field = document.querySelector(".venue-search"), input = field.querySelector("input"), said = field.querySelector("[role=status]");
+const fold = (s) => s.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/[-–—/|,]/g, " ").replace(/[^a-z0-9\\s]/g, "");
+const groups = [...document.querySelectorAll(".directory section")].map((el) => ({ el, details: el.querySelector("details"), rows: [...el.querySelectorAll("li")].map((li) => ({ li, words: fold(li.textContent) })) }));
+const jump = document.querySelector(".venue-jump");
+let opened = false, settle;
+const search = () => {
+  const terms = fold(input.value).split(/\\s+/).filter(Boolean);
+  let shown = 0;
+  for (const g of groups) {
+    let n = 0;
+    for (const r of g.rows) { const hit = terms.every((t) => r.words.includes(t)); r.li.hidden = !hit; if (hit) n++; }
+    g.el.hidden = n === 0;
+    if (g.details) g.details.firstElementChild.hidden = terms.length > 0; // its count is of them all
+    if (g.details && terms.length > 0 && !g.details.open) { g.details.open = opened = true; }
+    if (g.details && terms.length === 0 && opened) { g.details.open = opened = false; }
+    shown += n;
+  }
+  jump.hidden = terms.length > 0;
+  clearTimeout(settle);
+  settle = setTimeout(() => { said.textContent = terms.length === 0 ? "" : shown === 0 ? "No venue matches" : shown === 1 ? "1 venue" : shown + " venues"; }, 300);
+};
+input.addEventListener("input", search);
+field.hidden = false;
+if (input.value) search();`;
+Astro.csp?.insertScriptHash(cspHash(searchScript));
 ---
 <Base title="Venues" description={`${venues.length} venues in and around Kansas City, by region, each with what's coming up there.`}>
   <div class="directory">
     <h1>Venues</h1>
-    <p class="lede">{venues.length} venues, by region. Each one's page lists what's coming up there.</p>
+    <p class="lede">{busy} venues with something coming up, by region{quiet !== undefined && `, then ${quiet.venues.length} with nothing listed right now`}. Each one's page lists what's on there.</p>
 
-    {groups.map((g) => (
+    <div class="venue-search" hidden>
+      <label><span class="visually-hidden">Search venues</span><input type="search" placeholder="Search venues" autocomplete="off" /></label>
+      <p role="status"></p>
+    </div>
+    <nav class="venue-jump" aria-label="Regions">
+      <ul>{regions.map((g) => <li><a href={`#r-${slugify(g.heading)}`}>{g.heading}</a> <span class="detail">{g.venues.length}</span></li>)}</ul>
+    </nav>
+
+    {regions.map((g) => (
       <section aria-labelledby={`r-${slugify(g.heading)}`}>
         <h2 id={`r-${slugify(g.heading)}`} class="section-heading">{g.heading}</h2>
         <ul>
           {g.venues.map(({ venue, events: count }) => (
-            <li>
-              <a href={`/v/${venue.slug}`}>{venue.name}</a>
-              <span class="detail">{[count > 0 ? `${count} ${count === 1 ? "event" : "events"}` : undefined, venue.neighborhood !== undefined && !samePlace(venue.neighborhood, venue.name) && venue.neighborhood].filter(Boolean).join(" · ")}</span>
-              {venue.address !== undefined && <span class="detail">{addressLine(venue.address)}</span>}
-              <VenueArt venue={venue} size="small" />
-            </li>
+            <VenueRow venue={venue} count={count} />
           ))}
         </ul>
       </section>
     ))}
+
+    {quiet !== undefined && (
+      <section aria-labelledby={`r-${slugify(NOTHING_LISTED)}`}>
+        <h2 id={`r-${slugify(NOTHING_LISTED)}`} class="section-heading">{NOTHING_LISTED}</h2>
+        <details>
+          <summary><UiIcon name="chevron-right" />{quiet.venues.length} {quiet.venues.length === 1 ? "venue" : "venues"}</summary>
+          <ul>{quiet.venues.map(({ venue }) => <VenueRow venue={venue} count={0} />)}</ul>
+        </details>
+      </section>
+    )}
   </div>
+  <script is:inline set:html={searchScript} />
 </Base>
