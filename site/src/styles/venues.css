@@ -24,6 +24,26 @@
 .directory .lede { color: var(--fg-muted); margin-top: var(--space-2); }
 .directory .section-heading { margin-top: var(--space-12); }
 .directory ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+/* The name search, the explorer's field, over the regions' links: a jump to each, with how many it has. */
+.venue-search { margin-top: var(--space-6); }
+.venue-search input {
+  width: 100%; max-width: 24rem; min-height: var(--tap); padding: 0 var(--space-2); font: inherit;
+  color: var(--fg); background: var(--bg-raised); border: 1px solid var(--control-border); border-radius: 4px;
+}
+.venue-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+.venue-search p { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--fg-muted); }
+.venue-search p:empty { margin: 0; }
+.directory .venue-jump ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.directory .venue-jump li { display: flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; }
+.directory .venue-jump a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--text-sm); text-decoration: underline; }
+.directory summary {
+  display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); width: fit-content;
+  font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--fg-muted); cursor: pointer; list-style: none;
+}
+.directory summary::-webkit-details-marker { display: none; }
+.directory summary:hover { color: var(--fg); }
+.directory details[open] summary .ui-icon { transform: rotate(90deg); }
+.directory [hidden] { display: none; }
 .directory li { display: grid; gap: 2px; padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
 .directory li a { font-weight: var(--weight-medium); color: var(--fg); }
 .directory .detail { font-size: var(--text-sm); color: var(--fg-muted); }

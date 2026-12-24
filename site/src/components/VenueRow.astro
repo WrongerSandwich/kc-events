@@ -1,0 +1,16 @@
+---
+import { samePlace } from "../lib/events";
+import { addressLine } from "../lib/venues";
+import type { PublishedVenue } from "../lib/types";
+import VenueArt from "./VenueArt.astro";
+
+// A venue in the directory: its name, how many events it has coming up, its neighborhood, and its address.
+interface Props { venue: PublishedVenue; count: number }
+const { venue, count } = Astro.props;
+---
+<li>
+  <a href={`/v/${venue.slug}`}>{venue.name}</a>
+  <span class="detail">{[count > 0 ? `${count} ${count === 1 ? "event" : "events"}` : undefined, venue.neighborhood !== undefined && !samePlace(venue.neighborhood, venue.name) && venue.neighborhood].filter(Boolean).join(" · ")}</span>
+  {venue.address !== undefined && <span class="detail">{addressLine(venue.address)}</span>}
+  <VenueArt venue={venue} size="small" />
+</li>

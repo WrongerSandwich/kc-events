@@ -1,5 +1,5 @@
 import { addDays, formatDay, formatTime, isDateOnly } from "./dates";
-import { firstDay, isDated, isMultiDay, isOnNow, isOpen, isPast, lastDay, nextRunDay } from "./events";
+import { firstDay, hasBegun, isDated, isMultiDay, isOnNow, isOpen, isPast, lastDay, nextRunDay } from "./events";
 import { dateRange, matches } from "./filter";
 import { throughLine } from "./horizon";
 import type { Filters } from "./query";
@@ -9,6 +9,8 @@ import type { PublishedEvent } from "./types";
 export const PASSED_GROUP = "passed";
 /** A shortlist's one group (#132): its events in the link's order, each row carrying its day. */
 export const SHORTLIST_GROUP = "shortlist";
+/** Today's events that have begun, folded after the rest of today. */
+export const EARLIER_GROUP = "earlier-today";
 export const ALWAYS_THERE_GROUP = "always-there";
 /** The groups after the dated days, which Keep going sits above (#183). */
 export function isTrailingGroup(g: ResultGroup): boolean {
@@ -112,8 +114,10 @@ export function resultEvents(groups: readonly ResultGroup[]): PublishedEvent[] {
  * Under the date sort, "On now" is collapsed when it has more than ON_NOW_OPEN_MAX rows, whatever the when-filter
  * (#183): its runs (often dozens of exhibitions closing months out) would otherwise push the first dated day off the
  * first screen, even on a weekend's slice. A short one stays open.
+ * With `now`, the visitor's wall clock (never at build, which cannot know the hour), today's events that have begun
+ * leave today's group for "Earlier today", one closed line after it, as the front page folds its started picks.
  */
-export function groupResults(events: PublishedEvent[], f: Filters, today: string, saved: ReadonlySet<string>): ResultGroup[] {
+export function groupResults(events: PublishedEvent[], f: Filters, today: string, saved: ReadonlySet<string>, now?: string): ResultGroup[] {
   const hits = events.filter((e) => matches(e, f, today, saved));
 
   // A shortlist keeps the order its sender gave it, whatever the sort.
@@ -138,8 +142,10 @@ export function groupResults(events: PublishedEvent[], f: Filters, today: string
   const onNow = hits.filter((e) => isOnNow(e, today)).sort((a, b) => lastDay(a)!.localeCompare(lastDay(b)!) || a.title.localeCompare(b.title));
   const range = dateRange(f.when, today);
   const byDay = new Map<string, PublishedEvent[]>();
+  // The saved view keeps its days whole, for the reason its On now never folds (below).
+  const begun = now === undefined || f.saved ? [] : hits.filter((e) => hasBegun(e, now)).sort(byTimeThenTitle);
   for (const e of hits) {
-    if (!isDated(e) || isOnNow(e, today) || isPast(e, today)) continue;
+    if (!isDated(e) || isOnNow(e, today) || isPast(e, today) || begun.includes(e)) continue;
     for (const day of listedDays(e, today, range)) byDay.set(day, [...(byDay.get(day) ?? []), e]);
   }
   const always = hits.filter((e) => !isDated(e)).sort((a, b) => a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title));
@@ -150,7 +156,10 @@ export function groupResults(events: PublishedEvent[], f: Filters, today: string
   // Collapsed only when dated days follow it to lead instead; alone, a closed line would hide every result. The saved
   // view is a list the reader made, short and shown whole: a save folded away looks lost.
   if (onNow.length > 0) groups.push({ key: "on-now", heading: "On now", events: onNow, collapsed: onNow.length > ON_NOW_OPEN_MAX && byDay.size > 0 && !f.saved });
-  for (const day of [...byDay.keys()].sort()) groups.push({ key: day, heading: formatDay(day), events: byDay.get(day)!.sort(byTimeThenTitle), collapsed: false });
+  const days: ResultGroup[] = [...byDay.keys()].sort().map((day) => ({ key: day, heading: formatDay(day), events: byDay.get(day)!.sort(byTimeThenTitle), collapsed: false }));
+  // After what is left of today, or in its place; open when it is all there is, so a search or Today never reads as empty.
+  if (begun.length > 0) days.splice(byDay.has(today) ? 1 : 0, 0, { key: EARLIER_GROUP, heading: "Earlier today", events: begun, collapsed: groups.length + days.length > 0 });
+  groups.push(...days);
   if (always.length > 0) groups.push({ key: ALWAYS_THERE_GROUP, heading: "Always there", events: always, collapsed: false });
   if (passed.length > 0) groups.push({ key: PASSED_GROUP, heading: "Already happened", events: passed, collapsed: false });
   return groups;

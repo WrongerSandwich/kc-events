@@ -28,6 +28,7 @@ vi.mock("../src/generated/meta", () => ({
 }));
 
 import DontMissList from "../src/components/DontMissList.svelte";
+import { event } from "./fixtures/event";
 import { inTimeZone } from "./fixtures/time-zone";
 
 describe("DontMissList", () => {
@@ -35,6 +36,26 @@ describe("DontMissList", () => {
     vi.useRealTimers();
     state.empty = false;
     state.onNow = false;
+  });
+
+  it("adds the week's other events under a thin week's picks, untagged, and drops one once it has begun", () => {
+    vi.useFakeTimers({ now: new Date("2026-10-06T22:00:00Z") }); // Tuesday, 5 pm
+    const also = [
+      event({ id: "x", title: "Matinee", start: "2026-10-06T14:00:00-05:00" }),
+      event({ id: "y", title: "Tonight's band", start: "2026-10-06T19:00:00-05:00" }),
+    ];
+    render(DontMissList, { also });
+    flushSync();
+    const section = screen.getByRole("region", { name: "Also this week" });
+    expect(within(section).getAllByRole("listitem")).toHaveLength(1);
+    expect(within(section).getByRole("listitem")).toHaveTextContent(/Tue Oct.6 7:00.pm.*Tonight's band/);
+    expect(section).not.toHaveTextContent("Pick");
+    expect(within(section).getByRole("link", { name: "Everything this week" })).toHaveAttribute("href", "/explore");
+  });
+
+  it("has no such section without them", () => {
+    render(DontMissList);
+    expect(screen.queryByRole("region", { name: /^Also/ })).toBeNull();
   });
 
   it("draws the venue on the cards and rows of picks at a venue with a drawing, hidden from a screen reader, and on no other", async () => {

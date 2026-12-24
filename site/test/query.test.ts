@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FILTERS, DEFAULT_WHEN, EVERY_DATE, QUERY_KEYS, WHEN_LABELS, filterPills, isDefault, parseQuery, shortlistQuery, toQuery, type Filters } from "../src/lib/query";
+import { DEFAULT_FILTERS, DEFAULT_WHEN, EVERY_DATE, QUERY_KEYS, WHEN_LABELS, filterPills, isDefault, parseQuery, shortlistQuery, toQuery, withSearch, type Filters } from "../src/lib/query";
 
 const known = { kinds: ["music", "film", "theater/dance"], regions: ["Central KC", "Kansas City, Kansas", "Elsewhere in the metro"] };
 const parse = (s: string) => parseQuery(new URLSearchParams(s), known);
@@ -113,7 +113,7 @@ describe("query state", () => {
     expect(parse("region=Central%20KC,Northland&kind=music")).toEqual({ ...DEFAULT_FILTERS, kinds: ["music"] });
     expect(parse("kind=opera&region=mars&when=soon")).toEqual(DEFAULT_FILTERS);
     expect(parse("when=2026-10-11..2026-10-09").when).toEqual({ from: "2026-10-09", to: "2026-10-11" });
-    expect(parse("when=2026-13-45..2026-10-11&q=%20jazz%20")).toEqual({ ...DEFAULT_FILTERS, q: "jazz" });
+    expect(parse("when=2026-13-45..2026-10-11&q=%20jazz%20")).toEqual({ ...DEFAULT_FILTERS, when: EVERY_DATE, q: "jazz" });
     expect(parse("kind=music&kind=music&region=central-kc&region=central-kc")).toEqual({ ...DEFAULT_FILTERS, kinds: ["music"], regions: ["Central KC"] });
     expect(parse("when=2026-10-09..2026-10-10..2026-10-11&sort=price&picks=yes")).toEqual(DEFAULT_FILTERS);
   });
@@ -202,5 +202,29 @@ describe("shortlist ids (#132)", () => {
 
   it("builds a shortlist link from ids alone", () => {
     expect(shortlistQuery(["evt_a1", "evt_b2"])).toBe("ids=evt_a1,evt_b2");
+  });
+});
+
+describe("a search's dates", () => {
+  const known = { kinds: ["music"], regions: [] };
+  const parse = (q: string) => parseQuery(new URLSearchParams(q), known);
+
+  it("covers every date unless the link names some", () => {
+    expect(parse("q=jazz").when).toEqual(EVERY_DATE);
+    expect(toQuery({ ...DEFAULT_FILTERS, when: EVERY_DATE, q: "jazz" })).toBe("q=jazz");
+    expect(parse("when=weekend&q=jazz").when).toEqual(DEFAULT_WHEN);
+    expect(toQuery({ ...DEFAULT_FILTERS, q: "jazz" })).toBe("when=weekend&q=jazz");
+    expect(parse("q=%20").when).toEqual(DEFAULT_WHEN);
+  });
+
+  it("widens the week as the words start and brings it back as they go, leaving dates the reader chose", () => {
+    const searched = withSearch(DEFAULT_FILTERS, "jazz");
+    expect(searched).toEqual({ ...DEFAULT_FILTERS, when: EVERY_DATE, q: "jazz" });
+    expect(withSearch(searched, "")).toEqual(DEFAULT_FILTERS);
+    expect(filterPills(searched).map((p) => [p.label, p.without])).toEqual([["“jazz”", DEFAULT_FILTERS]]);
+    const today: Filters = { ...DEFAULT_FILTERS, when: { preset: "today" } };
+    expect(withSearch(today, "jazz")).toEqual({ ...today, q: "jazz" });
+    const saved: Filters = { ...DEFAULT_FILTERS, when: EVERY_DATE, saved: true };
+    expect(withSearch(withSearch(saved, "jazz"), "")).toEqual(saved);
   });
 });

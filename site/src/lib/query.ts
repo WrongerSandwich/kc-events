@@ -67,15 +67,27 @@ export function shortlistQuery(ids: readonly string[]): string {
 
 /**
  * What a link without `when` means: every date for a shortlist or the saved view, lists the reader was sent or made
- * whose events are not this week's alone; else the week.
+ * whose events are not this week's alone, and for a search, since a reader looking for a name wants it whenever it is;
+ * else the week.
  */
-function impliedWhen(isList: boolean): { preset: WhenPreset } {
-  return isList ? EVERY_DATE : DEFAULT_WHEN;
+function impliedWhen(isListOrSearch: boolean): { preset: WhenPreset } {
+  return isListOrSearch ? EVERY_DATE : DEFAULT_WHEN;
 }
 
-/** Whether the date filter is the one the rest implies, which a URL leaves out: the week, or every date for a list. */
+const isListOrSearch = (f: Filters) => f.saved || f.ids.length > 0 || f.q.trim() !== "";
+
+/** Whether the date filter is the one the rest implies, which a URL leaves out: the week, or every date for a list or a search. */
 export function isImpliedWhen(f: Filters): boolean {
-  return "preset" in f.when && f.when.preset === impliedWhen(f.saved || f.ids.length > 0).preset;
+  return "preset" in f.when && f.when.preset === impliedWhen(isListOrSearch(f)).preset;
+}
+
+/**
+ * The filters with another search. The dates the reader left alone follow what the search implies: every date once there
+ * are words, the week again without them. Dates they chose stay.
+ */
+export function withSearch(f: Filters, q: string): Filters {
+  const next = { ...f, q };
+  return isImpliedWhen(f) ? { ...next, when: impliedWhen(isListOrSearch(next)) } : next;
 }
 
 function parseWhen(raw: string | null, implied: When): When {
@@ -96,15 +108,16 @@ export function parseQuery(params: URLSearchParams, known: Known): Filters {
   const saved = params.get("saved") === "1";
   // By the link's ids, not those still published: a shortlist that is all gone shows every date in its place.
   const isList = saved || (params.get("ids") ?? "") !== "";
+  const q = (params.get("q") ?? "").trim();
   return {
-    when: parseWhen(params.get("when"), impliedWhen(isList)),
+    when: parseWhen(params.get("when"), impliedWhen(isList || q !== "")),
     kinds: fromSlugs("kind", kinds),
     regions: fromSlugs("region", regions),
     dontMiss: params.get("picks") === "1",
     free: params.get("free") === "1",
     recurring: params.get("recurring") === "1",
     saved,
-    q: (params.get("q") ?? "").trim(),
+    q,
     sort: sort === "venue" ? "venue" : "date",
     ids: parseIds(params.get("ids"), known.ids),
   };
@@ -114,7 +127,7 @@ export function parseQuery(params: URLSearchParams, known: Known): Filters {
 export function toQuery(f: Filters): string {
   const p = new URLSearchParams();
   if ("from" in f.when) p.set("when", `${f.when.from}..${f.when.to}`);
-  else if (f.when.preset !== impliedWhen(f.saved || f.ids.length > 0).preset) p.set("when", f.when.preset);
+  else if (f.when.preset !== impliedWhen(isListOrSearch(f)).preset) p.set("when", f.when.preset);
   for (const k of f.kinds) p.append("kind", slugify(k));
   for (const r of f.regions) p.append("region", slugify(r));
   if (f.dontMiss) p.set("picks", "1");
@@ -143,7 +156,7 @@ export type FilterPill = { label: string; kind?: string; when?: true; without: F
 export function filterPills(f: Filters): FilterPill[] {
   const out: FilterPill[] = [];
   if (f.ids.length > 0) out.push({ label: `Shortlist (${f.ids.length})`, without: { ...f, ids: [] } });
-  // Every date has a pill only where it is not what the rest implies (a list's dates); removing it goes back to the week.
+  // Every date has a pill only where it is not what the rest implies (a list's or a search's dates); removing it goes back to the week.
   if ("preset" in f.when && f.when.preset === "all") {
     if (!isImpliedWhen(f)) out.push({ label: WHEN_LABELS.all, when: true, without: { ...f, when: DEFAULT_WHEN } });
   } else {
@@ -156,6 +169,6 @@ export function filterPills(f: Filters): FilterPill[] {
   if (f.free) out.push({ label: "Free", without: { ...f, free: false } });
   if (f.recurring) out.push({ label: "Always there", without: { ...f, recurring: false } });
   if (f.saved) out.push({ label: "Saved only", without: { ...f, saved: false } });
-  if (f.q.trim() !== "") out.push({ label: `“${f.q.trim()}”`, without: { ...f, q: "" } });
+  if (f.q.trim() !== "") out.push({ label: `“${f.q.trim()}”`, without: withSearch(f, "") });
   return out;
 }

@@ -4,7 +4,7 @@
   import { dontMiss } from "../generated/dont-miss";
   import { addDays, formatShort, formatTime } from "../lib/dates";
   import { firstDay, isMultiDay, lastDay, nextRunDay, venueLine } from "../lib/events";
-  import { isOnNowPick, onNowPicks, rowWhen } from "../lib/front-rows";
+  import { alsoShown, alsoWhen, isOnNowPick, onNowPicks, rowWhen, weekWords } from "../lib/front-rows";
   import { anchorDate, bucketDontMiss, horizonBounds, horizonHeading, HORIZONS } from "../lib/horizon";
   import { kindName, kindWords } from "../lib/landing";
   import { hashId, kindLabel, slugify } from "../lib/slugs";
@@ -20,7 +20,8 @@
   import { islandClock } from "./clock.svelte";
 
   // The slugs of the venues with a drawing (#149), whose symbols the page carries (VenueArtSymbols.astro).
-  let { drawn = [] }: { drawn?: readonly string[] } = $props();
+  // `also`: in a thin week, what else is on through Sunday (alsoThisWeek), chosen at build.
+  let { drawn = [], also = [] }: { drawn?: readonly string[]; also?: readonly PublishedEvent[] } = $props();
   /** The symbol of a pick's venue's drawing, when it has one. */
   function artOf(e: PublishedEvent): string | undefined {
     const slug = venueSlug(e.venue);
@@ -67,6 +68,7 @@
   let total = $derived(HORIZONS.reduce((n, h) => n + buckets[h].length, 0));
   // This week's runs on all week and past Sunday leave its cards for On now's rows, after it (isOnNowPick): the cards,
   // the kind chips and the week strip are what opens, closes or happens by Sunday.
+  let alsoOn = $derived(alsoShown(also, today, now));
   let onNow = $derived(onNowPicks(buckets["through-sunday"], today));
   let week = $derived(buckets["through-sunday"].filter((e) => !isOnNowPick(e, today)));
 
@@ -181,7 +183,7 @@
   <li class={[`kind-${slugify(event.kind)}`, art && "drawn"]}>
     <span class="lead">
       <span class="when">{#each when as line, i (line)}{i > 0 ? " " : ""}<span>{line.replace(/ (\d)/g, " $1")}</span>{/each}</span>
-      <PickTag reason={event.pickReason} />
+      {#if event.dontMiss}<PickTag reason={event.pickReason} />{/if}
     </span>
     <a href={`/e/${event.id}`}><span class="icon"><KindIcon kind={event.kind} /></span>{event.title}<span class="visually-hidden">, {kindName(event.kind).toLowerCase()}</span></a>
     <!-- The venue's drawing beside its name (#149); decorative, as on a card. -->
@@ -190,8 +192,23 @@
   </li>
 {/snippet}
 
+<!-- In a thin week, the week's other events under its picks, untagged since no one judged them, and the way to the
+     rest of the week without the scroll to Browse all. -->
+{#snippet others()}
+  {#if alsoOn.length > 0}
+    <section aria-labelledby="heading-also">
+      <h2 id="heading-also" class="section-heading">Also {weekWords(today)}</h2>
+      <ul class="later" class:art={alsoOn.some(artOf)}>
+        {#each alsoOn as event (event.id)}{@render row(event, alsoWhen(event, today))}{/each}
+      </ul>
+      <p class="more"><a href="/explore">Everything {weekWords(today)}</a></p>
+    </section>
+  {/if}
+{/snippet}
+
 {#if total === 0}
   <p class="empty">Nothing picked right now. <a href="/explore?when=all">Browse everything</a> instead.</p>
+  {@render others()}
 {:else}
   {#each HORIZONS as h (h)}
     {@const heading = horizonHeading(h, today, doneToday)}
@@ -287,6 +304,7 @@
         </ul>
       </section>
     {/if}
+    {#if h === "through-sunday"}{@render others()}{/if}
   {/each}
 {/if}
 

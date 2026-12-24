@@ -420,14 +420,45 @@ describe("Explorer", () => {
     expect(location.search).toBe("?recurring=1");
   });
 
+  it("searches every date, and goes back to the dates it started from when cleared", async () => {
+    const { unmount: leave } = render(Explorer);
+    const type = (value: string) => fireEvent.input(screen.getByRole("searchbox"), { target: { value } });
+    await type("later");
+    expect(rows()).toEqual(["Later talk"]); // Oct 20, two weeks past the week the page opened on
+    expect(location.search).toBe("?q=later");
+    await type("");
+    expect(rows()).toHaveLength(3);
+    expect(location.search).toBe("");
+    leave();
+    // From the front page's Browse all: every date again, not the week.
+    history.replaceState(null, "", "/explore?when=all");
+    render(Explorer);
+    await type("later");
+    await fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Escape" });
+    expect(location.search).toBe("?when=all");
+    await type("later");
+    await fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(location.search).toBe("");
+  });
+
+  it("folds an event that has begun today", () => {
+    vi.setSystemTime(new Date("2026-10-10T01:00:00Z")); // Friday, 8 pm: Friday jazz began at 7
+    render(Explorer);
+    flushSync();
+    const fold = found(screen.getByText("Earlier today", { selector: "summary .heading" }).closest("details") ?? undefined, "the fold");
+    expect(fold.open).toBe(false);
+    expect(fold.querySelector("summary")).toHaveTextContent("Earlier today · 1 event");
+    expect(within(fold).getByText("Friday jazz")).toBeInTheDocument();
+  });
+
   it("says which filters are active when nothing matches, and offers to clear them", async () => {
     render(Explorer);
     await fireEvent.click(railKind(/^Film,/));
     await fireEvent.input(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     // The live region says why, as the empty state does.
-    expect(announced()).toHaveTextContent("No events match This week · Film · “zzz”");
+    expect(announced()).toHaveTextContent("No events match Film · “zzz”");
     const empty = screen.getByText(/No events match/, { selector: ".empty" });
-    expect(empty).toHaveTextContent("No events match This week · Film · “zzz”.");
+    expect(empty).toHaveTextContent("No events match Film · “zzz”.");
     // Each filter whose removal alone lists something is a way out, with its count; the others are not offered.
     const ways = found((empty.nextElementSibling as HTMLElement | null) ?? undefined, "the ways out");
     expect(within(ways).getAllByRole("button").map((b) => b.textContent)).toEqual(["Without “zzz”, 1 event", "Clear filters"]);
