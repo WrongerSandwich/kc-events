@@ -242,12 +242,12 @@ discovery:
 # Helzberg Hall"). Hand-kept.
 venueAliases:
   Kauffman Center for the Performing Arts: [Kauffman Center, Muriel Kauffman Theatre, Helzberg Hall]
-  Nelson-Atkins Museum of Art: [Nelson-Atkins Museum, Atkins Auditorium, Tivoli Cinema, Galleries, Bloch Lobby]
+  Nelson-Atkins Museum of Art: [Nelson-Atkins Museum, Nelson Atkins, Atkins Auditorium, Tivoli Cinema, Galleries, Bloch Lobby]
   Museum of Kansas City: [JE Dunn Construction Theater, Corinthian Hall]
   Kansas City Repertory Theatre: [Copaken Stage]
   In the Lowest Ferns: [In the Lowest Ferns by NOMADA]
   # #155: the Music Hall is part of the Convention Center complex, at its address; its calendar lists the hall's shows.
-  Kansas City Convention Center: [Bartle Hall, Bartle Exhibit Hall, Kansas City Music Hall]
+  Kansas City Convention Center: [Bartle Hall, Bartle Exhibit Hall, Kansas City Music Hall, Municipal Auditorium Music Hall]
   # #155: the museum's own page names each show's gallery; the Arts Council names the museum.
   # #197: the exhibitions page names the lobby and mezzanine alone, under the museum's own header.
   Nerman Museum of Contemporary Art: [Nerman Museum, Irma Starr Gallery, McCaffree Gallery, Oppenheimer New Media Gallery, Tony and Marti Oppenheimer Gallery, Dean E. Thompson Gallery, Kansas Focus Gallery, "The Richard I. and Jeanne S. Galamba Lobby, First Floor", "The Richard I. and Jeanne S. Galamba Lobby, First Floor and The Harrison Jedel Mezzanine, Second Floor"]
@@ -274,8 +274,9 @@ venueAliases:
   Union Station Kansas City: [Union Station]
   # #137: a library branch is shown with its system, so "Central Library" and "Central Resource Library" are told apart.
   # Each is its own building; these name it, they put no two branches together.
-  Central Library (Kansas City Public Library): [Central Library]
+  Central Library (Kansas City Public Library): [Central Library, "The Durwood Film Vault, Central Library"]
   Plaza Branch (Kansas City Public Library): [Plaza Branch]
+  Waldo Branch (Kansas City Public Library): [Waldo Branch]
   # #260: Rainy Day Books names it "Johnson County Library - Central Resource" for its author talks there.
   Central Resource Library (Johnson County Library): [Central Resource Library, Johnson County Library - Central Resource]
   Blue Valley Library (Johnson County Library): [Blue Valley Library]
@@ -285,6 +286,19 @@ venueAliases:
   De Soto Library (Johnson County Library): [De Soto Library]
   Lenexa City Center Library (Johnson County Library): [Lenexa City Center Library]
   Leawood Pioneer Library (Johnson County Library): [Leawood Pioneer Library]
+  # The site review of 2026-12-23: venues that had a page for each way a listing words them ("The Midland Theatre - MO",
+  # "Uptown Theater - KC", "Tin Roof Kansas City"). With no other names listed, an entry still takes its own name with
+  # words added to it, a stage inside it among them ("Encore at Uptown Theater").
+  The Midland: []
+  Uptown Theater: []
+  Uptown Lounge: []
+  Tin Roof: []
+  Mike Kelly's Westsider: [Westsider]
+  Knuckleheads: []
+  Screenland Armour: []
+  The Blue Room: []
+  Municipal Auditorium: []
+  Kansas City Renaissance Festival: []
 
 # A venue's neighborhood (#150), for one whose pages keep placing it wrongly, is the `neighborhood` of its row in
 # data/venues.yaml (ADR 0013, amended #258), not a list here; it must be on the list above, never the catch-all.

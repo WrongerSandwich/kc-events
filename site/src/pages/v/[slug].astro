@@ -8,17 +8,24 @@ import { origin } from "../../build/origin";
 import { about } from "../../generated/about";
 import { events } from "../../generated/events";
 import { meta } from "../../generated/meta";
-import { venues } from "../../generated/venues";
+import { movedVenues, venues } from "../../generated/venues";
 import { hostOf, neighborhoodLine, samePlace } from "../../lib/events";
 import type { PublishedEvent, PublishedVenue } from "../../lib/types";
 import { venueDescription, venueFacts, venuePageJsonLd, venuePageTitle } from "../../lib/venue-page";
 import { addressLine, mapUrl, venueSlug } from "../../lib/venues";
 import "../../styles/venues.css";
 
+// Every venue's page, and a redirect from the page a venue had under another of its names.
 export function getStaticPaths() {
-  return venues.map((venue) => ({ params: { slug: venue.slug }, props: { venue, events: events.filter((e) => venueSlug(e.venue) === venue.slug) } }));
+  return [
+    ...venues.map((venue) => ({ params: { slug: venue.slug }, props: { venue, events: events.filter((e) => venueSlug(e.venue) === venue.slug) } })),
+    ...Object.entries(movedVenues).map(([slug, to]) => ({ params: { slug }, props: { to } })),
+  ];
 }
-const { venue, events: here } = Astro.props as { venue: PublishedVenue; events: PublishedEvent[] };
+type Props = { venue: PublishedVenue; events: PublishedEvent[] } | { to: string };
+const props = Astro.props as Props;
+if ("to" in props) return Astro.redirect(props.to, 301);
+const { venue, events: here } = props;
 
 // Under the venue's name, a neighborhood of the same name says only its region (#186).
 const hood = venue.neighborhood === undefined ? undefined : neighborhoodLine(samePlace(venue.neighborhood, venue.name) ? venue.region! : venue.neighborhood, venue.region!);

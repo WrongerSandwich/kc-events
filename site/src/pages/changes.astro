@@ -6,6 +6,7 @@ import { changes } from "../generated/changes";
 import { meta } from "../generated/meta";
 import { byKind, emptyLine, goneReason, startLine, wasLine } from "../lib/changes";
 import { formatLong, localDate } from "../lib/dates";
+import { kindLabel } from "../lib/slugs";
 
 const { newThisWeek, comparison } = changes;
 const kinds = byKind(newThisWeek, meta.kinds);
@@ -36,7 +37,7 @@ const empty = {
       <p class="note">{newThisWeek.length === 1 ? "1 event" : `${newThisWeek.length} events`} found for the first time in the seven days through this run.</p>
       {kinds.map(({ kind, events }) => (
         <details class="kind">
-          <summary>{kind} <span class="count">{events.length}</span></summary>
+          <summary>{kindLabel(kind)} <span class="count">{events.length}</span></summary>
           <ChangeRows rows={events.map((event) => ({ event }))} />
         </details>
       ))}

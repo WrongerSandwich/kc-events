@@ -21,12 +21,14 @@ export const FUZZY_DATE_WINDOW_DAYS = 3;
 const DAY_MS = 86_400_000;
 
 /**
- * Case, punctuation, whitespace, and a leading "the" do not make a different title or venue. Every
+ * Case, punctuation, whitespace, and a leading "the" do not make a different title or venue. An apostrophe inside a
+ * word goes without a space, so "New Year's" and "New Years" are one word, as "BB's" and "BBs" are. Every
  * leading "the" goes, so a normalized name normalizes to itself ("The The Band" is "band" either way).
  */
 export function normalizeName(title: string): string {
   return title
     .toLowerCase()
+    .replace(/(?<=\p{L})['’‘ʼ](?=\p{L})/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
     .replace(/^(?:the )+/, "");

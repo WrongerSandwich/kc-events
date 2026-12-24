@@ -825,9 +825,9 @@ test("a shared range link opens Custom dates… with its dates in the fields", a
 test("the venue sort puts each venue's rows under its own heading", async ({ page }) => {
   await on(page, BUILD_DAY, "/explore?sort=venue");
   await expect(page.locator("article.row button.save").first()).toBeAttached(); // hydrated
-  // In document order: [true, venue] for a heading, [false, venue] for a row.
+  // In document order: [true, venue] for a heading, [false, venue] for a row, in full from its title (the row shows a short name).
   const items = await page.locator(".results > h2, .results > article.row").evaluateAll((els) =>
-    els.map((el) => [el.tagName === "H2", (el.tagName === "H2" ? el : el.querySelector(".venue")!).textContent ?? ""] as const),
+    els.map((el) => [el.tagName === "H2", (el.tagName === "H2" ? el.textContent : el.querySelector(".where")!.getAttribute("title")) ?? ""] as const),
   );
   expect(items[0]![0], "a heading comes first").toBe(true);
   let heading = "";
@@ -993,7 +993,7 @@ test("a past event's page says it has ended in its HTML, is noindex, and sends t
   expect(html).toContain('"startDate":"2026-10-03T20:00:00-05:00"');
   await page.goto("/e/evt_e2e000000010");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Already happened");
-  await expect(page.getByRole("link", { name: "More at Midland Theatre" })).toHaveAttribute("href", "/v/midland-theatre");
+  await expect(page.getByRole("link", { name: "More at The Midland" })).toHaveAttribute("href", "/v/midland");
   await expect(page.locator(".passed").getByRole("link", { name: "More music" })).toHaveAttribute("href", "/k/music");
   await expect(page.locator(".primary")).toHaveCount(0);
   await expect(page.locator("summary", { hasText: "Add to calendar" })).toHaveCount(0);
@@ -1242,7 +1242,7 @@ test("the changes page lists the run's new picks, moves, new events by kind, and
   await expect(section("Moved").getByRole("link", { name: "Friday night jazz", exact: true })).toBeVisible();
   await expect(section("Moved")).toContainText("Was Thu Oct 8 · 8:00 pm");
   await expect(section("New this week")).toContainText("10 events found for the first time in the seven days through this run.");
-  await expect(section("New this week").locator("summary").first()).toHaveText("music 2");
+  await expect(section("New this week").locator("summary").first()).toHaveText("Music 2");
   await expect(section("Cancelled or gone").locator("li").first()).toHaveText(/Thursday songwriter night\s*Olathe Jazz Hall · Thu Oct 8 · 7:00 pm\s*No longer on the page it was listed on/);
   await expect(section("Cancelled or gone").getByRole("link").first()).toHaveAttribute("href", "https://example.com/olathe/songwriters");
   await expect(section("Cancelled or gone").locator("li").nth(1)).toHaveText(/Cancelled matinee\s*Cancelled/);
@@ -1335,6 +1335,40 @@ test("a venue's, a kind's and a region's rows save, with no Svelte runtime, and 
   }
   await on(page, BUILD_DAY, "/explore?saved=1");
   await expect(page.getByRole("article").getByRole("heading")).toHaveText(["Fabio Frizzi plays Fulci"]);
+});
+
+test("the header marks the page it is on, and the saved view has its own heading and mark", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "Site" });
+  const marked = nav.locator("[aria-current]");
+  await on(page, BUILD_DAY, "/");
+  await expect(marked).toHaveCount(0);
+  await on(page, BUILD_DAY, "/about");
+  await expect(marked).toHaveText("About");
+  await on(page, BUILD_DAY, "/about/how-it-works");
+  await expect(marked).toHaveAttribute("aria-current", "true");
+  await on(page, BUILD_DAY, "/explore");
+  await expect(marked).toHaveText("Explore");
+  await nav.getByRole("link", { name: "Saved" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Saved");
+  await expect(marked).toHaveText("Saved");
+  await page.getByRole("button", { name: "Clear filters" }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explore");
+  await expect(marked).toHaveText("Explore");
+});
+
+test("coming back from an event in a folded group finds the group open and the row where it was", async ({ page }) => {
+  await on(page, new Date("2026-10-06T22:30:00-05:00"), "/explore");
+  const fold = page.locator("details.collapsed", { hasText: "earlier today" });
+  await fold.locator("summary").click();
+  const row = fold.locator("article.row").first();
+  await expect(row).toBeVisible();
+  const top = (await row.boundingBox())!.y;
+  await row.getByRole("heading").getByRole("link").click();
+  await expect(page).toHaveURL(/\/e\//);
+  await page.goBack();
+  await expect(fold).toHaveAttribute("open", "");
+  await expect(row).toBeVisible();
+  expect(Math.abs((await row.boundingBox())!.y - top)).toBeLessThan(4);
 });
 
 test("an event's page is shared with a card of its own, and other pages with the site's", async ({ page, request }) => {

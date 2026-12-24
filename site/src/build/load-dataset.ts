@@ -14,7 +14,7 @@ import { optedOutVenue, outsidePlace, regionOf } from "../../../src/taxonomy.ts"
 import { toLocalDate } from "../../../src/time.ts";
 import { addDays, daysBetween, isDateOnly, isValidDate, localDate } from "../lib/dates";
 import { isPast, lastDay } from "../lib/events";
-import type { PickReason, Published, PublishedDescriptions, PublishedEvent, PublishedRedirects } from "../lib/types";
+import type { MovedVenues, PickReason, Published, PublishedDescriptions, PublishedEvent, PublishedRedirects } from "../lib/types";
 import { venuePath, venueSlug } from "../lib/venues";
 import { publishedChanges, readRunChanges } from "./changes.ts";
 import { howItWorks } from "./how-it-works.ts";
@@ -268,6 +268,20 @@ function pastRedirects(records: readonly Event[], past: readonly PastEvent[], pa
 }
 
 /**
+ * Where a venue page's old URL goes once venueAliases files its name under another venue: /v/midland-theater to
+ * /v/midland. For each name a record that keeps a venue page up gives (recentVenues) whose own slug has no page in this
+ * build, the page the venue is on. A street address or generic words never had a page to move.
+ */
+function movedVenuePages(records: readonly Event[], config: RunConfig, today: string, venueSlugs: ReadonlySet<string>): MovedVenues {
+  const moved: MovedVenues = {};
+  for (const { venue } of recentVenues(records, { ...config, venueAliases: {} }, today)) {
+    const [from, to] = [venueSlug(venue), venueSlug(venueAndRoom(venue, config.venueAliases).venue)];
+    if (from !== "" && !venueSlugs.has(from) && venueSlugs.has(to)) moved[from] = `/v/${to}`;
+  }
+  return moved;
+}
+
+/**
  * `venuesPath`: the venue table (#137); with none, or no file there, every venue page has its events alone.
  * `archiveDir`: the job's archive, by default `archive/` beside the dataset, which keeps a quiet venue's page up.
  */
@@ -363,13 +377,16 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     recent: recentVenues(records, config, today),
   });
 
+  const venueSlugs = new Set(venues.map((v) => v.slug));
+
   return {
     events,
     ended,
-    redirects: pastRedirects(records, past, pages, new Set(venues.map((v) => v.slug))),
+    redirects: pastRedirects(records, past, pages, venueSlugs),
     descriptions,
     changes,
     venues,
+    movedVenues: movedVenuePages(records, config, today, venueSlugs),
     kinds: config.kinds,
     regions: [...Object.keys(config.neighborhoods), ELSEWHERE_IN_THE_METRO],
     lastSuccessfulRun: dataset.lastSuccessfulRun,

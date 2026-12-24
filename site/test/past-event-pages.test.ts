@@ -78,6 +78,15 @@ describe("past event pages", () => {
     expect(p.redirects).toEqual({ evt_00000000000a: "/v/kauffman-center-for-the-performing-arts" });
   });
 
+  it("sends the page a venue had under another name to the page it is on, and a street address or generic words nowhere", () => {
+    const config = `neighborhoods:\n  Central KC: [Crossroads, Downtown]\nvenueAliases:\n  The Midland: []\n  Zhou B Art Center KC: [1801 East 18th Street]\n`;
+    const at = (id: string, venue: string) => expired(id, venue, 60, "past", { neighborhood: "Downtown" });
+    const records = [activeEvent(), at("evt_00000000000a", "Midland Theater"), at("evt_00000000000b", "The Midland Theatre - MO"), at("evt_00000000000c", "The Midland"), at("evt_00000000000d", "1801 East 18th Street")];
+    const p = loadPublished(write(dataset(records), config));
+    expect(p.venues.map((v) => v.slug)).toContain("midland");
+    expect(p.movedVenues).toEqual({ "midland-theater": "/v/midland", "midland-theatre-mo": "/v/midland" });
+  });
+
   it("redirects nothing when the venue has no page in the build, a street address or generic words", () => {
     expect(redirects(write(dataset([activeEvent(), expired("evt_00000000000a", "1120 Central Avenue, Kansas City, KS 66102", 60), expired("evt_00000000000b", "Galleries", 60)])))).toEqual({});
   });

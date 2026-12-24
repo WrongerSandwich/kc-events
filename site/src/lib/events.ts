@@ -1,5 +1,6 @@
 import { addDays, formatDay, isDateOnly, localDate, weekday } from "./dates";
 import type { PickReason, PublishedEvent } from "./types";
+import { shortVenue } from "./venue-names";
 
 export function isDated(e: PublishedEvent): boolean {
   return e.recurrence !== "recurring";
@@ -200,6 +201,11 @@ export function samePlace(neighborhood: string, venue: string): boolean {
 /** What a check confirmed: a recurring event has a schedule rather than a date (#186). */
 export function verifiedLabel(e: PublishedEvent): string {
   return e.recurrence === "recurring" ? "Schedule and venue verified" : "Date and venue verified";
+}
+
+/** Where an event is, in a list's one narrow line: venueLine with the venue's short name. */
+export function shortVenueLine(e: PublishedEvent): string {
+  return venueLine({ ...e, venue: shortVenue(e.venue) });
 }
 
 /** Where an event is, as cards and lists say it: the venue, then the room when the page named one. */
