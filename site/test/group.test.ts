@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { SHORTLIST_GROUP, groupResults, resultEvents, rowDate } from "../src/lib/group";
 import { DEFAULT_FILTERS, EVERY_DATE, type Filters } from "../src/lib/query";
+import { hasBegun } from "../src/lib/events";
+import { dateTile } from "../src/lib/tile";
 import { event } from "./fixtures/event";
 import { found } from "./fixtures/found";
 
@@ -248,5 +250,35 @@ describe("shortlist (#132)", () => {
   it("keeps the link's order and heading under the venue sort too", () => {
     const groups = groupResults(all, f({ ids: ["fri7", "tue"], sort: "venue" }), today, none);
     expect(groups.map((g) => [g.heading, g.events.map((e) => e.id)])).toEqual([["Shortlist · 2 events", ["fri7", "tue"]]]);
+  });
+});
+
+describe("earlier today (the UX review of 2026-12-23)", () => {
+  const fri = "2026-10-09";
+  const keys = (list: typeof all, now: string | undefined, over: Partial<Filters> = {}, saved: ReadonlySet<string> = none) =>
+    groupResults(list, f(over), fri, saved, now).map((g) => [g.key, g.events.map((e) => e.id), g.collapsed]);
+  const sat = event({ id: "sat", title: "Saturday", start: "2026-10-10T19:00:00-05:00" });
+
+  it("folds what has begun after the rest of today, and takes today's place once all of it has", () => {
+    const list = [fri7, fri5, friAll, sat];
+    expect(keys(list, undefined).map(([k]) => k)).toEqual([fri, "2026-10-10"]);
+    expect(keys(list, `${fri}T16:59`).map(([k]) => k)).toEqual([fri, "2026-10-10"]);
+    expect(keys(list, `${fri}T17:00`)).toEqual([[fri, ["friAll", "fri7"], false], ["earlier-today", ["fri5"], true], ["2026-10-10", ["sat"], false]]);
+    expect(keys([fri7, fri5, sat], `${fri}T21:00`)).toEqual([["earlier-today", ["fri5", "fri7"], true], ["2026-10-10", ["sat"], false]]);
+  });
+
+  it("is open when it is all there is, and never folds a save", () => {
+    expect(keys([fri5], `${fri}T21:00`)).toEqual([["earlier-today", ["fri5"], false]]);
+    expect(keys([fri5, sat], `${fri}T21:00`, { saved: true }, new Set(["fri5", "sat"])).map(([k]) => k)).toEqual([fri, "2026-10-10"]);
+  });
+
+  it("folds a span only on its last day, and has the card's answer to whether it has begun", () => {
+    const span = event({ id: "span", title: "Span", start: "2026-10-08T17:00:00-05:00", end: "2026-10-09T15:00:00-05:00" });
+    const night = event({ id: "night", title: "Night", start: "2026-10-09T20:00:00-05:00", end: "2026-10-10T01:00:00-05:00" });
+    const cases = [span, night, fri5, friAll, onNow, event({ id: "s2", title: "S2", start: "2026-10-08T17:00:00-05:00", end: "2026-10-09" }), event({ id: "s3", title: "S3", start: "2026-10-09T17:00:00-05:00", end: "2026-10-10" })];
+    for (const e of cases) for (const hour of ["09:00", "15:00", "17:00", "20:00", "23:59"]) {
+      const now = `${fri}T${hour}`;
+      expect([e.id, hour, hasBegun(e, now)]).toEqual([e.id, hour, dateTile(e, fri, now).started === true]);
+    }
   });
 });

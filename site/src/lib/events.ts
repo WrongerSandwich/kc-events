@@ -50,6 +50,18 @@ export function isPast(e: PublishedEvent, today: string): boolean {
   return last !== undefined && last < today;
 }
 
+/**
+ * A timed one-off on its last day (a single night's only one) whose start has passed at `now`, the visitor's wall clock
+ * (nowIn's form): nothing left of it to arrive for, as a card's tile has it (dateTile's `started`; a test holds the two
+ * to one answer). A last day that closes before the start's hour is timed by its close. With no time given, never.
+ */
+export function hasBegun(e: PublishedEvent, now: string): boolean {
+  if (e.recurrence !== "one-off" || e.start === undefined || isDateOnly(e.start) || lastDay(e) !== localDate(now)) return false;
+  const start = e.start.slice(11, 16);
+  const end = isMultiDay(e) && !isDateOnly(e.end!) ? e.end!.slice(11, 16) : start;
+  return now.slice(11, 16) >= (end < start ? end : start);
+}
+
 /** Ends on a later day than it starts (lastDay, so a night past midnight does not); a start-less run counts. */
 export function isMultiDay(e: PublishedEvent): boolean {
   const first = firstDay(e);

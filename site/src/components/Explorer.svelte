@@ -9,7 +9,7 @@
   import { formatDay } from "../lib/dates";
   import { groupResults, isTrailingGroup, PASSED_GROUP, resultEvents, SHORTLIST_GROUP } from "../lib/group";
   import { toIcs } from "../lib/ics";
-  import { DEFAULT_FILTERS, EVERY_DATE, filterPills, isDefault, isImpliedWhen, parseQuery, shortlistQuery, toQuery, WHEN_LABELS, type Filters } from "../lib/query";
+  import { DEFAULT_FILTERS, EVERY_DATE, filterPills, isDefault, isImpliedWhen, parseQuery, shortlistQuery, toQuery, WHEN_LABELS, withSearch, type Filters } from "../lib/query";
   import { saves } from "../lib/saves";
   import { shortcutsOn } from "../lib/shortcuts";
   import { kindLabel, slugify } from "../lib/slugs";
@@ -166,10 +166,20 @@
     if (e.key !== "Escape" || e.isComposing) return;
     e.preventDefault();
     if (filters.q === "") search.blur();
-    else void change({ ...filters, q: "" });
+    else void searchFor("");
   }
 
-  let groups = $derived(groupResults(events, filters, today, saved));
+  // Whether the search began on every date, chosen (the front page's Browse all): clearing it goes back there rather
+  // than to the week, which is what a link with no dates would mean.
+  let fromEveryDate = false;
+  function searchFor(q: string) {
+    const every = "preset" in filters.when && filters.when.preset === "all";
+    if (filters.q.trim() === "") fromEveryDate = every;
+    const next = withSearch(filters, q);
+    return change(q.trim() === "" && every && fromEveryDate ? { ...next, when: EVERY_DATE } : next);
+  }
+
+  let groups = $derived(groupResults(events, filters, today, saved, clock.now));
   // Under the date sort only, after the last dated day, above Always there and Already happened; the venue sort has no
   // days to follow.
   let more = $derived(filters.sort === "date" ? keepGoing(events, filters, today, saved) : undefined);
@@ -257,7 +267,7 @@
      filter rail beside it on wide windows and under it on phones, outside the filter sheet. -->
 <div class="explorer" style={barHeight > 0 ? `--bar-height: calc(${barHeight}px + var(--bar-top, 0px))` : undefined}>
   <div class="bar" bind:this={bar} bind:offsetHeight={barHeight}>
-    <label class="search"><span class="visually-hidden">Search</span><input type="search" bind:this={search} value={filters.q} oninput={(e) => change({ ...filters, q: e.currentTarget.value })} onkeydown={escapeSearch} aria-keyshortcuts={shortcut ? "/" : undefined} placeholder="Search events, venues, places" />{#if mounted && shortcut}<kbd class="hint" aria-hidden="true">/</kbd>{/if}</label>
+    <label class="search"><span class="visually-hidden">Search</span><input type="search" bind:this={search} value={filters.q} oninput={(e) => searchFor(e.currentTarget.value)} onkeydown={escapeSearch} aria-keyshortcuts={shortcut ? "/" : undefined} placeholder="Search events, venues, places" />{#if mounted && shortcut}<kbd class="hint" aria-hidden="true">/</kbd>{/if}</label>
     <a class="skip" href="#results">Skip to results</a>
     <!-- Rows are two Tab stops each, so a week is hundreds of stops from Keep going and the footer (audit 2026-10-21,
          A8): this one lands after the last dated row. -->
