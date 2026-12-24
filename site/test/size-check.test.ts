@@ -64,6 +64,6 @@ describe("budgets", () => {
     // Held as a number too, so a change to the pick constants cannot hand the code more room unseen: what the code may
     // weigh moves only with a measured change to the code, here and in FRONT_PAGE_BYTES together.
     // 58,000 since the venue drawings took 5,200 (#149), and before that 52,800 since Svelte's runtime grew by 2,700 bytes between 5.57.3 and 5.60.2 (the comment on FRONT_PAGE_BYTES).
-    expect(front).toBe(59_000);
+    expect(front).toBe(59_200);
   });
 });

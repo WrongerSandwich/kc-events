@@ -129,10 +129,38 @@ describe("Explorer", () => {
     expect(railKind(/^Film,/)).toHaveAttribute("aria-pressed", "true");
     // The sheet leaves the kinds to the bar on phones, so Filters (n) leaves them out; it counts the rest.
     expect(screen.getByRole("button", { name: "Filters" })).toBeInTheDocument();
+    // So it does the dates, which are the bar's menu.
     await fireEvent.click(within(screen.getByRole("group", { name: "When" })).getByRole("button", { name: "Next 30 days" }));
-    expect(screen.getByRole("button", { name: "Filters (1)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Filters" })).toBeInTheDocument();
     await fireEvent.click(film);
     expect(location.search).toBe("?when=30d");
+  });
+
+  it("offers the rail's dates in the bar's menu for phones, the same filter, with Custom dates opening the sheet's fields", async () => {
+    vi.setSystemTime(new Date("2026-10-09T01:00:00Z")); // Thursday evening in Kansas City
+    render(Explorer);
+    flushSync();
+    const menu = screen.getByRole<HTMLSelectElement>("combobox", { name: "Dates" });
+    const offered = () => [...menu.options].map((o) => o.textContent);
+    expect(offered()).toEqual(["Today", "Fri", "Sat", "Sun", "This weekend", "This week", "Next 7 days", "Next 30 days", "Every date", "Custom dates…"]);
+    expect(menu.selectedOptions[0]).toHaveTextContent("This week");
+    await fireEvent.change(menu, { target: { value: "2026-10-10..2026-10-10" } });
+    expect(location.search).toBe("?when=2026-10-10..2026-10-10");
+    await fireEvent.change(menu, { target: { value: "all" } });
+    expect(location.search).toBe("?when=all");
+    await fireEvent.change(menu, { target: { value: "custom" } });
+    // Nothing is filtered until two dates are picked, so the menu still names what is.
+    expect(location.search).toBe("?when=all");
+    expect(menu.value).toBe("all");
+    expect(document.querySelector("#filter-sheet")).toHaveClass("open");
+    expect(screen.getByLabelText("From").closest("details")).toHaveAttribute("open");
+    expect(screen.getByLabelText("From")).toHaveFocus();
+    cleanup();
+    history.replaceState(null, "", "/explore?when=2026-10-20..2026-10-25");
+    render(Explorer);
+    const linked = screen.getByRole<HTMLSelectElement>("combobox", { name: "Dates" });
+    await Promise.resolve(); // the range's option joins with the range; Svelte sets the menu to it a microtask later
+    expect(linked.selectedOptions[0]).toHaveTextContent("Oct 20–25");
   });
 
   it("keeps a short On now as an open day group, under any when-filter", () => {
@@ -157,7 +185,7 @@ describe("Explorer", () => {
     expect(within(when).getByRole("button", { name: "Sat" })).toHaveAttribute("aria-pressed", "true");
     expect(within(when).getByRole("button", { name: "Sun" })).toHaveAttribute("aria-pressed", "false");
     // A chip's range is on its chip, so Custom dates… stays closed.
-    expect(screen.getByText("Custom dates…").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText("Custom dates…", { selector: "summary" }).closest("details")).not.toHaveAttribute("open");
   });
 
   it("keeps going to next week below the last day, a link that adds the days in place, with every date beside it (#183)", async () => {
@@ -264,14 +292,14 @@ describe("Explorer", () => {
 
   it("keeps the From and To fields behind Custom dates…, open when the link carries a range", () => {
     render(Explorer);
-    const custom = screen.getByText("Custom dates…").closest("details")!;
+    const custom = screen.getByText("Custom dates…", { selector: "summary" }).closest("details")!;
     expect(custom).not.toHaveAttribute("open");
     expect(custom).toContainElement(screen.getByLabelText("From"));
     expect(custom).toContainElement(screen.getByLabelText("To"));
     cleanup();
     history.replaceState(null, "", "/explore?when=2026-10-09..2026-10-10");
     render(Explorer);
-    expect(screen.getByText("Custom dates…").closest("details")).toHaveAttribute("open");
+    expect(screen.getByText("Custom dates…", { selector: "summary" }).closest("details")).toHaveAttribute("open");
   });
 
   it("renders the phone filter sheet closed from the first render, behind a Filters button that opens it", async () => {

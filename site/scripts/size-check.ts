@@ -106,8 +106,9 @@ export const BUDGETS: { page: string; budget: number; build: "real" | "fixture" 
   // 57,079 build), and 2,700 for Svelte's own runtime (5.57.3 to 5.60.2: its chunk went from 16,772 bytes to 19,402 when
   // its batching was reworked in 5.58.1, with none of this site's code changed; measured 2,716 against a 57,737 build),
   // and 300 for a search covering every date and today's begun events folding into Earlier today (measured 265 against a
-  // 60,585 build)
-  { page: "explore.html", budget: 60_900, build: "fixture" },
+  // 60,585 build), and 1,600 for the phone bar's date menu, a span's last day said in its rows, and the saves store in a
+  // file of its own (measured 1,551 against a 60,850 build)
+  { page: "explore.html", budget: 62_500, build: "fixture" },
   // The real explorer, the week's events and all: about 190 KB at the raw-payload guard, so this trips only on a jump.
   { page: "explore.html", budget: 200_000, build: "real" },
   // A page with no island of its own loads no Svelte runtime: the header's Saved link and staleness banner are plain
@@ -120,8 +121,9 @@ export const BUDGETS: { page: string; budget: number; build: "real" | "fixture" 
   // the 404's shell; the facts pass's corrections were 380 bytes of it), so this trips on a runtime or a second copy
   // of the sheet, and on a section added without a look. And 300 for the diagrams' Deco dress (#310): the thick and thin
   // rule heading each figure, the double hairline between the run's phases, the labels in the display capitals, the
-  // phases as a list of lists, and a swatch on each line of the spend key (measured 280 against a 29,815 build).
-  { page: "about/how-it-works.html", budget: 30_300, build: "fixture" },
+  // phases as a list of lists, and a swatch on each line of the spend key (measured 280 against a 29,815 build). And 200 for the
+  // saves store the header reads in a file of its own, now that the lists' Save reads it too (measured 142 against a 30,273 build).
+  { page: "about/how-it-works.html", budget: 30_500, build: "fixture" },
 ];
 
 function main(): void {
@@ -152,7 +154,8 @@ function main(): void {
   // Venue, kind and region pages load no Svelte runtime since #195, which took 20 KB off each (Screenland's venue page
   // 36.9 to 17.1 KB, Central KC 58.3 to 38.4 KB, on the 10-19 run), so their ceilings came down by as much. The event
   // page's ceiling rises with its data too: the 10-26 run's largest (Judy Chicago at the Nerman) was 40.0 KB, so 45 KB.
-  for (const [dir, kind, budget] of [["e", "event", 45_000], ["v", "venue", 20_000], ["k", "kind", 80_000], ["r", "region", 80_000]] as const) {
+  // A venue's rows have had a Save since 2026-12-23, a button each and its script: 1.4 KB on the largest, so 22 KB.
+  for (const [dir, kind, budget] of [["e", "event", 45_000], ["v", "venue", 22_000], ["k", "kind", 80_000], ["r", "region", 80_000]] as const) {
     const pagesDir = join(dist, dir);
     const pages = existsSync(pagesDir) ? readdirSync(pagesDir).filter((f) => f.endsWith(".html")) : [];
     const largest = pages

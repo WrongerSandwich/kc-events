@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import UiIcon from "../../components/UiIcon.svelte";
+import ListSaves from "../../components/ListSaves.astro";
 import VenueArt from "../../components/VenueArt.astro";
 import VenueEvents from "../../components/VenueEvents.svelte";
 import { origin } from "../../build/origin";
@@ -47,6 +48,7 @@ const map = mapUrl(venue);
   <section aria-label={`Events at ${venue.name}`}>
     <VenueEvents events={here} />
   </section>
+  <ListSaves />
   {/* The venue's own way in (#188): For venues says how to correct a listing or ask for a calendar page to be read. */}
   <p class="venue-all"><a href="/about#for-venues">Is this your venue? How to correct a listing</a> · <a href="/venues">All venues</a></p>
 </Base>

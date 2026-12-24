@@ -1,0 +1,9 @@
+---
+// The script that brings a build-rendered list's Save buttons to life (list-saves.ts), once on the page, after the list.
+---
+<script>
+  import { wireSaves } from "./list-saves";
+  import { saves } from "../lib/saves";
+
+  wireSaves(document, saves());
+</script>

@@ -198,10 +198,24 @@ describe("rowDate's line", () => {
     const timed = event({ id: "timed", title: "Festival", start: "2026-10-29T18:00:00-05:00", end: "2026-10-31T22:00:00-05:00" });
     expect(rowDate(timed, today).line).toBe("6:00 pm · through Sat Oct 31");
     expect(rowDate(timed, "2026-10-30").line).toBe("6:00 pm · through Sat Oct 31");
-    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29, 6:00 pm–Sat Oct 31");
-    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29, 6:00 pm–Sat Oct 31");
+    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29–Sat Oct 31, 6:00 pm");
+    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29–Sat Oct 31, 6:00 pm");
     const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
-    expect(rowDate(comedy, "2026-10-10").line).toBe("8:30 pm · through Sat Oct 10");
+    expect(rowDate(comedy, "2026-10-09").line).toBe("8:30 pm · through Sat Oct 10");
+  });
+
+  it("says a span's last day is its last, whether it is today or a day ahead", () => {
+    const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
+    expect(rowDate(comedy, "2026-10-10").line).toBe("8:30 pm · last day");
+    expect(rowDate(comedy, today, false, "2026-10-09").line).toBe("8:30 pm · through Sat Oct 10");
+    expect(rowDate(comedy, today, false, "2026-10-10").line).toBe("8:30 pm · last day");
+    expect(rowDate(festNow, "2026-10-07").line).toBe("Last day");
+  });
+
+  it("never joins a run's opening hour to its closing day with a dash, which reads as a time range", () => {
+    const run = event({ id: "run", title: "Play", recurrence: "limited-run", start: "2026-10-20T19:30:00-05:00", end: "2026-11-14" });
+    expect(rowDate(run, today).line).toBe("7:30 pm · through Sat Nov 14");
+    expect(rowDate(run, today, true).line).toBe("Tue Oct 20–Sat Nov 14, 7:30 pm");
   });
 
   it("writes the time, no time listed for a date-only start, a span, or a schedule", () => {

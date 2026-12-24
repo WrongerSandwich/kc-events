@@ -222,8 +222,8 @@ function eventSchedule(e: PublishedEvent): object | undefined {
  * The entity is the site's own page (`url` and `@id`, as the front and landing pages' ItemLists and the breadcrumb
  * name it), with no `sameAs`: that names another page about the same thing, which the venue's listing is not (#301).
  * The venue's page is the offers' `url` (#189). The description is the page's description text, then the why-line,
- * else the meta description's when-and-where sentence, so it is never empty. `image` is the site's share card (no
- * event imagery, spec section 7). Offers only when the own page stated a price (eventOffers). The venue's table row
+ * else the meta description's when-and-where sentence, so it is never empty. `image` is the event's share card,
+ * drawn from its listing (no event imagery, spec section 7). Offers only when the own page stated a price (eventOffers). The venue's table row
  * (#137), when it has an address, gives the place its street address and position, and the place is named by the
  * venue's name alone (#301); without one the neighborhood goes in the place's name, since it is not a postal locality
  * and the city the address gives is all else that says where (#189). The row is the organizer when the event was read

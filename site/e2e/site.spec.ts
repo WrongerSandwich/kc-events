@@ -227,16 +227,23 @@ test.describe("the explorer's active slice at 390 px", () => {
     await on(page, BUILD_DAY, "/explore?when=30d&kind=music");
     // A kind is its pressed chip in the bar's row and a pill too, which stays in sight when the chip is swiped away.
     const pills = page.getByRole("list", { name: "Active filters" }).getByRole("button");
-    await expect(pills).toHaveText(["Next 30 days", "Music"]);
+    // The date's pill gives way to the date menu on a phone.
+    await expect(pills).toHaveText(["Music"]);
+    const dates = page.getByRole("combobox", { name: "Dates" });
+    await expect(dates).toHaveValue("30d");
     await expect(page.getByRole("group", { name: "Kinds" }).getByRole("button", { name: /^Music\b/ })).toHaveAttribute("aria-pressed", "true");
     for (const pill of await pills.all()) await expect(pill).toBeInViewport();
     await expect(page.locator("#filter-sheet")).toBeHidden();
-    await page.getByRole("button", { name: "Remove Next 30 days" }).click();
+    await dates.selectOption({ label: "Every date" });
     await expect(page).toHaveURL("/explore?when=all&kind=music");
-    // Every date is not what the page opens on, so it is a filter too, with a pill that goes back to the week.
-    await expect(pills).toHaveText(["Every date", "Music"]);
-    // The kinds are the bar's on a phone, so Filters (n) counts the date alone.
-    await expect(page.getByRole("button", { name: /^Filters/ })).toHaveText("Filters (1)");
+    // The kinds and the dates are the bar's on a phone, so Filters (n) counts neither.
+    await expect(page.getByRole("button", { name: /^Filters/ })).toHaveText("Filters");
+    await page.getByRole("button", { name: "Remove Music" }).click();
+    await expect(page).toHaveURL("/explore?when=all");
+    // Custom dates opens the sheet on its fields.
+    await dates.selectOption({ label: "Custom dates…" });
+    await expect(page.locator("#filter-sheet").getByLabel("From", { exact: true })).toBeFocused();
+    await expect(dates).toHaveValue("all");
   });
 
   test("scrolled, the bar keeps the kinds, the sort and Filters at the top and lets search go (the 2026-10-25 critique)", async ({ page }) => {
@@ -380,9 +387,9 @@ test.describe("the explorer's active slice at 390 px", () => {
   });
 
   test("returns to the first result when a pill is removed deep in the list", async ({ page }) => {
-    await on(page, BUILD_DAY, "/explore?when=30d");
+    await on(page, BUILD_DAY, "/explore?when=30d&region=central-kc");
     await deepInTheList(page);
-    await page.getByRole("button", { name: "Remove Next 30 days" }).click();
+    await page.getByRole("button", { name: "Remove Central KC" }).click();
     await expectFirstResultInView(page);
   });
 });
@@ -414,6 +421,7 @@ test("without JavaScript, a filtered link says the filters need it", async ({ br
   // So are the controls that would do nothing under it: search, sort, the phone bar's dates and export.
   await expect(page.getByRole("searchbox")).toBeHidden();
   await expect(page.getByRole("combobox", { name: "Sort" })).toBeHidden();
+  await expect(page.getByRole("combobox", { name: "Dates" })).toBeHidden();
   await expect(page.locator(".bar-kinds")).toBeHidden();
   await expect(page.getByRole("button", { name: /^Export/ })).toBeHidden();
   expect(violations).toEqual([]);
@@ -499,8 +507,8 @@ for (const width of [1280, 1440]) {
   }
 }
 
-// The fixture's haunted house opens later with a start time, so it carries both: "10:00 am–Wed Nov 18" under its day,
-// and the widest line in the venue sort, "Wed Oct 28, 10:00 am–Wed Nov 18".
+// The fixture's haunted house opens later with a start time, so it carries both: "10:00 am · through Wed Nov 18" under its day,
+// and the widest line in the venue sort, "Wed Oct 28–Wed Nov 18, 10:00 am".
 for (const width of [1024, 1280, 1440]) {
   for (const path of EXPLORER_SORTS) {
     test(`no explorer row truncates its date, and every row shows its neighborhood, at ${width} px on ${path}`, async ({ page }) => {
@@ -796,14 +804,14 @@ test("From and To wait behind Custom dates…, out of the Tab order until it ope
   await expect(page.getByLabel("From")).toBeHidden();
   await page.getByRole("button", { name: "Every date", exact: true }).focus();
   await page.keyboard.press("Tab");
-  const custom = page.getByText("Custom dates…");
+  const custom = page.locator("summary", { hasText: "Custom dates…" });
   await expect(custom).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".rail button.kind").first()).toBeFocused(); // past the closed fields, to the kinds
   await custom.click();
   await custom.focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("From")).toBeFocused();
+  await expect(page.locator("#filter-sheet").getByLabel("From", { exact: true })).toBeFocused();
 });
 
 test("a shared range link opens Custom dates… with its dates in the fields", async ({ page }) => {
@@ -811,7 +819,7 @@ test("a shared range link opens Custom dates… with its dates in the fields", a
   await on(page, BUILD_DAY, "/explore?when=2026-10-09..2026-10-12");
   await expect(page.getByLabel("From")).toBeVisible();
   await expect(page.getByLabel("From")).toHaveValue("2026-10-09");
-  await expect(page.getByLabel("To")).toHaveValue("2026-10-12");
+  await expect(page.getByLabel("To", { exact: true })).toHaveValue("2026-10-12");
 });
 
 test("the venue sort puts each venue's rows under its own heading", async ({ page }) => {
@@ -939,17 +947,17 @@ test("explorer rows read their dates relative to the day headings and the sort",
   await expect(row("Closing exhibition")).toHaveText("Closes Sun Oct 11");
   await expect(row("Artboards")).toHaveText("Closes Thu Dec 31");
   // A multi-day one-off is under each of its days, never under On now (#90).
-  await expect(row("November festival")).toHaveText(["Through Sun Nov 22", "Through Sun Nov 22", "Through Sun Nov 22"]);
+  await expect(row("November festival")).toHaveText(["Through Sun Nov 22", "Through Sun Nov 22", "Last day"]);
   await expect(page.locator("details.collapsed article.row", { has: page.getByRole("heading", { name: "November festival" }) })).toHaveCount(0);
   await expect(page.locator(".count")).toHaveText("9 events"); // the festival's three rows count once
-  await expect(row("Haunted house")).toHaveText("10:00 am–Wed Nov 18");
+  await expect(row("Haunted house")).toHaveText("10:00 am · through Wed Nov 18");
   const verified = page.locator("article.row", { has: page.getByRole("heading", { name: "Fabio Frizzi plays Fulci" }) }).locator(".verified");
   await expect(verified.locator('[aria-hidden="true"]')).toHaveText("✓ Oct 3");
   await expect(verified.locator(".visually-hidden")).toHaveText("Date and venue verified Oct 3");
   await expect(verified).toHaveAttribute("title", "Date and venue verified Oct 3");
   await on(page, BUILD_DAY, "/explore?when=all&sort=venue");
   await expect(row("Friday night jazz")).toHaveText("Fri Oct 9 · 8:00 pm");
-  await expect(row("Haunted house")).toHaveText("Wed Oct 28, 10:00 am–Wed Nov 18");
+  await expect(row("Haunted house")).toHaveText("Wed Oct 28–Wed Nov 18, 10:00 am");
 });
 
 test("an event page exists, downloads a calendar, and knows when it has passed", async ({ page }) => {
@@ -1314,4 +1322,30 @@ test("the header's Saved count follows a Save on the explorer, and a page with n
   expect(scripts.length).toBeGreaterThan(0);
   expect(scripts.filter((s) => /client|svelte|render/i.test(s))).toEqual([]);
   await expect(page.locator("astro-island")).toHaveCount(0);
+});
+
+test("a venue's, a kind's and a region's rows save, with no Svelte runtime, and the save is there in the explorer", async ({ page }) => {
+  await on(page, BUILD_DAY, "/v/recordbar");
+  await page.getByRole("button", { name: /^Save Fabio Frizzi plays Fulci/ }).click();
+  await expect(page.getByRole("button", { name: /^Saved Fabio Frizzi plays Fulci/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("link", { name: "Saved, 1" })).toBeVisible();
+  for (const path of ["/k/music", "/r/johnson-county"]) {
+    await on(page, BUILD_DAY, path);
+    await expect(page.locator("button.save[aria-pressed]").first()).toBeVisible();
+  }
+  await on(page, BUILD_DAY, "/explore?saved=1");
+  await expect(page.getByRole("article").getByRole("heading")).toHaveText(["Fabio Frizzi plays Fulci"]);
+});
+
+test("an event's page is shared with a card of its own, and other pages with the site's", async ({ page, request }) => {
+  await on(page, BUILD_DAY, "/e/evt_e2e000000001");
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(new URL(image!).pathname).toBe("/e/evt_e2e000000001.png");
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /^Fabio Frizzi plays Fulci, Tuesday, October 6/);
+  const card = await request.get("/e/evt_e2e000000001.png");
+  expect(card.headers()["content-type"]).toBe("image/png");
+  const png = await card.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  await on(page, BUILD_DAY, "/explore");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.png$/);
 });

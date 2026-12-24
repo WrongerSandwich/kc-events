@@ -50,7 +50,7 @@ export function dateTile(e: PublishedEvent, today: string, now?: string): Tile {
  * A multi-day one-off's line under the title, on the tile's `day`. On its last day the tile already shows that day,
  * so "through" it would say the date twice ("Today 24", "7:00 pm · through Sat Oct 24"): it says "last day" instead.
  */
-function spanDetail(e: PublishedEvent, day: string, today: string): string {
+export function spanDetail(e: PublishedEvent, day: string, today: string): string {
   if (lastDay(e) !== day) return closingLine(e, today);
   const close = earlyClose(e);
   if (close !== undefined) return `Until ${formatTime(close)} · last day`;

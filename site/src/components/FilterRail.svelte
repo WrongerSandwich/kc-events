@@ -7,9 +7,11 @@
 
   // counts: what each kind's and region's chip would list (facetCounts), shown on the chip, so a dead end is seen
   // before it is pressed.
-  let { filters, today, onchange, kinds, regions, counts }: {
+  let { filters, today, onchange, kinds, regions, counts, custom = $bindable(false) }: {
     filters: Filters; today: string; onchange: (f: Filters) => void; kinds: string[]; regions: string[];
     counts: { kinds: Map<string, number>; regions: Map<string, number> };
+    /** Whether the custom dates are open: the phone bar's date menu opens them too. */
+    custom?: boolean;
   } = $props();
 
   // From Thursday, a chip for each weekend day still to come (#183), after Today: a one-day range, shareable as any.
@@ -32,7 +34,6 @@
   // The fields wait behind "Custom dates…" so the presets lead; a range in force opens it, so a shared ?when=a..b link
   // shows its dates; a day chip's range does not, since the chip shows it. Closed, a native disclosure keeps the
   // fields out of the Tab order.
-  let custom = $state(false);
   $effect(() => {
     if (rangeKey !== "" && !days.some((d) => rangeKey === `${d}..${d}`)) custom = true;
   });

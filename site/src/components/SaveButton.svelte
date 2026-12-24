@@ -7,12 +7,15 @@
   // desktop row slims the box itself. `last` is the event's last day, stored with the save so the header's count can
   // leave it out once it has passed. `when` is the event's day, said in the name so the same title on two dates reads
   // as two saves.
-  let { id, title, last, when }: { id: string; title: string; last?: string; when?: string } = $props();
+  // `plain` is a list's rendered at build with no island (a venue's, a kind's): the markup goes out with the event in
+  // data attributes, and list-saves.ts does what this component would.
+  let { id, title, last, when, plain = false }: { id: string; title: string; last?: string; when?: string; plain?: boolean } = $props();
   // Saving needs the browser's storage, so the button renders only once mounted: without JavaScript there is no
   // button that does nothing. The store is read on mount so the server never touches storage.
   let mounted = $state(false);
   let saved = $state(false);
   onMount(() => {
+    if (plain) return;
     mounted = true;
     // A save made before last days were stored (v1), or one whose date has moved, takes this page's last day.
     saves().refresh(new Map([[id, last]]));
@@ -20,11 +23,15 @@
   });
 </script>
 
-{#if mounted}
+{#snippet name()}<span class="visually-hidden">{title}{when ? `, ${when}` : ""}</span>{/snippet}
+
+{#if plain}
+  <button type="button" class="control save" data-save={id} data-last={last}><UiIcon name="bookmark" />Save {@render name()}</button>
+{:else if mounted}
   <!-- The name is the visible word, then the title and day out of sight: "Save A show, Fri Oct 9", and "Saved …" once
        pressed, so what is said is what is shown (WCAG 2.5.3). -->
   <button type="button" class="control save" aria-pressed={saved} onclick={() => saves().toggle(id, last)}>
-    <UiIcon name={saved ? "bookmark-check" : "bookmark"} />{saved ? "Saved " : "Save "}<span class="visually-hidden">{title}{when ? `, ${when}` : ""}</span>
+    <UiIcon name={saved ? "bookmark-check" : "bookmark"} />{saved ? "Saved " : "Save "}{@render name()}
   </button>
 {/if}
 
