@@ -33,7 +33,7 @@ describe("also this week", () => {
       show("span", "2026-10-06T18:00:00-05:00", { end: "2026-10-08" }),
     ];
     expect(ids(alsoThisWeek(list, wed))).toEqual(["span", "sunday"]);
-    expect(alsoWhen(list.at(-1)!, wed)).toEqual(["Wed Oct 7", "6:00 pm"]);
+    expect(alsoWhen(list.at(-1)!, wed)).toEqual(["Wed Oct 7"]); // the span began yesterday; its hour was that day's
     expect(alsoWhen(list[3]!, wed)).toEqual(["Sun Oct 11"]);
   });
 

@@ -1,6 +1,6 @@
 import { longDateLine } from "./date-line";
 import { formatDay, formatTime, isDateOnly, localDate } from "./dates";
-import { firstDay, hasStartDay, detailsUrl, venueLine } from "./events";
+import { firstDay, hasStartDay, isMultiDay, lastDay, detailsUrl, venueLine } from "./events";
 import { kindName } from "./landing";
 import { siteConfig } from "../site.config";
 import type { PublishedEvent, PublishedVenue } from "./types";
@@ -187,16 +187,15 @@ export function organizerLd(e: PublishedEvent, venue: PublishedVenue | undefined
 
 /**
  * The start and end as Event JSON-LD states them. The end only when the data has one, never a placeholder (the
- * calendar's two hours are for a calendar). A timed start with a date-only end mixes precisions: on a later day both
- * go as dates, the span being what the end says; on the same day the end goes, as the start already says it.
+ * calendar's two hours are for a calendar). A span over more than one day goes as dates: the start's hour is its first
+ * day's alone (startOn), and a timed end can be its last show's start. On one day a date-only end goes, as a timed
+ * start already says it.
  */
 function eventDates(e: PublishedEvent): { startDate: string; endDate?: string } {
   const start = e.start!;
   if (e.end === undefined) return { startDate: start };
-  if (isDateOnly(e.end) && !isDateOnly(start)) {
-    const first = localDate(start);
-    return e.end > first ? { startDate: first, endDate: e.end } : { startDate: start };
-  }
+  if (isMultiDay(e)) return { startDate: localDate(start), endDate: lastDay(e)! };
+  if (isDateOnly(e.end) && !isDateOnly(start)) return { startDate: start };
   return { startDate: start, endDate: e.end };
 }
 

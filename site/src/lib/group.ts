@@ -1,5 +1,5 @@
 import { addDays, formatDay, formatTime, isDateOnly, isValidDate } from "./dates";
-import { firstDay, hasBegun, isDated, isMultiDay, isOnNow, isOpen, isPast, lastDay, nextRunDay } from "./events";
+import { firstDay, hasBegun, isDated, isMultiDay, isOnNow, isOpen, isPast, lastDay, nextRunDay, startOn } from "./events";
 import { dateRange, matches } from "./filter";
 import type { Filters } from "./query";
 import { spanDetail } from "./tile";
@@ -33,12 +33,13 @@ export type RowDate = { line: string; datetime?: string };
  * A row's date line under its group heading: a start time or "No time listed"; for a run on now, "Closes Tue Oct 20", under
  * "On now"; for a run not yet open, "Closes Sat Nov 14" under its opening day, or "Fri–Sun, through Sun Nov 1" under the
  * first of its weekdays; for a
- * multi-day one-off, under each of its days, "8:30 pm · through Sat Oct 10" or "Through Sun Oct 11", and under its last
- * "8:30 pm · last day" (spanDetail, as on a tile; `day` is the day it is listed under); a recurring event's
+ * multi-day one-off, under its first day "8:30 pm · through Sat Oct 10" (or "Through Sat Oct 10" with no time), under a
+ * later one "Through Sat Oct 10", and under its last "Last day" (spanDetail, as on a tile; `day` is the day it is listed
+ * under); a recurring event's
  * schedule phrase. Kept short so the explorer's date column stays narrow; the front page's cards say more (closingLine).
  * With `withDay` (the venue sort, which has no day headings), the day comes first: "Fri Oct 9 · 7:00 pm",
- * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", "Thu Oct 29–Sat Oct 31, 6:00 pm". A dash joins two days only,
- * never an hour and a day, which reads as a time range.
+ * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", and with a time, which is the first day's alone,
+ * "Thu Oct 29, 6:00 pm, through Sat Oct 31". A dash joins two days only, never an hour and a day, which reads as a time range.
  */
 export function rowDate(e: PublishedEvent, today: string, withDay = false, day = today): RowDate {
   if (!isDated(e)) return { line: e.schedule ?? "" };
@@ -51,8 +52,8 @@ export function rowDate(e: PublishedEvent, today: string, withDay = false, day =
     // A run read after it opened has no start: no time, and nothing before its last day to name.
     if (e.start === undefined) return closes(e.daysLine !== undefined ? `${e.daysLine}, through ${last}` : withDay ? `Through ${last}` : `Closes ${last}`);
     const time = isDateOnly(start) ? undefined : formatTime(start);
-    if (withDay) return { line: `${formatDay(firstDay(e)!)}–${last}${time ? `, ${time}` : ""}`, datetime: start };
-    if (e.recurrence !== "limited-run") return time ? { line: spanDetail(e, day, today), datetime: start } : closes(spanDetail(e, day, today));
+    if (withDay) return { line: time ? `${formatDay(firstDay(e)!)}, ${time}, through ${last}` : `${formatDay(firstDay(e)!)}–${last}`, datetime: start };
+    if (e.recurrence !== "limited-run") return startOn(e, day) ? { line: spanDetail(e, day), datetime: start } : closes(spanDetail(e, day));
     if (e.daysLine !== undefined) return closes(`${e.daysLine}, through ${last}`);
     return time ? { line: `${time} · through ${last}`, datetime: start } : closes(`Closes ${last}`);
   }
@@ -71,14 +72,10 @@ function sortStart(e: PublishedEvent): string {
   return e.start ?? lastDay(e) ?? "";
 }
 
-/** Within one day's group: all-day first, then by time of day, so a one-off carried over from yesterday sorts by its hour. */
-function byTimeThenTitle(a: PublishedEvent, b: PublishedEvent): number {
-  return timeOfDay(a).localeCompare(timeOfDay(b)) || a.title.localeCompare(b.title);
-}
-
-/** "" for a date-only start or none (a run read after it opened), else the start from its time on; the same zone's wall times compare as strings. */
-function timeOfDay(e: PublishedEvent): string {
-  return e.start === undefined || isDateOnly(e.start) ? "" : e.start.slice(11);
+/** Within one day's group: what has no hour that day first (startOn), then by time of day; the same zone's wall times compare as strings. */
+function byTimeThenTitle(day: string): (a: PublishedEvent, b: PublishedEvent) => number {
+  const time = (e: PublishedEvent) => startOn(e, day)?.slice(11) ?? "";
+  return (a, b) => time(a).localeCompare(time(b)) || a.title.localeCompare(b.title);
 }
 
 /**
@@ -150,7 +147,7 @@ export function groupResults(events: PublishedEvent[], f: Filters, today: string
   const range = dateRange(f.when, today);
   const byDay = new Map<string, PublishedEvent[]>();
   // The saved view keeps its days whole, for the reason its On now never folds (below).
-  const begun = now === undefined || f.saved ? [] : hits.filter((e) => hasBegun(e, now)).sort(byTimeThenTitle);
+  const begun = now === undefined || f.saved ? [] : hits.filter((e) => hasBegun(e, now)).sort(byTimeThenTitle(today));
   for (const e of hits) {
     if (!isDated(e) || isOnNow(e, today) || isPast(e, today) || begun.includes(e)) continue;
     for (const day of listedDays(e, today, range)) byDay.set(day, [...(byDay.get(day) ?? []), e]);
@@ -163,7 +160,7 @@ export function groupResults(events: PublishedEvent[], f: Filters, today: string
   // Collapsed only when dated days follow it to lead instead; alone, a closed line would hide every result. The saved
   // view is a list the reader made, short and shown whole: a save folded away looks lost.
   if (onNow.length > 0) groups.push({ key: "on-now", heading: "On now", events: onNow, collapsed: onNow.length > ON_NOW_OPEN_MAX && byDay.size > 0 && !f.saved });
-  const days: ResultGroup[] = [...byDay.keys()].sort().map((day) => ({ key: day, heading: formatDay(day), events: byDay.get(day)!.sort(byTimeThenTitle), collapsed: false }));
+  const days: ResultGroup[] = [...byDay.keys()].sort().map((day) => ({ key: day, heading: formatDay(day), events: byDay.get(day)!.sort(byTimeThenTitle(day)), collapsed: false }));
   // After what is left of today, or in its place; open when it is all there is, so a search or Today never reads as empty.
   if (begun.length > 0) days.splice(byDay.has(today) ? 1 : 0, 0, { key: EARLIER_GROUP, heading: "Earlier today", events: begun, collapsed: groups.length + days.length > 0 });
   groups.push(...days);

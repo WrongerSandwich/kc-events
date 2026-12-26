@@ -1,5 +1,5 @@
-import { dayOfMonth, formatDay, formatShort, formatTime, isDateOnly, weekday } from "./dates";
-import { firstDay, hasBegun, isDated, isMultiDay, isPast, isOpen, isUnderway, lastDay } from "./events";
+import { dayOfMonth, formatDay, formatShort, formatTime, weekday } from "./dates";
+import { firstDay, hasBegun, isDated, isMultiDay, isPast, isOpen, isUnderway, lastDay, startOn } from "./events";
 import { anchorDate, bucketDontMiss, horizonBounds } from "./horizon";
 import type { PublishedEvent } from "./types";
 
@@ -69,16 +69,17 @@ export function alsoShown(also: readonly PublishedEvent[], today: string, now?: 
 
 /** What is on from today through Sunday, by the day it is next on, then the hour, then the title. */
 function inOrder(events: readonly PublishedEvent[], today: string): PublishedEvent[] {
-  const key = (e: PublishedEvent) => `${nextDay(e, today)}${isDateOnly(e.start!) ? "" : e.start!.slice(10, 16)}`;
+  const key = (e: PublishedEvent) => `${nextDay(e, today)}${startOn(e, nextDay(e, today))?.slice(10, 16) ?? ""}`;
   return events
     .filter((e) => !isPast(e, today) && nextDay(e, today) <= horizonBounds(today).sunday)
     .sort((a, b) => key(a).localeCompare(key(b)) || a.title.localeCompare(b.title));
 }
 
-/** Such a row's date, its hour on a line of its own when the page gave one. */
+/** Such a row's date, its hour on a line of its own when the page gave one for that day (startOn). */
 export function alsoWhen(e: PublishedEvent, today: string): string[] {
-  const day = formatDay(nextDay(e, today));
-  return isDateOnly(e.start!) ? [day] : [day, formatTime(e.start!)];
+  const day = nextDay(e, today);
+  const start = startOn(e, day);
+  return start === undefined ? [formatDay(day)] : [formatDay(day), formatTime(start)];
 }
 
 /** "this week" Monday to Wednesday, "this weekend" Thursday to Sunday, as the first section's heading has it. */

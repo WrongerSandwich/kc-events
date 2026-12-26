@@ -184,7 +184,9 @@ describe("horizon", () => {
     // A one-off is never "On now", which is for runs (#90): its time, if it has one, and its last day.
     expect(closingLine(event({ start: "2026-10-09", end: "2026-10-11" }), today)).toBe("Through Sun Oct 11");
     expect(closingLine(event({ start: "2026-10-09", end: "2026-10-11" }), "2026-10-10")).toBe("Through Sun Oct 11");
-    expect(closingLine(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" }), "2026-10-10")).toBe("8:30 pm · through Sat Oct 10");
+    expect(closingLine(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" }), today)).toBe("8:30 pm · through Sat Oct 10");
+    // The hour is the first day's alone.
+    expect(closingLine(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-11" }), "2026-10-10")).toBe("Through Sun Oct 11");
   });
 });
 

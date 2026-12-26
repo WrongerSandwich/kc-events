@@ -1,5 +1,5 @@
 import { addDays, formatDay, formatShort, formatTime, isDateOnly, localDate } from "./dates";
-import { firstDay, isDated, lastDay, nextPlayingDay, detailsUrl, reasonLine } from "./events";
+import { firstDay, isDated, lastDay, LATER_TIMES, nextPlayingDay, detailsUrl, reasonLine } from "./events";
 import { kindName } from "./landing";
 import type { Geo, PublishedEvent, PublishedVenue } from "./types";
 import { addressLine, venueNamed } from "./venues";
@@ -58,10 +58,13 @@ function dateStamp(date: string): string {
   return date.replace(/-/g, "");
 }
 
-/** "Starts Fri Oct 23 at 7:45 pm; ends Sun Oct 25 at 1:45 pm.": a timed start the all-day form would otherwise lose. */
-function spanNote(start: string, end: string | undefined, last: string): string {
+/**
+ * "Starts Fri Oct 23 at 7:45 pm; through Sun Oct 25. Times on later days can differ.": a timed start the all-day form
+ * would otherwise lose. A timed end is left out: on one page it is the close, on another the last show's start.
+ */
+function spanNote(start: string, last: string): string {
   const from = `Starts ${formatDay(localDate(start))} at ${formatTime(start)}`;
-  return end !== undefined && !isDateOnly(end) ? `${from}; ends ${formatDay(last)} at ${formatTime(end)}.` : `${from}; through ${formatDay(last)}.`;
+  return last > localDate(start) ? `${from}; through ${formatDay(last)}. ${LATER_TIMES}` : `${from}.`;
 }
 
 /**
@@ -83,7 +86,7 @@ function calendarTimes(e: PublishedEvent, visitFrom?: string): { allDay: boolean
     // `visitFrom`, not as its whole span, which would lay an exhibition months long across the calendar from a day
     // already gone. A feed or an export keeps the span: there it is a run to know about. `visitFrom` is the build's
     // day, so between midnight and the daily rebuild (or after a failed one) it is a day behind.
-    if (e.start !== undefined && !isDateOnly(e.start)) notes.push(spanNote(e.start, e.end, last));
+    if (e.start !== undefined && !isDateOnly(e.start)) notes.push(spanNote(e.start, last));
     else notes.push(first === undefined ? `Runs through ${formatDay(last)}.` : `Runs ${formatDay(first)} through ${formatDay(last)}.`);
     if (e.daysLine !== undefined) notes.push(`${e.daysLine} each week.`);
     notes.push("Set on one day of the run; move it to the day you go.");
@@ -98,8 +101,8 @@ function calendarTimes(e: PublishedEvent, visitFrom?: string): { allDay: boolean
   if (isDateOnly(e.start!) || (e.end !== undefined && isDateOnly(e.end) && e.recurrence === "limited-run") || last > first) {
     // A date-only start, a run's date end, or a span over more than one day (#190: a timed one-off that ends on a later
     // day is listed on the site under each of its days, so one timed block of 42 hours says less) makes the whole event
-    // all-day; a date end is exclusive. A timed start goes in the notes, and with it a timed end.
-    if (!isDateOnly(e.start!)) notes.push(spanNote(e.start!, e.end, last));
+    // all-day; a date end is exclusive. A timed start goes in the notes.
+    if (!isDateOnly(e.start!)) notes.push(spanNote(e.start!, last));
     // A date-only start means the page gave no time, not that the event runs all day (F3); a run's dates are its point.
     else if (e.recurrence !== "limited-run") notes.push("No time listed on the venue's page; check before you go.");
     const playing = e.days === undefined ? undefined : nextPlayingDay(e, first, last);
