@@ -105,6 +105,12 @@ _None._
 
 _None._
 
+## Sources gone quiet
+
+Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look.
+
+_None._
+
 ## Unmappable neighborhoods
 
 _None._
