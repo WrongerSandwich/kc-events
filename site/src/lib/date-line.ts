@@ -1,5 +1,5 @@
 import { formatLong, formatTime, isDateOnly } from "./dates";
-import { firstDay, isDated, isMultiDay, isOnNow, isUnderway, lastDay } from "./events";
+import { firstDay, isDated, isMultiDay, isUnderway, lastDay, LATER_TIMES, startOn } from "./events";
 import type { PublishedEvent } from "./types";
 
 /**
@@ -21,14 +21,15 @@ export function longDateLine(e: PublishedEvent, today: string): string {
       if (last < today) return `Closed ${formatLong(last)}`;
       const days = e.daysLine;
       // A timed start is the first night's, not every night's (the calendar file says the same), so the time goes with
-      // the opening day and only while that is ahead.
+      // the opening day and only until that is over.
       const opening = first === undefined ? undefined : isDateOnly(e.start!) ? formatLong(first) : `${formatLong(first)} at ${formatTime(e.start!)}`;
+      const opens = opening !== undefined && (!isUnderway(e, today) || startOn(e, today) !== undefined);
       if (days !== undefined) {
         // A run that plays only some weekdays says which (#143), whether or not it plays today.
-        const from = opening === undefined || isUnderway(e, today) ? "" : `${opening} `;
+        const from = opens ? `${opening} ` : "";
         return `${days} each week, ${from}through ${formatLong(last)}`;
       }
-      if (opening === undefined || isOnNow(e, today)) return `Closes ${formatLong(last)}`;
+      if (!opens) return `Closes ${formatLong(last)}`;
       return `Opens ${opening}, closes ${formatLong(last)}`;
     }
     if (first === undefined) return `Through ${formatLong(last)}`;
@@ -38,4 +39,9 @@ export function longDateLine(e: PublishedEvent, today: string): string {
   }
   const day = formatLong(first!);
   return isDateOnly(e.start!) ? day : `${day}, ${formatTime(e.start!)}`;
+}
+
+/** What goes under that line when it gives a span one time, the first day's (startOn); undefined when it does not. */
+export function laterTimesNote(e: PublishedEvent): string | undefined {
+  return isDated(e) && isMultiDay(e) && e.start !== undefined && !isDateOnly(e.start) ? `The time is the first day's. ${LATER_TIMES}` : undefined;
 }

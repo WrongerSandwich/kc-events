@@ -20,6 +20,7 @@ function report(overrides: Partial<RunReport> = {}): RunReport {
     ownPages: [],
     calledOffOnOwnPage: [],
     failingSources: [],
+    quietSources: [],
     offListNeighborhoods: [],
     venueNeighborhoods: [],
     venuesWithoutRow: [],

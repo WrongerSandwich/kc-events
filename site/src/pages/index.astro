@@ -12,6 +12,7 @@ import { venues } from "../generated/venues";
 import { origin } from "../build/origin";
 import { frontPageJsonLd } from "../lib/event-meta";
 import { alsoThisWeek } from "../lib/front-rows";
+import { holidayAhead } from "../lib/holidays";
 import { bucketDontMiss, HORIZONS } from "../lib/horizon";
 import { siteConfig } from "../site.config";
 import { alwaysTherePicks } from "../always-there";
@@ -31,6 +32,8 @@ const drawn = venues.filter((v) => Object.hasOwn(ART_PLACEMENTS, v.slug));
 const town = drawn
   .map((v) => ({ slug: v.slug, name: ART_PLACEMENTS[v.slug]!.name, count: events.filter((e) => venueSlug(e.venue) === v.slug).length }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+// A holiday in the next week, whose night is planned before the week it falls in is the front page's.
+const holiday = holidayAhead(events, meta.buildToday);
 const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta.lastSuccessfulRun);
 ---
 <Base title="Kansas City events this week" description={siteConfig.tagline} jsonLd={jsonLd} dataset>
@@ -41,6 +44,7 @@ const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta
     The picks worth going out of your way for, each with its reason. Every date is read from the venue's or organizer's
     own page; <a href="/about">here's how</a>.
   </p>
+  {holiday !== undefined && <p class="holiday"><a href={holiday.href}>{holiday.text}</a></p>}
 
   <VenueArtSymbols venues={drawn} />
   <DontMissList client:load drawn={drawn.map((v) => v.slug)} also={alsoThisWeek(events, meta.buildToday)} />
@@ -107,6 +111,7 @@ const jsonLd = frontPageJsonLd(HORIZONS.flatMap((h) => buckets[h]), origin, meta
     .lede { font-size: var(--text-sm); }
   }
   .lede { color: var(--fg-muted); margin-top: var(--space-4); max-width: 36rem; }
+  .holiday { margin-top: var(--space-3); font-weight: var(--weight-medium); }
   .note { color: var(--fg-muted); margin-top: var(--space-1); }
   .always { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
   /* Two lines a row: the name, then when and where. Schedules run long ("Saturdays & Sundays, April–November; …"),

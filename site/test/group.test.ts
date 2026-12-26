@@ -82,12 +82,12 @@ describe("groupResults", () => {
     expect(groupResults([comedy], f({ when: { preset: "today" } }), "2026-10-10", none).map((g) => g.key)).toEqual(["2026-10-10"]);
   });
 
-  it("orders a carried-over one-off among a day's rows by its time of day", () => {
+  it("puts a carried-over one-off, whose hour that day is not known, before a day's timed rows", () => {
     const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
     const sat = event({ id: "sat", title: "Matinee", start: "2026-10-10T14:00:00-05:00" });
     const satAll = event({ id: "satAll", title: "Market", start: "2026-10-10" });
     const groups = groupResults([comedy, sat, satAll], f(), today, none);
-    expect(found(groups.find((g) => g.key === "2026-10-10"), "the Saturday group").events.map((e) => e.id)).toEqual(["satAll", "sat", "comedy"]);
+    expect(found(groups.find((g) => g.key === "2026-10-10"), "the Saturday group").events.map((e) => e.id)).toEqual(["satAll", "comedy", "sat"]);
   });
 
   it("lists a show that runs past midnight under its night only", () => {
@@ -178,7 +178,8 @@ describe("rowDate's datetime", () => {
     expect(rowDate(festNow, today).datetime).toBe("2026-10-07");
     expect(rowDate(opensLater, today).datetime).toBe("2026-11-14");
     const timed = event({ id: "timed", title: "Festival", start: "2026-10-29T18:00:00-05:00", end: "2026-10-31T22:00:00-05:00" });
-    expect(rowDate(timed, today).datetime).toBe("2026-10-29T18:00:00-05:00");
+    expect(rowDate(timed, today, false, "2026-10-29").datetime).toBe("2026-10-29T18:00:00-05:00");
+    expect(rowDate(timed, today, false, "2026-10-30").datetime).toBe("2026-10-31");
     const timedRun = event({ id: "run", title: "Play", recurrence: "limited-run", start: "2026-10-20T19:30:00-05:00", end: "2026-11-14" });
     expect(rowDate(timedRun, today).datetime).toBe("2026-10-20T19:30:00-05:00");
     const weekly = event({ id: "weekly", title: "Play", recurrence: "limited-run", start: "2026-10-20", end: "2026-11-14", daysLine: "Wednesdays" });
@@ -194,28 +195,29 @@ describe("rowDate's datetime", () => {
 });
 
 describe("rowDate's line", () => {
-  it("gives a multi-day one-off its time and its last day on every day it is listed, underway or not (#90)", () => {
+  it("gives a multi-day one-off its time on its first day alone, and its last day before that day (#90)", () => {
     const timed = event({ id: "timed", title: "Festival", start: "2026-10-29T18:00:00-05:00", end: "2026-10-31T22:00:00-05:00" });
-    expect(rowDate(timed, today).line).toBe("6:00 pm · through Sat Oct 31");
-    expect(rowDate(timed, "2026-10-30").line).toBe("6:00 pm · through Sat Oct 31");
-    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29–Sat Oct 31, 6:00 pm");
-    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29–Sat Oct 31, 6:00 pm");
+    expect(rowDate(timed, today, false, "2026-10-29").line).toBe("6:00 pm · through Sat Oct 31");
+    expect(rowDate(timed, today, false, "2026-10-30").line).toBe("Through Sat Oct 31");
+    expect(rowDate(timed, "2026-10-30").line).toBe("Through Sat Oct 31");
+    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29–Sat Oct 31");
+    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29–Sat Oct 31");
     const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
     expect(rowDate(comedy, "2026-10-09").line).toBe("8:30 pm · through Sat Oct 10");
   });
 
   it("says a span's last day is its last, whether it is today or a day ahead", () => {
     const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
-    expect(rowDate(comedy, "2026-10-10").line).toBe("8:30 pm · last day");
+    expect(rowDate(comedy, "2026-10-10").line).toBe("Last day");
     expect(rowDate(comedy, today, false, "2026-10-09").line).toBe("8:30 pm · through Sat Oct 10");
-    expect(rowDate(comedy, today, false, "2026-10-10").line).toBe("8:30 pm · last day");
+    expect(rowDate(comedy, today, false, "2026-10-10").line).toBe("Last day");
     expect(rowDate(festNow, "2026-10-07").line).toBe("Last day");
   });
 
   it("never joins a run's opening hour to its closing day with a dash, which reads as a time range", () => {
     const run = event({ id: "run", title: "Play", recurrence: "limited-run", start: "2026-10-20T19:30:00-05:00", end: "2026-11-14" });
     expect(rowDate(run, today).line).toBe("7:30 pm · through Sat Nov 14");
-    expect(rowDate(run, today, true).line).toBe("Tue Oct 20–Sat Nov 14, 7:30 pm");
+    expect(rowDate(run, today, true).line).toBe("Tue Oct 20–Sat Nov 14");
   });
 
   it("writes the time, no time listed for a date-only start, a span, or a schedule", () => {
@@ -286,13 +288,15 @@ describe("earlier today (the UX review of 2026-12-23)", () => {
     expect(keys([fri5, sat], `${fri}T21:00`, { saved: true }, new Set(["fri5", "sat"])).map(([k]) => k)).toEqual([fri, "2026-10-10"]);
   });
 
-  it("folds a span only on its last day, and has the card's answer to whether it has begun", () => {
-    const span = event({ id: "span", title: "Span", start: "2026-10-08T17:00:00-05:00", end: "2026-10-09T15:00:00-05:00" });
+  it("folds a span only on its last day, once a timed end has passed, and has the card's answer to whether it has begun", () => {
+    const span = event({ id: "span", title: "Span", start: "2026-10-08T14:00:00-05:00", end: "2026-10-09T15:00:00-05:00" });
     const night = event({ id: "night", title: "Night", start: "2026-10-09T20:00:00-05:00", end: "2026-10-10T01:00:00-05:00" });
     const cases = [span, night, fri5, friAll, onNow, event({ id: "s2", title: "S2", start: "2026-10-08T17:00:00-05:00", end: "2026-10-09" }), event({ id: "s3", title: "S3", start: "2026-10-09T17:00:00-05:00", end: "2026-10-10" })];
     for (const e of cases) for (const hour of ["09:00", "15:00", "17:00", "20:00", "23:59"]) {
       const now = `${fri}T${hour}`;
       expect([e.id, hour, hasBegun(e, now)]).toEqual([e.id, hour, dateTile(e, fri, now).started === true]);
     }
+    expect(["09:00", "15:00"].map((hour) => hasBegun(span, `${fri}T${hour}`))).toEqual([false, true]);
+    expect(hasBegun(found(cases.find((e) => e.id === "s2"), "s2"), `${fri}T23:59`)).toBe(false);
   });
 });

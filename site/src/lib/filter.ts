@@ -114,9 +114,64 @@ function inRange(e: PublishedEvent, range: { from: string; to: string }): boolea
   return day !== undefined && day <= range.to;
 }
 
-/** Everything a search looks in, folded as the terms are, so "cafe" finds "Café" and "johnson county" a region. */
-function searchable(e: PublishedEvent): string {
-  return fold([e.title, e.venue, e.room ?? "", e.neighborhood, e.region, e.kind, e.whyLine ?? ""].join(" "));
+/**
+ * Everything a search looks in, folded as the terms are, so "cafe" finds "Café" and "johnson county" a region; and
+ * apart, the event's description, once the explorer has fetched it. Kept by event: one keystroke asks for each several
+ * times over (the list, the chips' counts, Keep going).
+ */
+const folded = new WeakMap<PublishedEvent, { line: string; about: string }>();
+function searchable(e: PublishedEvent): { line: string; about: string } {
+  let text = folded.get(e);
+  if (text === undefined) {
+    text = {
+      line: ` ${fold([e.title, e.venue, e.room ?? "", e.neighborhood, e.region, e.kind, e.whyLine ?? ""].join(" "))} `,
+      about: ` ${fold(e.description ?? "")} `,
+    };
+    folded.set(e, text);
+  }
+  return text;
+}
+
+/** A one-off on a month and day ("12-31"), in whichever year it is; a run open every day is not that day's event. */
+function isOn(e: PublishedEvent, monthDay: string): boolean {
+  if (e.recurrence !== "one-off") return false;
+  const [first, last] = [firstDay(e)!, lastDay(e)!];
+  return [first, last].some((d) => { const day = `${d.slice(0, 4)}-${monthDay}`; return first <= day && day <= last; });
+}
+
+/**
+ * What people type that a listing seldom says in those words, and what else counts as saying it: a holiday by its date,
+ * a sport by its team, a kind by another name for it. An event that says the typed words themselves still matches.
+ * Plain functions, none made by a call: a call here would keep this file in the front page's script, which searches nothing.
+ */
+const MEANINGS: readonly [asked: RegExp, also: (e: PublishedEvent, text: string) => boolean][] = [
+  [/ (nye|new year( s|s)? eve) /, (e) => isOn(e, "12-31")],
+  [/ new year( s|s)?( day)? (?!eve )/, (e) => isOn(e, "12-31") || isOn(e, "01-01")],
+  [/ valentine( s|s)?( day)? /, (e) => isOn(e, "02-14")],
+  [/ (july 4|july 4th|4th of july|fourth of july) /, (e) => isOn(e, "07-04")],
+  [/ (mlk|martin luther king)( jr)?( day)? /, (_, text) => / (mlk|martin luther king) /.test(text)],
+  [/ hockey /, (_, text) => / mavericks /.test(text)],
+  [/ football /, (_, text) => / chiefs /.test(text)],
+  [/ baseball /, (_, text) => / (royals|monarchs) /.test(text)],
+  [/ soccer /, (_, text) => / (sporting (kc|kansas city)|(kc|kansas city) current|comets) /.test(text)],
+  [/ free /, (e) => e.free === true],
+  [/ (kids?|child|children|family|families) /, (_, text) => / (kids?|child|children|family|families) /.test(text)],
+  [/ (movies?|cinema) /, (e) => e.kind === "film"],
+  [/ (concerts?|live music|gigs?) /, (e) => e.kind === "music"],
+  [/ (theatre|plays?) /, (e) => e.kind === "theater/dance"],
+  [/ (stand ?up|comedians?) /, (e) => e.kind === "comedy"],
+];
+
+/**
+ * Whether every word of a search is somewhere in the event: anywhere in its line, but only from a word's start in its
+ * description, whose sentences would otherwise give "art" every "part" and "start". A phrase in MEANINGS is one ask,
+ * met by what it stands for.
+ */
+function isFound(e: PublishedEvent, q: string): boolean {
+  const { line, about } = searchable(e);
+  let rest = ` ${q} `;
+  for (const [asked, also] of MEANINGS) if (asked.test(rest) && also(e, line + about)) rest = rest.replace(asked, " ");
+  return rest.split(" ").every((t) => t === "" || line.includes(t) || about.includes(` ${t}`));
 }
 
 /**
@@ -127,8 +182,10 @@ export function matches(e: PublishedEvent, f: Filters, today: string, saved: Rea
   if (isPast(e, today) && !(f.saved && saved.has(e.id))) return false;
   if (f.ids.length > 0 && !f.ids.includes(e.id)) return false;
   if (!isDated(e)) {
-    // A shortlist that names an always-there event shows it without the switch.
-    if (!f.recurring && f.ids.length === 0) return false;
+    // Without the switch, an always-there event shows where the reader named it: in a shortlist, among their saves, or
+    // in a search ("farmers market"), the last two over every date only, since it has none to hold a range to.
+    const named = f.ids.length > 0 || ((f.saved || f.q.trim() !== "") && dateRange(f.when, today) === undefined);
+    if (!f.recurring && !named) return false;
   } else {
     const range = dateRange(f.when, today);
     if (range !== undefined && !inRange(e, range)) return false;
@@ -138,10 +195,6 @@ export function matches(e: PublishedEvent, f: Filters, today: string, saved: Rea
   if (f.dontMiss && !e.dontMiss) return false;
   if (f.free && !e.free) return false;
   if (f.saved && !saved.has(e.id)) return false;
-  const terms = fold(f.q).split(" ").filter((t) => t !== "");
-  if (terms.length > 0) {
-    const hay = searchable(e);
-    if (!terms.every((t) => hay.includes(t))) return false;
-  }
-  return true;
+  const q = fold(f.q);
+  return q === "" || isFound(e, q);
 }

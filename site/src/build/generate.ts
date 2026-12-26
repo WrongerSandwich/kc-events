@@ -1,5 +1,5 @@
 /**
- * The command behind `pnpm generate`: writes src/generated/ and public/events.json from the dataset (see
+ * The command behind `pnpm generate`: writes src/generated/, public/events.json and public/search.json from the dataset (see
  * write-generated.ts). Run before dev, build, test, and check.
  */
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,8 @@ const venuesPath = fileURLToPath(new URL(process.env.SITE_VENUES ?? "data/venues
 const { eventCount, buildToday } = writeGenerated({
   datasetPath,
   venuesPath,
+  // The committed registry goes with the committed dataset's reports; a fixture dataset has neither.
+  ...(process.env.SITE_DATASET === undefined && { registryPath: fileURLToPath(new URL("data/registry.yaml", root)) }),
   configPath: fileURLToPath(new URL("research.config.yaml", root)),
   outDir: fileURLToPath(new URL("../generated/", here)),
   publicDir: fileURLToPath(new URL("public/", siteDir)),

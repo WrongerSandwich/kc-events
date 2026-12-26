@@ -30,7 +30,7 @@ const phases: { name: string; question?: string; steps: { title: string; roles: 
         roles: ["network"],
         mon: "on",
         thu: "off",
-        text: `Every active source's listing pages are fetched: plainly by default, and through a headless browser where a script draws the list or the site turns a plain request away. A source that fails ${inWords(constants.failingSourceRuns)} runs in a row is named in the report. If no source at all can be fetched, the run stops here.`,
+        text: `Every active source's listing pages are fetched: plainly by default, and through a headless browser where a script draws the list or the site turns a plain request away. A source that fails ${inWords(constants.failingSourceRuns)} runs in a row, or stops giving events, is named in the report. If no source at all can be fetched, the run stops here.`,
       },
       {
         title: "Extraction",

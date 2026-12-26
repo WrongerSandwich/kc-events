@@ -52,15 +52,27 @@ export function isPast(e: PublishedEvent, today: string): boolean {
 }
 
 /**
- * A timed one-off on its last day (a single night's only one) whose start has passed at `now`, the visitor's wall clock
- * (nowIn's form): nothing left of it to arrive for, as a card's tile has it (dateTile's `started`; a test holds the two
- * to one answer). A last day that closes before the start's hour is timed by its close. With no time given, never.
+ * The start, on the day whose hour it gives: the first. A page that gives a span one time gives the first day's ("January
+ * 8-10, Various Times", at 8 pm on the Friday and 2 pm on the Sunday), so on any later day there is no hour to state.
+ * Undefined on those, and with no time given.
+ */
+export function startOn(e: PublishedEvent, day: string): string | undefined {
+  return e.start !== undefined && !isDateOnly(e.start) && firstDay(e) === day ? e.start : undefined;
+}
+
+/** What goes beside a span's one time, wherever the whole span is stated with it. */
+export const LATER_TIMES = "Times on later days can differ.";
+
+/**
+ * A one-off on its last day (a single night's only one) with nothing left of it to arrive for at `now`, the visitor's
+ * wall clock (nowIn's form), as a card's tile has it (dateTile's `started`; a test holds the two to one answer): a
+ * single day's start has passed, or a span's timed end has. The first day's hour says nothing of the last (startOn), so
+ * a span with no timed end never has, and nor has anything with no time given.
  */
 export function hasBegun(e: PublishedEvent, now: string): boolean {
-  if (e.recurrence !== "one-off" || e.start === undefined || isDateOnly(e.start) || lastDay(e) !== localDate(now)) return false;
-  const start = e.start.slice(11, 16);
-  const end = isMultiDay(e) && !isDateOnly(e.end!) ? e.end!.slice(11, 16) : start;
-  return now.slice(11, 16) >= (end < start ? end : start);
+  if (e.recurrence !== "one-off" || lastDay(e) !== localDate(now)) return false;
+  const by = isMultiDay(e) ? e.end : e.start;
+  return by !== undefined && !isDateOnly(by) && now.slice(0, 16) >= by.slice(0, 16);
 }
 
 /** Ends on a later day than it starts (lastDay, so a night past midnight does not); a start-less run counts. */

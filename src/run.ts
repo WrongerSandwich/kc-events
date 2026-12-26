@@ -325,6 +325,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
     sources: sourceReports,
     ownPages: [...ownPages.report, ...picks.report],
     failingSources: registryLane.failingSources,
+    quietSources: quietSources(sourceReports, dataset.events),
     offListNeighborhoods: placed.report,
     venueNeighborhoods: mappedVenues.report,
     venuesWithoutRow: venuesWithoutRow(events, venues, config),
@@ -573,6 +574,17 @@ function errorMessage(error: unknown): string {
 interface SourcePage {
   source: Source;
   page: FetchResult;
+}
+
+/** The sources read this run that listed nothing, with what the dataset the run started from still holds of theirs (RunReport.quietSources). */
+function quietSources(sources: readonly SourceReport[], stored: readonly Event[]): RunReport["quietSources"] {
+  return sources.flatMap(({ name, result, extracted }) => {
+    if (result !== "fetched" || extracted > 0) return [];
+    const theirs = stored.filter((e) => e.lead.lane === "registry" && e.lead.source === name);
+    if (theirs.length === 0) return [];
+    const lastVerified = theirs.flatMap((e) => (e.lastVerified === undefined ? [] : [calendarDate(e.lastVerified)!])).sort().at(-1);
+    return [{ source: name, records: theirs.length, ...(lastVerified !== undefined && { lastVerified }) }];
+  });
 }
 
 /**

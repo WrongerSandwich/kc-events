@@ -1,5 +1,5 @@
 import { addDays, comingSunday, formatDay, formatRange, formatShort, formatTime, isDateOnly, weekday } from "./dates";
-import { firstDay, isDated, isOpen, isPast, isUnderway, lastDay, nextRunDay } from "./events";
+import { firstDay, isDated, isOpen, isPast, isUnderway, lastDay, nextRunDay, startOn } from "./events";
 import type { PublishedEvent } from "./types";
 
 export type Horizon = "through-sunday" | "next-two-weeks" | "further-out";
@@ -96,16 +96,18 @@ export function closingLine(e: PublishedEvent, today: string): string {
     if (isUnderway(e, today)) return days === undefined ? `Closes ${formatDay(last)}` : `${days} each week, closes ${formatDay(last)}`;
     return `Opens ${formatDay(first!)}, ${days === undefined ? "closes" : `${days} each week, through`} ${formatDay(last)}`;
   }
-  return throughLine(e);
+  return throughLine(e, first! < today ? today : first!);
 }
 
 /**
- * A multi-day one-off's line on every day it is listed, underway or not (#90): "8:30 pm · through Sat Oct 10", or
- * "Through Sun Oct 11" without a start time. The day it is under, a heading or a tile, says the rest.
+ * A multi-day one-off's line on `day`, one it is listed under before its last (#90): "8:30 pm · through Sat Oct 10" on
+ * its first, and "Through Sat Oct 10" on a later one or without a start time, since the time given is the first day's
+ * alone (startOn). The day it is under, a heading or a tile, says the rest.
  */
-export function throughLine(e: PublishedEvent): string {
+export function throughLine(e: PublishedEvent, day: string): string {
   const last = formatDay(lastDay(e)!);
-  return isDateOnly(e.start!) ? `Through ${last}` : `${formatTime(e.start!)} · through ${last}`;
+  const start = startOn(e, day);
+  return start === undefined ? `Through ${last}` : `${formatTime(start)} · through ${last}`;
 }
 
 /** An event's start instant for ordering within a day; a date-only or missing start sorts first, as "all day". */

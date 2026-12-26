@@ -38,6 +38,8 @@ export type PublishedEvent = {
   days?: number[];
   /** The days in words ("Fri–Sun"), written by the build (daysPhrase) so the pages need not; present exactly with days. */
   daysLine?: string;
+  /** The days are the venue's regular open ones, from its table row, and not the run's own page's; present only with days. */
+  venueDays?: true;
   kind: string;
   recurrence: Recurrence;
   dontMiss: boolean;
@@ -45,6 +47,8 @@ export type PublishedEvent = {
   pickReason?: PickReason;
   whyLine?: string;
   lastVerified: string;
+  /** Only in the explorer once a search has fetched search.json, for the search to look in; never in the page's payload. */
+  description?: string;
 };
 
 /** The small half of the build's output, src/generated/meta.ts: what every page and island may import. */
@@ -182,6 +186,12 @@ export type VenueAddress = { street: string; locality: string; region: "MO" | "K
 export type Geo = { lat: number; lng: number };
 
 /**
+ * What the newest weekly run made of the calendars that list the venue, for a page with nothing on it: read, on a day;
+ * none of them read that day, though the run tried; or none that the run reads at all.
+ */
+export type VenueCalendar = { state: "read" | "failed"; on: string } | { state: "not-read" };
+
+/**
  * A venue page, /v/<slug> (#137): every venue a published event is at, and every row of data/venues.yaml. The address,
  * position, and site come from the row; a venue with none has its events and its neighborhood alone.
  */
@@ -197,6 +207,8 @@ export type PublishedVenue = {
   /** The neighborhood most of its published events give; absent when it has none. */
   neighborhood?: string;
   region?: string;
+  /** Only on a venue with nothing listed, and only when the build has a weekly report and the registry to say it from. */
+  calendar?: VenueCalendar;
   /**
    * How many records are at the venue, by kind, every status and the archive counted (#149): what the venue generally
    * hosts, which colours its drawing. Absent when no record names it.

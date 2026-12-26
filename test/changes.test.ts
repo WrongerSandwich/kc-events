@@ -145,6 +145,7 @@ function minimalReport() {
     curation: { calls: 0, judged: 0, flagged: 0, problems: [] },
     sources: [],
     failingSources: [],
+    quietSources: [],
     unmappableNeighborhoods: [],
     promotionSuggestions: [],
     changes: { comparedWith: null, newPicks: [], moved: [], gone: [] },

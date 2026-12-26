@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { run } from "../src/run.js";
-import { emptyDataset, parseDataset, DATASET_SCHEMA_VERSION } from "../src/dataset.js";
+import { emptyDataset, parseDataset, DATASET_SCHEMA_VERSION, type Event } from "../src/dataset.js";
 import { fakePorts } from "./fakes/ports.js";
 import { testConfig, testPrompts } from "./fakes/config.js";
 import { costing, WEEK_1 } from "./fakes/fixtures.js";
@@ -193,6 +193,29 @@ describe("registry lane fetching", () => {
 
     expect(dataset.sourceState["Third Strike"]).toEqual({ consecutiveFailures: 3 });
     expect(report.failingSources).toEqual(["Third Strike"]);
+  });
+
+  it("a source read and giving no event is named as gone quiet while the dataset still holds what it gave before", async () => {
+    const gave = (source: string, n: number, lastVerified: string): Event => ({
+      id: `evt_00000000000${n}`, title: `Show ${n}`, start: "2026-09-20", venue: "Hall", neighborhood: "Crossroads", primaryUrl: "https://library.test/", kind: "music",
+      recurrence: "one-off", dontMiss: false, firstSeen: lastVerified, lastVerified, status: "expired", expiryReason: "past", verificationFailures: 0, consecutiveOutages: 0,
+      lead: { lane: "registry", source }, evidence: { date: "Sep 20", venue: "Hall" },
+    });
+    const { ports } = fakePorts(WEEK_1, {
+      pages: { "https://library.test/": { status: 200, body: "<html>calendar</html>" }, "https://never.test/": { status: 200, body: "<html>calendar</html>" }, "https://down.test/": { status: 503, body: "" } },
+      completions: [NO_EVENTS, NO_EVENTS],
+    });
+
+    const { report } = await run({
+      config: testConfig(),
+      prompts: testPrompts(),
+      dataset: { ...emptyDataset(), events: [gave("Library", 1, "2026-09-07T06:30:00-05:00"), gave("Library", 2, "2026-09-14T06:30:00-05:00"), gave("Down Venue", 3, "2026-09-14T06:30:00-05:00")] },
+      registry: { sources: [source("Library", ["https://library.test/"]), source("Never Gave", ["https://never.test/"]), source("Down Venue", ["https://down.test/"])] },
+      ports,
+    });
+
+    // Not the one that never gave anything, nor the one that could not be read, which Failing sources is for.
+    expect(report.quietSources).toEqual([{ source: "Library", records: 2, lastVerified: "2026-09-14" }]);
   });
 
   it("a run in which no active source can be fetched fails before any model call, so the dataset is not struck", async () => {

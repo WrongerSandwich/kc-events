@@ -4,7 +4,8 @@
  * renders; descriptions, the ended events and the redirects go to the event page alone, the changes to the changes
  * page, the venues and what the site says about the job to the Astro pages, and a run's figures to the How it works
  * page), and events.json in the public directory: the published events with their descriptions, never the job's raw
- * file, whose evidence, leads, counters, and held-back records stay in git. Paths and the clock are parameters so a
+ * file, whose evidence, leads, counters, and held-back records stay in git; and search.json, the descriptions alone, for
+ * the explorer's search. Paths and the clock are parameters so a
  * test can write somewhere else.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -25,11 +26,12 @@ export const MAX_PICKS = 35;
 /** The low end of the curation prompt's figure, for the warning's words alone. */
 const PROMPT_LOW_PICKS = 25;
 
-export function writeGenerated(opts: { datasetPath: string; configPath: string; venuesPath?: string; outDir: string; publicDir: string; today?: string; now?: Date }): { eventCount: number; buildToday: string } {
+export function writeGenerated(opts: { datasetPath: string; configPath: string; venuesPath?: string; registryPath?: string; outDir: string; publicDir: string; today?: string; now?: Date }): { eventCount: number; buildToday: string } {
   const { events, ended, redirects, descriptions, about, changes, venues, movedVenues, howItWorks, ...meta } = loadPublished({
     datasetPath: opts.datasetPath,
     configPath: opts.configPath,
     ...(opts.venuesPath === undefined ? {} : { venuesPath: opts.venuesPath }),
+    ...(opts.registryPath === undefined ? {} : { registryPath: opts.registryPath }),
     ...(opts.today === undefined ? {} : { today: opts.today }),
   });
 
@@ -60,5 +62,8 @@ export function writeGenerated(opts: { datasetPath: string; configPath: string; 
     events: events.map((e) => (descriptions[e.id] === undefined ? e : { ...e, description: descriptions[e.id]! })),
   };
   writeFileSync(join(opts.publicDir, "events.json"), JSON.stringify(published));
+  // The descriptions alone, by event id, half of events.json: the explorer fetches them when a search begins.
+  const listed = events.flatMap((e) => (descriptions[e.id] === undefined ? [] : [[e.id, descriptions[e.id]!]]));
+  writeFileSync(join(opts.publicDir, "search.json"), JSON.stringify(Object.fromEntries(listed)));
   return { eventCount: events.length, buildToday: meta.buildToday };
 }

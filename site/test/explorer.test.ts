@@ -42,6 +42,42 @@ describe("Explorer", () => {
     history.replaceState(null, "", "/explore");
   });
 
+  it("looks in the descriptions, fetched when a search begins, and in the rest of the listing where that fails", async () => {
+    const answer = vi.fn(async () => new Response(JSON.stringify({ a: "A trio with a clarinet." })));
+    vi.stubGlobal("fetch", answer);
+    try {
+      render(Explorer);
+      expect(answer).not.toHaveBeenCalled();
+      const input = screen.getByRole("searchbox");
+      await fireEvent.input(input, { target: { value: "clarinet" } });
+      await vi.waitFor(() => expect(rows()).toEqual(["Friday jazz"]));
+      await fireEvent.input(input, { target: { value: "trio" } });
+      expect(answer).toHaveBeenCalledOnce();
+      cleanup();
+      vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("offline"); }));
+      history.replaceState(null, "", "/explore?q=jazz");
+      render(Explorer);
+      await vi.waitFor(() => expect(rows()).toEqual(["Friday jazz"]));
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("says a search that finds nothing is not word that the event is off", async () => {
+    history.replaceState(null, "", "/explore?q=zzz");
+    render(Explorer);
+    await vi.waitFor(() => expect(screen.getByText(/It may still be on/)).toBeTruthy());
+  });
+
+  it("names the saved view in the page's title, and gives the title back", async () => {
+    document.title = "Find events";
+    history.replaceState(null, "", "/explore?saved=1");
+    render(Explorer);
+    await vi.waitFor(() => expect(document.title).toBe("Saved · KC This Week"));
+    await fireEvent.click(screen.getByRole("checkbox", { name: "Saved only" }));
+    expect(document.title).toBe("Find events");
+  });
+
   it("hydrates with the build's state and default filters, then applies the visitor's date and the URL on mount", () => {
     vi.setSystemTime(new Date("2026-10-10T17:00:00Z")); // Saturday: Friday jazz is past for the visitor
     history.replaceState(null, "", "/explore?when=all&region=central-kc");

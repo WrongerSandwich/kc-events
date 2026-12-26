@@ -53,7 +53,7 @@ const map = mapUrl(venue);
   </header>
   {facts.length > 0 && <p class="venue-facts">{facts.join(" · ")}</p>}
   <section aria-label={`Events at ${venue.name}`}>
-    <VenueEvents events={here} />
+    <VenueEvents events={here} {venue} />
   </section>
   <ListSaves />
   {/* The venue's own way in (#188): For venues says how to correct a listing or ask for a calendar page to be read. */}

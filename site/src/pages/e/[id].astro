@@ -20,7 +20,7 @@ import { formatShort, localDate } from "../../lib/dates";
 import { eventDescription, eventJsonLd, eventPageTitle } from "../../lib/event-meta";
 import { moreLikeThis } from "../../lib/more-like-this";
 import { breadcrumbJsonLd, kindName, kindPath } from "../../lib/landing";
-import { longDateLine } from "../../lib/date-line";
+import { laterTimesNote, longDateLine } from "../../lib/date-line";
 import { admissionLine, detailsLabel, hostOf, isDated, lastDay, detailsUrl, modelNote, neighborhoodLine, neighborhoodShown, venueLine, verifiedLabel } from "../../lib/events";
 import ReportForm from "../../components/ReportForm.astro";
 import { googleCalendarUrl, locatedForCalendar } from "../../lib/ics";
@@ -43,6 +43,7 @@ if ("to" in props) return Astro.redirect(props.to, 301);
 const { event, isEnded } = props;
 
 const line = longDateLine(event, meta.buildToday);
+const laterTimes = laterTimesNote(event);
 const description = descriptions[event.id];
 const metaDescription = eventDescription(event, meta.buildToday, description);
 // The reader lands on the event's own page when the job found one; the verified line still names the list it was read from.
@@ -88,6 +89,8 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
         <p class="kind"><KindChip kind={event.kind} href={kindPath(event.kind)} />{event.dontMiss && <PickTag reason={event.pickReason} />}</p>
         <h1 style={`view-transition-name: title-${event.id}`}>{event.title}</h1>
         <p class="date">{line}</p>
+        {event.venueDays && !isEnded && <p class="later">The days are the venue's regular ones; holidays can differ.</p>}
+        {laterTimes !== undefined && <p class="later">{laterTimes}</p>}
         <!-- A neighborhood of the venue's name, or the catch-all, gives way to the region, which neighborhoodLine then
              names once (#186). -->
         <p class="where">{venue !== undefined ? <a href={venuePath(event.venue)}>{venueLine(event)}</a> : venueLine(event)}{" · "}{neighborhoodLine(neighborhoodShown(event) ?? event.region, event.region)}</p>
@@ -177,7 +180,8 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
   h1::after { display: none; }
   /* When is the first answer, so the date line is the heaviest line under the title. */
   .date { font-size: var(--text-lg); font-weight: var(--weight-medium); margin: 0; }
-  .where, .admission { color: var(--fg-muted); margin: 0; }
+  .where, .admission, .later { color: var(--fg-muted); margin: 0; }
+  .later { font-size: var(--text-sm); }
   /* The venue's page; underlined, since the neighborhood follows it on the line (axe link-in-text-block). */
   .where a { color: inherit; text-decoration: underline; }
   /* In ink, as on a pick's card and an explorer row: the reason is what the site adds (#184). */

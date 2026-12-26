@@ -160,17 +160,16 @@ describe("toIcs, what each event says about itself (#190)", () => {
     expect(vevent(event({ recurrence: "limited-run", start: "2026-10-01", end: "2026-11-15" }))).not.toContain("No time listed");
   });
 
-  it("writes a timed one-off that ends on a later day as all-day across its days, with its times in the notes", () => {
+  it("writes a timed one-off that ends on a later day as all-day across its days, with its start time in the notes", () => {
     // PBR Outlaw Days: Friday 7:45 pm to Sunday 1:45 pm, listed on the site under each of its three days.
     const pbr = vevent(event({ start: "2026-10-23T19:45:00-05:00", end: "2026-10-25T13:45:00-05:00" }));
     expect(pbr).toContain("DTSTART;VALUE=DATE:20261023\r\nDTEND;VALUE=DATE:20261026\r\n");
     expect(pbr).toContain("TRANSP:TRANSPARENT\r\n");
-    expect(pbr).toContain("DESCRIPTION:Starts Fri Oct 23 at 7:45 pm\\; ends Sun Oct 25 at 1:45 pm.\\n\\nVerified");
+    expect(pbr).toContain("DESCRIPTION:Starts Fri Oct 23 at 7:45 pm\\; through Sun Oct 25. Times on later days can differ.\\n\\nVerified");
     expect(pbr).not.toContain("End time not listed");
-    // A date end says the last day and no hour.
     const stand = vevent(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" }));
     expect(stand).toContain("DTSTART;VALUE=DATE:20261009\r\nDTEND;VALUE=DATE:20261011\r\n");
-    expect(stand).toContain("DESCRIPTION:Starts Fri Oct 9 at 8:30 pm\\; through Sat Oct 10.\\n\\nVerified");
+    expect(stand).toContain("DESCRIPTION:Starts Fri Oct 9 at 8:30 pm\\; through Sat Oct 10. Times on later days can differ.\\n\\nVerified");
   });
 
   it("puts the time notes before the why-line", () => {
