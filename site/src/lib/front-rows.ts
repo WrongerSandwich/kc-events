@@ -49,22 +49,39 @@ export const ALSO_SHOWN = 6;
 const nextDay = (e: PublishedEvent, today: string) => (firstDay(e)! < today ? today : firstDay(e)!);
 
 /**
+ * At most ALSO_SHOWN of a sorted list, a day at a time in turn, then back in order: the soonest six alone were all
+ * Saturday's, and a Sunday of nine events looked empty.
+ */
+function acrossDays(sorted: readonly PublishedEvent[], today: string): PublishedEvent[] {
+  const taken = new Map<string, number>();
+  const turn = new Map(sorted.map((e) => {
+    const day = nextDay(e, today);
+    const n = taken.get(day) ?? 0;
+    taken.set(day, n + 1);
+    return [e, n];
+  }));
+  const kept = new Set([...sorted].sort((a, b) => turn.get(a)! - turn.get(b)!).slice(0, ALSO_SHOWN)); // a stable sort: each turn soonest first
+  return sorted.filter((e) => kept.has(e));
+}
+
+/**
  * In a thin week, the one-offs through Sunday that are not picks, soonest first: by date alone, so the list claims no
  * judgment. Chosen at build, as the page carries no other event: all of today's, since they drop off as they begin
- * (alsoShown), and enough after them to fill the rows. Only what a row shows is kept. Empty in any other week.
+ * (alsoShown), and enough after them, across the days left, to fill the rows. Only what a row shows is kept. Empty in
+ * any other week.
  */
 export function alsoThisWeek(events: readonly PublishedEvent[], today: string): PublishedEvent[] {
   if (bucketDontMiss([...events], today)["through-sunday"].length >= THIN_WEEK) return [];
   const soonest = inOrder(events.filter((e) => isDated(e) && e.recurrence === "one-off" && !e.dontMiss), today);
-  const later = soonest.filter((e) => nextDay(e, today) > today).slice(0, ALSO_SHOWN);
+  const later = acrossDays(soonest.filter((e) => nextDay(e, today) > today), today);
   return soonest
     .filter((e) => nextDay(e, today) === today || later.includes(e))
     .map(({ whyLine: _why, price: _price, ages: _ages, free: _free, eventUrl: _url, ...e }) => e);
 }
 
-/** Those of alsoThisWeek still to be gone to, at most ALSO_SHOWN; `now` is the visitor's clock, unknown at build. */
+/** Those of alsoThisWeek still to be gone to, at most ALSO_SHOWN across the days left (acrossDays); `now` is the visitor's clock, unknown at build. */
 export function alsoShown(also: readonly PublishedEvent[], today: string, now?: string): PublishedEvent[] {
-  return inOrder(also, today).filter((e) => now === undefined || !hasBegun(e, now)).slice(0, ALSO_SHOWN);
+  return acrossDays(inOrder(also, today).filter((e) => now === undefined || !hasBegun(e, now)), today);
 }
 
 /** What is on from today through Sunday, by the day it is next on, then the hour, then the title. */

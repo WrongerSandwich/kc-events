@@ -18,5 +18,5 @@ if [ "${VERCEL_ENV:-}" = production ]; then
   [ -n "$built" ] || exit 1
   [ "$(TZ=America/Chicago date -d "$built" +%F 2>/dev/null)" = "$(TZ=America/Chicago date +%F)" ] || exit 1
 fi
-git diff --quiet "$prev" HEAD -- . ../data/events.json ../data/runs ../data/venues.yaml ../src ../research.config.yaml ../pnpm-lock.yaml ../pnpm-workspace.yaml || exit 1
+git diff --quiet "$prev" HEAD -- . ../data/events.json ../data/runs ../data/venues.yaml ../data/registry.yaml ../src ../research.config.yaml ../pnpm-lock.yaml ../pnpm-workspace.yaml || exit 1
 exit 0

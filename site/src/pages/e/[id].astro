@@ -89,6 +89,7 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
         <p class="kind"><KindChip kind={event.kind} href={kindPath(event.kind)} />{event.dontMiss && <PickTag reason={event.pickReason} />}</p>
         <h1 style={`view-transition-name: title-${event.id}`}>{event.title}</h1>
         <p class="date">{line}</p>
+        {event.venueDays && !isEnded && <p class="later">The days are the venue's regular ones; holidays can differ.</p>}
         {laterTimes !== undefined && <p class="later">{laterTimes}</p>}
         <!-- A neighborhood of the venue's name, or the catch-all, gives way to the region, which neighborhoodLine then
              names once (#186). -->

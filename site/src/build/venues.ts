@@ -7,12 +7,13 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
+import type { Weekday } from "../../../src/dataset.ts";
 import { venueAndRoom, type VenueAliases } from "../../../src/identity.ts";
 import { ADDRESS, parseVenueTable, type VenueTableConfig } from "../../../src/venues.ts";
-import type { Geo, PublishedEvent, PublishedVenue, VenueAddress } from "../lib/types";
+import type { Geo, PublishedEvent, PublishedVenue, VenueAddress, VenueCalendar } from "../lib/types";
 import { venueSlug } from "../lib/venues";
 
-export type VenueRow = { name: string; address?: VenueAddress; geo?: Geo; url?: string };
+export type VenueRow = { name: string; address?: VenueAddress; geo?: Geo; url?: string; openDays?: { days: readonly Weekday[]; through?: string } };
 
 /**
  * Days a venue page stays up after the last day of its last published event (#300): a page that earned a place in
@@ -43,6 +44,7 @@ export function readVenueTable(path: string | undefined, config: VenueTableConfi
     ...(r.address !== undefined && { address: splitAddress(r.address) }),
     ...(r.lat !== undefined && { geo: { lat: r.lat, lng: r.lng! } }),
     ...(r.url !== undefined && { url: r.url }),
+    ...(r.openDays !== undefined && { openDays: { days: r.openDays.days, ...(r.openDays.through !== undefined && { through: r.openDays.through }) } }),
   }));
 }
 
@@ -63,17 +65,20 @@ function mostCommon(values: readonly string[]): string | undefined {
  * dataset is at only warns: the job archives expired records eight weeks on, so a quiet venue's row would otherwise
  * refuse the weekly data commit's build, and the site would stop refreshing (audit 2026-10-21, E2).
  */
-export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; records: readonly { venue: string; kind: string }[]; aliases: VenueAliases; recent?: readonly RecentVenue[] }): PublishedVenue[] {
+export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; records: readonly { venue: string; kind: string; source?: string }[]; aliases: VenueAliases; recent?: readonly RecentVenue[]; calendarOf?: (venue: { name: string; url?: string; sources?: ReadonlySet<string> }) => VenueCalendar | undefined }): PublishedVenue[] {
   // The display names exactly as the site shows them, so a row also keeps a venue's spelling: "the truman" is no name.
-  const records = opts.records.map((r) => ({ venue: venueAndRoom(r.venue, opts.aliases).venue, kind: r.kind }));
+  const records = opts.records.map((r) => ({ venue: venueAndRoom(r.venue, opts.aliases).venue, kind: r.kind, source: r.source }));
   const known = new Set([...records.map((r) => r.venue), ...Object.keys(opts.aliases)]);
   // Every record at the venue by kind, whatever its status: what it generally hosts, which colours its drawing (#149).
   const kindCounts = new Map<string, Record<string, number>>();
+  // The registry sources its records were found on.
+  const sources = new Map<string, Set<string>>();
   for (const r of records) {
     const slug = venueSlug(r.venue);
     const counts = kindCounts.get(slug) ?? {};
     counts[r.kind] = (counts[r.kind] ?? 0) + 1;
     kindCounts.set(slug, counts);
+    if (r.source !== undefined) sources.set(slug, (sources.get(slug) ?? new Set()).add(r.source));
   }
   const knownBySlug = new Map([...known].map((name) => [venueSlug(name), name]));
   const rows = new Map<string, VenueRow>();
@@ -108,13 +113,17 @@ export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; 
     // A venue with nothing coming up is named and placed by its latest records, which `recent` lists first.
     const events: readonly RecentVenue[] = bySlug.get(slug) ?? recentBySlug.get(slug) ?? [];
     const neighborhood = mostCommon(events.map((e) => e.neighborhood));
+    const name = row?.name ?? mostCommon(events.map((e) => e.venue))!;
+    // Only a page with nothing on it says why it might have nothing.
+    const calendar = bySlug.has(slug) ? undefined : opts.calendarOf?.({ name, ...(row?.url !== undefined && { url: row.url }), ...(sources.has(slug) && { sources: sources.get(slug)! }) });
     return {
       slug,
-      name: row?.name ?? mostCommon(events.map((e) => e.venue))!,
+      name,
       ...(row?.address !== undefined && { address: row.address }),
       ...(row?.geo !== undefined && { geo: row.geo }),
       ...(row?.url !== undefined && { url: row.url }),
       ...(neighborhood !== undefined && { neighborhood, region: events.find((e) => e.neighborhood === neighborhood)!.region }),
+      ...(calendar !== undefined && { calendar }),
       ...(kindCounts.has(slug) && { kindCounts: kindCounts.get(slug) }),
     };
   });

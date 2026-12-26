@@ -7,6 +7,7 @@
  */
 import { z } from "zod";
 import { ELSEWHERE_IN_THE_METRO, type RunConfig } from "./config.js";
+import { WEEKDAYS } from "./dataset.js";
 import { normalizeName, venueAndRoom } from "./identity.js";
 
 /** The one shape an address may take: street, city, state, and ZIP, so the site can split it for JSON-LD. */
@@ -24,6 +25,18 @@ const rowSchema = z
     url: z.string().regex(/^https?:\/\/[^\s]+$/, "is not an http or https URL").optional(),
     /** The neighborhood every event at the venue is placed in: one a region of the config lists, never the catch-all. */
     neighborhood: z.string().trim().min(1).optional(),
+    /**
+     * The weekdays a museum or gallery is open, for its exhibitions, whose pages seldom say: read from the page `source`
+     * on the day `read`, in the week's order. `through` is the last day they hold, for hours that change with a season.
+     */
+    openDays: z
+      .strictObject({
+        days: z.array(z.enum(WEEKDAYS)).min(1).refine((d) => d.every((day, i) => i === 0 || WEEKDAYS.indexOf(d[i - 1]!) < WEEKDAYS.indexOf(day)), "are not each once in the week's order, Monday first"),
+        source: z.url(),
+        read: z.iso.date(),
+        through: z.iso.date().optional(),
+      })
+      .optional(),
   })
   .strict()
   .refine((r) => (r.lat === undefined) === (r.lng === undefined), "has lat without lng, or lng without lat")

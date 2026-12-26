@@ -280,6 +280,20 @@ describe("loadPublished's venues", () => {
     ]);
   });
 
+  it("gives an exhibition with no days its museum's open ones, until the row's hours run out", () => {
+    const run = { venue: "The Museum", recurrence: "limited-run", start: "2026-09-26", end: "2026-12-13" } as const;
+    const paths = write(dataset([
+      activeEvent({ ...run, kind: "art/exhibitions" }),
+      activeEvent({ ...run, id: "evt_000000000002", kind: "music" }),
+      activeEvent({ id: "evt_000000000003", venue: "The Museum", kind: "art/exhibitions" }),
+    ]));
+    const row = (through: string) => table(`- name: The Museum\n  lat: 39.05\n  lng: -94.58\n  openDays: { days: [Mon, Thu, Fri, Sat, Sun], source: https://museum.test/visit, read: 2026-10-01, through: ${through} }\n`);
+    const { events } = loadPublished({ ...paths, venuesPath: row("2026-10-05") });
+    expect(events[0]).toMatchObject({ days: [1, 4, 5, 6, 0], daysLine: "Thu–Mon", venueDays: true });
+    for (const e of events.slice(1)) expect(e).not.toHaveProperty("days");
+    expect(loadPublished({ ...paths, venuesPath: row("2026-10-04") }).events[0]).not.toHaveProperty("days");
+  });
+
   it("fails the build on a row that names an alias", () => {
     const config = `${configYaml}venueAliases:\n  ${kauffman.name}: [Helzberg Hall]\n`;
     const paths = write(dataset([activeEvent()]), config);

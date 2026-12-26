@@ -206,3 +206,52 @@ describe("matches", () => {
     expect(matches(show, f({ saved: true }), "2026-10-10", none)).toBe(false);
   });
 });
+
+describe("a search in everyday words", () => {
+  const at = (id: string, over: Parameters<typeof event>[0]) => event({ id, title: id, kind: "music", venue: "recordBar", neighborhood: "Crossroads", ...over });
+  const list = [
+    at("The Yachties", { start: "2026-12-31T21:00:00-06:00" }),
+    at("Noise Complaint", { start: "2027-01-01T20:00:00-06:00" }),
+    at("Gallery Run", { recurrence: "limited-run", start: "2026-11-01", end: "2027-02-01", kind: "art/exhibitions" }),
+    at("Dr. Martin Luther King Jr. Nature Walk", { start: "2027-01-18" }),
+    at("Kansas City Mavericks vs Wichita Thunder", { start: "2027-01-22", kind: "sports" }),
+    at("Winter Break Family Day", { start: "2026-12-30", free: true, kind: "other" }),
+    at("The Big Lebowski", { start: "2027-01-02", kind: "film" }),
+    at("Farmers Market", { recurrence: "recurring", start: undefined, schedule: "Saturdays", kind: "festivals/markets" }),
+    at("Quartet", { start: "2027-01-09", description: "A string quartet plays Dvorak for toddlers." }),
+  ];
+  const found = (q: string, over: Partial<Filters> = {}) => list.filter((e) => matches(e, f({ q, ...over }), today, none)).map((e) => e.id);
+
+  it("takes a holiday's name for its date, and leaves out the runs open through it", () => {
+    for (const q of ["NYE", "new year's eve", "New Years Eve"]) expect(found(q), q).toEqual(["The Yachties"]);
+    expect(found("new year")).toEqual(["The Yachties", "Noise Complaint"]);
+    expect(found("mlk day")).toEqual(["Dr. Martin Luther King Jr. Nature Walk"]);
+  });
+
+  it("knows a sport by its team, a kind by its other names, and what is free by its page", () => {
+    expect(found("hockey")).toEqual(["Kansas City Mavericks vs Wichita Thunder"]);
+    expect(found("movies")).toEqual(["The Big Lebowski"]);
+    expect(found("kids")).toEqual(["Winter Break Family Day"]);
+    expect(found("free")).toEqual(["Winter Break Family Day"]);
+    expect(found("free family")).toEqual(["Winter Break Family Day"]);
+    expect(found("nye hockey")).toEqual([]);
+  });
+
+  it("looks in a description from a word's start only", () => {
+    expect(found("dvorak")).toEqual(["Quartet"]);
+    expect(found("todd")).toEqual(["Quartet"]);
+    expect(found("oddler")).toEqual([]);
+  });
+
+  it("finds an always-there event over every date, not within a range", () => {
+    expect(found("farmers market")).toEqual(["Farmers Market"]);
+    expect(found("farmer's market")).toEqual(["Farmers Market"]);
+    expect(found("farmers market", { when: { preset: "weekend" } })).toEqual([]);
+    expect(matches(list[7]!, f(), today, none)).toBe(false);
+  });
+
+  it("shows a saved always-there event in the saved view, as the header counts it", () => {
+    expect(matches(list[7]!, f({ saved: true }), today, new Set(["Farmers Market"]))).toBe(true);
+    expect(matches(list[7]!, f({ saved: true }), today, none)).toBe(false);
+  });
+});

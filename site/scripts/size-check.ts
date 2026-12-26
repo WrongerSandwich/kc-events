@@ -109,8 +109,9 @@ export const BUDGETS: { page: string; budget: number; build: "real" | "fixture" 
   // 60,585 build), and 1,600 for the phone bar's date menu, a span's last day said in its rows, and the saves store in a
   // file of its own (measured 1,551 against a 60,850 build), and 800 for the header's mark on the page it is on, the saved
   // view's own heading, short venue names, and a folded group found open, at the same row, on coming back (measured 744
-  // against a 62,411 build)
-  { page: "explore.html", budget: 63_300, build: "fixture" },
+  // against a 62,411 build), and 750 for search in everyday words and in the descriptions it fetches, the saved view's
+  // title, and an exhibition kept on now on a day its museum is shut (measured 714 against a 63,155 build)
+  { page: "explore.html", budget: 64_050, build: "fixture" },
   // The real explorer, the week's events and all: about 190 KB at the raw-payload guard, so this trips only on a jump.
   { page: "explore.html", budget: 200_000, build: "real" },
   // A page with no island of its own loads no Svelte runtime: the header's Saved link and staleness banner are plain

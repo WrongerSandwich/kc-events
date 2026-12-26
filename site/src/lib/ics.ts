@@ -105,7 +105,8 @@ function calendarTimes(e: PublishedEvent, visitFrom?: string): { allDay: boolean
     if (!isDateOnly(e.start!)) notes.push(spanNote(e.start!, last));
     // A date-only start means the page gave no time, not that the event runs all day (F3); a run's dates are its point.
     else if (e.recurrence !== "limited-run") notes.push("No time listed on the venue's page; check before you go.");
-    const playing = e.days === undefined ? undefined : nextPlayingDay(e, first, last);
+    // A museum's open days are no weekly event: an exhibition stays the one span it is.
+    const playing = e.days === undefined || e.venueDays ? undefined : nextPlayingDay(e, first, last);
     if (playing !== undefined) {
       // A run with days (#143) is one all-day event a week on each of them, from the first it plays through its last day;
       // DTSTART is itself an instance, so it is a day the rule names.

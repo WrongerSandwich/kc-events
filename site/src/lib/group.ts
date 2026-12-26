@@ -38,8 +38,8 @@ export type RowDate = { line: string; datetime?: string };
  * under); a recurring event's
  * schedule phrase. Kept short so the explorer's date column stays narrow; the front page's cards say more (closingLine).
  * With `withDay` (the venue sort, which has no day headings), the day comes first: "Fri Oct 9 · 7:00 pm",
- * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", and with a time, which is the first day's alone,
- * "Thu Oct 29, 6:00 pm, through Sat Oct 31". A dash joins two days only, never an hour and a day, which reads as a time range.
+ * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", with no time beside a span, since the one it has is the first
+ * day's alone. A dash joins two days only, never an hour and a day, which reads as a time range.
  */
 export function rowDate(e: PublishedEvent, today: string, withDay = false, day = today): RowDate {
   if (!isDated(e)) return { line: e.schedule ?? "" };
@@ -48,11 +48,13 @@ export function rowDate(e: PublishedEvent, today: string, withDay = false, day =
     const lastIso = lastDay(e)!;
     const last = formatDay(lastIso);
     const closes = (line: string): RowDate => ({ line, datetime: lastIso });
+    // The museum's open days go with its close, whether today is one of them or not.
+    if (e.venueDays && isOpen(e, today)) return closes(`${e.daysLine}, through ${last}`);
     if (isOnNow(e, today)) return closes(`Closes ${last}`);
     // A run read after it opened has no start: no time, and nothing before its last day to name.
     if (e.start === undefined) return closes(e.daysLine !== undefined ? `${e.daysLine}, through ${last}` : withDay ? `Through ${last}` : `Closes ${last}`);
     const time = isDateOnly(start) ? undefined : formatTime(start);
-    if (withDay) return { line: time ? `${formatDay(firstDay(e)!)}, ${time}, through ${last}` : `${formatDay(firstDay(e)!)}–${last}`, datetime: start };
+    if (withDay) return { line: `${formatDay(firstDay(e)!)}–${last}`, datetime: start };
     if (e.recurrence !== "limited-run") return startOn(e, day) ? { line: spanDetail(e, day), datetime: start } : closes(spanDetail(e, day));
     if (e.daysLine !== undefined) return closes(`${e.daysLine}, through ${last}`);
     return time ? { line: `${time} · through ${last}`, datetime: start } : closes(`Closes ${last}`);
@@ -143,13 +145,16 @@ export function groupResults(events: PublishedEvent[], f: Filters, today: string
     return [...byVenue].map(([venue, events]) => ({ key: `venue:${venue}`, heading: venue, events, collapsed: false }));
   }
 
-  const onNow = hits.filter((e) => isOnNow(e, today)).sort((a, b) => lastDay(a)!.localeCompare(lastDay(b)!) || a.title.localeCompare(b.title));
+  // An exhibition whose museum is shut today stays with the rest on now, its row saying its days, rather than heading
+  // the next open day with every other one there.
+  const onView = (e: PublishedEvent) => isOnNow(e, today) || (e.venueDays === true && isOpen(e, today));
+  const onNow = hits.filter(onView).sort((a, b) => lastDay(a)!.localeCompare(lastDay(b)!) || a.title.localeCompare(b.title));
   const range = dateRange(f.when, today);
   const byDay = new Map<string, PublishedEvent[]>();
   // The saved view keeps its days whole, for the reason its On now never folds (below).
   const begun = now === undefined || f.saved ? [] : hits.filter((e) => hasBegun(e, now)).sort(byTimeThenTitle(today));
   for (const e of hits) {
-    if (!isDated(e) || isOnNow(e, today) || isPast(e, today) || begun.includes(e)) continue;
+    if (!isDated(e) || onView(e) || isPast(e, today) || begun.includes(e)) continue;
     for (const day of listedDays(e, today, range)) byDay.set(day, [...(byDay.get(day) ?? []), e]);
   }
   const always = hits.filter((e) => !isDated(e)).sort((a, b) => a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title));

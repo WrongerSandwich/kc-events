@@ -4,7 +4,9 @@
 # the venue's own site, and neighborhood, one the config's regions list (never the catch-all), which places every
 # event at the venue there each run whatever its page says; give one only when the pages keep placing the venue
 # wrongly or nowhere. A district with no one street address gives lat and lng alone. Check a row by opening the map
-# link on its page, /v/<slug>. A venue with no row still has a page, with its events alone, and the run report lists
+# link on its page, /v/<slug>. A museum or gallery with exhibitions can also give openDays, the weekdays it is open, read
+# from its own visit page (source) on a day (read), with through, the last day they hold, where its hours change with a
+# season; a holiday closure is not a weekday, so it stays out. A venue with no row still has a page, with its events alone, and the run report lists
 # it under "Venues without a row" while it has events.
 #
 # Drafted 2026-10-14 from each venue's own site (or, where it states none, a listing that agrees with OpenStreetMap),
@@ -46,11 +48,13 @@
   lat: 39.044966
   lng: -94.580958
   url: https://www.nelson-atkins.org/
+  openDays: { days: [Mon, Thu, Fri, Sat, Sun], source: https://www.nelson-atkins.org/plan-your-visit/, read: 2026-12-26 }
 - name: Kemper Museum of Contemporary Art
   address: 4420 Warwick Blvd, Kansas City, MO 64111
   lat: 39.046324
   lng: -94.585064
   url: https://www.kemperart.org/
+  openDays: { days: [Wed, Thu, Fri, Sat, Sun], source: https://www.kemperart.org/visit, read: 2026-12-26 }
 - name: Crown Center
   address: 2450 Grand Blvd, Kansas City, MO 64108
   lat: 39.082555
@@ -87,6 +91,8 @@
   lat: 39.080675
   lng: -94.586076
   url: https://www.theworldwar.org/
+  # Open every day from Memorial Day to Labor Day.
+  openDays: { days: [Mon, Wed, Thu, Fri, Sat, Sun], source: https://theworldwar.org/visit, read: 2026-12-26, through: 2027-05-31 }
 - name: Kansas City Convention Center
   address: 301 W 13th St, Kansas City, MO 64105
   lat: 39.097424
@@ -97,6 +103,7 @@
   lat: 38.924956
   lng: -94.726820
   url: https://www.nermanmuseum.org/
+  openDays: { days: [Tue, Wed, Thu, Fri, Sat, Sun], source: https://www.nermanmuseum.org/, read: 2026-12-26 }
 - name: Stray Cat Film Center
   address: 1662 Broadway Blvd, Kansas City, MO 64108
   lat: 39.093171

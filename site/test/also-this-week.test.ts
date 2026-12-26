@@ -17,10 +17,10 @@ describe("also this week", () => {
     expect(ids(alsoThisWeek([...picks.slice(1), ...today], wed))).toEqual(ids(today));
   });
 
-  it("carries all of today's and enough after, and shows the soonest not begun", () => {
+  it("carries all of today's and enough after, and shares the rows across the days left", () => {
     const also = alsoThisWeek([...later, ...today], wed);
     expect(ids(also)).toEqual([...ids(today), ...ids(later).slice(0, ALSO_SHOWN)]);
-    expect(ids(alsoShown(also, wed))).toEqual(["t0", "t1", "t2", "t3", "t4", "t5"]);
+    expect(ids(alsoShown(also, wed))).toEqual(["t0", "t1", "t2", "s0", "s1", "s2"]);
     expect(ids(alsoShown(also, wed, `${wed}T15:30`))).toEqual(["t6", "t7", "s0", "s1", "s2", "s3"]);
     expect(ids(alsoShown(also, "2026-10-08", "2026-10-08T09:00"))).toEqual(ids(later).slice(0, ALSO_SHOWN));
   });

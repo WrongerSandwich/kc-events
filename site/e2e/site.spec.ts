@@ -508,7 +508,7 @@ for (const width of [1280, 1440]) {
 }
 
 // The fixture's haunted house opens later with a start time, so it carries both: "10:00 am · through Wed Nov 18" under its day,
-// and the widest line in the venue sort, "Wed Oct 28–Wed Nov 18, 10:00 am".
+// and the widest line in the venue sort, "Wed Oct 28–Wed Nov 18".
 for (const width of [1024, 1280, 1440]) {
   for (const path of EXPLORER_SORTS) {
     test(`no explorer row truncates its date, and every row shows its neighborhood, at ${width} px on ${path}`, async ({ page }) => {
@@ -957,7 +957,7 @@ test("explorer rows read their dates relative to the day headings and the sort",
   await expect(verified).toHaveAttribute("title", "Date and venue verified Oct 3");
   await on(page, BUILD_DAY, "/explore?when=all&sort=venue");
   await expect(row("Friday night jazz")).toHaveText("Fri Oct 9 · 8:00 pm");
-  await expect(row("Haunted house")).toHaveText("Wed Oct 28–Wed Nov 18, 10:00 am");
+  await expect(row("Haunted house")).toHaveText("Wed Oct 28–Wed Nov 18");
 });
 
 test("an event page exists, downloads a calendar, and knows when it has passed", async ({ page }) => {

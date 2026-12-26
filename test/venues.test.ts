@@ -29,6 +29,15 @@ describe("parseVenueTable (ADR 0013, #258)", () => {
     expect(() => parseVenueTable({ name: "recordBar" }, config)).toThrow(/not a list of venue rows/);
   });
 
+  it("reads a museum's open days with the page and the day they were read from, and refuses days out of the week's order", () => {
+    const openDays = { days: ["Mon", "Thu", "Sun"], source: "https://museum.test/visit", read: "2026-12-26", through: "2027-05-31" };
+    expect(parseVenueTable([{ ...recordBar, openDays }], config)).toEqual([{ ...recordBar, openDays }]);
+    for (const days of [["Sun", "Mon"], ["Mon", "Mon"], [], ["Monday"]]) {
+      expect(() => parseVenueTable([{ ...recordBar, openDays: { ...openDays, days } }], config), String(days)).toThrow(/openDays/);
+    }
+    expect(() => parseVenueTable([{ ...recordBar, openDays: { days: ["Mon"] } }], config)).toThrow(/openDays\.source/);
+  });
+
   it.each([
     ["neither an address nor a position", { name: "recordBar", url: "https://www.therecordbar.com/" }, /row "recordBar": row has neither an address nor a position/],
     ["an address not in the one shape", { name: "recordBar", address: "1544 Grand Blvd, Kansas City MO 64108" }, /row "recordBar": address is not one line/],

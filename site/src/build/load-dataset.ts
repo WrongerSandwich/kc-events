@@ -20,7 +20,8 @@ import { publishedChanges, readRunChanges } from "./changes.ts";
 import { howItWorks } from "./how-it-works.ts";
 import { href } from "./href.ts";
 import { isProductionBuild, knownOrigin } from "./origin.ts";
-import { buildVenues, readVenueTable, VENUE_PAGE_DAYS, type RecentVenue } from "./venues.ts";
+import { buildVenues, readVenueTable, VENUE_PAGE_DAYS, type RecentVenue, type VenueRow } from "./venues.ts";
+import { venueCalendars } from "./venue-calendars.ts";
 
 /** True when A and B are the same union (each assignable to the other), never otherwise. */
 type SameUnion<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
@@ -101,7 +102,8 @@ function tally(values: string[]): string {
 
 /**
  * A run's weekdays in a few characters (#143), written here so no page carries the code: a stretch of three or more in a
- * row as a span, the rest listed, the last after "&": "Fri–Sun", "Sat & Sun", "Tue, Thu & Sat", "Mon, Wed–Fri".
+ * row as a span, the rest listed, the last after "&": "Fri–Sun", "Sat & Sun", "Tue, Thu & Sat", "Mon, Wed–Fri"; one that runs on from Sunday
+ * into Monday is one stretch, "Thu–Mon".
  */
 export function daysPhrase(days: readonly Weekday[]): string {
   const runs: Weekday[][] = [];
@@ -110,6 +112,8 @@ export function daysPhrase(days: readonly Weekday[]): string {
     if (last !== undefined && WEEKDAYS.indexOf(last.at(-1)!) + 1 === WEEKDAYS.indexOf(d)) last.push(d);
     else runs.push([d]);
   }
+  const [first, last] = [runs[0]!, runs.at(-1)!];
+  if (runs.length > 1 && first[0] === "Mon" && last.at(-1) === "Sun" && first.length + last.length >= 3) runs.splice(0, runs.length, ...runs.slice(1, -1), [...last, ...first]);
   const parts = runs.flatMap((r) => (r.length >= 3 ? [`${r[0]}–${r.at(-1)}`] : r));
   if (parts.length === 1) return parts[0]!;
   return runs.at(-1)!.length >= 3 ? parts.join(", ") : `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
@@ -158,11 +162,25 @@ export function project(e: Event, config: RunConfig, quotes: ReadonlyMap<string,
   if (free) out.free = true;
   if (e.price !== undefined && (free || !plainlyFree(e.price))) out.price = e.price;
   if (e.ages !== undefined) out.ages = e.ages;
-  if (e.days !== undefined) {
-    out.days = e.days.map((d) => (WEEKDAYS.indexOf(d) + 1) % 7);
-    out.daysLine = daysPhrase(e.days);
-  }
+  if (e.days !== undefined) Object.assign(out, publishedDays(e.days));
   return out;
+}
+
+/**
+ * An exhibition with no days of its own takes its venue's open days from the venue table (openDays), so the Nelson-Atkins's
+ * are not "on now" on a Tuesday, when it is shut. Only art and exhibitions: a play or a rink at the same address keeps
+ * its own hours. Days past the row's `through`, when the hours change with the season, are not used.
+ */
+function withVenueDays(e: PublishedEvent, rows: ReadonlyMap<string, VenueRow>, today: string): PublishedEvent {
+  const open = rows.get(venueSlug(e.venue))?.openDays;
+  if (open === undefined || e.days !== undefined || e.recurrence !== "limited-run" || e.kind !== "art/exhibitions") return e;
+  if (open.days.length === WEEKDAYS.length || (open.through !== undefined && today > open.through)) return e;
+  return { ...e, ...publishedDays(open.days), venueDays: true };
+}
+
+/** Weekdays as the site has them: weekday() numbers, and in words. */
+function publishedDays(days: readonly Weekday[]): { days: number[]; daysLine: string } {
+  return { days: days.map((d) => (WEEKDAYS.indexOf(d) + 1) % 7), daysLine: daysPhrase(days) };
 }
 
 /**
@@ -283,9 +301,11 @@ function movedVenuePages(records: readonly Event[], config: RunConfig, today: st
 
 /**
  * `venuesPath`: the venue table (#137); with none, or no file there, every venue page has its events alone.
+ * `registryPath`: the job's source registry, which with the newest weekly report says what became of a quiet venue's
+ * calendar (venueCalendars); with neither, its page says only that nothing is listed.
  * `archiveDir`: the job's archive, by default `archive/` beside the dataset, which keeps a quiet venue's page up.
  */
-export function loadPublished(opts: { datasetPath: string; configPath: string; venuesPath?: string; archiveDir?: string; today?: string }): Published {
+export function loadPublished(opts: { datasetPath: string; configPath: string; venuesPath?: string; registryPath?: string; archiveDir?: string; today?: string }): Published {
   const config = parseConfig(parseYaml(readFileSync(opts.configPath, "utf8")));
   checkSchemaVersion(DATASET_SCHEMA_VERSION);
   const parsed = parseDataset(JSON.parse(readFileSync(opts.datasetPath, "utf8")), config);
@@ -329,7 +349,9 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     assertRenderable(e, config);
   }
   const quotes = priceQuotes(dataset.events);
-  const published = active.map((e) => ({ e, out: project(e, config, quotes) })).filter(({ out }) => !isPast(out, today));
+  const rows = readVenueTable(opts.venuesPath, config).filter((row) => !optedOutVenue(row.name, config));
+  const rowsBySlug = new Map(rows.map((row) => [venueSlug(row.name), row]));
+  const published = active.map((e) => ({ e, out: withVenueDays(project(e, config, quotes), rowsBySlug, today) })).filter(({ out }) => !isPast(out, today));
   if (active.length > 0 && published.length === 0) {
     throw new Error(`the dataset has ${active.length} active events but none from ${today} on: no event to publish; check SITE_TODAY or the weekly run`);
   }
@@ -370,11 +392,12 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
   const ended = endedPast.map(({ out }) => out);
   const pages = new Set([...events, ...ended].map((e) => e.id));
   const venues = buildVenues({
-    rows: readVenueTable(opts.venuesPath, config).filter((row) => !optedOutVenue(row.name, config)),
+    rows,
     events,
-    records: records.flatMap((e) => (e.venue === undefined ? [] : [{ venue: e.venue, kind: e.kind }])),
+    records: records.flatMap((e) => (e.venue === undefined ? [] : [{ venue: e.venue, kind: e.kind, ...(e.lead.lane === "registry" && { source: e.lead.source }) }])),
     aliases: config.venueAliases,
     recent: recentVenues(records, config, today),
+    calendarOf: venueCalendars({ registryPath: opts.registryPath, datasetPath: opts.datasetPath, lastSuccessfulRun: dataset.lastSuccessfulRun, aliases: config.venueAliases }),
   });
 
   const venueSlugs = new Set(venues.map((v) => v.slug));

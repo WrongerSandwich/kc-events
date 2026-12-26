@@ -198,3 +198,25 @@ describe("a run read after it opened that plays only some weekdays", () => {
     expect(ics).toContain("DTSTART;VALUE=DATE:20261202\r\nDTEND;VALUE=DATE:20261203\r\n");
   });
 });
+
+describe("an exhibition on its museum's open days (venueDays)", () => {
+  const monet = event({ id: "monet", title: "Monet", kind: "art/exhibitions", recurrence: "limited-run", start: undefined, end: "2027-05-02", days: [1, 4, 5, 6, 0], daysLine: "Thu–Mon", venueDays: true });
+  const tuesday = "2026-10-06";
+  const friday = "2026-10-09";
+  const all = { ...DEFAULT_FILTERS, when: EVERY_DATE };
+
+  it("stays among what is on now on a day the museum is shut, its row giving the days, and is not on that day", () => {
+    for (const day of [tuesday, friday]) {
+      expect(groupResults([monet], all, day, new Set()).map((g) => g.key)).toEqual(["on-now"]);
+      expect(rowDate(monet, day).line).toBe("Thu–Mon, through Sun May 2");
+    }
+    expect(matches(monet, { ...DEFAULT_FILTERS, when: { preset: "today" } }, tuesday, new Set())).toBe(false);
+    expect(matches(monet, { ...DEFAULT_FILTERS, when: { preset: "today" } }, friday, new Set())).toBe(true);
+  });
+
+  it("goes in an exported calendar as its one span, not as a weekly event on every open day", () => {
+    const ics = toIcs([{ ...monet, start: "2026-09-26" }], { siteName: "KC", stamp: "2026-10-05T11:30:00Z" });
+    expect(ics).toContain("DTSTART;VALUE=DATE:20260926\r\nDTEND;VALUE=DATE:20270503\r\n");
+    expect(ics).not.toContain("RRULE");
+  });
+});

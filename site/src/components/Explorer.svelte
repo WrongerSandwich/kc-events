@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
-  import { events } from "../generated/events";
+  import { events as published } from "../generated/events";
   import { meta } from "../generated/meta";
   import { downloadText } from "../lib/download";
   import { exportName } from "../lib/export-name";
@@ -20,6 +20,26 @@
   import ShareButton from "./ShareButton.svelte";
   import UiIcon from "./UiIcon.svelte";
   import { islandClock } from "./clock.svelte";
+
+  // Every event, each with its description once a search has asked for them (search.json): they would double the page's
+  // own data, and only a search reads them. A fetch that fails leaves the search to the rest of the listing, and the
+  // next search tries again.
+  let events = $state.raw(published);
+  let descriptions: "none" | "asked" | "had" = "none";
+  async function fetchDescriptions() {
+    if (descriptions !== "none") return;
+    descriptions = "asked";
+    try {
+      const response = await fetch("/search.json");
+      if (!response.ok) throw new Error(String(response.status));
+      const byId = (await response.json()) as Record<string, string>;
+      events = published.map((e) => (byId[e.id] === undefined ? e : { ...e, description: byId[e.id]! }));
+      descriptions = "had";
+    } catch {
+      descriptions = "none";
+    }
+  }
+  $effect(() => { if (filters.q.trim() !== "") void fetchDescriptions(); });
 
   const kindsAndRegions = { kinds: meta.kinds, regions: meta.regions };
   // Server-rendered with the build's date and default filters; the visitor's take over on mount (the hydration rule),
@@ -59,7 +79,10 @@
   // The collapsed groups that are open, by key: kept here so that coming back to the page can open them again.
   let opened = $state<string[]>([]);
 
+  // The page's own title, which the saved view's stands in for.
+  let pageTitle = "";
   onMount(() => {
+    pageTitle = document.title;
     // A shortlist keeps only the ids of events still to come, so its pill counts what it can show.
     const ids = events.filter((e) => !isPast(e, today)).map((e) => e.id);
     const params = new URLSearchParams(location.search);
@@ -104,6 +127,7 @@
     if (!mounted) return;
     const heading = document.querySelector("h1");
     if (heading !== null) heading.textContent = filters.saved ? "Saved" : "Explore";
+    document.title = filters.saved ? `Saved · ${siteConfig.name}` : pageTitle;
     for (const link of document.querySelectorAll(".site-header nav a[href^='/explore']")) {
       if (link.hasAttribute("data-saved-link") === filters.saved) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -399,6 +423,8 @@
           <!-- The bar's Clear filters, the same reset: back to the week; not where the week is all that is set. -->
           {#if !isDefault(filters)}<button type="button" class="link" onclick={() => change(DEFAULT_FILTERS)}>Clear filters</button>{/if}
         </p>
+        <!-- A search is for something the reader may know is on: finding nothing here is not word that it is not. -->
+        {#if filters.q.trim() !== ""}<p class="note">It may still be on: the list has only what is on <a href="/about">the pages it reads</a>.</p>{/if}
       {:else}
         <p class="empty">Nothing listed right now.</p>
       {/if}
@@ -545,7 +571,8 @@
   .show-results { display: none; }
   .ways { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
   .link { font: inherit; font-size: var(--text-sm); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-  .empty { color: var(--fg-muted); }
+  .empty, .note { color: var(--fg-muted); }
+  .note { font-size: var(--text-sm); }
   /* Keep going: a full-width tap target after the last day, the see-all link quieter beside it. */
   .keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-6) 0; font-size: var(--text-sm); }
   .keep-going {

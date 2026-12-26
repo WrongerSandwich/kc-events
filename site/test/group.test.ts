@@ -200,8 +200,8 @@ describe("rowDate's line", () => {
     expect(rowDate(timed, today, false, "2026-10-29").line).toBe("6:00 pm · through Sat Oct 31");
     expect(rowDate(timed, today, false, "2026-10-30").line).toBe("Through Sat Oct 31");
     expect(rowDate(timed, "2026-10-30").line).toBe("Through Sat Oct 31");
-    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29, 6:00 pm, through Sat Oct 31");
-    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29, 6:00 pm, through Sat Oct 31");
+    expect(rowDate(timed, today, true).line).toBe("Thu Oct 29–Sat Oct 31");
+    expect(rowDate(timed, "2026-10-30", true).line).toBe("Thu Oct 29–Sat Oct 31");
     const comedy = event({ id: "comedy", title: "Stand-up", start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" });
     expect(rowDate(comedy, "2026-10-09").line).toBe("8:30 pm · through Sat Oct 10");
   });
@@ -217,7 +217,7 @@ describe("rowDate's line", () => {
   it("never joins a run's opening hour to its closing day with a dash, which reads as a time range", () => {
     const run = event({ id: "run", title: "Play", recurrence: "limited-run", start: "2026-10-20T19:30:00-05:00", end: "2026-11-14" });
     expect(rowDate(run, today).line).toBe("7:30 pm · through Sat Nov 14");
-    expect(rowDate(run, today, true).line).toBe("Tue Oct 20, 7:30 pm, through Sat Nov 14");
+    expect(rowDate(run, today, true).line).toBe("Tue Oct 20–Sat Nov 14");
   });
 
   it("writes the time, no time listed for a date-only start, a span, or a schedule", () => {
