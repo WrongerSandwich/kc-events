@@ -135,12 +135,22 @@ function priceQuotes(events: readonly Event[]): Map<string, string[]> {
   return quotes;
 }
 
+/**
+ * A title as the site gives it: the page's own, and in front of it "Listening session: " when the event's description says
+ * that is what it is, since "spIN Focus - Johnny Cash" reads as a concert in a list, where no description shows. The
+ * extraction rules ask for those words; the job's record keeps the page's title, which next week's reading is matched to.
+ */
+export function publishedTitle(e: Pick<Event, "title" | "kind" | "description">): string {
+  const played = e.kind === "music" && /\blistening (?:session|event|program)\b/i.test(e.description ?? "");
+  return played && !/\blisten(?:ing)?\b/i.test(e.title) ? `Listening session: ${e.title}` : e.title;
+}
+
 /** The non-null assertions on venue and lastVerified hold because the job schema's refine (src/dataset.ts) requires both on every active event. */
 export function project(e: Event, config: RunConfig, quotes: ReadonlyMap<string, readonly string[]>): PublishedEvent {
   const { venue, room } = venueAndRoom(e.venue!, config.venueAliases);
   const out: PublishedEvent = {
     id: e.id,
-    title: e.title,
+    title: publishedTitle(e),
     venue,
     ...(room !== undefined && { room }),
     neighborhood: e.neighborhood,

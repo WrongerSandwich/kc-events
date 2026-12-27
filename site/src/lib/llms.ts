@@ -16,7 +16,7 @@ type DatasetEvent = PublishedDataset["events"][number];
  */
 export const EVENTS_JSON_FIELDS: Record<keyof DatasetEvent, string> = {
   id: "stable id (evt_...); the event's page is /e/<id> and its calendar file /e/<id>.ics",
-  title: "the event's name",
+  title: "the event's name as its page gives it, with \"Listening session: \" in front when a recording is what is played",
   start: "local ISO date (YYYY-MM-DD) or date-time with offset; absent for recurring events and for a run already underway when first read",
   end: "same form as start, when the page gave one; a limited run's closing day",
   schedule: "recurring events only, the schedule in words (\"Every Tuesday, 7pm\")",
@@ -138,7 +138,7 @@ ${at("/explore")}?<key>=<value>&..., read in the browser; a missing or unknown v
 - free=1: only events whose own page says they are free; one with no stated price is left out
 - recurring=1: include recurring events, which are left out by default
 - saved=1: the events the visitor saved, kept in their own browser
-- q: search words, all of which must appear in the title, venue, room, neighborhood, region, kind, or a pick's reason; a search with no when covers every date
+- q: search words, all of which must appear in the title, venue, room, neighborhood, region, kind, description, or a pick's reason; a search with no when covers every date
 - sort: date (the default) or venue
 - ids: a shortlist, event ids comma-separated, shown in that order; e.g. ids=evt_a,evt_b
 
