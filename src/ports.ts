@@ -106,6 +106,8 @@ export interface FetchResult {
 export interface FetchOptions {
   /** A CSS selector to wait for before reading the page; only a browser fetcher waits for anything. */
   waitFor?: string;
+  /** Read what the page's components render in their shadow DOM too, which a browser fetcher otherwise leaves out. */
+  shadowDom?: boolean;
 }
 
 export interface FetchPort {

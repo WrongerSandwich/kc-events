@@ -13,6 +13,8 @@ const sourceFields = {
   waitFor: z.string().min(1).optional(),
   /** A CSS selector the browser waits for on an event's own page, which never renders the list's `waitFor` (#153); browser fetch only. */
   eventPageWaitFor: z.string().min(1).optional(),
+  /** Whether its pages, list and own pages alike, render inside web components, whose shadow DOM the rendered HTML leaves out unless asked for; browser fetch only. */
+  shadowDom: z.literal(true).optional(),
   /**
    * The calendar's own URL when its `urls` are the pages of the feed its script pages through (#226):
    * they are one listing at this URL, which every sighting from them cites and which is never fetched.
@@ -33,6 +35,9 @@ export const registrySchema = z
   })
   .refine((r) => r.sources.every((s) => s.eventPageWaitFor === undefined || s.fetch === "browser"), {
     message: "eventPageWaitFor is for a source with fetch: browser",
+  })
+  .refine((r) => r.sources.every((s) => s.shadowDom === undefined || s.fetch === "browser"), {
+    message: "shadowDom is for a source with fetch: browser",
   })
   .refine((r) => new Set(r.sources.map((s) => s.name)).size === r.sources.length, {
     message: "source names must be unique",

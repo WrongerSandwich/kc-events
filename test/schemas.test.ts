@@ -88,6 +88,12 @@ describe("registry", () => {
     expect(registry.sources[0]).toMatchObject({ eventPageWaitFor: ".showtime" });
     expect(() => parseRegistry({ sources: [{ ...active, eventPageWaitFor: ".showtime" }] })).toThrow(/eventPageWaitFor is for a source with fetch: browser/);
   });
+
+  it("lets a browser source ask for its pages' shadow DOM, and no plain one", () => {
+    const registry = parseRegistry({ sources: [{ ...active, fetch: "browser", shadowDom: true }] });
+    expect(registry.sources[0]).toMatchObject({ shadowDom: true });
+    expect(() => parseRegistry({ sources: [{ ...active, shadowDom: true }] })).toThrow(/shadowDom is for a source with fetch: browser/);
+  });
 });
 
 describe("dataset", () => {
