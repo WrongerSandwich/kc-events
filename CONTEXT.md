@@ -7,7 +7,7 @@ A weekly-researched, ad-free picture of what is worth doing in Kansas City, buil
 ### Dataset
 
 **Event**:
-A single public, in-person thing happening at a venue over a date range, recorded once in the dataset regardless of how many sources mention it. Its identity is its primary page plus its title, so a date can move without making a new event. What the public cannot simply attend (a gala, a graduation, an annual meeting, a members-only business) and what is held only online are not events; extraction skips them.
+A single public, in-person thing happening at a venue over a date range, recorded once in the dataset regardless of how many sources mention it. Its identity is its primary page plus its title, so a date can move without making a new event. What the public cannot simply attend (a gala, a graduation, an annual meeting, a members-only business) and what is held only online are not events; extraction skips them. The record keeps the title its page gives; the site alone puts "Listening session: " in front of one whose description says a recording is what is played.
 _Avoid_: item, listing, entry
 
 **Published dataset**:

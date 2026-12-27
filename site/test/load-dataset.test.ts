@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { parseConfig } from "../../src/config";
 import type { Event } from "../../src/dataset";
-import { checkSchemaVersion, LAST_RUN, loadPublished, MAX_PAYLOAD_BYTES, MIN_PUBLISHED, project, SITE_EXPECTS_SCHEMA_VERSION } from "../src/build/load-dataset";
+import { checkSchemaVersion, LAST_RUN, loadPublished, MAX_PAYLOAD_BYTES, MIN_PUBLISHED, project, publishedTitle, SITE_EXPECTS_SCHEMA_VERSION } from "../src/build/load-dataset";
 import { activeEvent, configYaml, dataset, write } from "./fixtures/dataset";
 
 describe("loadPublished", () => {
@@ -26,6 +26,19 @@ describe("loadPublished", () => {
     expect(p.lastSuccessfulRun).toBe("2026-10-05T06:30:00-05:00");
     expect(p.buildToday).toBe("2026-10-05");
     expect(p.timeZone).toBe("America/Chicago");
+  });
+
+  it("says in the title that a listening session is one, going by the description, and leaves every other title alone", () => {
+    const title = "spIN Focus - Johnny Cash “Blood, Sweat and Tears”";
+    const played = `Listening session: ${title}`;
+    expect(publishedTitle({ title, kind: "music", description: "The listening program focuses on a 1963 album." })).toBe(played);
+    expect(publishedTitle({ title, kind: "music", description: "A high-fidelity listening event." })).toBe(played);
+    expect(publishedTitle({ title, kind: "music", description: "A band plays its 1963 album." })).toBe(title);
+    expect(publishedTitle({ title, kind: "music" })).toBe(title);
+    expect(publishedTitle({ title: "Listen In Club", kind: "music", description: "A listening session." })).toBe("Listen In Club");
+    expect(publishedTitle({ title: "English Conversations", kind: "talks/readings", description: "A listening program." })).toBe("English Conversations");
+    const p = loadPublished(write(dataset([activeEvent({ description: "A listening session for a debut album." })])));
+    expect(p.events[0]!.title).toBe("Listening session: A show");
   });
 
   it("carries the event's own page through when the job found one", () => {
