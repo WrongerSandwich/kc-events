@@ -19,6 +19,33 @@ const SANDBOX_FAILURE = /sandbox|namespace/i;
 /** Nothing a calendar needs: no extensions, no background requests of the browser's own, a bounded script heap. */
 export const LAUNCH_ARGS = ["--disable-extensions", "--disable-background-networking", "--js-flags=--max-old-space-size=512"];
 
+/**
+ * The page's HTML with what its web components render in place: each component's open shadow root as its
+ * content, and what the page put inside the component where the root's slots show it. `page.content()` leaves
+ * shadow roots out, so a calendar built of components (the Kansas City Public Library's) reads as an empty
+ * shell. The copy is built in a document of its own, where no component's script runs. A string, not a
+ * function: it runs in the page, whose types this project does not load, and tsx would rewrite a function
+ * with a helper the page does not have.
+ */
+const COMPOSED_HTML = `(() => {
+  const copy = document.implementation.createHTMLDocument("");
+  const childrenOf = (node) => {
+    if (node.localName === "slot") {
+      const assigned = node.assignedNodes();
+      if (assigned.length > 0) return assigned;
+    }
+    return (node.shadowRoot ?? node).childNodes;
+  };
+  const composed = (node) => {
+    const made = copy.importNode(node, false);
+    for (const child of childrenOf(node)) {
+      if (child.nodeType === Node.ELEMENT_NODE || child.nodeType === Node.TEXT_NODE) made.append(composed(child));
+    }
+    return made;
+  };
+  return "<!DOCTYPE html>" + composed(document.documentElement).outerHTML;
+})()`;
+
 export interface BrowserFetcher extends FetchPort {
   /** Closes the browser, if a fetch launched one. */
   close(): Promise<void>;
@@ -53,7 +80,7 @@ export interface BrowserFetcherOptions {
  * config's time zone, not the machine's: a calendar that formats its dates in script (the Kemper
  * Museum's) dates them a day early on a machine set to UTC, as the GitHub fallback runner is (#322).
  * One attempt within a deadline of its own, started once the crawl delay has passed, cached by URL
- * and selector.
+ * and options.
  *
  * The page runs a stranger's script, so it is given little: Chromium's sandbox wherever the host can
  * provide one (a loud warning where it cannot), and a context of its own per fetch, with no
@@ -186,7 +213,7 @@ export function createBrowserFetcher(plain: PlainFetcher, { timezone, channel, w
       // The page's script may have navigated since it loaded, so where it is now is asked again.
       const ended = page.url();
       await navigationAllowed(ended);
-      const body = await page.content();
+      const body = options.shadowDom ? await page.evaluate<string>(COMPOSED_HTML) : await page.content();
       await hopsChecked();
       if (disallowed) return blocked(disallowed);
       if (navigationFailure) throw navigationFailure;
@@ -200,7 +227,7 @@ export function createBrowserFetcher(plain: PlainFetcher, { timezone, channel, w
   }
 
   return {
-    fetch: (url, options = {}) => memoized(pages, JSON.stringify([url, options.waitFor]), () => fetchPage(url, options)),
+    fetch: (url, options = {}) => memoized(pages, JSON.stringify([url, options.waitFor, options.shadowDom]), () => fetchPage(url, options)),
     async close() {
       // A launch that failed has nothing to close; every fetch already reported why.
       const launched = await browser?.catch(() => undefined);

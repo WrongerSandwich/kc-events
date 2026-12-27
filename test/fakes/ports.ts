@@ -123,7 +123,7 @@ export function cannedFetcher(pages: Record<string, CannedPage>, calls: string[]
         record("refused", url);
         throw new FetchRefused("fetch policy refuses content type application/pdf");
       }
-      calls.push(`${prefix || "fetch"}:${url}${options?.waitFor ? ` waiting for ${options.waitFor}` : ""}`);
+      calls.push(`${prefix || "fetch"}:${url}${options?.waitFor ? ` waiting for ${options.waitFor}` : ""}${options?.shadowDom ? " with shadow DOM" : ""}`);
       if (page === undefined) throw new Error(`fake fetcher has no canned page for ${url}`);
       if (page instanceof Error) throw page;
       if (page === "gone") return { url, finalUrl: url, status: 404, body: "", robotsAllowed: true };

@@ -31,6 +31,17 @@ describe("browser fetch", () => {
     expect(result.calls).toContain(`browser:${CALENDAR_URL} waiting for .event-card`);
   });
 
+  it("asks for shadow DOM on the pages of a source that renders in it, with its selector or without", async () => {
+    const result = await runWith(WEEK_1, emptyDataset(), {
+      sources: [{ ...rendered, waitFor: ".event-card", shadowDom: true }, { ...source("Elsewhere"), fetch: "browser", shadowDom: true }],
+      pages: { [CALENDAR_URL]: PAGE, [plain.urls[0]!]: PAGE },
+      completions: [reply(), reply()],
+    });
+
+    expect(result.calls).toContain(`browser:${CALENDAR_URL} waiting for .event-card with shadow DOM`);
+    expect(result.calls).toContain(`browser:${plain.urls[0]} with shadow DOM`);
+  });
+
   it("counts a browser fetch that fails as an outage like any other", async () => {
     const first = await runWith(WEEK_1, emptyDataset(), {
       sources: [rendered, plain],

@@ -2539,7 +2539,13 @@ function combineAttempts(...all: PageAttempts[]): PageAttempts {
  */
 function fetcherFor(source: Source, ports: Ports): FetchRoute {
   if (source.fetch !== "browser") return plainly(ports);
-  return [ports.browserFetcher, source.waitFor ? { waitFor: source.waitFor } : undefined];
+  return [ports.browserFetcher, browserOptions(source, source.waitFor)];
+}
+
+/** What the browser is told for one of a source's pages: the selector to wait for, if any, and whether to read shadow DOM. Undefined when there is nothing to tell it. */
+function browserOptions(source: Source, waitFor: string | undefined): FetchOptions | undefined {
+  if (waitFor === undefined && !source.shadowDom) return undefined;
+  return { ...(waitFor !== undefined ? { waitFor } : {}), ...(source.shadowDom ? { shadowDom: true } : {}) };
 }
 
 /**
@@ -2549,7 +2555,7 @@ function fetcherFor(source: Source, ports: Ports): FetchRoute {
  */
 function ownPageFetcherFor(source: Source, ports: Ports): FetchRoute {
   if (source.fetch !== "browser") return plainly(ports);
-  return [ports.browserFetcher, source.eventPageWaitFor ? { waitFor: source.eventPageWaitFor } : undefined];
+  return [ports.browserFetcher, browserOptions(source, source.eventPageWaitFor)];
 }
 
 /**

@@ -9,6 +9,7 @@
 #   fetch: browser                         # optional; for listings rendered by script, or a site that answers 406 to Node alone (see below)
 #   waitFor: .event-card                   # optional, browser only: a CSS selector for one rendered listing
 #   eventPageWaitFor: .showtime            # optional, browser only: a CSS selector for what an event's own page renders
+#   shadowDom: true                        # optional, browser only: read what the page's web components render (see below)
 #   status: active                         # or excluded, with a reason
 #   reason: robots.txt disallows           # required when excluded
 #   notes: free text
@@ -27,6 +28,10 @@
 # where the source sets one, else for the network to go quiet; give one only once an own page is seen
 # failing. A browser does not get past a site that refuses the job, and some script-rendered sites list
 # nothing worth reading even rendered; those stay excluded with the reason.
+#
+# Where the browser shows listings that the rendered page's HTML does not have, the calendar is built of
+# web components and its listings are in their shadow DOM: `shadowDom: true` reads that too, on the list
+# and on own pages. `waitFor` sees into shadow DOM with or without it.
 #
 # One other case for `fetch: browser` (ADR 0011, amended 2026-11-20): a site that answers the plain
 # fetcher HTTP 406 on pages its cache does not hold, though the plain page has listings and its
@@ -491,11 +496,19 @@ sources:
   # --- Talks and readings ------------------------------------------------------------------------
 
   - name: Kansas City Public Library
-    urls: [https://kclibrary.org/events]
+    urls:
+      - https://calendar.kclibrary.org/events?r=months&n=2&t=%5B%22Signature%20Events%22%2C%22Movies%22%2C%22History%20%26%20Government%22%5D
+      - https://calendar.kclibrary.org/events?r=months&n=2&t=%5B%22Signature%20Events%22%2C%22Movies%22%2C%22History%20%26%20Government%22%5D&page=2
+      - https://calendar.kclibrary.org/events?r=months&n=2&t=%5B%22Signature%20Events%22%2C%22Movies%22%2C%22History%20%26%20Government%22%5D&page=3
+    listedAt: https://calendar.kclibrary.org/events
     kind: talks/readings
     neighborhood: Downtown
-    checkHints: Author talks and programs across branches; the Central Library is at 14 W 10th St. Read the branch from each listing. Skip storytimes and rhyme times; they are routine branch programming, not events. A regular class is recurring only when the page states its schedule; otherwise each listing is a one-off on its date.
+    checkHints: 'Talks, films and programs across branches; the Central Library is at 14 W 10th St and the Plaza Branch at 4801 Main St. Read the branch from each listing: "Plaza Branch - Truman Auditorium" is a room at the Plaza Branch, so the venue is "Plaza Branch (Kansas City Public Library)". Each listing is one session at one branch, a one-off on its date, never a schedule. A listing that starts "Movie:" is a free film screening. Skip storytimes and rhyme times; they are routine branch programming, not events. Skip events held only online. A listing marked canceled is not an event.'
+    fetch: browser
+    waitFor: co-attend-event-card .card__title-link, .results-empty__title
+    shadowDom: true
     status: active
+    notes: The library has moved its calendar (found 2026-12-27). kclibrary.org/events redirects to calendar.kclibrary.org, on the Communico platform, whose plain page is an empty shell that script fills; that is the likely reason the runs of 2026-12-14 and 2026-12-21 found nothing. Its listings render in web components, so it needs shadowDom as well as the browser. The urls are the next two months filtered to three event types by name, Signature Events, Movies and History & Government, 12 a page in date order; one listing at the bare events URL, which the records cite. On 2026-12-27 they held 24 events on two pages, and page 3 said no events match, which the selector also waits for. Unfiltered the same two months hold 332, mostly storytimes, clubs, Bookmobile stops and drop-in help. calendar.kclibrary.org's robots.txt allows /events and /event, and disallows /results and /sitesearch. Add page 4 when the report says page 3 lists through a day inside the horizon (#229).
 
   - name: Rainy Day Books
     urls: [https://www.rainydaybooks.com/events]

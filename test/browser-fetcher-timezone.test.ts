@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { chromium } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createBrowserFetcher } from "../src/adapters/browser-fetcher.js";
-import type { PlainFetcher } from "../src/adapters/fetcher.js";
+import { launchable, launchError, plainFetcher } from "./fakes/chromium.js";
 
 // The browser fetcher in a real Chromium, under TZ=UTC as the GitHub fallback runner is (#322): a
 // page whose script formats a date must read as it does in Kansas City, not as it does on the
@@ -22,22 +22,6 @@ const PAGE = `<!doctype html><html><body><p id="zone"></p><p id="day"></p><scrip
   document.getElementById("day").textContent = new Date("2026-10-09T03:00:00Z").toLocaleDateString("en-US");
 </script></body></html>`;
 
-/** Why the last launch tried failed, for CI's error when none works. */
-let launchError: unknown;
-
-/** Playwright's own Chromium, else an installed Chrome (the runner's), else none: the channel a launch works with. */
-async function launchable(): Promise<{ channel?: string } | undefined> {
-  for (const channel of [undefined, "chrome"]) {
-    try {
-      await (await chromium.launch({ channel, timeout: 30_000 })).close();
-      return { channel };
-    } catch (error) {
-      launchError = error; // not installed; try the next
-    }
-  }
-  return undefined;
-}
-
 const browser = await launchable();
 
 // Restored whether or not the suite below runs.
@@ -52,15 +36,6 @@ describe.runIf(!browser && process.env.CI)("browser fetcher in a real Chromium, 
     throw new Error(`neither Playwright's Chromium nor an installed Chrome launched: ${String(launchError).split("\n")[0]}`, { cause: launchError });
   });
 });
-
-/** A plain fetcher whose walk ends where it starts, with a policy that lets the test's local server through. */
-function plainFetcher(): PlainFetcher {
-  return {
-    fetch: async (url) => ({ url, finalUrl: url, status: 200, body: "", robotsAllowed: true }),
-    robotsAllows: async () => true,
-    policy: { check: async () => undefined, pace: async () => undefined, setCrawlDelay: () => undefined },
-  };
-}
 
 function rendered(body: string, id: string): string | undefined {
   return new RegExp(`<p id="${id}">([^<]*)</p>`).exec(body)?.[1];
