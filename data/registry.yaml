@@ -422,7 +422,7 @@ sources:
     urls: [https://www.screenland.com/coming-soon]
     kind: film
     neighborhood: North Kansas City
-    checkHints: Cinema at 408 Armour Rd, North Kansas City. Each title on this list carries the date of its first showing. List only special screenings, each a one-off on its date (a repertory or anniversary showing, a 35mm, 70mm or 4K print, a live commentary or live score, a sneak preview, a series night such as Friday Night Frights, Backyard Movies or SHOCKtober), and leave out a first-run release, which opens here for an ordinary run. A title naming another place, such as "(Elmwood Cemetery Screening)", is held there, not at the cinema. A double feature is one screening. A film the list also shows on its own on the same date as a double feature that includes it (Frankenstein (1931) beside the Universal Monsters double feature of Invisible Man and Frankenstein, Halloween (1978) and Halloween 2 (1981) beside "Halloween 1 & 2") is part of that feature, so list only the double feature.
+    checkHints: Cinema at 408 Armour Rd, North Kansas City. Each title on this list carries the date of its first showing, on a badge that comes before the title. A film's date is the one just above its title, never the one below, which is the next film's. A title with no date above it (a film already playing) has none, and takes no date from a neighbor. Quote the badge and the title together as the date's evidence ("Jan 17\nCasino Royale (20th Anniversary)"), the title as the page has it, for every film. List only special screenings, each a one-off on its date (a repertory or anniversary showing, a 35mm, 70mm or 4K print, a live commentary or live score, a sneak preview, a series night such as Friday Night Frights, Backyard Movies or SHOCKtober), and leave out a first-run release, which opens here for an ordinary run. A title naming another place, such as "(Elmwood Cemetery Screening)", is held there, not at the cinema. A double feature is one screening. A film the list also shows on its own on the same date as a double feature that includes it (Frankenstein (1931) beside the Universal Monsters double feature of Invisible Man and Frankenstein, Halloween (1978) and Halloween 2 (1981) beside "Halloween 1 & 2") is part of that feature, so list only the double feature.
     fetch: browser
     waitFor: .list-complete-item .absolute-top-right
     eventPageWaitFor: .q-btn.showing
@@ -654,8 +654,9 @@ sources:
     kind: sports
     neighborhood: Kansas City, Kansas
     checkHints: >-
-      Roller derby league. Each numbered night is one event holding two games on one ticket, not two events; name
-      the teams in its description. The venue and times are given once for the whole season, not beside each night:
+      Roller derby league. Each numbered night is one event holding two games on one ticket, not two events,
+      titled with the league's name before the night's ("Kansas City Roller Warriors: Night 3"); name the teams in its
+      description. The venue and times are given once for the whole season, not beside each night:
       Memorial Hall, 600 N 7th St Trafficway, Kansas City, Kansas (at the foot of the page), doors 5 PM, first game
       6 PM (at the top). Past nights show scores and a replay link.
     status: active
@@ -729,7 +730,7 @@ sources:
     urls: [https://kansascityzoo.org/events]
     kind: outdoors/community
     neighborhood: Swope Park
-    checkHints: Zoo at 6800 Zoo Dr in Swope Park. Scout programs (Cub Scout Night at the Zoo, Scouting America Day) are for scout groups only, not the public. GloWild is listed again under each of its months still to come (in October "October 1 - 31", "November 1 - 30" and "December 1 - 27"; in December "December 1 - 27" alone), but it is one run. Record it once, as a limited run from the first date the page lists to the last, quoting as its date evidence only the month rows on the page as it is now, never a month that is no longer there.
+    checkHints: Zoo at 6800 Zoo Dr in Swope Park. Penguin March is listed once for each of its weekends ("January 2 - 3", "January 9 - 10"). Record it once, a one-off at its next weekend on or after today, quoting that weekend's row alone, with the last weekend listed in its description; never a run from the first weekend to the last, which would show it on weekdays, and never one event per weekend. Scout programs (Cub Scout Night at the Zoo, Scouting America Day) are for scout groups only, not the public. GloWild is listed again under each of its months still to come (in October "October 1 - 31", "November 1 - 30" and "December 1 - 27"; in December "December 1 - 27" alone), but it is one run. Record it once, as a limited run from the first date the page lists to the last, quoting as its date evidence only the month rows on the page as it is now, never a month that is no longer there.
     status: active
 
   - name: Powell Gardens

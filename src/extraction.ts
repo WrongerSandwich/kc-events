@@ -8,7 +8,7 @@ import type { RunConfig } from "./config.js";
 import { citedDate, ownPageAllowed, WEEKDAYS, type Event, type RecurrenceClass, type Weekday } from "./dataset.js";
 import { linkTarget } from "./discovery.js";
 import { onHost, samePage, sameSite } from "./hosts.js";
-import { calendarDate, givesTitle, namesTitle } from "./identity.js";
+import { calendarDate, givesTitle, givesTitleOrTeams, namesTitle } from "./identity.js";
 import { strictResponseFormat, thisRunLines } from "./model-request.js";
 import type { CompletionRequest, FetchResult, ModelStage } from "./ports.js";
 import type { Source } from "./registry.js";
@@ -702,7 +702,7 @@ export const NOT_ON_PAGE = "which is not on the page";
  * cites it, as any quote does. Otherwise it may be a two-part quote (#337): a run the calendar lists one row per
  * performance, too far apart for one span, quoted by its first row and its last joined by " … " (quoteParts). That
  * cites a reading with a start and an end on another day, a limited run or the last few nights of one: each part on the
- * page and the first before the last (partsOn), each naming the title (givesTitle), the first stating the start's month
+ * page and the first before the last (partsOn), each naming the title or, for a home series, both teams (givesTitleOrTeams), the first stating the start's month
  * and day and the last the end's (statesMonthDay). On a single day, a recurring event, or a run with no start, it cites
  * nothing. Anything else is not on the page, or says why not.
  */
@@ -715,7 +715,7 @@ export function dateQuoteProblem(quote: string, quotable: string, reading: DateR
   if (recurrence === "recurring") return "a two-part quote on a recurring event";
   if (start === undefined) return "a two-part quote on a run with no start";
   if (end === undefined || end.slice(0, 10) === start.slice(0, 10)) return "a two-part quote on a single day";
-  if (!givesTitle(first, reading.title) || !givesTitle(last, reading.title)) return "a two-part quote with a part that does not name its title";
+  if (!givesTitleOrTeams(first, reading.title) || !givesTitleOrTeams(last, reading.title)) return "a two-part quote with a part that does not name its title";
   if (!statesMonthDay(first, start.slice(0, 10)) || !statesMonthDay(last, end.slice(0, 10))) return "a two-part quote whose parts are not its first and last dates";
   return undefined;
 }

@@ -46,6 +46,17 @@ describe("the changes page's groups (#135)", () => {
     expect(changes.comparison?.moved).toEqual([{ event: moved, from: "2026-10-07T19:00:00-05:00" }]);
   });
 
+  it("leaves out a move or a loss undone since the run", () => {
+    const restored = event({ id: "evt_00000000000a", start: "2026-10-09T19:00:00-05:00" });
+    const changes = publishedChanges({
+      events: [raw({ id: "evt_00000000000b" })],
+      published: [restored],
+      changes: comparison({ moved: [{ ...ref(restored.id), from: restored.start! }], gone: [{ ...ref("evt_00000000000b"), reason: "two-strike" }] }),
+      runDay: RUN_DAY,
+    });
+    expect(changes.comparison).toMatchObject({ moved: [], gone: [] });
+  });
+
   it("gone: each cancelled or no-longer-listed event's title, venue, date and page, from its expired record", () => {
     const gone = raw({ id: "evt_00000000000a", title: "Gone show", status: "expired", expiryReason: "two-strike", venue: "recordBar" });
     const changes = publishedChanges({

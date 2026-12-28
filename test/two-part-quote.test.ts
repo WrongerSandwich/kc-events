@@ -130,6 +130,50 @@ describe("a two-part date quote", () => {
     });
   });
 
+  /** The Mavericks' schedule on 2026-12-28: three home games on three days, too long for one quote, a theme night naming the teams below its puck drop. */
+  describe("over a home series", () => {
+    const club = source("Kansas City Mavericks", { urls: ["https://kcmavericks.com/"], neighborhood: "East Bottoms", kind: "sports" });
+    const teams = "Cable Dahmer Arena\nRC\nRapid City Rush\nat\nKC\nKansas City Mavericks";
+    const first = "Friday,\nJanuary 29th, 2027\nRapid City Rush @ Kansas City Mavericks\nPuck Drops:\n7:05 PM CT";
+    const last = "Sunday,\nJanuary 31st, 2027\nSensory Sunday\nPuck Drops:\n4:05 PM CT";
+    const page: CannedPage = { status: 200, body: `<html><body><pre>${first}\n${teams}\nSaturday,\nJanuary 30th, 2027\nFirst Responders Night\n${"x".repeat(MAX_QUOTE)}\n${last}\n${teams}</pre></body></html>` };
+    const read = (dateEvidence: string) =>
+      runWith(new Date("2026-12-28T12:17:00Z"), emptyDataset(), {
+        sources: [club],
+        pages: { [club.urls[0]!]: page },
+        completions: [
+          reply(
+            candidateAt(club, {
+              title: "Kansas City Mavericks vs Rapid City Rush",
+              startDate: "2027-01-29",
+              startTime: "19:05",
+              endDate: "2027-01-31",
+              venue: "Cable Dahmer Arena",
+              dateEvidence,
+              venueEvidence: "Cable Dahmer Arena",
+            }),
+          ),
+        ],
+        pagesCarryQuotes: false,
+      });
+
+    it("cites it by its first game and its last, each naming both teams", async () => {
+      const quote = `${first} … ${last}\n${teams}`;
+
+      const { dataset, report } = await read(quote);
+
+      expect(report.counts.quoteNotOnPage).toBe(0);
+      expect(dataset.events[0]).toMatchObject({ status: "active", start: "2027-01-29T19:05:00-06:00", end: "2027-01-31", evidence: { date: quote } });
+    });
+
+    it("is refused when a part names neither the game nor both teams", async () => {
+      const { dataset, report } = await read(`${first} … ${last}`);
+
+      expect(report.sources[0]!.detail).toContain("a part that does not name its title");
+      expect(dataset.events[0]).toMatchObject({ status: "unverified" });
+    });
+  });
+
   it("is held to the cap part by part, not as a whole", async () => {
     const filler = "x".repeat(MAX_QUOTE - 40);
     const first = `Jan 17, 2027\nMACBETH ${filler}`;
