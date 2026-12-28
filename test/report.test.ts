@@ -142,7 +142,7 @@ const full: RunReport = {
     { source: "Picks", read: 2, timed: 0, priced: 2, aged: 1, dayed: 1, described: 1, kept: 4, reread: 0, neared: 0, left: 0, dateDisagreements: 0, failed: 0, problems: [] },
   ],
   failingSources: ["Pipe | Hall"],
-  quietSources: [{ source: "Public Library", records: 12, lastVerified: "2026-09-28" }, { source: "Brew Fest", records: 1 }],
+  quietSources: [{ source: "Public Library", records: 12, lastVerified: "2026-09-28" }, { source: "Brew Fest", records: 1 }, { source: "Choir", records: 5, lastVerified: "2026-09-28", listsLater: true }],
   offListNeighborhoods: [{ stored: "Downtown East", placed: "Crossroads", events: 2 }],
   venueNeighborhoods: [{ venue: "Bruce R. Watkins Cultural Heritage Center", placed: "Swope Park", events: 2 }],
   venuesWithoutRow: [
@@ -314,10 +314,11 @@ describe("the run report", () => {
 
       ## Sources gone quiet
 
-      Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look.
+      Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look. One whose page lists events after the horizon is only between seasons.
 
       - Public Library: 12 earlier records, the last seen 2026-09-28
       - Brew Fest: 1 earlier record
+      - Choir: 5 earlier records, the last seen 2026-09-28; its page lists events after the horizon
 
       ## Unmappable neighborhoods
 

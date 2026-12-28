@@ -201,21 +201,26 @@ describe("registry lane fetching", () => {
       recurrence: "one-off", dontMiss: false, firstSeen: lastVerified, lastVerified, status: "expired", expiryReason: "past", verificationFailures: 0, consecutiveOutages: 0,
       lead: { lane: "registry", source }, evidence: { date: "Sep 20", venue: "Hall" },
     });
+    const nextSeason = { ...NO_EVENTS, value: { events: [], afterHorizon: { listed: true, latestStart: "2027-03-12" } } };
     const { ports } = fakePorts(WEEK_1, {
-      pages: { "https://library.test/": { status: 200, body: "<html>calendar</html>" }, "https://never.test/": { status: 200, body: "<html>calendar</html>" }, "https://down.test/": { status: 503, body: "" } },
-      completions: [NO_EVENTS, NO_EVENTS],
+      pages: { "https://choir.test/": { status: 200, body: "<html>calendar</html>" }, "https://library.test/": { status: 200, body: "<html>calendar</html>" }, "https://never.test/": { status: 200, body: "<html>calendar</html>" }, "https://down.test/": { status: 503, body: "" } },
+      completions: [nextSeason, NO_EVENTS, NO_EVENTS],
     });
 
     const { report } = await run({
       config: testConfig(),
       prompts: testPrompts(),
-      dataset: { ...emptyDataset(), events: [gave("Library", 1, "2026-09-07T06:30:00-05:00"), gave("Library", 2, "2026-09-14T06:30:00-05:00"), gave("Down Venue", 3, "2026-09-14T06:30:00-05:00")] },
-      registry: { sources: [source("Library", ["https://library.test/"]), source("Never Gave", ["https://never.test/"]), source("Down Venue", ["https://down.test/"])] },
+      dataset: { ...emptyDataset(), events: [gave("Choir", 4, "2026-09-14T06:30:00-05:00"), gave("Library", 1, "2026-09-07T06:30:00-05:00"), gave("Library", 2, "2026-09-14T06:30:00-05:00"), gave("Down Venue", 3, "2026-09-14T06:30:00-05:00")] },
+      registry: { sources: [source("Choir", ["https://choir.test/"]), source("Library", ["https://library.test/"]), source("Never Gave", ["https://never.test/"]), source("Down Venue", ["https://down.test/"])] },
       ports,
     });
 
     // Not the one that never gave anything, nor the one that could not be read, which Failing sources is for.
-    expect(report.quietSources).toEqual([{ source: "Library", records: 2, lastVerified: "2026-09-14" }]);
+    // The one whose page lists only events after the horizon is between seasons: marked so, and last.
+    expect(report.quietSources).toEqual([
+      { source: "Library", records: 2, lastVerified: "2026-09-14" },
+      { source: "Choir", records: 1, lastVerified: "2026-09-14", listsLater: true },
+    ]);
   });
 
   it("a run in which no active source can be fetched fails before any model call, so the dataset is not struck", async () => {
