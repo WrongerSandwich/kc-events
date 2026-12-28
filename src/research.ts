@@ -21,6 +21,8 @@ import { parseRegistry } from "./registry.js";
 import { parseVenueTable, type VenueRow } from "./venues.js";
 import { renderReportMarkdown, type RunReport } from "./report.js";
 import { run } from "./run.js";
+import { loadAttempts, savedPagesDir, withSavedPages } from "./saved-pages.js";
+import { toLocalDate } from "./time.js";
 import { writeAllOrNothing, type FileToWrite } from "./write-files.js";
 import { systemClock } from "./adapters/system.js";
 import { createBrowserFetcher } from "./adapters/browser-fetcher.js";
@@ -85,6 +87,7 @@ export interface Adapters {
 /**
  * The real adapters. Both fetchers keep the config's pause for a host that asked for one (#349), through the one
  * fetch policy they share. The browser fetcher renders pages in the config's time zone (#322);
+ * An own page the daily job saved (`saved-pages.ts`) is given back in place of a fetch.
  * BROWSER_CHANNEL=chrome has it use an installed Chrome instead of Playwright's Chromium.
  */
 export function realAdapters(config: RunConfig, env: Env): Adapters {
@@ -94,7 +97,7 @@ export function realAdapters(config: RunConfig, env: Env): Adapters {
     ports: {
       model: createOpenRouterModel({ apiKey: env.OPENROUTER_API_KEY }),
       search: createTavilySearch({ apiKey: env.TAVILY_API_KEY, maxResults: config.discovery.resultsPerQuery }),
-      fetcher,
+      fetcher: withSavedPages(fetcher, loadAttempts(savedPagesDir(env), toLocalDate(systemClock.now(), config.timezone))),
       browserFetcher,
       clock: systemClock,
     },

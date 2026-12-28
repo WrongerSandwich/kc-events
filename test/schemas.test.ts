@@ -44,6 +44,14 @@ describe("config", () => {
     expect(() => parseConfig({ hostPauseSeconds })).toThrow(/hostPauseSeconds/);
   });
 
+  it("takes a host's saved pages a day, five at most and none by default", () => {
+    expect(parseConfig({}).savedPagesPerDay).toEqual({});
+    expect(parseConfig({ savedPagesPerDay: { "tickets.venue.test": 2 } }).savedPagesPerDay).toEqual({ "tickets.venue.test": 2 });
+    for (const refused of [{ "tickets.venue.test": 0 }, { "tickets.venue.test": 6 }, { "https://tickets.venue.test/": 2 }, { "tickets.venue.test": 2, "Tickets.Venue.test": 1 }]) {
+      expect(() => parseConfig({ savedPagesPerDay: refused })).toThrow(/savedPagesPerDay/);
+    }
+  });
+
   it("rejects a secret written into the config file", () => {
     expect(() => parseConfig({ openRouterApiKey: "sk-or-123" })).toThrow();
   });

@@ -199,6 +199,7 @@ TOTAL_STAGES=8
 DEFAULT_RUN_DIR="$HOME/kc-this-week-run"
 CRON_SCHEDULE="17 6 * * 1" # Mondays 6:17 a.m. local: early in the week, off the top of the hour
 MIDWEEK_SCHEDULE="17 6 * * 4" # Thursdays 6:17 a.m. local: the next ten days' events re-verified before the weekend (#253)
+SAVE_SCHEDULE="40 16 * * *" # 4:40 p.m. local, every day: a few own pages saved for the next run (scripts/save-pages.sh)
 DEPLOY_SCHEDULE="5 0 * * *" # 12:05 a.m. local, every day: the site rebuilt as of the new day (scripts/daily-deploy.sh)
 
 # bare VALUE prints VALUE without a trailing CR or one pair of surrounding quotes. The CLI reads .env
@@ -371,7 +372,7 @@ else
 fi
 
 # ── Stage 7: the cron lines ────────────────────────────────────────────────
-stage "Cron: the weekly run, its midweek re-verification, and the site's daily rebuild"
+stage "Cron: the weekly run, its midweek re-verification, the daily page saving, and the site's daily rebuild"
 # The site is built only when a commit lands, so without this every page is Monday's all week; a
 # daily POST to the project's Deploy Hook builds main again at the real day (scripts/daily-deploy.sh).
 # Anyone with the hook's URL can start a deploy, so it lives in .env and is never printed.
@@ -389,6 +390,7 @@ fi
 CRON_LINE="$CRON_SCHEDULE PATH=$CRON_PATH $RUN_DIR/scripts/weekly-run.sh"
 MIDWEEK_CRON_LINE="$MIDWEEK_SCHEDULE PATH=$CRON_PATH $RUN_DIR/scripts/weekly-run.sh --reverify-only"
 DEPLOY_CRON_LINE="$DEPLOY_SCHEDULE PATH=$CRON_PATH $RUN_DIR/scripts/daily-deploy.sh"
+SAVE_CRON_LINE="$SAVE_SCHEDULE PATH=$CRON_PATH $RUN_DIR/scripts/save-pages.sh"
 # Every test and CI job runs the Node major in .nvmrc; a run on another would use an untested fetch.
 NODE_WANTED=$(tr -d '[:space:]' <"$RUN_DIR/.nvmrc")
 NODE_WANTED=${NODE_WANTED#v}
@@ -402,12 +404,12 @@ if [[ "$NODE_HAVE_MAJOR" != "${NODE_WANTED%%.*}" ]]; then
 else
   say "Node $NODE_HAVE matches the repository's .nvmrc ($NODE_WANTED)."
   # The daily line only with a hook to call; without one the script would fail every night and tell no one.
-  LINES=("$CRON_LINE" "$MIDWEEK_CRON_LINE")
+  LINES=("$CRON_LINE" "$MIDWEEK_CRON_LINE" "$SAVE_CRON_LINE")
   if [[ -n "$DEPLOY_HOOK_URL" ]]; then LINES+=("$DEPLOY_CRON_LINE"); fi
   say "These lines go in your crontab (PATH is set for these jobs alone; other lines are untouched):"
   for line in "${LINES[@]}"; do note "$line"; done
   if confirm "Install them?"; then
-    { crontab -l 2>/dev/null | grep -v 'scripts/weekly-run.sh' | grep -v 'scripts/daily-deploy.sh' || true; printf '%s\n' "${LINES[@]}"; } | crontab -
+    { crontab -l 2>/dev/null | grep -v 'scripts/weekly-run.sh' | grep -v 'scripts/daily-deploy.sh' | grep -v 'scripts/save-pages.sh' || true; printf '%s\n' "${LINES[@]}"; } | crontab -
     say "Installed. crontab -l now has:"
     crontab -l | sed 's/^/    /'
   else
