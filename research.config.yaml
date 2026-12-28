@@ -242,7 +242,7 @@ discovery:
 # Helzberg Hall"). Hand-kept.
 venueAliases:
   Kauffman Center for the Performing Arts: [Kauffman Center, Muriel Kauffman Theatre, Helzberg Hall]
-  Nelson-Atkins Museum of Art: [Nelson-Atkins Museum, Nelson Atkins, Atkins Auditorium, Tivoli Cinema, Galleries, Bloch Lobby]
+  Nelson-Atkins Museum of Art: [Nelson-Atkins Museum, Nelson Atkins, Atkins Auditorium, Nelson Atkins Auditorium, Tivoli Cinema, Galleries, Bloch Lobby]
   Museum of Kansas City: [JE Dunn Construction Theater, Corinthian Hall]
   Kansas City Repertory Theatre: [Copaken Stage]
   In the Lowest Ferns: [In the Lowest Ferns by NOMADA]
@@ -298,7 +298,10 @@ venueAliases:
   Screenland Armour: []
   The Blue Room: []
   Municipal Auditorium: []
-  Kansas City Renaissance Festival: []
+  # Knights of Lights, the winter run on the festival's grounds, gives its gate as its address (2026-12-28 run).
+  Kansas City Renaissance Festival: ["Queen's Gate, off N. 126th St"]
+  # The Roller Warriors' page writes the hall in capitals.
+  Memorial Hall: []
 
 # A venue's neighborhood (#150), for one whose pages keep placing it wrongly, is the `neighborhood` of its row in
 # data/venues.yaml (ADR 0013, amended #258), not a list here; it must be on the list above, never the catch-all.

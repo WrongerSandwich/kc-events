@@ -36,7 +36,9 @@ const byStart = (a: PublishedEvent, b: PublishedEvent) => (a.start ?? "").locale
 /**
  * The page's groups. New this week is every published event first seen in the NEW_WITHIN_DAYS days through the run's
  * day. The run's own groups, when its report records them, keep the new picks and moves that are still published (an
- * event past by the build's day is not), and every event gone, with the venue and date its expired record keeps.
+ * event past by the build's day is not), and every event gone, with the venue and date its expired record keeps. A move
+ * or a loss since undone, by a hand correction or a midweek pass, is left out: an event at the start it had did not move,
+ * and one that is active again is not gone.
  */
 export function publishedChanges(opts: { events: Event[]; published: PublishedEvent[]; changes: RunChanges | undefined; runDay: string; venueAliases?: VenueAliases }): PublishedChanges {
   const { events, published, changes, runDay } = opts;
@@ -50,7 +52,7 @@ export function publishedChanges(opts: { events: Event[]; published: PublishedEv
   if (changes === undefined) return { newThisWeek: newThisWeek.sort(byStart) };
 
   const records = new Map(events.map((e) => [e.id, e]));
-  const gone = changes.gone.map(({ id, title, primaryUrl, reason }): GoneEvent => {
+  const gone = changes.gone.filter(({ id }) => records.get(id)?.status !== "active").map(({ id, title, primaryUrl, reason }): GoneEvent => {
     const record = records.get(id);
     const venue = record?.venue === undefined ? undefined : venueAndRoom(record.venue, opts.venueAliases ?? {}).venue;
     return { title, ...(venue !== undefined && { venue }), ...(record?.start !== undefined && { start: record.start }), primaryUrl: href(primaryUrl, `gone event ${id} in the run report`), reason };
@@ -60,7 +62,7 @@ export function publishedChanges(opts: { events: Event[]; published: PublishedEv
     comparison: {
       comparedWith: changes.comparedWith,
       newPicks: changes.newPicks.flatMap((r) => byId.get(r.id) ?? []).sort(byStart),
-      moved: changes.moved.flatMap((r) => (byId.has(r.id) ? [{ event: byId.get(r.id)!, from: r.from }] : [])),
+      moved: changes.moved.flatMap((r) => (byId.has(r.id) && byId.get(r.id)!.start !== r.from ? [{ event: byId.get(r.id)!, from: r.from }] : [])),
       gone,
     },
   };

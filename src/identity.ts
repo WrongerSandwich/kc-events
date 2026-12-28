@@ -384,6 +384,19 @@ export function givesTitle(text: string, title: string): boolean {
   return name !== "" && ` ${normalizeName(text)} `.includes(` ${name} `);
 }
 
+/** The two sides of a home game's title as the extraction rules write it, "Home vs Visitor". */
+const SIDES = /^(\S.*?)\s+vs\.?\s+(\S.*)$/iu;
+
+/**
+ * Whether a text names an event's title, or, for a home game's title ("Kansas City Mavericks vs Rapid City Rush"),
+ * both of its teams in either order: a schedule writes the game "Rapid City Rush @ Kansas City Mavericks", or gives
+ * the two names on lines of their own under a theme night's heading.
+ */
+export function givesTitleOrTeams(text: string, title: string): boolean {
+  const sides = SIDES.exec(title.trim());
+  return givesTitle(text, title) || (sides !== null && givesTitle(text, sides[1]!) && givesTitle(text, sides[2]!));
+}
+
 /**
  * Whether what a link says names an event by its title (#250): the text gives the title, the title
  * gives the text, as a link on the lead title alone does, or the two are forms of one title (variantTitles).

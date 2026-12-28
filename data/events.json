@@ -30299,7 +30299,7 @@
     {
       "id": "evt_bfe58d11419a",
       "title": "Kansas City Mavericks vs Tulsa Oilers",
-      "description": "The Kansas City Mavericks host the Tulsa Oilers for a New Year's Eve hockey game at Cable Dahmer Arena.",
+      "description": "The Mavericks host Tulsa on New Year's Eve and New Year's Day, both games at 7:05 p.m.",
       "start": "2026-12-31T19:05:00-06:00",
       "venue": "Cable Dahmer Arena",
       "neighborhood": "Independence",
@@ -30327,13 +30327,14 @@
         "source": "Kansas City Mavericks"
       },
       "evidence": {
-        "date": "Thursday, December 31st, 2026 New Year's Eve Night Ring in the New Year with the Mavericks at Cable Dahmer Arena. Kansas City will host the Tulsa Oilers on New Year's Eve, with puck drop scheduled for 7:05 p.m. Puck Drops: 7:05 PM CT",
+        "date": "Thursday,\nDecember 31st, 2026\nNew Year's Eve Night\nRing in the New Year with the Mavericks at Cable Dahmer Arena. Kansas City will host the Tulsa Oilers on New Year's Eve, with puck drop scheduled for 7:05 p.m.\nPuck Drops:\n7:05 PM CT\nCable Dahmer Arena\nTUL\nTulsa Oilers\nat\nKC\nKansas City Mavericks\nCable Dahmer Arena\nTickets\nGame Details\nFriday,\nJanuary 1st, 2027\nTulsa Oilers @ Kansas City Mavericks\nPuck Drops:\n7:05 PM CT",
         "venue": "Cable Dahmer Arena",
         "price": {
           "page": "https://kcmavericks.com/games/2026/12/31/new-years-eve-night",
           "quote": "Standing Room Only\nStarting at $20"
         }
-      }
+      },
+      "end": "2027-01-01"
     },
     {
       "id": "evt_1ab53a0a4455",
@@ -32901,13 +32902,12 @@
       "closeCall": true,
       "closeNote": "Nearly rare, a 35mm concert film, but the artist is known mainly within one scene and it is an ordinary screening.",
       "firstSeen": "2026-11-16T06:17:06-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-11-23T06:17:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -33877,7 +33877,7 @@
       "lastChanged": "2026-12-21T06:17:12-06:00",
       "lastJudged": "2026-12-21T06:17:12-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -33895,7 +33895,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_a84b599876db",
@@ -33945,7 +33947,7 @@
     {
       "id": "evt_43f9ed1c83dd",
       "title": "Penguin March",
-      "description": "Penguins waddle, explore, and parade through Helzberg Penguin Plaza while interacting with their animal care team. The event offers a chance to learn about their behaviors, personalities, and care.",
+      "description": "Penguins waddle, explore, and parade through Helzberg Penguin Plaza with their animal care team, for about 15 minutes. Held again each Saturday and Sunday through Feb. 28.",
       "start": "2027-01-02T11:00:00-06:00",
       "end": "2027-01-03",
       "venue": "Kansas City Zoo & Aquarium",
@@ -34010,7 +34012,7 @@
       "lastChanged": "2026-12-14T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -34028,7 +34030,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_bcacef80f526",
@@ -35410,13 +35414,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-24T06:17:07-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -35448,13 +35451,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -35473,7 +35475,7 @@
       "id": "evt_1d3421cdc624",
       "title": "Sleepaway Camp: The Midnight Mass Experience",
       "description": "A live drag performance, an onstage conversation with Felissa Rose, Michael Varrati, and Peaches Christ, and an ’80s costume contest precede a screening of the cult horror film.",
-      "start": "2027-01-17",
+      "start": "2027-01-12T19:30:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
@@ -35496,8 +35498,16 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 17",
-        "venue": "Screenland Armour"
+        "date": "Jan 12",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/sleepaway-camp-the-midnight-mass-experience/",
+          "quote": "Tue, Jan 12, 2027\nAccessible\n·\nCC\n·\nBig Screen\n·\n7.1 Surround Sound\nStandard Showing\n7:30 PM"
+        }
+      },
+      "ownPageRead": {
+        "page": "https://www.screenland.com/movie/sleepaway-camp-the-midnight-mass-experience/",
+        "on": "2026-11-23"
       }
     },
     {
@@ -35517,13 +35527,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -35542,14 +35551,14 @@
       "id": "evt_5117a4f517fa",
       "title": "Kung Fu Hustle",
       "description": "Two small-time criminals try to join Shanghai’s Axe Gang, but end up facing dangerous enemies and discovering kung fu masters in unlikely places.",
-      "start": "2027-01-21",
+      "start": "2027-01-16T15:15:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
       "eventUrl": "https://www.screenland.com/movie/kung-fu-hustle/",
       "ownPageRead": {
         "page": "https://www.screenland.com/movie/kung-fu-hustle/",
-        "on": "2026-12-28"
+        "on": "2026-11-23"
       },
       "kind": "film",
       "recurrence": "one-off",
@@ -35567,8 +35576,12 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 21",
-        "venue": "Screenland Armour"
+        "date": "Jan 16",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/kung-fu-hustle/",
+          "quote": "Sat, Jan 16, 2027\nAccessible\n·\nCC\n·\n7.1 Surround Sound\nStandard Showing\n3:15 PM"
+        }
       }
     },
     {
@@ -35588,13 +35601,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-11-23T06:17:07-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-11-30T11:13:07-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -35613,14 +35625,15 @@
       "id": "evt_91d0be830c79",
       "title": "Inu-Oh",
       "description": "An animated film about a cursed dancer and a blind musician who become partners and rise to fame through concerts in 14th-century Japan.",
-      "start": "2027-01-01",
+      "start": "2027-01-02T15:30:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
       "eventUrl": "https://www.screenland.com/movie/inu-oh/",
       "ownPageRead": {
         "page": "https://www.screenland.com/movie/inu-oh/",
-        "on": "2026-12-28"
+        "on": "2026-12-21",
+        "near": true
       },
       "kind": "film",
       "recurrence": "one-off",
@@ -35638,15 +35651,19 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 1",
-        "venue": "Screenland Armour"
+        "date": "Jan 2\nInu-Oh",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/inu-oh/",
+          "quote": "Standard Showing\n3:30 PM"
+        }
       }
     },
     {
       "id": "evt_d06af1aae964",
       "title": "Harakiri",
       "description": "A veteran ronin seeks to commit seppuku at the House of Iyi, where a clan counselor challenges his motives and integrity.",
-      "start": "2027-01-12",
+      "start": "2027-01-09T12:00:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
@@ -35667,15 +35684,23 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 12",
-        "venue": "Screenland Armour"
+        "date": "Jan 9",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/harakiri/",
+          "quote": "Standard Showing\n12:00 PM"
+        }
+      },
+      "ownPageRead": {
+        "page": "https://www.screenland.com/movie/harakiri/",
+        "on": "2026-12-14"
       }
     },
     {
       "id": "evt_bf29f77bd068",
       "title": "The Last Unicorn",
       "description": "Believing she may be the last of her kind, a unicorn seeks the truth about the others’ disappearance, joined by a magician and a woman who has long dreamed of seeing one.",
-      "start": "2027-01-15",
+      "start": "2027-01-17T13:00:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
@@ -35700,22 +35725,26 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 15",
-        "venue": "Screenland Armour"
+        "date": "Jan 17\nThe Last Unicorn",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/the-last-unicorn/",
+          "quote": "Sun, Jan 17, 2027\nAccessible\n·\nCC\n·\n7.1 Surround Sound\nStandard Showing\n1:00 PM"
+        }
       }
     },
     {
       "id": "evt_193267adc37d",
       "title": "Casino Royale",
       "description": "M sends Bond on his first mission as a 00 Agent to stop Le Chiffre, a banker to terrorists, from winning a high-stakes poker game in Montenegro.",
-      "start": "2027-01-15",
+      "start": "2027-01-17T18:30:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
       "eventUrl": "https://www.screenland.com/movie/casino-royale-20th-anniversary/",
       "ownPageRead": {
         "page": "https://www.screenland.com/movie/casino-royale-20th-anniversary/",
-        "on": "2026-12-28"
+        "on": "2026-12-14"
       },
       "kind": "film",
       "recurrence": "one-off",
@@ -35733,8 +35762,12 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 15",
-        "venue": "Screenland Armour"
+        "date": "Jan 17",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/casino-royale-20th-anniversary/",
+          "quote": "Standard Showing\n6:30 PM"
+        }
       }
     },
     {
@@ -36141,7 +36174,7 @@
       "lastChanged": "2026-12-14T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -36159,7 +36192,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_437dbcaa68c5",
@@ -40245,7 +40280,7 @@
     {
       "id": "evt_7369aa69a6c9",
       "title": "Kansas City Mavericks vs Rapid City Rush",
-      "description": "A hockey game between the Rapid City Rush and the Kansas City Mavericks.",
+      "description": "The Mavericks host Rapid City on Jan. 29 at 7:05 p.m., Jan. 30 at 6:05 p.m. and Jan. 31 at 4:05 p.m. Jan. 30 is First Responders Night and Jan. 31 is Sensory Sunday.",
       "start": "2027-01-29T19:05:00-06:00",
       "venue": "Cable Dahmer Arena",
       "neighborhood": "Independence",
@@ -40272,13 +40307,14 @@
         "source": "Kansas City Mavericks"
       },
       "evidence": {
-        "date": "Friday,\nJanuary 29th, 2027\nRapid City Rush @ Kansas City Mavericks\nPuck Drops:\n7:05 PM CT",
+        "date": "Friday,\nJanuary 29th, 2027\nRapid City Rush @ Kansas City Mavericks\nPuck Drops:\n7:05 PM CT … Sunday,\nJanuary 31st, 2027\nSensory Sunday\nPuck Drops:\n4:05 PM CT\nCable Dahmer Arena\nRC\nRapid City Rush\nat\nKC\nKansas City Mavericks",
         "venue": "Cable Dahmer Arena",
         "price": {
           "page": "https://kcmavericks.com/games/2027/01/29/rapid-city-rush",
           "quote": "Standing Room Only Starting at $20"
         }
-      }
+      },
+      "end": "2027-01-31"
     },
     {
       "id": "evt_1ede0f1b91d0",
@@ -44787,7 +44823,7 @@
     },
     {
       "id": "evt_0db09b4ad68b",
-      "title": "The Yachties",
+      "title": "New Year's Eve Party with The Yachties",
       "description": "The Yachties perform yacht rock and disco songs from the late 1970s and early 1980s at a New Year’s Eve party.",
       "start": "2026-12-31T21:00:00-06:00",
       "venue": "Knuckleheads",
@@ -48018,13 +48054,12 @@
       "recurrence": "one-off",
       "dontMiss": false,
       "firstSeen": "2026-12-14T06:17:06-06:00",
-      "lastVerified": "2026-12-14T06:17:06-06:00",
+      "lastVerified": "2026-12-28T06:17:06-06:00",
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "expired",
-      "expiryReason": "two-strike",
-      "verificationFailures": 2,
+      "status": "active",
+      "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
         "lane": "registry",
@@ -48979,7 +49014,7 @@
       "lastChanged": "2026-12-14T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -48997,7 +49032,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_3827722537ab",
@@ -49022,7 +49059,7 @@
       "lastChanged": "2026-12-14T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -49040,7 +49077,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_3d7860bb53ab",
@@ -49065,7 +49104,7 @@
       "lastChanged": "2026-12-14T06:17:06-06:00",
       "lastJudged": "2026-12-14T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -49083,7 +49122,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "FREE"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_55634c0bbb07",
@@ -50478,7 +50519,7 @@
     {
       "id": "evt_c49f2e0916c8",
       "title": "Indiana Jones Double Feature",
-      "start": "2027-01-17",
+      "start": "2027-01-16T11:00:00-06:00",
       "venue": "Screenland Armour",
       "neighborhood": "North Kansas City",
       "primaryUrl": "https://www.screenland.com/coming-soon/",
@@ -50499,8 +50540,16 @@
         "source": "Screenland Armour"
       },
       "evidence": {
-        "date": "Jan 17",
-        "venue": "Screenland Armour"
+        "date": "Jan 16\nIndiana Jones Double Feature",
+        "venue": "Screenland Armour",
+        "time": {
+          "page": "https://www.screenland.com/movie/indiana-jones-double-feature/",
+          "quote": "Standard Showing 11:00 AM"
+        }
+      },
+      "ownPageRead": {
+        "page": "https://www.screenland.com/movie/indiana-jones-double-feature/",
+        "on": "2026-12-21"
       }
     },
     {
@@ -52385,7 +52434,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -52395,7 +52444,9 @@
       "evidence": {
         "date": "Thu 31 Dec %PERFORMANCESTARTDATE% to %PERFORMANCEENDDATE% New Year's Eve Party with The Yachties more info sold out 9:00 PM",
         "venue": "Knuckleheads Kansas City, MO"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_0db09b4ad68b"
     },
     {
       "id": "evt_e0dfd27d20f2",
@@ -53285,7 +53336,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -53295,7 +53346,9 @@
       "evidence": {
         "date": "Jan 8",
         "venue": "Screenland Armour"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_0fa51b69cc5f"
     },
     {
       "id": "evt_a1c1ecfef178",
@@ -53313,7 +53366,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -53323,7 +53376,9 @@
       "evidence": {
         "date": "Jan 9",
         "venue": "Screenland Armour"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_46b1b6adad40"
     },
     {
       "id": "evt_3d95fc8d56f9",
@@ -53341,7 +53396,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -53351,7 +53406,9 @@
       "evidence": {
         "date": "Jan 16",
         "venue": "Screenland Armour"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_c9211c3a306c"
     },
     {
       "id": "evt_c257044799de",
@@ -53374,7 +53431,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -53384,7 +53441,9 @@
       "evidence": {
         "date": "Jan 16",
         "venue": "Screenland Armour"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_7cf97718effd"
     },
     {
       "id": "evt_7d564b5a6077",
@@ -53467,7 +53526,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -53477,7 +53536,9 @@
       "evidence": {
         "date": "Jan 30",
         "venue": "Screenland Armour"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_654855a073b1"
     },
     {
       "id": "evt_0fcd89ea6130",
@@ -54798,7 +54859,7 @@
     },
     {
       "id": "evt_60c338e4e7a6",
-      "title": "Night 3",
+      "title": "Kansas City Roller Warriors: Night 3",
       "description": "The two games are Strawberry Hellions vs Rosedale Renegades and Midtown Misfits vs 18th & Vines.",
       "start": "2027-01-09T18:00:00-06:00",
       "venue": "MEMORIAL HALL",
@@ -54826,7 +54887,7 @@
     },
     {
       "id": "evt_f9b44c837c54",
-      "title": "Night 4",
+      "title": "Kansas City Roller Warriors: Night 4",
       "description": "The two games are KCRW Plan B vs Pike's Peak Slamazons B Team and 18th & Vines vs Rosedale Renegades.",
       "start": "2027-02-06T18:00:00-06:00",
       "venue": "MEMORIAL HALL",
@@ -55160,7 +55221,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "status": "expired",
       "expiryReason": "duplicate",
-      "duplicateOf": "evt_4420493be369",
+      "duplicateOf": "evt_43f9ed1c83dd",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -55195,7 +55256,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -55213,7 +55274,9 @@
           "page": "https://kansascityzoo.org/event/penguin-march",
           "quote": "Penguin Marches are FREE with zoo admission!"
         }
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_43f9ed1c83dd"
     },
     {
       "id": "evt_57dcdb1205d5",
@@ -55230,7 +55293,7 @@
       "lastChanged": "2026-12-28T06:17:06-06:00",
       "lastJudged": "2026-12-28T06:17:06-06:00",
       "judgedWith": "8713cc922674",
-      "status": "active",
+      "status": "expired",
       "verificationFailures": 0,
       "consecutiveOutages": 0,
       "lead": {
@@ -55240,7 +55303,9 @@
       "evidence": {
         "date": "Dec 23rd, 24th, 27th, & 30th\n5:30 – 9 PM\nDec 26th 5:30 – 10 PM\nDec 31st 5:30 – 1 AM",
         "venue": "Kansas City Renaissance Festival"
-      }
+      },
+      "expiryReason": "duplicate",
+      "duplicateOf": "evt_d449b3b96637"
     },
     {
       "id": "evt_a6e3271a17bb",
