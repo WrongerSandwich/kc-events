@@ -220,9 +220,10 @@ export interface RunReport {
   /**
    * Registry sources read this run that listed nothing, though the dataset still holds records found on them (it keeps
    * an expired one about eight weeks): a season's end, or a calendar that moved or changed under the reader, which a
-   * page that loads never says. `lastVerified` is the latest day any of those records was found.
+   * page that loads never says. `lastVerified` is the latest day any of those records was found. `listsLater` marks one
+   * whose page lists something starting after the horizon: its reader works, and it is between seasons.
    */
-  quietSources: { source: string; records: number; lastVerified?: string }[];
+  quietSources: { source: string; records: number; lastVerified?: string; listsLater?: true }[];
   /**
    * Stored neighborhoods off the list: for events not expired that no page placed this run, each
    * neighborhood value no longer on the list, where those events were placed again, and how many.
@@ -464,7 +465,7 @@ export const runReportSchema: z.ZodType<RunReport, unknown> = z.strictObject({
     }),
   ),
   failingSources: z.array(z.string()),
-  quietSources: listSince(z.strictObject({ source: z.string(), records: count, lastVerified: z.iso.date().optional() })),
+  quietSources: listSince(z.strictObject({ source: z.string(), records: count, lastVerified: z.iso.date().optional(), listsLater: z.literal(true).optional() })),
   offListNeighborhoods: listSince(z.strictObject({ stored: z.string(), placed: z.string(), events: count })),
   venueNeighborhoods: listSince(z.strictObject({ venue: z.string(), placed: z.string(), events: count })),
   venuesWithoutRow: listSince(z.strictObject({ venue: z.string(), events: count })),
@@ -609,9 +610,9 @@ ${markdownList(report.failingSources)}
 
 ## Sources gone quiet
 
-Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look.
+Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look. One whose page lists events after the horizon is only between seasons.
 
-${markdownList(report.quietSources.map((s) => `${s.source}: ${plural(s.records, "earlier record")}${s.lastVerified === undefined ? "" : `, the last seen ${s.lastVerified}`}`))}
+${markdownList(report.quietSources.map((s) => `${s.source}: ${plural(s.records, "earlier record")}${s.lastVerified === undefined ? "" : `, the last seen ${s.lastVerified}`}${s.listsLater ? "; its page lists events after the horizon" : ""}`))}
 
 ## Unmappable neighborhoods
 

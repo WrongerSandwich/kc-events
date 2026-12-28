@@ -104,7 +104,7 @@ _None._
 
 ## Sources gone quiet
 
-Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look.
+Read this run and giving no event, though events found on them in the last weeks are still in the dataset. A season may be over, or the calendar may have moved or changed: open the page and look. One whose page lists events after the horizon is only between seasons.
 
 _None._
 

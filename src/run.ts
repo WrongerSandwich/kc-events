@@ -325,7 +325,7 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
     sources: sourceReports,
     ownPages: [...ownPages.report, ...picks.report],
     failingSources: registryLane.failingSources,
-    quietSources: quietSources(sourceReports, dataset.events),
+    quietSources: quietSources(sourceReports, dataset.events, sourcesListingLater(registry, extraction.attempts.yields, horizonEnd(today, config.horizonWeeks))),
     offListNeighborhoods: placed.report,
     venueNeighborhoods: mappedVenues.report,
     venuesWithoutRow: venuesWithoutRow(events, venues, config),
@@ -576,15 +576,25 @@ interface SourcePage {
   page: FetchResult;
 }
 
-/** The sources read this run that listed nothing, with what the dataset the run started from still holds of theirs (RunReport.quietSources). */
-function quietSources(sources: readonly SourceReport[], stored: readonly Event[]): RunReport["quietSources"] {
-  return sources.flatMap(({ name, result, extracted }) => {
+/** The sources with a page that lists something starting after the horizon (#264), which extraction leaves out of what they gave. */
+function sourcesListingLater(registry: Registry, yields: PageAttempts["yields"], lastDay: string): Set<string> {
+  const listsLater = (url: string) => (yields.get(pageKey(url))?.latestStart ?? "") > lastDay;
+  return new Set(registry.sources.filter((s) => s.urls.some(listsLater)).map((s) => s.name));
+}
+
+/**
+ * The sources read this run that listed nothing, with what the dataset the run started from still holds of theirs
+ * (RunReport.quietSources): first the ones whose pages list nothing later either, the likelier to be broken.
+ */
+function quietSources(sources: readonly SourceReport[], stored: readonly Event[], listingLater: ReadonlySet<string>): RunReport["quietSources"] {
+  const quiet = sources.flatMap(({ name, result, extracted }) => {
     if (result !== "fetched" || extracted > 0) return [];
     const theirs = stored.filter((e) => e.lead.lane === "registry" && e.lead.source === name);
     if (theirs.length === 0) return [];
     const lastVerified = theirs.flatMap((e) => (e.lastVerified === undefined ? [] : [calendarDate(e.lastVerified)!])).sort().at(-1);
-    return [{ source: name, records: theirs.length, ...(lastVerified !== undefined && { lastVerified }) }];
+    return [{ source: name, records: theirs.length, ...(lastVerified !== undefined && { lastVerified }), ...(listingLater.has(name) && { listsLater: true as const }) }];
   });
+  return [...quiet.filter((q) => !q.listsLater), ...quiet.filter((q) => q.listsLater)];
 }
 
 /**
