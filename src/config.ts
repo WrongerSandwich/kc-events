@@ -111,6 +111,8 @@ const HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
  * typo made of minutes (3000 for 30) would run the weekly job past its 90-minute limit.
  */
 export const MAX_HOST_PAUSE_SECONDS = 120;
+/** The most pages a day saved from one host: the job is for a host that refuses the job after a few. */
+const MAX_SAVED_PAGES_PER_DAY = 5;
 
 /**
  * The run config: a typed object loaded from the committed config file.
@@ -202,15 +204,27 @@ export const configSchema = z
       z.number().positive().max(MAX_HOST_PAUSE_SECONDS),
     )
     .default({}),
+  /**
+   * A host to the own pages saved from it a day, between runs (`saved-pages.ts`), for a host that refuses the job after
+   * a few pages. Only for hosts fetched plainly. The key is a hostname, as in `hostPauseSeconds`.
+   */
+  savedPagesPerDay: z
+    .record(
+      z.string().regex(HOSTNAME, { message: "a host is a hostname alone (tickets.example.org), with no scheme, port or path" }),
+      z.number().int().positive().max(MAX_SAVED_PAGES_PER_DAY),
+    )
+    .default({}),
 })
   .superRefine((config, ctx) => {
-    // A host is matched whatever its case, so two spellings of one would leave which pause holds to the file's order.
-    const paused = new Set<string>();
-    for (const host of Object.keys(config.hostPauseSeconds)) {
-      if (paused.has(host.toLowerCase())) {
-        ctx.addIssue({ code: "custom", path: ["hostPauseSeconds", host], message: `"${host}" is listed twice, in two spellings` });
+    // A host is matched whatever its case, so two spellings of one would leave which value holds to the file's order.
+    for (const key of ["hostPauseSeconds", "savedPagesPerDay"] as const) {
+      const listed = new Set<string>();
+      for (const host of Object.keys(config[key])) {
+        if (listed.has(host.toLowerCase())) {
+          ctx.addIssue({ code: "custom", path: [key, host], message: `"${host}" is listed twice, in two spellings` });
+        }
+        listed.add(host.toLowerCase());
       }
-      paused.add(host.toLowerCase());
     }
     for (const place of config.outsidePlaces) {
       const key = normalizeName(place);

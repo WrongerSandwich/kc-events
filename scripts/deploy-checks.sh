@@ -63,3 +63,12 @@ deploy_failures() {
   since=$(date -d "${2:-7} days ago" +%Y-%m-%dT%H:%M)
   awk -v since="$since" '$1 >= since && $0 !~ / deploy hook answered 2[0-9][0-9]$/' "$log"
 }
+
+# save_failures LOG [DAYS] prints the lines of scripts/save-pages.sh's log (each opening on its minute) from the last
+# DAYS (7) days that are neither a page saved nor a host with nothing to save: that script tells no one about them.
+save_failures() {
+  local log=$1 since
+  [[ -f $log ]] || return 0
+  since=$(date -d "${2:-7} days ago" +%Y-%m-%dT%H:%M)
+  awk -v since="$since" '$1 >= since && $2 != "saved" && $0 !~ /: nothing to save/' "$log"
+}

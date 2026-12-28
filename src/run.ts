@@ -216,10 +216,17 @@ export async function run({ config: givenConfig, prompts, dataset, registry, por
   const aged = reverifyOnly
     ? reverified.events
     : reverified.events.map((e) => ageUnsighted(e, { sighted: sighted.has(e.id), laneRan: couldHaveSighted(e, laneOutcome.attempts, registry, config, suggested) }));
-  // Every upcoming event's own page is read once, before curation so it judges the fuller description (#254); not midweek.
-  const ownPages = reverifyOnly
-    ? { events: aged, report: [], notRead: 0, covered: new Set<string>(), venued: new Set<string>() }
-    : await readOwnPages(aged, new Set([...merged.awaitingVenue, ...reverified.awaitingVenue]), registry, { ...ports, model }, extractionContext, prompts.eventPageRules);
+  // Every upcoming event's own page is read once, before curation so it judges the fuller description (#254); midweek,
+  // only those saved since the last run (saved-pages.ts), so a show need not wait for Monday for a page already here.
+  const ownPages = await readOwnPages(
+    aged,
+    new Set([...merged.awaitingVenue, ...reverified.awaitingVenue]),
+    registry,
+    { ...ports, model },
+    extractionContext,
+    prompts.eventPageRules,
+    reverifyOnly !== undefined,
+  );
   // A venue the pass gave a record (#267) can make it one event with another that the fold before it left as two (#289):
   // when the pass gave any record a venue, the records fold again, by the same rules and with the same hold after,
   // before anything places or judges them. A run whose pass gave no record a venue folds once and writes what it did before.
@@ -2015,7 +2022,8 @@ function sightingFor(event: Event, sightings: Sighting[], matchOf: (sighting: Si
  * it did not reach, and a held host's pages are planned), so the picks' pass neither counts nor tries it again. An event this run's list reading left awaiting a venue (awaitingVenue, #267) is read
  * too, asking for the venue, when it is still unverified and not held for promotion and its own page is on its
  * primary page's site and no ticketing platform (a ticket page names the box office, not the room); every run reads
- * it until a venue holds. `venued` holds the events a venue made active.
+ * it until a venue holds. `venued` holds the events a venue made active. With `savedOnly` (a midweek pass) only the
+ * pages saved before the run (saved-pages.ts) are read, and no other is counted.
  */
 async function readOwnPages(
   events: Event[],
@@ -2024,6 +2032,7 @@ async function readOwnPages(
   ports: Ports & { model: CappedModel },
   context: ExtractionContext,
   rules: string,
+  savedOnly: boolean,
 ): Promise<{ events: Event[]; report: OwnPagesReport[]; notRead: number; covered: Set<string>; venued: Set<string> }> {
   const { config, today } = context;
   const venued = new Set<string>();
@@ -2042,6 +2051,7 @@ async function readOwnPages(
   const again = new Map<string, ReadAgain>();
   events.forEach((event, i) => {
     if (event.eventUrl === undefined || !coversDays(event, today, lastDay)) return;
+    if (savedOnly && !isSaved(event.eventUrl, ownPageRouteFor(event, registry, config, ports))) return;
     const stored = storedRead(event, today);
     // A read asking for the venue is made every run until one holds (#267), so it is no read made again.
     if ((stored === "empty" || stored === "near") && !wantsVenue(event)) again.set(event.id, stored);
@@ -2083,6 +2093,20 @@ async function readOwnPages(
   });
   return { events: out, report: line.kept + nearest.length > 0 ? [line] : [], notRead, covered, venued };
 }
+
+/**
+ * The active events whose own page the pass would read on this day, in its order: in the horizon, with no read kept,
+ * nearest first. What the daily job saves pages for (saved-pages.ts).
+ */
+export function ownPagesDue(events: Event[], config: RunConfig, today: string): Event[] {
+  const lastDay = horizonEnd(today, config.horizonWeeks);
+  return events
+    .filter((e) => e.status === "active" && e.eventUrl !== undefined && coversDays(e, today, lastDay) && storedRead(e, today) !== "kept")
+    .sort((a, b) => compareNearness(a, b, today));
+}
+
+/** Whether fetching the page by this route gives a copy saved before the run (saved-pages.ts) and asks its host nothing. */
+const isSaved = (url: string, [fetcher]: FetchRoute): boolean => fetcher.saved?.(url) === true;
 
 /**
  * Whether the own-page pass gave any record a venue (#289), which can make it match another record: the pass leaves
@@ -2148,8 +2172,8 @@ function ownPageRouteFor(event: Event, registry: Registry, config: RunConfig, po
 
 /** The own-page pass's hold on hosts that refused an own page this run, by robots.txt or by a bot challenge (hostGate). */
 interface HostGate {
-  /** The fetch made in its host's turn, or "held" when the host refused an earlier own page. */
-  fetch(url: string, title: string, fetch: () => Promise<Fetched>): Promise<Fetched | "held">;
+  /** The fetch made by the route in its host's turn, or "held" when the host refused an earlier own page; a saved page is never held. */
+  fetch(url: string, title: string, route: FetchRoute): Promise<Fetched | "held">;
   lines(): string[];
 }
 
@@ -2171,7 +2195,8 @@ function hostGate(): HostGate {
   const last = new Map<string, Promise<void>>();
   const refused = new Map<string, { problem: string; title: string; held: number; elsewhere: boolean }>();
   return {
-    async fetch(url, title, fetch) {
+    async fetch(url, title, route) {
+      if (isSaved(url, route)) return fetchReadable(url, ...route);
       const host = hostOf(url) ?? url;
       const before = last.get(host) ?? Promise.resolve();
       let done!: () => void;
@@ -2183,7 +2208,7 @@ function hostGate(): HostGate {
           refusal.held++;
           return "held";
         }
-        const fetched = await fetch();
+        const fetched = await fetchReadable(url, ...route);
         if (!("page" in fetched) && refusedByHost(fetched)) {
           const elsewhere = fetched.refusedAt !== undefined && (hostOf(fetched.refusedAt) ?? fetched.refusedAt) !== host;
           refused.set(host, { problem: fetched.problem, title, held: 0, elsewhere });
@@ -2352,7 +2377,7 @@ async function readOwnPage(
     return event;
   };
   if (ports.model.exhausted()) return "not-read";
-  const fetched = gate ? await gate.fetch(url, event.title, () => fetchReadable(url, ...route)) : await fetchReadable(url, ...route);
+  const fetched = gate ? await gate.fetch(url, event.title, route) : await fetchReadable(url, ...route);
   if (fetched === "held") return event;
   // The gate's own line names a refusing host's page; the event is left as it was, with no read recorded and no call spent.
   if (!("page" in fetched) && gate && refusedByHost(fetched)) {
@@ -2486,7 +2511,7 @@ async function readTicketPage(
   if (ports.model.exhausted()) return unread(`${url} not read: the spend cap was reached`);
   const waitFor = Object.entries(platformWaitFor).find(([host]) => onHost(url, [host]))?.[1];
   const [fetcher, options] = waitFor !== undefined ? [ports.browserFetcher, { waitFor }] : route;
-  const fetched = gate ? await gate.fetch(url, event.title, () => fetchReadable(url, fetcher, options)) : await fetchReadable(url, fetcher, options);
+  const fetched = gate ? await gate.fetch(url, event.title, [fetcher, options]) : await fetchReadable(url, fetcher, options);
   if (fetched === "held") return "unread";
   if (!("page" in fetched)) return gate && refusedByHost(fetched) ? "unread" : unread(fetched.problem);
   const reading = readPage(fetched.page, config);

@@ -137,10 +137,17 @@ hostPauseSeconds:
   # protection is its ticketing provider's and the center cannot change it; Tim Hawks suggested a request every 30
   # seconds or more (2026-12-18, #58), unsure of the threshold. At 30 the 2026-12-21 run was still challenged after
   # five pages, as at one a second, and at 60 the 2026-12-28 run after three (#330), so a longer pause does not help.
-  # Evan's call, 2026-12-28: keep the pace asked for, and read the nearest few shows a week until the challenge.
+  # Evan's call, 2026-12-28: keep the pace asked for. Most of its pages are saved between runs (savedPagesPerDay, below).
   tickets.kauffmancenter.org: 30
   # Its robots.txt asks for one request a minute (Request-rate: 1/60), which the fetcher does not read; its Crawl-delay is 10.
   thewritersplace.wildapricot.org: 60
+
+# A host to the own pages saved from it a day by scripts/save-pages.sh, between runs, for a host that refuses the job
+# after a few pages; the next weekly run or midweek pass reads the saved copies. 5 at most.
+savedPagesPerDay:
+  # Three to five pages and then the challenge, at 1, 30, 60 and 600 seconds between them, but the block of the
+  # 2026-12-28 run was gone four hours later. Evan's call, 2026-12-28: two a day.
+  tickets.kauffmancenter.org: 2
 
 # The discovery lane: web searches (Tavily, basic depth, one credit each; needs TAVILY_API_KEY) for
 # events outside the registry. One query per kind but "other", naming the place and the horizon's

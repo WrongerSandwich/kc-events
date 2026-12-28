@@ -135,6 +135,15 @@ deploy_note() {
   printf '\n\nThe daily rebuild failed on these nights (`%s`):\n\n```\n%s\n```\n' "$LOG_DIR/deploy.log" "$failures"
 }
 
+# The pages the daily job could not save in the past week (scripts/save-pages.sh), the same way.
+save_note() {
+  local failures
+  failures=$(save_failures "$LOG_DIR/save-pages.log" 7) || failures=
+  [[ -n "$failures" ]] || return 0
+  # shellcheck disable=SC2016 # the backticks are Markdown
+  printf '\n\nThe daily page saving had these problems (`%s`):\n\n```\n%s\n```\n' "$LOG_DIR/save-pages.log" "$failures"
+}
+
 # The issue is public: the home directory and anything shaped like an OpenRouter, Tavily, or GitHub
 # key are taken out of what goes there.
 redact() {
@@ -156,7 +165,7 @@ fail() {
   fi
   # shellcheck disable=SC2016 # the backticks are Markdown
   report "$(redact "$(printf '**%s %s: failed.** %s\n\n%s Last lines of `%s`:\n\n```\n%s\n```\n%s' \
-    "$TODAY" "$RUN_NAME" "$why" "$committed" "$LOG" "$(tail -n 40 "$LOG")" "$(deploy_note)")")"
+    "$TODAY" "$RUN_NAME" "$why" "$committed" "$LOG" "$(tail -n 40 "$LOG")" "$(deploy_note)$(save_note)")")"
   # The alert's body is what healthchecks.io shows: what failed, and the comment holding the log's tail.
   ping_check /fail "$(redact "$(printf 'KC This Week %s %s failed: %s\n%s\n' "$RUN_NAME" "$TODAY" "$why" \
     "${REPORT_URL:-The health issue comment could not be posted; the log is $LOG}")")"
@@ -333,6 +342,6 @@ warning_note=
 if [[ -n "$site_warnings" ]]; then warning_note=$(printf '\n\n%s' "$(sed 's/^/- /' <<<"$site_warnings")"); fi
 label=$run_date
 if [[ -n "$MIDWEEK" ]]; then label="$run_date midweek re-verification"; fi
-report "$(redact "$(printf '%s: ok, %s (%s, deployed)\n\n%s%s%s' "$label" "$summary" "$PUSHED" "$indexnow" "$warning_note" "$(deploy_note)")")"
+report "$(redact "$(printf '%s: ok, %s (%s, deployed)\n\n%s%s%s' "$label" "$summary" "$PUSHED" "$indexnow" "$warning_note" "$(deploy_note)$(save_note)")")"
 # Silent: the success ping only marks the check up for another week; a midweek pass's would hide a missed one.
 if [[ -z "$MIDWEEK" ]]; then ping_check "" "$label: ok"; fi

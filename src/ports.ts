@@ -112,6 +112,8 @@ export interface FetchOptions {
 
 export interface FetchPort {
   fetch(url: string, options?: FetchOptions): Promise<FetchResult>;
+  /** Whether the page was saved before the run (`saved-pages.ts`), so fetching it asks nothing of its host. */
+  saved?(url: string): boolean;
 }
 
 export interface Clock {

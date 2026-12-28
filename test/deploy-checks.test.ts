@@ -121,3 +121,18 @@ describe("deploy_failures", () => {
     expect(gh.run(`deploy_failures "${join(gh.dir, "missing.log")}"`)).toBe("");
   });
 });
+
+describe("save_failures", () => {
+  it("prints the page-saving log's problems from the last week, and nothing for a page saved or a host with nothing to save", async () => {
+    const gh = await fakeGh([""]);
+    const day = (ago: number) => gh.run(`date -d "${ago} days ago" +%Y-%m-%dT16:40`).trim();
+    const log = join(gh.dir, "save-pages.log");
+    const blocked = "not saved https://tickets.venue.test/overview/1: answered with Imperva's bot challenge";
+    await writeFile(
+      log,
+      [`${day(9)} ${blocked}`, `${day(4)} saved https://tickets.venue.test/overview/1`, `${day(3)} ${blocked}`, `${day(2)} tickets.venue.test: nothing to save`].join("\n") + "\n",
+    );
+    expect(gh.run(`save_failures "${log}"`)).toBe(`${day(3)} ${blocked}\n`);
+    expect(gh.run(`save_failures "${join(gh.dir, "missing.log")}"`)).toBe("");
+  });
+});
