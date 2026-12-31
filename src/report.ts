@@ -506,7 +506,7 @@ export function renderReportMarkdown(report: RunReport): string {
 
 Started ${report.startedAt}, finished ${report.finishedAt}. ${
     report.mode === "reverify-only"
-      ? `Re-verified the events of today and the next ${plural(report.windowDays ?? 0, "day")} only: no list read, no search made, nothing created, no own page read.`
+      ? `Re-verified the events of today and the next ${plural(report.windowDays ?? 0, "day")} only: no list read, no search made, nothing created, no own page read but those saved since the last run.`
       : `Horizon ${report.horizonWeeks} weeks.`
   }
 
