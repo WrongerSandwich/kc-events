@@ -1,0 +1,1700 @@
+{
+  "runDate": "2026-12-31",
+  "mode": "reverify-only",
+  "windowDays": 10,
+  "startedAt": "2026-12-31T06:17:05-06:00",
+  "finishedAt": "2026-12-31T06:20:04-06:00",
+  "horizonWeeks": 8,
+  "counts": {
+    "found": 0,
+    "new": 0,
+    "updated": 0,
+    "reverified": 80,
+    "heldUnverified": 0,
+    "heldThroughOutage": 0,
+    "heldSourceExcluded": 0,
+    "beyondHorizonUnstruck": 0,
+    "beyondListingUnstruck": 2,
+    "unverifiedByOutageLimit": 0,
+    "unverifiedByUncitableReading": 0,
+    "keptOnStoredCitation": 1,
+    "keptOpening": 0,
+    "venuelessAmbiguous": 0,
+    "heldForPromotion": 0,
+    "releasedForPromotion": 0,
+    "outsideGeography": 0,
+    "optedOut": 0,
+    "skippedPromotion": 0,
+    "skippedNotPublic": 0,
+    "overCap": 1,
+    "unusableDates": 0,
+    "quoteNotOnPage": 11,
+    "ownPageCorrected": 0,
+    "ownPageDropped": 0,
+    "expired": {
+      "past": 20,
+      "two-strike": 0,
+      "cancelled": 0,
+      "index-page": 0,
+      "duplicate": 0,
+      "promotion": 0,
+      "not-public": 0,
+      "stale": 0,
+      "outside-geography": 0,
+      "opted-out": 0
+    },
+    "archived": 112
+  },
+  "spend": {
+    "totalUsd": 0.14078097499999997,
+    "capUsd": 5,
+    "capHit": false,
+    "shortfall": {
+      "pagesNotExtracted": 0,
+      "eventsNotReverified": 0,
+      "queriesNotSearched": 0,
+      "leadsNotFollowed": 0,
+      "eventsNotCurated": 0,
+      "ownPagesNotRead": 0
+    },
+    "modelCalls": [
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 7792,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719432-dXePwR5MF4OkNKZ41BAD"
+        },
+        "costUsd": 0.0020183
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10344,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719432-VoqGpzIpba7OtR2BJkSQ"
+        },
+        "costUsd": 0.0025528
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14047,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719432-dHclqnbfOllqsFaOq53z"
+        },
+        "costUsd": 0.0025288
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 6328,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719447-dudEohDz5ysBqSJZ4QC4"
+        },
+        "costUsd": 0.00224605
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 30207,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719432-0C3ykBY0fKoOLt26NqQh"
+        },
+        "costUsd": 0.0055443
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 19144,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719443-BC8CdoI83CpqJX2W5Oqn"
+        },
+        "costUsd": 0.002969175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 23911,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719441-9YQIJ5YJN4H8ckaMZ6hd"
+        },
+        "costUsd": 0.00451855
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 3011,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719471-COdrrI88Q71szb1ohqmi"
+        },
+        "costUsd": 0.001517175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 19755,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719455-PsQdXxot5oLqEeGpy27v"
+        },
+        "costUsd": 0.003150675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 7323,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719471-Fszqu8B88cbDIFdENJ5z"
+        },
+        "costUsd": 0.0022508
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10464,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719476-LBd3MWILeCWPDNvoBnOn"
+        },
+        "costUsd": 0.002279425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 11339,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719476-Z9IE7w2J6Oi5LdJbdtJJ"
+        },
+        "costUsd": 0.00241205
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 15761,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719480-c3IGOyqD5UW8mUUkplq1"
+        },
+        "costUsd": 0.002635425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 33716,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719471-3JPgGz80gq2uTKzjKbPQ"
+        },
+        "costUsd": 0.005514675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 16231,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719496-AlJVBZc8i3S7xGss81Bf"
+        },
+        "costUsd": 0.002853925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 19242,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719493-NVKJF1I1QaeJWVcZk48y"
+        },
+        "costUsd": 0.00337455
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 17250,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719497-Z0S743OEb7GRtEdpKaxr"
+        },
+        "costUsd": 0.00333955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10875,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719506-BRFMBHI1vWzLOL0qenzO"
+        },
+        "costUsd": 0.002109175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 16210,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719513-pebje9Kd1u4psHhWsnA1"
+        },
+        "costUsd": 0.003345425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 15712,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719516-KtvSSWgqf48E7SvkOVPF"
+        },
+        "costUsd": 0.00295255
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14215,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719520-gCZY40AD8yPH3tZO7c2o"
+        },
+        "costUsd": 0.002399675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 21222,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719516-LLE4fKRyI6RvlDIQbAND"
+        },
+        "costUsd": 0.004424925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 3868,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719536-5RrTBKqPtKQiipyiVAIi"
+        },
+        "costUsd": 0.0025443
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10247,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719533-Lyrm0NkafWnMibt0r6n3"
+        },
+        "costUsd": 0.002127175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 15154,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719533-USUUxqbqjdkzkFqo1wBr"
+        },
+        "costUsd": 0.00281355
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 2244,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719548-4JWmUkmHca6oYPBSDPyU"
+        },
+        "costUsd": 0.00168755
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 10959,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719545-CYCz3AHHYqb0WUU05bLY"
+        },
+        "costUsd": 0.002551425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 5590,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719552-GzkfwBPx7ughdgCDv9Fe"
+        },
+        "costUsd": 0.00234955
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 21975,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719539-7LcuFTnvZUeWxu6kF3AQ"
+        },
+        "costUsd": 0.00337705
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 7505,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719559-LDgMahU3oqDkblwAQhLa"
+        },
+        "costUsd": 0.002075425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14616,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719557-GAsUfwI1G453ZRMjux1q"
+        },
+        "costUsd": 0.00274655
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 28570,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719543-F6hRakdRnfCcvQcgOt1b"
+        },
+        "costUsd": 0.00391405
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 8129,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719573-NOzbrsbFUg8WJ3amo3eT"
+        },
+        "costUsd": 0.002324425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 18003,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719564-v95x4HFdA2ib70jS3Q8v"
+        },
+        "costUsd": 0.002982425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "reverification",
+        "ms": 14334,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719568-9zkY1A8f1aKSRINU0lDB"
+        },
+        "costUsd": 0.002682425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2460,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719583-k8J5qVzQR6bcCKgyJAyp"
+        },
+        "costUsd": 0.000698425
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2895,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719583-OQQc1RC3e1pec1Wxhixj"
+        },
+        "costUsd": 0.000666925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3479,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719583-D8sc6KW8AsEiiAtO1kN8"
+        },
+        "costUsd": 0.000698925
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 1871,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719586-sOhLjonRhRjo2JF4FwWC"
+        },
+        "costUsd": 0.000718175
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 3040,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719586-c1QDgxmwtYhb9Qyejuzn"
+        },
+        "costUsd": 0.000703675
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 2967,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719587-xIBN50jNnkwwqZnn00f1"
+        },
+        "costUsd": 0.00074305
+      },
+      {
+        "model": "openai/gpt-6-luna",
+        "stage": "own-page",
+        "ms": 6460,
+        "servedBy": {
+          "model": "openai/gpt-6-luna",
+          "provider": "OpenAI",
+          "generationId": "gen-1798719583-bazxXmB1s3nGpIy4J95t"
+        },
+        "costUsd": 0.000799925
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "stage": "curation",
+        "ms": 13327,
+        "servedBy": {
+          "model": "anthropic/claude-sonnet-5.5",
+          "provider": "Anthropic",
+          "generationId": "gen-1798719591-9iEZLcuLW52U7NAK3T9J"
+        },
+        "costUsd": 0.034638
+      }
+    ]
+  },
+  "discovery": {
+    "enabled": false,
+    "queries": 0,
+    "aggregatorPages": 0,
+    "pagesExtracted": 0,
+    "problems": [],
+    "leadsOnExcludedSources": [],
+    "leadsOnSuggestedHosts": 0,
+    "notRun": {
+      "reason": "midweek"
+    }
+  },
+  "reverification": {
+    "pagesRead": 35,
+    "problems": [
+      "\"First Friday Jones Gallery Art Opening\" on https://kccrossroads.org/ quoted \"Jan\n1\nFirst Friday\nFirst Friday Jones Gallery Art Opening\nJones Gallery at 10:00 am\" for its date, which is not on the page, and was held unverified",
+      "\"Free First Friday Comedy\" on https://kccrossroads.org/ quoted \"Jan\n1\nFirst Friday\nFree First Friday Comedy\nThe Bird Comedy Theater at 7:00 pm\" for its date, which is not on the page, and was held unverified",
+      "\"J. Chris Newberg\" on https://www.thecomedyclubkc.com/events quoted \"Fri, Jan 1, 2027\n7:00 PM … Sat, Jan 2, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Emma Willmann\" on https://www.thecomedyclubkc.com/events quoted \"Fri, Jan 8, 2027\n6:00 PM … Sat, Jan 9, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Shapel Lacey\" on https://www.thecomedyclubkc.com/events quoted \"Thu, Jan 14, 2027\n7:00 PM … Sat, Jan 16, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Todd Barry\" on https://www.thecomedyclubkc.com/events quoted \"Fri, Jan 22, 2027\n6:00 PM … Sat, Jan 23, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Dave Hill\" on https://www.thecomedyclubkc.com/events quoted \"Fri, Jan 29, 2027\n6:00 PM … Sat, Jan 30, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Joe List\" on https://www.thecomedyclubkc.com/events quoted \"Thu, Feb 4, 2027\n7:00 PM … Sat, Feb 6, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Dustin Nickerson\" on https://www.thecomedyclubkc.com/events quoted \"Thu, Feb 11, 2027\n7:00 PM … Sat, Feb 13, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Caitlin Peluffo\" on https://www.thecomedyclubkc.com/events quoted \"Thu, Feb 18, 2027\n7:00 PM … Sat, Feb 20, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "\"Dave Smith\" on https://www.thecomedyclubkc.com/events quoted \"Thu, Feb 25, 2027\n7:00 PM … Sat, Feb 27, 2027\n6:00 PM\n8:30 PM\" for its date, a two-part quote with a part that does not name its title, and was held unverified",
+      "a candidate on https://www.kcrollerwarriors.org/season-schedule.html ran past the 500-character cap on dateEvidence and was dropped"
+    ]
+  },
+  "curation": {
+    "calls": 1,
+    "judged": 17,
+    "flagged": 1,
+    "close": 6,
+    "rejudgedForPrompt": 0,
+    "problems": [],
+    "datedWhyLines": [],
+    "picks": [
+      {
+        "id": "evt_cd5a32c404ce",
+        "title": "The Bodyguard",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2027-01-05T19:30:00-06:00",
+        "end": "2027-01-10",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "major-run",
+        "whyLine": "A touring production of the stage musical built on the hit film and its Whitney Houston songbook, with one Kansas City stop at the Kauffman Center.",
+        "marks": []
+      },
+      {
+        "id": "evt_1d3421cdc624",
+        "title": "Sleepaway Camp: The Midnight Mass Experience",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-12T19:30:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "reason": "unusual",
+        "whyLine": "A live drag show, onstage conversation with the film's star and an '80s costume contest turn a cult slasher screening into a staged party.",
+        "marks": []
+      },
+      {
+        "id": "evt_69ba9f306290",
+        "title": "The Band That Fell to Earth",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-23",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "reason": "tradition",
+        "whyLine": "An annual David Bowie tribute with more than a dozen Kansas City musicians and visual production, spread over four nights with different set lists.",
+        "marks": []
+      },
+      {
+        "id": "evt_8193dd962a59",
+        "title": "Kenny G",
+        "venue": "The Midland",
+        "kind": "music",
+        "start": "2027-01-17T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "reason": "big-name",
+        "whyLine": "A saxophonist whose smooth-jazz records have sold tens of millions, known even to people who own no jazz albums.",
+        "marks": []
+      },
+      {
+        "id": "evt_86e33ce01049",
+        "title": "Six the Musical",
+        "venue": "Music Hall Kansas City",
+        "kind": "theater/dance",
+        "start": "2027-01-26T19:30:00-06:00",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.americantheatreguild.com/kansas-city/shows/six",
+        "reason": "major-run",
+        "whyLine": "A touring Broadway hit about Henry VIII's six wives, staged as a pop concert, with one week at Music Hall.",
+        "marks": []
+      },
+      {
+        "id": "evt_6be98a9ff665",
+        "title": "Art of the Piano: Sir Stephen Hough",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-01-30T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "reason": "rare",
+        "whyLine": "A recital by a pianist of international standing, in a program built around the short piano piece and ending with his own Mary Poppins arrangement.",
+        "marks": []
+      },
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "film",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "unusual",
+        "whyLine": "A film everyone knows is screened with its score played live by a rock and orchestral ensemble, so the form is the draw.",
+        "marks": [
+          "new"
+        ]
+      },
+      {
+        "id": "evt_050266c63520",
+        "title": "Bianca Del Rio",
+        "venue": "The Midland",
+        "kind": "comedy",
+        "start": "2027-02-11T20:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "reason": "big-name",
+        "whyLine": "A drag star known to a wide audience from a reality competition series and comedy films, playing a theater date on a world tour.",
+        "marks": []
+      },
+      {
+        "id": "evt_7f89f0cdfd85",
+        "title": "The Outsiders",
+        "venue": "Kansas City Music Hall",
+        "kind": "theater/dance",
+        "start": "2027-02-16T19:30:00-06:00",
+        "end": "2027-02-21T21:00:00-06:00",
+        "primaryUrl": "https://www.americantheatreguild.com/kansas-city/shows/the-outsiders-broadway-tickets-kansas-city-music-hall",
+        "reason": "major-run",
+        "whyLine": "A touring Broadway production of a Tony-winning musical based on a novel and film many know, with one week at the Music Hall.",
+        "marks": []
+      },
+      {
+        "id": "evt_bb2c3af24b1a",
+        "title": "Monteverdi Choir and English Baroque Soloists, Masaaki Suzuki, conductor",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-18T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "reason": "rare",
+        "whyLine": "A leading period-instrument choir and orchestra, rarely heard in Kansas City, performing under a conductor renowned for his Bach interpretations.",
+        "marks": []
+      }
+    ],
+    "closeCalls": [
+      {
+        "id": "evt_43be9880950d",
+        "title": "Carlos Rolón: All We Have Is Right Now",
+        "venue": "The Harrison Jedel Mezzanine",
+        "kind": "art/exhibitions",
+        "start": "2026-06-12",
+        "end": "2027-03-28",
+        "primaryUrl": "https://www.nermanmuseum.org/exhibitions/",
+        "closeNote": "Nearly a major run as a months-long solo exhibition, but nothing says it is a large show assembled from elsewhere."
+      },
+      {
+        "id": "evt_49471a113486",
+        "title": "Crown Center Ice Terrace (2026 - 2027 Season)",
+        "venue": "Crown Center Square",
+        "kind": "sports",
+        "start": "2026-11-06",
+        "end": "2027-03-14",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a tradition, with fifty-plus winters of skating, but it is a season-long rink rather than a dated annual event."
+      },
+      {
+        "id": "evt_0b8038698719",
+        "title": "The Pigeon Gets a Big Time Holiday Extravaganza!",
+        "venue": "The Coterie",
+        "kind": "theater/dance",
+        "start": "2026-11-10",
+        "end": "2026-12-31",
+        "primaryUrl": "https://thecoterie.org/2026-2027-season/",
+        "closeNote": "Nearly a major run as a new holiday musical from a resident company, but nothing shows it is more than the theater's seasonal family slot."
+      },
+      {
+        "id": "evt_5d21e317aea8",
+        "title": "The Words that Bind Us",
+        "venue": "National WWI Museum and Memorial",
+        "kind": "art/exhibitions",
+        "start": "2026-11-11",
+        "end": "2027-05-31",
+        "primaryUrl": "https://www.theworldwar.org/exhibitions/words-bind-us?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFJVHVNN09USDEwM0RvSHc0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH5tA1mR2fQS1g7moaHjGaAk3l9BCKuEEbM5mSSmjpoCfGGXf1cOP6JexTsHG_aem_7Vfpac0n5j4abw5ruTp55A",
+        "closeNote": "Nearly a major run, but nothing says the exhibition was assembled from elsewhere or is exceptional in scale."
+      },
+      {
+        "id": "evt_d449b3b96637",
+        "title": "Knights of Lights",
+        "venue": "Queen's Gate, off N. 126th St",
+        "kind": "festivals/markets",
+        "start": "2026-11-27",
+        "end": "2026-12-31T01:00:00-06:00",
+        "primaryUrl": "https://kcknightsoflights.com/",
+        "closeNote": "Nearly a tradition or an occasion as a holiday lights event, but nothing says it is annual or how large it is."
+      },
+      {
+        "id": "evt_a18301943a01",
+        "title": "Annual BRW “Winter Wonderland” Holiday Display",
+        "venue": "Bruce R. Watkins Cultural Heritage Center",
+        "kind": "art/exhibitions",
+        "start": "2026-12-01T10:00:00-06:00",
+        "end": "2027-01-09",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition, since the title says annual, but nothing says how long it has run or how much of the city turns out."
+      },
+      {
+        "id": "evt_71fe5ef40eed",
+        "title": "Echo Base",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "music",
+        "start": "2026-12-31T20:00:00-06:00",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly an occasion or unusual, but nothing says how large the party is beyond two stages and DJs, and NYE parties are common."
+      },
+      {
+        "id": "evt_224c96715ab0",
+        "title": "New Year's Eve Party with The Vincents",
+        "venue": "Knuckleheads",
+        "kind": "music",
+        "start": "2026-12-31T21:00:00-06:00",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "closeNote": "Nearly a New Year's Eve occasion, but it is one club party with nothing saying the city turns out."
+      },
+      {
+        "id": "evt_0db09b4ad68b",
+        "title": "New Year's Eve Party with The Yachties",
+        "venue": "Knuckleheads",
+        "kind": "music",
+        "start": "2026-12-31T21:00:00-06:00",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "closeNote": "Nearly an occasion as a New Year's Eve party, but it is one venue's tribute-band booking and nothing says the crowd is the point."
+      },
+      {
+        "id": "evt_73b96d2c7e73",
+        "title": "NYE Live!",
+        "venue": "KC Live!",
+        "kind": "festivals/markets",
+        "start": "2026-12-31T19:00:00-06:00",
+        "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+        "closeNote": "Nearly an occasion with fireworks and a midnight ball drop, but nothing says how large the crowd is or that it is annual."
+      },
+      {
+        "id": "evt_a84b599876db",
+        "title": "Zoo Year's Eve",
+        "venue": "Kansas City Zoo & Aquarium",
+        "kind": "outdoors/community",
+        "start": "2026-12-31T10:00:00-06:00",
+        "primaryUrl": "https://kansascityzoo.org/events",
+        "closeNote": "Nearly a tradition as a New Year's Eve countdown at noon, but the page doesn't say it is annual or large."
+      },
+      {
+        "id": "evt_7e57fa80c221",
+        "title": "Begotten (New Remaster)",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-01T12:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare, as a remastered cult film on a big screen, but it is known only within its scene and may screen often."
+      },
+      {
+        "id": "evt_92702f950b7f",
+        "title": "Kinnor Philharmonic New Year's Day Concert",
+        "venue": "White Theatre at The J",
+        "kind": "music",
+        "start": "2027-01-01T14:00:00-06:00",
+        "primaryUrl": "https://www.thejkc.org/buy-tickets",
+        "closeNote": "Nearly a tradition as a New Year's Day concert, but the page does not say it is annual and the ensemble is local."
+      },
+      {
+        "id": "evt_9c2f23daed28",
+        "title": "Winter Magic",
+        "venue": "Platte Purchase Park",
+        "kind": "festivals/markets",
+        "end": "2027-01-02",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition or an unusual walk-through display, but nothing says it is annual or how large the crowds are."
+      },
+      {
+        "id": "evt_f3559f821fda",
+        "title": "Cameron Winter at Carnegie Hall",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-08T19:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare for a 35mm showing of a concert film, but the artist is known mainly within his own scene."
+      },
+      {
+        "id": "evt_53ed10070f58",
+        "title": "Elvis Birthday Bash '27",
+        "venue": "Knuckleheads",
+        "kind": "music",
+        "start": "2027-01-08T20:00:00-06:00",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "closeNote": "Nearly a tradition as a birthday celebration marked '27, but nothing says it is annual or how long it has run."
+      },
+      {
+        "id": "evt_66f166304990",
+        "title": "On Stage with Blake Pouliot",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-14T20:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual because the audience sits on the Helzberg Hall stage, but it is still a concert with conversation."
+      },
+      {
+        "id": "evt_498481843ea1",
+        "title": "Monster Jam",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-01-15T19:00:00-06:00",
+        "end": "2027-01-17T12:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name, since the title is widely known, but it is a touring arena show that returns regularly and nothing marks this stop as special."
+      },
+      {
+        "id": "evt_66e6c369bb34",
+        "title": "Opposites Abstract: A Mo Willems Exhibit",
+        "venue": "Crown Center Shops",
+        "kind": "art/exhibitions",
+        "start": "2027-01-15",
+        "end": "2027-05-09",
+        "primaryUrl": "https://www.crowncenter.com/events",
+        "closeNote": "Nearly a major run as a touring exhibition built elsewhere, but it is a children's interactive show of modest scale."
+      },
+      {
+        "id": "evt_f01407b994ef",
+        "title": "Company Retreat",
+        "venue": "Warehouse on Broadway",
+        "kind": "other",
+        "start": "2027-01-16T17:00:00-06:00",
+        "primaryUrl": "https://www.warehouseonbroadway.com/events",
+        "closeNote": "Nearly a tradition as a band's tenth-anniversary show, but it is a one-time milestone rather than an annual date and the band is little known beyond its scene."
+      },
+      {
+        "id": "evt_af855f890ad2",
+        "title": "Macbeth",
+        "venue": "IN THE LOWEST FERNS by NOMADA",
+        "kind": "theater/dance",
+        "start": "2027-01-17T18:30:00-06:00",
+        "end": "2027-01-31",
+        "primaryUrl": "https://nomada-us.com/events/",
+        "closeNote": "Nearly unusual, since an immersive, video game-styled Macbeth is a distinctive form, but the page gives too little on the staging to be sure."
+      },
+      {
+        "id": "evt_95a84379b476",
+        "title": "Mucha’s Muses: Sarah Bernhardt and the Spirit of Art Nouveau",
+        "venue": "The Nelson-Atkins Museum of Art",
+        "kind": "art/exhibitions",
+        "end": "2027-01-17",
+        "primaryUrl": "https://www.nelson-atkins.org/art/exhibitions/",
+        "closeNote": "Nearly a major run, with Mucha and Bernhardt as draws and a local angle, but it reads as a focus show, not a large loan exhibition."
+      },
+      {
+        "id": "evt_f27f122ebd22",
+        "title": "2027 Dr. Martin Luther King Jr. Nature Walk",
+        "venue": "Bruce R. Watkins Cultural Heritage Center",
+        "kind": "outdoors/community",
+        "start": "2027-01-18T09:30:00-06:00",
+        "primaryUrl": "https://kcparks.org/events/",
+        "closeNote": "Nearly a tradition, since it is an annual walk on the King holiday, but nothing says how long it has run or how many attend."
+      },
+      {
+        "id": "evt_5e5cdb8c49d6",
+        "title": "2001: A Space Odyssey 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-22T18:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare for the 70mm format, but nothing says the print is a one-time showing here or that it won't return."
+      },
+      {
+        "id": "evt_1dbbd7462291",
+        "title": "Iliza Shlesinger",
+        "venue": "The Midland",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name for her specials, but her fame outside comedy audiences is uncertain, and it is a routine touring date."
+      },
+      {
+        "id": "evt_d914b711caee",
+        "title": "Lord of the Rings Extended Marathon",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-01-23T09:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly a tradition since it is called annual, but nothing ties it to a season or says how long it has run."
+      },
+      {
+        "id": "evt_f55e61b01533",
+        "title": "Marc Maron",
+        "venue": "The Truman",
+        "kind": "comedy",
+        "start": "2027-01-23T19:00:00-06:00",
+        "primaryUrl": "https://www.thetrumankc.com/shows",
+        "closeNote": "Nearly big-name for his podcast and specials, but he is best known to comedy and podcast followers, and it is an ordinary tour stop."
+      },
+      {
+        "id": "evt_6785d80b2508",
+        "title": "Winter Jam 2027",
+        "venue": "T-Mobile Center",
+        "kind": "music",
+        "start": "2027-01-23T18:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly an occasion, as a large arena Christian tour with many acts, but it is a touring package that returns yearly."
+      },
+      {
+        "id": "evt_26c1936a168a",
+        "title": "The Pirates of Penzance Singalong",
+        "venue": "Plaza Branch (Kansas City Public Library)",
+        "kind": "music",
+        "start": "2027-01-26T18:00:00-06:00",
+        "primaryUrl": "https://calendar.kclibrary.org/events",
+        "closeNote": "Nearly unusual as a free singalong led by the Lyric Opera at a library, but it is a small standard format."
+      },
+      {
+        "id": "evt_cbaf30fed43b",
+        "title": "Disney On Ice",
+        "venue": "T-Mobile Center",
+        "kind": "theater/dance",
+        "start": "2027-01-28T19:00:00-06:00",
+        "end": "2027-01-31T15:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly big-name for the Disney characters, but it is a touring family ice show that returns often, so neither big-name nor rare is clearly met."
+      },
+      {
+        "id": "evt_52d9e4175c7b",
+        "title": "Harry Potter and the Prisoner of Azkaban in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-28T19:00:00-06:00",
+        "end": "2027-01-31",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly major-run as a film-with-live-orchestra at the Kauffman Center, but it is a familiar touring format and the symphony does these often."
+      },
+      {
+        "id": "evt_624646c7dfa5",
+        "title": "Narrative War: The Philosophy of Social Conflict",
+        "venue": "Central Library (Kansas City Public Library)",
+        "kind": "talks/readings",
+        "start": "2027-01-28T18:00:00-06:00",
+        "primaryUrl": "https://calendar.kclibrary.org/events",
+        "closeNote": "Nearly rare, but the page gives no sense that the speaker is a draw beyond a library talk series."
+      },
+      {
+        "id": "evt_6cbb5d1869a0",
+        "title": "Julian Lage",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-01-29T19:30:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly rare, as a leading jazz guitarist in a theater, but he tours often and is little known outside jazz."
+      },
+      {
+        "id": "evt_54326df1d1c4",
+        "title": "Marty Stuart and His Fabulous Superlatives",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-01-29T19:30:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name for a country star, but Marty Stuart is mostly known within country and this is a regular touring date."
+      },
+      {
+        "id": "evt_c78415eaec9c",
+        "title": "You're a Good Man, Charlie Brown",
+        "venue": "Johnson County Arts & Heritage Center",
+        "kind": "theater/dance",
+        "start": "2027-01-29",
+        "end": "2027-02-07",
+        "primaryUrl": "https://www.spinningtreetheatre.com/2026-27-season/charlie-brown",
+        "closeNote": "Nearly unusual for integrating American Sign Language with sung English, but the form is a standard youth theater musical staging."
+      },
+      {
+        "id": "evt_e3ba532efa2b",
+        "title": "Andrea Gibson's Love Letter from the Afterlife",
+        "venue": "The Midland",
+        "kind": "talks/readings",
+        "start": "2027-01-30T19:30:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly unusual for its mix of film and live orchestra, but it is a touring format and the poet's name is known mostly within poetry."
+      },
+      {
+        "id": "evt_16af887103b5",
+        "title": "WIN for KC - Women’s Sports Awards",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-02-03T11:30:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly a tradition as an annual awards event, but it is a daytime luncheon with a narrow audience and no named season."
+      },
+      {
+        "id": "evt_b621c742913c",
+        "title": "Joe List",
+        "venue": "The Comedy Club of Kansas City",
+        "kind": "comedy",
+        "start": "2027-02-04T19:00:00-06:00",
+        "end": "2027-02-06",
+        "primaryUrl": "https://www.thecomedyclubkc.com/events",
+        "closeNote": "Nearly big-name for a podcast-famous comic, but his name is mostly known within comedy and podcast audiences."
+      },
+      {
+        "id": "evt_2e63ab8f2951",
+        "title": "Beethoven & Beyond: Piano Concerto No. 4",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-05T20:00:00-06:00",
+        "end": "2027-02-07",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly rare for a new concerto on the program, but it is an ordinary symphony season weekend and no premiere is stated."
+      },
+      {
+        "id": "evt_e2ca1e352b80",
+        "title": "Michael Cavanaugh",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-02-05T19:30:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly big-name through the Broadway show Movin' Out, but the performer himself is not widely known outside theater."
+      },
+      {
+        "id": "evt_6b87ce8972e5",
+        "title": "Missouri Big Buck & Hunting Show",
+        "venue": "Bartle Hall",
+        "kind": "outdoors/community",
+        "start": "2027-02-05T12:00:00-06:00",
+        "end": "2027-02-07T16:00:00-06:00",
+        "primaryUrl": "https://kcconvention.com/events/",
+        "closeNote": "Nearly a tradition or occasion as a large convention-hall show, but nothing says it is annual or draws the wider city."
+      },
+      {
+        "id": "evt_f857cc385450",
+        "title": "Nat & Alex Wolff",
+        "venue": "recordBar",
+        "kind": "music",
+        "start": "2027-02-05T19:00:00-06:00",
+        "primaryUrl": "https://www.therecordbar.com/shows",
+        "closeNote": "Nearly big-name, as the brothers are known from film and the band Nat & Alex Wolff, but a recordBar date is otherwise an ordinary booking."
+      },
+      {
+        "id": "evt_6ac8b72f0113",
+        "title": "Espressivo! Piano Quartet",
+        "venue": "Folly Theater",
+        "kind": "music",
+        "start": "2027-02-06T19:00:00-06:00",
+        "primaryUrl": "https://follytheater.org/events/",
+        "closeNote": "Nearly rare for its four-player lineup of established chamber musicians, but it is a regular chamber series date with no wider draw."
+      },
+      {
+        "id": "evt_f54b9349a2b4",
+        "title": "La La Land 70mm",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-02-06T15:00:00-06:00",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly rare because of the new 70mm print, but it is a single repertory screening and the format alone is not the draw."
+      },
+      {
+        "id": "evt_7007039e1207",
+        "title": "Mardi Pardi",
+        "venue": "KC Live!",
+        "kind": "festivals/markets",
+        "start": "2027-02-06T14:00:00-06:00",
+        "primaryUrl": "https://www.powerandlightdistrict.com/events-and-entertainment/events",
+        "closeNote": "Nearly an occasion as a Mardi Gras party with a dog parade, but nothing says how big it is or that it recurs yearly."
+      },
+      {
+        "id": "evt_d9502ea09dab",
+        "title": "Reel Black Film Fest 2027",
+        "venue": "Boone Theater",
+        "kind": "film",
+        "start": "2027-02-06T10:00:00-06:00",
+        "primaryUrl": "https://events.kansascitypbs.org/",
+        "closeNote": "Nearly a tradition, but nothing says the festival is annual or established, and it may be small to its own scene."
+      },
+      {
+        "id": "evt_a5f6fca7bcdb",
+        "title": "Romantasy Fae Ball",
+        "venue": "Central Resource Library",
+        "kind": "other",
+        "start": "2027-02-06T13:00:00-06:00",
+        "primaryUrl": "https://jocolibrary.bibliocommons.com/v2/events",
+        "closeNote": "Nearly unusual as an immersive fae-themed ball at a library, but it is a small themed program, not clearly unlike anything else."
+      },
+      {
+        "id": "evt_acb6662561f3",
+        "title": "The Rocky Horror Picture Show",
+        "venue": "Screenland Armour",
+        "kind": "film",
+        "start": "2027-02-06",
+        "primaryUrl": "https://www.screenland.com/coming-soon/",
+        "closeNote": "Nearly unusual as a participatory cult screening, but the page gives no time or description and does not say there is a shadow cast."
+      },
+      {
+        "id": "evt_8295f6ec25bb",
+        "title": "Josh Fawaz",
+        "venue": "The Truman",
+        "kind": "other",
+        "start": "2027-02-07T20:00:00-06:00",
+        "primaryUrl": "https://www.thetrumankc.com/shows",
+        "closeNote": "Nearly big-name as a popular touring comedian, but the page gives no detail and his name is not clearly known beyond his audience."
+      },
+      {
+        "id": "evt_59b4c32ce50c",
+        "title": "The Legend of Korra in Concert",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-07T19:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly unusual as a series screened with live orchestra, but the following is mostly fans and the format is common."
+      },
+      {
+        "id": "evt_b79ec1cefe73",
+        "title": "Turnpike Revue",
+        "venue": "Warehouse on Broadway",
+        "kind": "music",
+        "start": "2027-02-07T17:00:00-06:00",
+        "primaryUrl": "https://www.warehouseonbroadway.com/events",
+        "closeNote": "Nearly a tradition as the winter companion to an annual festival, but the page doesn't say the showcase itself is annual or long-running."
+      },
+      {
+        "id": "evt_f0722a2da9d4",
+        "title": "Bach Moves with the Bach Aria Soloists",
+        "venue": "Nelson Atkins Auditorium",
+        "kind": "theater/dance",
+        "start": "2027-02-13T19:30:00-06:00",
+        "primaryUrl": "https://www.owencoxdance.org/",
+        "closeNote": "Nearly rare, as a dance company and baroque soloists collaborate on new choreography, but nothing says it is a one-time occasion or an unusual room."
+      },
+      {
+        "id": "evt_db68ae9b8052",
+        "title": "Keyshia Cole",
+        "venue": "The Midland",
+        "kind": "music",
+        "start": "2027-02-13T20:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name, since Keyshia Cole is a well-known R&B singer, but her fame is largely within R&B and this is a standard Midland tour date."
+      },
+      {
+        "id": "evt_e37ba7b0ac12",
+        "title": "LOVB All-Star Match",
+        "venue": "T-Mobile Center",
+        "kind": "sports",
+        "start": "2027-02-13T17:00:00-06:00",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "closeNote": "Nearly rare as a one-time first all-star match of a pro league, but nothing indicates a Kansas City tie or wide recognition of the league."
+      },
+      {
+        "id": "evt_0484f05e0f37",
+        "title": "Public Image Ltd",
+        "venue": "The Truman",
+        "kind": "music",
+        "start": "2027-02-15T20:00:00-06:00",
+        "primaryUrl": "https://www.thetrumankc.com/shows",
+        "closeNote": "Nearly rare or big-name for a post-punk band fronted by a famous punk figure, but the page names no one and the band is mostly known within its scene."
+      },
+      {
+        "id": "evt_178d9b97e1c5",
+        "title": "Andrew McMahon With the Kansas City Symphony",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "music",
+        "start": "2027-02-19T20:00:00-06:00",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly big-name as a pop-rock singer-songwriter with the symphony, but his name is recognised mainly by fans and the pairing is not clearly rare."
+      },
+      {
+        "id": "evt_742fd2ef643b",
+        "title": "Vertigo",
+        "venue": "The Nelson-Atkins Museum of Art",
+        "kind": "film",
+        "start": "2027-02-19T19:00:00-06:00",
+        "primaryUrl": "https://www.nelson-atkins.org/events/",
+        "closeNote": "Nearly unusual, a classic shown at the museum, but nothing says it is a special presentation beyond an ordinary screening."
+      },
+      {
+        "id": "evt_2a35f52e6c4d",
+        "title": "Meshuggah",
+        "venue": "The Midland",
+        "kind": "music",
+        "start": "2027-02-20T19:00:00-06:00",
+        "primaryUrl": "https://www.midlandkc.com/events",
+        "closeNote": "Nearly big-name or rare as a landmark extreme metal act on a stacked bill, but known mainly within its scene and a standard Midland tour date."
+      },
+      {
+        "id": "evt_c9a201900fbe",
+        "title": "The Pirates of Penzance",
+        "venue": "Kauffman Center for the Performing Arts",
+        "kind": "theater/dance",
+        "start": "2027-02-20",
+        "end": "2027-02-28",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "closeNote": "Nearly major-run, as a Gilbert and Sullivan staple at the Kauffman Center, but the page names no company and says nothing about the production."
+      },
+      {
+        "id": "evt_307d31afce0e",
+        "title": "Derek Warfield & The Young Wolfe Tones",
+        "venue": "Warehouse on Broadway",
+        "kind": "music",
+        "start": "2027-02-21T17:30:00-06:00",
+        "primaryUrl": "https://www.warehouseonbroadway.com/events",
+        "closeNote": "Nearly rare as a touring Irish rebel-folk act with a famous name in that tradition, but the page gives no sign it seldom visits."
+      }
+    ],
+    "moved": [
+      {
+        "id": "evt_43be9880950d",
+        "title": "Carlos Rolón: All We Have Is Right Now",
+        "primaryUrl": "https://www.nermanmuseum.org/exhibitions/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_224c96715ab0",
+        "title": "New Year's Eve Party with The Vincents",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "from": "no",
+        "to": "close",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_2c4c003881ca",
+        "title": "Kingdom's Greetings",
+        "primaryUrl": "https://www.arrowheadstadiumkc.com/events",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_0e8d817ff985",
+        "title": "Evergy Festival of Lights",
+        "primaryUrl": "https://powellgardens.org/",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_8a5b99ee5d8c",
+        "title": "Trans-Siberian Orchestra",
+        "primaryUrl": "https://www.t-mobilecenter.com/events",
+        "from": "pick",
+        "to": "no",
+        "cause": "expired"
+      },
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "close",
+        "to": "pick",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_e31d898b22e8",
+        "title": "Classic Albums Live: The Eagles - Hotel California",
+        "primaryUrl": "https://www.kauffmancenter.org/events/",
+        "from": "close",
+        "to": "no",
+        "cause": "re-judged after a change"
+      },
+      {
+        "id": "evt_2af62e783117",
+        "title": "City-Wide Kwanzaa",
+        "primaryUrl": "https://americanjazzmuseum.org/",
+        "from": "close",
+        "to": "no",
+        "cause": "expired"
+      }
+    ],
+    "byKind": [
+      {
+        "name": "music",
+        "count": 4
+      },
+      {
+        "name": "theater/dance",
+        "count": 3
+      },
+      {
+        "name": "film",
+        "count": 2
+      },
+      {
+        "name": "comedy",
+        "count": 1
+      }
+    ],
+    "byReason": [
+      {
+        "name": "major-run",
+        "count": 3
+      },
+      {
+        "name": "big-name",
+        "count": 2
+      },
+      {
+        "name": "rare",
+        "count": 2
+      },
+      {
+        "name": "unusual",
+        "count": 2
+      },
+      {
+        "name": "tradition",
+        "count": 1
+      }
+    ],
+    "handPicks": {
+      "applied": 0,
+      "stale": [
+        {
+          "id": "evt_6cd4351a5d05",
+          "title": "Messiah",
+          "note": "expired"
+        }
+      ],
+      "changed": []
+    }
+  },
+  "sources": [],
+  "ownPages": [
+    {
+      "source": "Upcoming events",
+      "read": 7,
+      "timed": 1,
+      "priced": 0,
+      "aged": 0,
+      "dayed": 0,
+      "described": 6,
+      "kept": 0,
+      "reread": 0,
+      "neared": 1,
+      "left": 0,
+      "dateDisagreements": 0,
+      "failed": 0,
+      "problems": []
+    }
+  ],
+  "failingSources": [],
+  "quietSources": [],
+  "offListNeighborhoods": [],
+  "venueNeighborhoods": [
+    {
+      "venue": "Bruce R. Watkins Cultural Heritage Center",
+      "placed": "Swope Park",
+      "events": 2
+    },
+    {
+      "venue": "Powell Gardens",
+      "placed": "Kingsville",
+      "events": 1
+    }
+  ],
+  "venuesWithoutRow": [
+    {
+      "venue": "The Listyning Room",
+      "events": 20
+    },
+    {
+      "venue": "Lenexa City Center Library (Johnson County Library)",
+      "events": 5
+    },
+    {
+      "venue": "Downtown Overland Park",
+      "events": 3
+    },
+    {
+      "venue": "North-East Branch (Kansas City Public Library)",
+      "events": 3
+    },
+    {
+      "venue": "Southeast Branch (Kansas City Public Library)",
+      "events": 3
+    },
+    {
+      "venue": "Clock Tower Landing - Pavilion",
+      "events": 2
+    },
+    {
+      "venue": "Harry S. Truman Library & Museum",
+      "events": 2
+    },
+    {
+      "venue": "Johnson County Arts & Heritage Center",
+      "events": 2
+    },
+    {
+      "venue": "Leawood Pioneer Library (Johnson County Library)",
+      "events": 2
+    },
+    {
+      "venue": "Lenexa City Hall",
+      "events": 2
+    },
+    {
+      "venue": "Memorial Hall",
+      "events": 2
+    },
+    {
+      "venue": "Merriam Plaza Library",
+      "events": 2
+    },
+    {
+      "venue": "Mosaic Ultra Lounge",
+      "events": 2
+    },
+    {
+      "venue": "New Theatre & Restaurant",
+      "events": 2
+    },
+    {
+      "venue": "The Coterie",
+      "events": 2
+    },
+    {
+      "venue": "Tim Murphy Art Gallery",
+      "events": 2
+    },
+    {
+      "venue": "American Royal Complex",
+      "events": 1
+    },
+    {
+      "venue": "Boone Theater",
+      "events": 1
+    },
+    {
+      "venue": "Bunker Center for The Arts",
+      "events": 1
+    },
+    {
+      "venue": "Corinth Library (Johnson County Library)",
+      "events": 1
+    },
+    {
+      "venue": "Four Chapter Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Frantze Family Black Box",
+      "events": 1
+    },
+    {
+      "venue": "Frost Studio Theater, Todd Bolender Center for Dance & Creativity",
+      "events": 1
+    },
+    {
+      "venue": "Jones Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Art Institute",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City PBS",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City PBS Living Room",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Power & Light District",
+      "events": 1
+    },
+    {
+      "venue": "Kansas City Renaissance Festival",
+      "events": 1
+    },
+    {
+      "venue": "Lakeside Nature Center",
+      "events": 1
+    },
+    {
+      "venue": "Meadowbrook Park Clubhouse",
+      "events": 1
+    },
+    {
+      "venue": "Platte Purchase Park",
+      "events": 1
+    },
+    {
+      "venue": "R.G. Endres Gallery",
+      "events": 1
+    },
+    {
+      "venue": "Strang Park",
+      "events": 1
+    },
+    {
+      "venue": "The Harrison Jedel Mezzanine",
+      "events": 1
+    },
+    {
+      "venue": "The Media Tech Museum",
+      "events": 1
+    },
+    {
+      "venue": "The Pavilion at John Knox Village",
+      "events": 1
+    },
+    {
+      "venue": "The Writers Place",
+      "events": 1
+    },
+    {
+      "venue": "Unicorn Theatre",
+      "events": 1
+    },
+    {
+      "venue": "Westbrooke Church",
+      "events": 1
+    }
+  ],
+  "unmappableNeighborhoods": [
+    {
+      "eventId": "evt_bebb5a6a1a8e",
+      "eventTitle": "Matinees for Schools",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_187192e4503c",
+      "eventTitle": "Witches Tea",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_95e75830c0ab",
+      "eventTitle": "Sugarplum Festival",
+      "venue": "Albrecht-Kemper Museum of Art",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_04afdcdcacef",
+      "eventTitle": "Bonner Springs Farmers' Market",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_da3410f8c9da",
+      "eventTitle": "Cars and Coffee",
+      "venue": "Fuel House",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_cc54324ae864",
+      "eventTitle": "New Moves",
+      "venue": "Frost Studio Theater, Todd Bolender Center for Dance & Creativity",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_8bc3f1fede50",
+      "eventTitle": "Spectacle of Lights",
+      "venue": "Revive Church KC",
+      "listedBefore": true
+    },
+    {
+      "eventId": "evt_4e7b7a06aafb",
+      "eventTitle": "Pinocchio",
+      "venue": "Folly Theater",
+      "listedBefore": true
+    }
+  ],
+  "promotionSuggestions": [],
+  "heldForPromotion": [],
+  "releasedForPromotion": [],
+  "outageLimited": [],
+  "uncitableReadings": [],
+  "keptOnStoredCitation": [
+    {
+      "title": "Emma Willmann",
+      "primaryUrl": "https://www.thecomedyclubkc.com/events",
+      "failedQuote": "quoted \"Fri, Jan 8, 2027\n6:00 PM … Sat, Jan 9, 2027\n6:00 PM\n8:30 PM\" for its date"
+    }
+  ],
+  "keptOpening": [],
+  "cancellationsFromElsewhere": [],
+  "calledOffOnOwnPage": [],
+  "skippedAsExpired": [],
+  "identityChurn": [
+    {
+      "title": "New Year's Eve Party with The Vincents",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "was": {
+        "title": "The Vincents",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/"
+      }
+    },
+    {
+      "title": "New Years Eve with JAM - A Tribute to Michael Jackson & Bruno Mars",
+      "primaryUrl": "https://tickets.knuckleheadskc.com/",
+      "was": {
+        "title": "JAM - A Tribute to Michael Jackson & Bruno Mars",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/"
+      }
+    },
+    {
+      "title": "90K Housin'",
+      "primaryUrl": "https://nomada-us.com/events/",
+      "was": {
+        "title": "Kay-Fan",
+        "primaryUrl": "https://nomada-us.com/events/"
+      }
+    }
+  ],
+  "kindChanges": [],
+  "likelyDuplicates": [
+    {
+      "a": {
+        "id": "evt_8632d859f2cf",
+        "title": "First Friday",
+        "primaryUrl": "https://kccrossroads.org/",
+        "firstDay": null,
+        "end": null
+      },
+      "b": {
+        "id": "evt_00eb54cc939b",
+        "title": "Free First Friday Comedy",
+        "primaryUrl": "https://kccrossroads.org/",
+        "firstDay": null,
+        "end": null
+      }
+    },
+    {
+      "a": {
+        "id": "evt_224c96715ab0",
+        "title": "New Year's Eve Party with The Vincents",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "firstDay": "2026-12-31",
+        "end": null
+      },
+      "b": {
+        "id": "evt_0db09b4ad68b",
+        "title": "New Year's Eve Party with The Yachties",
+        "primaryUrl": "https://tickets.knuckleheadskc.com/",
+        "firstDay": "2026-12-31",
+        "end": null
+      }
+    }
+  ],
+  "changes": {
+    "comparedWith": "2026-12-28T06:36:07-06:00",
+    "newPicks": [
+      {
+        "id": "evt_95d08af1a971",
+        "title": "Twilight in Concert",
+        "primaryUrl": "https://www.kauffmancenter.org/events/"
+      }
+    ],
+    "moved": [],
+    "gone": []
+  }
+}
