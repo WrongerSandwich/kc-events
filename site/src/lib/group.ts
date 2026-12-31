@@ -49,7 +49,7 @@ export function rowDate(e: PublishedEvent, today: string, withDay = false, day =
     const last = formatDay(lastIso);
     const closes = (line: string): RowDate => ({ line, datetime: lastIso });
     // The museum's open days go with its close, whether today is one of them or not.
-    if (e.venueDays && isOpen(e, today)) return closes(`${e.daysLine}, through ${last}`);
+    if (e.venueDays && isOpen(e, today)) return closes(`${e.closed?.includes(today) ? "Closed today" : e.daysLine}, through ${last}`);
     if (isOnNow(e, today)) return closes(`Closes ${last}`);
     // A run read after it opened has no start: no time, and nothing before its last day to name.
     if (e.start === undefined) return closes(e.daysLine !== undefined ? `${e.daysLine}, through ${last}` : withDay ? `Through ${last}` : `Closes ${last}`);

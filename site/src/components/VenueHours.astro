@@ -1,0 +1,13 @@
+---
+import { meta } from "../generated/meta";
+import { formatShort } from "../lib/dates";
+import { hostOf } from "../lib/events";
+import type { VenueHours } from "../lib/types";
+import { closedLine } from "../lib/venues";
+
+// A museum's hours and its closures ahead, with the page and the day they were read from: they are read by hand, so a
+// reader can see how old they are.
+interface Props { hours: VenueHours; class?: string }
+const { hours, class: name } = Astro.props;
+---
+<p class={name}>Open {hours.line}. {closedLine(hours, meta.buildToday)} Read {formatShort(hours.read)} from <a href={hours.source}>{hostOf(hours.source)}</a>.</p>

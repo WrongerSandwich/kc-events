@@ -4,7 +4,8 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { buildVenues, readVenueTable as readTable, type VenueRow } from "../src/build/venues";
 import { loadPublished } from "../src/build/load-dataset";
-import { addressLine, mapUrl, NOTHING_LISTED, venueDirectory, venueJsonLd, venuePath, venueSlug } from "../src/lib/venues";
+import type { VenueCalendar } from "../src/lib/types";
+import { addressLine, closedLine, mapUrl, NOTHING_LISTED, venueDirectory, venueJsonLd, venuePath, venueSlug } from "../src/lib/venues";
 import { activeEvent, configYaml, dataset, expired, withArchive, write } from "./fixtures/dataset";
 import { event } from "./fixtures/event";
 import { tempDir } from "./fixtures/temp-dir";
@@ -20,7 +21,7 @@ function table(yaml: string): string {
   return path;
 }
 
-const kauffman: VenueRow = {
+const kauffman: Omit<VenueRow, "hours"> = {
   name: "Kauffman Center for the Performing Arts",
   address: { street: "1601 Broadway Blvd", locality: "Kansas City", region: "MO", postalCode: "64108" },
   geo: { lat: 39.0937, lng: -94.5857 },
@@ -232,6 +233,28 @@ describe("venueDirectory", () => {
   });
 });
 
+describe("the directory's venues with nothing coming up", () => {
+  it("groups them by whether the last weekly run read their calendars, a heading for each that has any", () => {
+    const quiet = (slug: string, calendar?: VenueCalendar) => ({ slug, name: slug, ...(calendar !== undefined && { calendar }) });
+    const groups = venueDirectory([quiet("a", { state: "not-read" }), quiet("b", { state: "read", on: "2026-10-05" }), quiet("c"), quiet("d", { state: "not-read" })], [], []);
+    expect(groups.map((g) => [g.heading, g.quiet, g.venues.map((v) => v.venue.slug)])).toEqual([
+      ["Calendar read, nothing coming up", true, ["b"]],
+      ["Calendar not read", true, ["a", "d"]],
+      [NOTHING_LISTED, true, ["c"]],
+    ]);
+  });
+});
+
+describe("closedLine", () => {
+  const hours = { line: "Mon 10 am–5 pm", source: "https://museum.test/visit", read: "2026-12-20" };
+  it("names the closures of the next eight weeks, or says there are none, or that the museum's site names none", () => {
+    const closed = [{ from: "2026-12-24", to: "2027-01-04" }, { from: "2027-01-18", to: "2027-01-18" }, { from: "2027-07-04", to: "2027-07-04" }];
+    expect(closedLine({ ...hours, closed }, "2026-12-31")).toBe("Closed Thu Dec 24–Mon Jan 4 and Mon Jan 18.");
+    expect(closedLine({ ...hours, closed: closed.slice(2) }, "2026-12-31")).toBe("No holiday closures in the next eight weeks.");
+    expect(closedLine(hours, "2026-12-31")).toBe("Its site names no holiday closures, so check before going on one.");
+  });
+});
+
 describe("venue helpers", () => {
   it("writes the address on one line", () => {
     expect(addressLine(kauffman.address!)).toBe("1601 Broadway Blvd, Kansas City, MO 64108");
@@ -287,11 +310,16 @@ describe("loadPublished's venues", () => {
       activeEvent({ ...run, id: "evt_000000000002", kind: "music" }),
       activeEvent({ id: "evt_000000000003", venue: "The Museum", kind: "art/exhibitions" }),
     ]));
-    const row = (through: string) => table(`- name: The Museum\n  lat: 39.05\n  lng: -94.58\n  openDays: { days: [Mon, Thu, Fri, Sat, Sun], source: https://museum.test/visit, read: 2026-10-01, through: ${through} }\n`);
-    const { events } = loadPublished({ ...paths, venuesPath: row("2026-10-05") });
-    expect(events[0]).toMatchObject({ days: [1, 4, 5, 6, 0], daysLine: "Thu–Mon", venueDays: true });
+    const row = (through: string) => table(`- name: The Museum\n  lat: 39.05\n  lng: -94.58\n  hours: { open: { Mon: 10:00-17:00, Thu: 12:00-20:30, Fri: 12:00-20:30, Sat: 10:00-17:00, Sun: 10:00-17:00 }, closed: [2026-10-01, 2026-10-08/2026-10-10, 2027-01-01], source: https://museum.test/visit, read: 2026-10-01, through: ${through} }\n`);
+    const { events, venues } = loadPublished({ ...paths, venuesPath: row("2026-10-05") });
+    expect(events[0]).toMatchObject({ days: [1, 4, 5, 6, 0], daysLine: "Thu–Mon", venueDays: true, closed: ["2026-10-08", "2026-10-09", "2026-10-10"] });
+    expect(venues.find((v) => v.name === "The Museum")!.hours).toEqual({
+      line: "Sat–Mon 10 am–5 pm, Thu & Fri noon–8:30 pm", closed: [{ from: "2026-10-08", to: "2026-10-10" }, { from: "2027-01-01", to: "2027-01-01" }], source: "https://museum.test/visit", read: "2026-10-01",
+    });
     for (const e of events.slice(1)) expect(e).not.toHaveProperty("days");
-    expect(loadPublished({ ...paths, venuesPath: row("2026-10-04") }).events[0]).not.toHaveProperty("days");
+    const later = loadPublished({ ...paths, venuesPath: row("2026-10-04") });
+    expect(later.events[0]).not.toHaveProperty("days");
+    expect(later.venues.find((v) => v.name === "The Museum")).not.toHaveProperty("hours");
   });
 
   it("fails the build on a row that names an alias", () => {

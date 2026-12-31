@@ -29,13 +29,16 @@ describe("parseVenueTable (ADR 0013, #258)", () => {
     expect(() => parseVenueTable({ name: "recordBar" }, config)).toThrow(/not a list of venue rows/);
   });
 
-  it("reads a museum's open days with the page and the day they were read from, and refuses days out of the week's order", () => {
-    const openDays = { days: ["Mon", "Thu", "Sun"], source: "https://museum.test/visit", read: "2026-12-26", through: "2027-05-31" };
-    expect(parseVenueTable([{ ...recordBar, openDays }], config)).toEqual([{ ...recordBar, openDays }]);
-    for (const days of [["Sun", "Mon"], ["Mon", "Mon"], [], ["Monday"]]) {
-      expect(() => parseVenueTable([{ ...recordBar, openDays: { ...openDays, days } }], config), String(days)).toThrow(/openDays/);
+  it("reads a museum's hours and closures with the page and the day they were read from, and refuses ones it cannot read", () => {
+    const hours = { open: { Mon: "10:00-17:00", Thu: "10:00-21:00" }, closed: ["2026-12-24/2027-01-04", "2027-07-04"], source: "https://museum.test/visit", read: "2026-12-31", through: "2027-05-30" };
+    expect(parseVenueTable([{ ...recordBar, hours }], config)).toEqual([{ ...recordBar, hours }]);
+    for (const open of [{}, { Monday: "10:00-17:00" }, { Mon: "10-5" }]) {
+      expect(() => parseVenueTable([{ ...recordBar, hours: { ...hours, open } }], config), JSON.stringify(open)).toThrow(/hours\.open/);
     }
-    expect(() => parseVenueTable([{ ...recordBar, openDays: { days: ["Mon"] } }], config)).toThrow(/openDays\.source/);
+    for (const closed of ["2027-02-30", "2027-01-04/2026-12-24", "Christmas"]) {
+      expect(() => parseVenueTable([{ ...recordBar, hours: { ...hours, closed: [closed] } }], config), closed).toThrow(/hours\.closed/);
+    }
+    expect(() => parseVenueTable([{ ...recordBar, hours: { open: hours.open } }], config)).toThrow(/hours\.source/);
   });
 
   it.each([

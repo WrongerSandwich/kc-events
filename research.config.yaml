@@ -257,7 +257,7 @@ venueAliases:
   Kansas City Convention Center: [Bartle Hall, Bartle Exhibit Hall, Kansas City Music Hall, Municipal Auditorium Music Hall]
   # #155: the museum's own page names each show's gallery; the Arts Council names the museum.
   # #197: the exhibitions page names the lobby and mezzanine alone, under the museum's own header.
-  Nerman Museum of Contemporary Art: [Nerman Museum, Irma Starr Gallery, McCaffree Gallery, Oppenheimer New Media Gallery, Tony and Marti Oppenheimer Gallery, Dean E. Thompson Gallery, Kansas Focus Gallery, "The Richard I. and Jeanne S. Galamba Lobby, First Floor", "The Richard I. and Jeanne S. Galamba Lobby, First Floor and The Harrison Jedel Mezzanine, Second Floor"]
+  Nerman Museum of Contemporary Art: [Nerman Museum, Irma Starr Gallery, McCaffree Gallery, Oppenheimer New Media Gallery, Tony and Marti Oppenheimer Gallery, Dean E. Thompson Gallery, Kansas Focus Gallery, "The Richard I. and Jeanne S. Galamba Lobby, First Floor", "The Richard I. and Jeanne S. Galamba Lobby, First Floor and The Harrison Jedel Mezzanine, Second Floor", The Harrison Jedel Mezzanine]
   # #197: its calendar gives some events the street address alone ("1801 East 18th Street"), and some the name in capitals.
   Zhou B Art Center KC: [Zhou B Art Center Kansas City, 1801 East 18th Street]
   # Weekly audit 2026-11-02 (#260): kcparks.org's homepage gives the center's street address alone.

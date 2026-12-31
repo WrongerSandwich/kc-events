@@ -212,6 +212,7 @@ function eventSchedule(e: PublishedEvent): object | undefined {
     byDay: e.days.map((n) => SCHEMA_DAYS[n]),
     startDate: localDate(e.start!),
     ...(e.end !== undefined && { endDate: localDate(e.end) }),
+    ...(e.closed !== undefined && { exceptDate: e.closed }),
   };
 }
 

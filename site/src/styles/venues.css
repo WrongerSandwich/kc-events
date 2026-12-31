@@ -17,6 +17,8 @@
 .venue-links a { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); }
 /* What the venue hosts and how many are on, from the data (#300): one quiet line between the head and the list. */
 .venue-facts { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--fg-muted); }
+.venue-head .venue-hours { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--fg-muted); }
+.venue-hours a { text-decoration: underline; }
 .venue-none { color: var(--fg-muted); }
 .venue-all { margin-top: var(--space-8); font-size: var(--text-sm); }
 
@@ -46,6 +48,7 @@
 .directory [hidden] { display: none; }
 .directory li { display: grid; gap: 2px; padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
 .directory li a { font-weight: var(--weight-medium); color: var(--fg); }
+.directory p.detail { margin: var(--space-2) 0 0; max-width: 38rem; }
 .directory .detail { font-size: var(--text-sm); color: var(--fg-muted); }
 
 /* The drawing at the row's end, so the names keep one column whether or not a venue has one. */

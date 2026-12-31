@@ -103,15 +103,15 @@ export function isOpen(e: PublishedEvent, today: string): boolean {
   return e.recurrence === "limited-run" && isUnderway(e, today);
 }
 
-/** Whether a date falls on one of a run's weekdays (#143); a run without days plays every day. */
+/** Whether a date falls on one of a run's weekdays (#143), and not on a day its museum is closed; a run without days plays every day. */
 export function playsOn(e: PublishedEvent, date: string): boolean {
-  return !e.days || e.days.includes(weekday(date));
+  return (!e.days || e.days.includes(weekday(date))) && !e.closed?.includes(date);
 }
 
 /** The first day from `from` through `to` that a run plays on (playsOn); undefined when it plays on none of them. */
 export function nextPlayingDay(e: PublishedEvent, from: string, to: string): string | undefined {
-  // A week covers every weekday.
-  for (let d = from, n = 0; d <= to && n < 7; d = addDays(d, 1), n++) if (playsOn(e, d)) return d;
+  // Within a week, but for a museum's closure, which can last longer.
+  for (let d = from; d <= to; d = addDays(d, 1)) if (playsOn(e, d)) return d;
 }
 
 /**

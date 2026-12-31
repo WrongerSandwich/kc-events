@@ -67,6 +67,7 @@ describe("Explorer", () => {
     history.replaceState(null, "", "/explore?q=zzz");
     render(Explorer);
     await vi.waitFor(() => expect(screen.getByText(/It may still be on/)).toBeTruthy());
+    expect(screen.getByRole("link", { name: "see whether its calendar is read" }).getAttribute("href")).toBe("/venues?q=zzz");
   });
 
   it("names the saved view in the page's title, and gives the title back", async () => {

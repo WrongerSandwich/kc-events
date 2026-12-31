@@ -1122,6 +1122,16 @@ test("the venue directory lists every venue by region, a row's venue with nothin
   await expect(page).toHaveURL(/\/v\/recordbar$/);
 });
 
+test("a search that finds nothing leads to the venue directory, searched for the same words", async ({ page }) => {
+  await on(page, BUILD_DAY, "/explore?q=folly+zzz");
+  await page.getByRole("link", { name: "see whether its calendar is read" }).click();
+  await expect(page).toHaveURL(/\/venues\?q=folly%20zzz$/);
+  await expect(page.getByRole("searchbox", { name: "Search venues" })).toHaveValue("folly zzz");
+  await expect(page.getByText("No venue matches")).toBeVisible();
+  await on(page, BUILD_DAY, "/venues?q=folly");
+  await expect(page.getByRole("link", { name: "Folly Theater", exact: true })).toBeVisible();
+});
+
 test("an explorer row's venue goes to the venue's page (#137)", async ({ page }) => {
   await on(page, BUILD_DAY, "/explore");
   await page.locator("a.venue", { hasText: "recordBar" }).click();
