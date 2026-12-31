@@ -13,14 +13,14 @@ import { genericVenueName, streetAddress, throughDuplicates, venueAndRoom } from
 import { optedOutVenue, outsidePlace, regionOf } from "../../../src/taxonomy.ts";
 import { toLocalDate } from "../../../src/time.ts";
 import { addDays, daysBetween, isDateOnly, isValidDate, localDate } from "../lib/dates";
-import { isPast, lastDay } from "../lib/events";
+import { firstDay, isPast, lastDay, playsOn } from "../lib/events";
 import type { MovedVenues, PickReason, Published, PublishedDescriptions, PublishedEvent, PublishedRedirects } from "../lib/types";
 import { venuePath, venueSlug } from "../lib/venues";
 import { publishedChanges, readRunChanges } from "./changes.ts";
 import { howItWorks } from "./how-it-works.ts";
 import { href } from "./href.ts";
 import { isProductionBuild, knownOrigin } from "./origin.ts";
-import { buildVenues, readVenueTable, VENUE_PAGE_DAYS, type RecentVenue, type VenueRow } from "./venues.ts";
+import { buildVenues, daysPhrase, hoursHold, readVenueTable, VENUE_PAGE_DAYS, type RecentVenue, type VenueRow } from "./venues.ts";
 import { venueCalendars } from "./venue-calendars.ts";
 
 /** True when A and B are the same union (each assignable to the other), never otherwise. */
@@ -101,25 +101,6 @@ function tally(values: string[]): string {
 }
 
 /**
- * A run's weekdays in a few characters (#143), written here so no page carries the code: a stretch of three or more in a
- * row as a span, the rest listed, the last after "&": "Fri–Sun", "Sat & Sun", "Tue, Thu & Sat", "Mon, Wed–Fri"; one that runs on from Sunday
- * into Monday is one stretch, "Thu–Mon".
- */
-export function daysPhrase(days: readonly Weekday[]): string {
-  const runs: Weekday[][] = [];
-  for (const d of days) {
-    const last = runs.at(-1);
-    if (last !== undefined && WEEKDAYS.indexOf(last.at(-1)!) + 1 === WEEKDAYS.indexOf(d)) last.push(d);
-    else runs.push([d]);
-  }
-  const [first, last] = [runs[0]!, runs.at(-1)!];
-  if (runs.length > 1 && first[0] === "Mon" && last.at(-1) === "Sun" && first.length + last.length >= 3) runs.splice(0, runs.length, ...runs.slice(1, -1), [...last, ...first]);
-  const parts = runs.flatMap((r) => (r.length >= 3 ? [`${r[0]}–${r.at(-1)}`] : r));
-  if (parts.length === 1) return parts[0]!;
-  return runs.at(-1)!.length >= 3 ? parts.join(", ") : `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
-}
-
-/**
  * Whether an event's price says free (#101): the price as stored and the quote behind it each say so with no condition
  * (plainlyFree), and so does every other quote read from the same page (`onItsPage`): the zoo gives each Penguin March a
  * record, one quoted "FREE" from the page's table and the next "FREE with zoo admission!" from the sentence above it.
@@ -177,15 +158,23 @@ export function project(e: Event, config: RunConfig, quotes: ReadonlyMap<string,
 }
 
 /**
- * An exhibition with no days of its own takes its venue's open days from the venue table (openDays), so the Nelson-Atkins's
- * are not "on now" on a Tuesday, when it is shut. Only art and exhibitions: a play or a rink at the same address keeps
- * its own hours. Days past the row's `through`, when the hours change with the season, are not used.
+ * An exhibition with no days of its own takes its venue's open days and holiday closures from the venue table (hours), so
+ * the Nelson-Atkins's are not "on now" on a Tuesday or on New Year's Day, when it is shut. Only art and exhibitions: a
+ * play or a rink at the same address keeps its own hours. A museum open all week has no days to give. Hours past the
+ * row's `through`, when they change with the season, are not used.
  */
 function withVenueDays(e: PublishedEvent, rows: ReadonlyMap<string, VenueRow>, today: string): PublishedEvent {
-  const open = rows.get(venueSlug(e.venue))?.openDays;
-  if (open === undefined || e.days !== undefined || e.recurrence !== "limited-run" || e.kind !== "art/exhibitions") return e;
-  if (open.days.length === WEEKDAYS.length || (open.through !== undefined && today > open.through)) return e;
-  return { ...e, ...publishedDays(open.days), venueDays: true };
+  const hours = rows.get(venueSlug(e.venue))?.hours;
+  if (!hoursHold(hours, today) || e.days !== undefined || e.recurrence !== "limited-run" || e.kind !== "art/exhibitions") return e;
+  if (hours.open.length === WEEKDAYS.length) return e;
+  const out: PublishedEvent = { ...e, ...publishedDays(hours.open.map(([d]) => d)), venueDays: true };
+  // Only the closures a reader of this run could meet: ahead, before it closes, on a day it would be open.
+  const closed = (hours.closed ?? []).flatMap(({ from, to }) => {
+    const days: string[] = [];
+    for (let d = from < today ? today : from; d <= to && d <= lastDay(e)!; d = addDays(d, 1)) if (d >= (firstDay(e) ?? today) && playsOn(out, d)) days.push(d);
+    return days;
+  });
+  return closed.length > 0 ? { ...out, closed } : out;
 }
 
 /** Weekdays as the site has them: weekday() numbers, and in words. */
@@ -407,6 +396,7 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
     records: records.flatMap((e) => (e.venue === undefined ? [] : [{ venue: e.venue, kind: e.kind, ...(e.lead.lane === "registry" && { source: e.lead.source }) }])),
     aliases: config.venueAliases,
     recent: recentVenues(records, config, today),
+    today,
     calendarOf: venueCalendars({ registryPath: opts.registryPath, datasetPath: opts.datasetPath, lastSuccessfulRun: dataset.lastSuccessfulRun, aliases: config.venueAliases }),
   });
 

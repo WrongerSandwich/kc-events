@@ -16,6 +16,15 @@ export const ADDRESS = /^([^,]+), ([^,]+), (MO|KS) (\d{5})$/;
 /** Around the metro, generously: a position outside it is a swapped pair or a sign dropped. */
 export const METRO = { lat: [38.5, 39.7], lng: [-95.6, -93.9] } as const;
 
+/** Opening and closing on the 24-hour clock, "10:00-17:00". */
+export const OPENING = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
+
+/** A closure: one date, or the first and last of several, "2026-12-24/2027-01-04". */
+const closure = z.string().refine((s) => {
+  const days = s.split("/");
+  return days.length <= 2 && days.every((d) => z.iso.date().safeParse(d).success) && days[0]! <= days.at(-1)!;
+}, 'is not a date, or a first and last date in order ("2026-12-24/2027-01-04")');
+
 const rowSchema = z
   .object({
     name: z.string().trim().min(1),
@@ -26,12 +35,15 @@ const rowSchema = z
     /** The neighborhood every event at the venue is placed in: one a region of the config lists, never the catch-all. */
     neighborhood: z.string().trim().min(1).optional(),
     /**
-     * The weekdays a museum or gallery is open, for its exhibitions, whose pages seldom say: read from the page `source`
-     * on the day `read`, in the week's order. `through` is the last day they hold, for hours that change with a season.
+     * When a museum or gallery is open, for its exhibitions, whose pages seldom say: each weekday it opens with its
+     * hours, and the dates it is closed on one of them, read from the page `source` on the day `read`. Without `closed`
+     * the museum's site names no closures, which the site says. `through` is the last day the hours hold, where they
+     * change with a season.
      */
-    openDays: z
+    hours: z
       .strictObject({
-        days: z.array(z.enum(WEEKDAYS)).min(1).refine((d) => d.every((day, i) => i === 0 || WEEKDAYS.indexOf(d[i - 1]!) < WEEKDAYS.indexOf(day)), "are not each once in the week's order, Monday first"),
+        open: z.partialRecord(z.enum(WEEKDAYS), z.string().regex(OPENING, 'are not hours as "10:00-17:00"')).refine((o) => Object.keys(o).length > 0, "names no weekday"),
+        closed: z.array(closure).min(1).optional(),
         source: z.url(),
         read: z.iso.date(),
         through: z.iso.date().optional(),

@@ -40,6 +40,8 @@ export type PublishedEvent = {
   daysLine?: string;
   /** The days are the venue's regular open ones, from its table row, and not the run's own page's; present only with days. */
   venueDays?: true;
+  /** Dates within the run its venue is closed on one of those days, a holiday, as its table row gives them; only with venueDays. */
+  closed?: string[];
   kind: string;
   recurrence: Recurrence;
   dontMiss: boolean;
@@ -191,6 +193,15 @@ export type Geo = { lat: number; lng: number };
  */
 export type VenueCalendar = { state: "read" | "failed"; on: string } | { state: "not-read" };
 
+/** A museum's hours, from its table row: "Sat–Mon 10 am–5 pm, Thu & Fri 10 am–9 pm", and where and when they were read. */
+export type VenueHours = {
+  line: string;
+  /** The closures still ahead, soonest first; absent when the venue's own site names none, which is not to say it has none. */
+  closed?: { from: string; to: string }[];
+  source: string;
+  read: string;
+};
+
 /**
  * A venue page, /v/<slug> (#137): every venue a published event is at, and every row of data/venues.yaml. The address,
  * position, and site come from the row; a venue with none has its events and its neighborhood alone.
@@ -209,6 +220,8 @@ export type PublishedVenue = {
   region?: string;
   /** Only on a venue with nothing listed, and only when the build has a weekly report and the registry to say it from. */
   calendar?: VenueCalendar;
+  /** Only for a museum whose table row gives them. */
+  hours?: VenueHours;
   /**
    * How many records are at the venue, by kind, every status and the archive counted (#149): what the venue generally
    * hosts, which colours its drawing. Absent when no record names it.

@@ -423,8 +423,9 @@
           <!-- The bar's Clear filters, the same reset: back to the week; not where the week is all that is set. -->
           {#if !isDefault(filters)}<button type="button" class="link" onclick={() => change(DEFAULT_FILTERS)}>Clear filters</button>{/if}
         </p>
-        <!-- A search is for something the reader may know is on: finding nothing here is not word that it is not. -->
-        {#if filters.q.trim() !== ""}<p class="note">It may still be on: the list has only what is on <a href="/about">the pages it reads</a>.</p>{/if}
+        <!-- A search is for something the reader may know is on: finding nothing here is not word that it is not. The venue
+             list says of each venue whether its calendar is read. -->
+        {#if filters.q.trim() !== ""}<p class="note">It may still be on. The list has only what <a href="/about">the venue and organizer pages it reads</a> give, about eight weeks ahead, and no details on accessibility. If you searched for a venue, <a href={`/venues?q=${encodeURIComponent(filters.q.trim())}`}>see whether its calendar is read</a>.</p>{/if}
       {:else}
         <p class="empty">Nothing listed right now.</p>
       {/if}

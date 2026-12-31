@@ -7,13 +7,16 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
-import type { Weekday } from "../../../src/dataset.ts";
+import { WEEKDAYS, type Weekday } from "../../../src/dataset.ts";
 import { venueAndRoom, type VenueAliases } from "../../../src/identity.ts";
 import { ADDRESS, parseVenueTable, type VenueTableConfig } from "../../../src/venues.ts";
-import type { Geo, PublishedEvent, PublishedVenue, VenueAddress, VenueCalendar } from "../lib/types";
+import type { Geo, PublishedEvent, PublishedVenue, VenueAddress, VenueCalendar, VenueHours } from "../lib/types";
 import { venueSlug } from "../lib/venues";
 
-export type VenueRow = { name: string; address?: VenueAddress; geo?: Geo; url?: string; openDays?: { days: readonly Weekday[]; through?: string } };
+export type VenueRow = { name: string; address?: VenueAddress; geo?: Geo; url?: string; hours?: OpenHours };
+
+/** A row's hours as the table has them, its days in the week's order and each closure as its first and last date. */
+export type OpenHours = { open: [Weekday, string][]; closed?: { from: string; to: string }[]; source: string; read: string; through?: string };
 
 /**
  * Days a venue page stays up after the last day of its last published event (#300): a page that earned a place in
@@ -44,8 +47,61 @@ export function readVenueTable(path: string | undefined, config: VenueTableConfi
     ...(r.address !== undefined && { address: splitAddress(r.address) }),
     ...(r.lat !== undefined && { geo: { lat: r.lat, lng: r.lng! } }),
     ...(r.url !== undefined && { url: r.url }),
-    ...(r.openDays !== undefined && { openDays: { days: r.openDays.days, ...(r.openDays.through !== undefined && { through: r.openDays.through }) } }),
+    ...(r.hours !== undefined && { hours: openHours(r.hours) }),
   }));
+}
+
+function openHours({ open, closed, source, read, through }: NonNullable<ReturnType<typeof parseVenueTable>[number]["hours"]>): OpenHours {
+  return {
+    open: WEEKDAYS.flatMap((d) => (open[d] === undefined ? [] : [[d, open[d]] as [Weekday, string]])),
+    ...(closed !== undefined && { closed: closed.map((c) => ({ from: c.split("/")[0]!, to: c.split("/").at(-1)! })).sort((a, b) => a.from.localeCompare(b.from)) }),
+    source,
+    read,
+    ...(through !== undefined && { through }),
+  };
+}
+
+/** Whether a row's hours are still the ones to go by: they are not past `through`, when they change with the season. */
+export function hoursHold(h: OpenHours | undefined, today: string): h is OpenHours {
+  return h !== undefined && (h.through === undefined || today <= h.through);
+}
+
+/**
+ * A run's weekdays in a few characters (#143), written here so no page carries the code: a stretch of three or more in a
+ * row as a span, the rest listed, the last after "&": "Fri–Sun", "Sat & Sun", "Tue, Thu & Sat", "Mon, Wed–Fri"; one that runs on from Sunday
+ * into Monday is one stretch, "Thu–Mon".
+ */
+export function daysPhrase(days: readonly Weekday[]): string {
+  const runs: Weekday[][] = [];
+  for (const d of days) {
+    const last = runs.at(-1);
+    if (last !== undefined && WEEKDAYS.indexOf(last.at(-1)!) + 1 === WEEKDAYS.indexOf(d)) last.push(d);
+    else runs.push([d]);
+  }
+  const [first, last] = [runs[0]!, runs.at(-1)!];
+  if (runs.length > 1 && first[0] === "Mon" && last.at(-1) === "Sun" && first.length + last.length >= 3) runs.splice(0, runs.length, ...runs.slice(1, -1), [...last, ...first]);
+  const parts = runs.flatMap((r) => (r.length >= 3 ? [`${r[0]}–${r.at(-1)}`] : r));
+  if (parts.length === 1) return parts[0]!;
+  return runs.at(-1)!.length >= 3 ? parts.join(", ") : `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
+}
+
+/** "10 am", "8:30 pm", "noon". */
+function clock(time: string): string {
+  const [h, m] = time.split(":").map(Number) as [number, number];
+  if (h === 12 && m === 0) return "noon";
+  return `${h % 12 === 0 ? 12 : h % 12}${m === 0 ? "" : `:${String(m).padStart(2, "0")}`} ${h < 12 ? "am" : "pm"}`;
+}
+
+/** A row's hours as its pages say them: the days with the same hours together, in the week's order of the first. */
+export function publishedHours(h: OpenHours, today: string): VenueHours {
+  const byHours = new Map<string, Weekday[]>();
+  for (const [day, hours] of h.open) byHours.set(hours, [...(byHours.get(hours) ?? []), day]);
+  return {
+    line: [...byHours].map(([hours, days]) => `${daysPhrase(days)} ${hours.split("-").map(clock).join("–")}`).join(", "),
+    ...(h.closed !== undefined && { closed: h.closed.filter((c) => c.to >= today) }),
+    source: h.source,
+    read: h.read,
+  };
 }
 
 /** The value most of the list gives, the first seen of a tie; undefined for an empty list. */
@@ -65,7 +121,7 @@ function mostCommon(values: readonly string[]): string | undefined {
  * dataset is at only warns: the job archives expired records eight weeks on, so a quiet venue's row would otherwise
  * refuse the weekly data commit's build, and the site would stop refreshing (audit 2026-10-21, E2).
  */
-export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; records: readonly { venue: string; kind: string; source?: string }[]; aliases: VenueAliases; recent?: readonly RecentVenue[]; calendarOf?: (venue: { name: string; url?: string; sources?: ReadonlySet<string> }) => VenueCalendar | undefined }): PublishedVenue[] {
+export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; records: readonly { venue: string; kind: string; source?: string }[]; aliases: VenueAliases; recent?: readonly RecentVenue[]; today?: string; calendarOf?: (venue: { name: string; url?: string; sources?: ReadonlySet<string> }) => VenueCalendar | undefined }): PublishedVenue[] {
   // The display names exactly as the site shows them, so a row also keeps a venue's spelling: "the truman" is no name.
   const records = opts.records.map((r) => ({ venue: venueAndRoom(r.venue, opts.aliases).venue, kind: r.kind, source: r.source }));
   const known = new Set([...records.map((r) => r.venue), ...Object.keys(opts.aliases)]);
@@ -124,6 +180,7 @@ export function buildVenues(opts: { rows: VenueRow[]; events: PublishedEvent[]; 
       ...(row?.url !== undefined && { url: row.url }),
       ...(neighborhood !== undefined && { neighborhood, region: events.find((e) => e.neighborhood === neighborhood)!.region }),
       ...(calendar !== undefined && { calendar }),
+      ...(opts.today !== undefined && hoursHold(row?.hours, opts.today) && { hours: publishedHours(row.hours, opts.today) }),
       ...(kindCounts.has(slug) && { kindCounts: kindCounts.get(slug) }),
     };
   });

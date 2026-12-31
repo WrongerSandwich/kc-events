@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { longDateLine } from "../src/lib/date-line";
-import { daysPhrase } from "../src/build/load-dataset";
+import { daysPhrase } from "../src/build/venues";
 import { isOnNow, nextRunDay, playsOn } from "../src/lib/events";
 import { matches } from "../src/lib/filter";
 import { groupResults, rowDate } from "../src/lib/group";
@@ -212,6 +212,14 @@ describe("an exhibition on its museum's open days (venueDays)", () => {
     }
     expect(matches(monet, { ...DEFAULT_FILTERS, when: { preset: "today" } }, tuesday, new Set())).toBe(false);
     expect(matches(monet, { ...DEFAULT_FILTERS, when: { preset: "today" } }, friday, new Set())).toBe(true);
+  });
+
+  it("is not on during its museum's closure, however long, and its row says when that is today", () => {
+    const shut = { ...monet, closed: ["2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-15"] };
+    expect(matches(shut, { ...DEFAULT_FILTERS, when: { preset: "today" } }, friday, new Set())).toBe(false);
+    expect(nextRunDay(shut, friday)).toBe("2026-10-16");
+    expect(rowDate(shut, friday).line).toBe("Closed today, through Sun May 2");
+    expect(groupResults([shut], all, friday, new Set()).map((g) => g.key)).toEqual(["on-now"]);
   });
 
   it("goes in an exported calendar as its one span, not as a weekly event on every open day", () => {

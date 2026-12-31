@@ -13,6 +13,7 @@ import { ended } from "../../generated/ended";
 import { redirects } from "../../generated/redirects";
 import { descriptions } from "../../generated/descriptions";
 import VenueArt from "../../components/VenueArt.astro";
+import VenueHours from "../../components/VenueHours.astro";
 import { venues } from "../../generated/venues";
 import { addressLine, mapUrl, venueNamed, venuePath } from "../../lib/venues";
 import { meta } from "../../generated/meta";
@@ -21,7 +22,7 @@ import { eventDescription, eventJsonLd, eventPageTitle } from "../../lib/event-m
 import { moreLikeThis } from "../../lib/more-like-this";
 import { breadcrumbJsonLd, kindName, kindPath } from "../../lib/landing";
 import { laterTimesNote, longDateLine } from "../../lib/date-line";
-import { admissionLine, detailsLabel, hostOf, isDated, lastDay, detailsUrl, modelNote, neighborhoodLine, neighborhoodShown, venueLine, verifiedLabel } from "../../lib/events";
+import { admissionLine, detailsLabel, hostOf, isDated, isMultiDay, lastDay, detailsUrl, modelNote, neighborhoodLine, neighborhoodShown, venueLine, verifiedLabel } from "../../lib/events";
 import ReportForm from "../../components/ReportForm.astro";
 import { googleCalendarUrl, locatedForCalendar } from "../../lib/ics";
 import { siteConfig } from "../../site.config";
@@ -54,6 +55,9 @@ const moreRows = moreLikeThis(event, events, meta.buildToday);
 const admission = admissionLine(event);
 const written = modelNote(event.whyLine, description);
 const venue = venueNamed(venues, event.venue);
+// An exhibition up for weeks reads as open every day unless its days are said, and most listings give only the span: the
+// museum's hours when its row has them, unless the run's own page stated its days, else word that there are none.
+const exhibition = !isEnded && event.kind === "art/exhibitions" && event.recurrence === "limited-run" && isMultiDay(event) && (event.days === undefined || event.venueDays);
 // An ended page sends the reader on: to the venue's page when it has one (a street address has none), then the kind's.
 const kindLink = { href: kindPath(event.kind), label: `More ${kindName(event.kind).toLowerCase()}` };
 // Its own card (e/[id].png.ts), whose words are the alt text; an ended event's page shows the site's.
@@ -89,7 +93,7 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
         <p class="kind"><KindChip kind={event.kind} href={kindPath(event.kind)} />{event.dontMiss && <PickTag reason={event.pickReason} />}</p>
         <h1 style={`view-transition-name: title-${event.id}`}>{event.title}</h1>
         <p class="date">{line}</p>
-        {event.venueDays && !isEnded && <p class="later">The days are the venue's regular ones; holidays can differ.</p>}
+        {exhibition && (venue?.hours !== undefined ? <div class="later"><VenueHours hours={venue.hours} /></div> : <p class="later">The listing gives no open days, so check {hostOf(details)} before you go.</p>)}
         {laterTimes !== undefined && <p class="later">{laterTimes}</p>}
         <!-- A neighborhood of the venue's name, or the catch-all, gives way to the region, which neighborhoodLine then
              names once (#186). -->
@@ -182,6 +186,7 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
   .date { font-size: var(--text-lg); font-weight: var(--weight-medium); margin: 0; }
   .where, .admission, .later { color: var(--fg-muted); margin: 0; }
   .later { font-size: var(--text-sm); }
+  .later :global(p) { margin: 0; }
   /* The venue's page; underlined, since the neighborhood follows it on the line (axe link-in-text-block). */
   .where a { color: inherit; text-decoration: underline; }
   /* In ink, as on a pick's card and an explorer row: the reason is what the site adds (#184). */

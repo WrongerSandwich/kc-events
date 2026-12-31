@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import UiIcon from "../../components/UiIcon.svelte";
 import ListSaves from "../../components/ListSaves.astro";
 import VenueArt from "../../components/VenueArt.astro";
+import VenueHours from "../../components/VenueHours.astro";
 import VenueEvents from "../../components/VenueEvents.svelte";
 import { origin } from "../../build/origin";
 import { about } from "../../generated/about";
@@ -43,6 +44,7 @@ const map = mapUrl(venue);
       <h1>{venue.name}</h1>
       {venue.address !== undefined && <p>{addressLine(venue.address)}</p>}
       {hood !== undefined && <p class="venue-hood">{hood}</p>}
+      {venue.hours !== undefined && <VenueHours hours={venue.hours} class="venue-hours" />}
       {(map !== undefined || venue.url !== undefined) && (
         <p class="venue-links">
           {map !== undefined && <a href={map}><UiIcon name="map-pin" />Map</a>}

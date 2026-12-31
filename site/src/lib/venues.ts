@@ -1,5 +1,6 @@
 import { slugify } from "./slugs";
-import type { Geo, PublishedEvent, PublishedVenue, VenueAddress } from "./types";
+import { addDays, formatDay } from "./dates";
+import type { Geo, PublishedEvent, PublishedVenue, VenueAddress, VenueCalendar, VenueHours } from "./types";
 
 /**
  * A venue page's slug, from the venue's display name (#137): apostrophes dropped, a leading "The" too, so "The Truman"
@@ -20,21 +21,50 @@ export function venueNamed(venues: readonly PublishedVenue[], name: string): Pub
   return venues.find((v) => v.slug === slug);
 }
 
-/** The heading of the venue directory's last group: the venues with a table row and nothing coming up. */
+/** How far ahead a venue's closures are named, in days: the reach of the list itself, eight weeks. */
+const CLOSURES_AHEAD = 56;
+
+/**
+ * What the hours say of holidays: "Closed Thu Dec 24–Mon Jan 4 and Mon Feb 15.", that none its site names is near, or
+ * that its site names none at all, which leaves the reader to check.
+ */
+export function closedLine(h: VenueHours, today: string): string {
+  if (h.closed === undefined) return "Its site names no holiday closures, so check before going on one.";
+  const near = h.closed.filter((c) => c.from <= addDays(today, CLOSURES_AHEAD));
+  if (near.length === 0) return "No holiday closures in the next eight weeks.";
+  const said = near.map((c) => (c.from === c.to ? formatDay(c.from) : `${formatDay(c.from)}–${formatDay(c.to)}`));
+  return `Closed ${said.length === 1 ? said[0]! : `${said.slice(0, -1).join(", ")} and ${said.at(-1)!}`}.`;
+}
+
+/** The heading of the venue directory's last group: the venues with nothing coming up, when no weekly report says why. */
 export const NOTHING_LISTED = "Nothing listed right now";
 
-export type DirectoryGroup = { heading: string; venues: { venue: PublishedVenue; events: number }[] };
+/**
+ * The directory's groups of venues with nothing coming up, by what the last weekly run made of their calendars: an empty
+ * calendar is word that nothing is on, and one that was never read is not.
+ */
+export const QUIET_GROUPS: { state: VenueCalendar["state"] | undefined; heading: string; note?: string }[] = [
+  { state: "read", heading: "Calendar read, nothing coming up", note: "The last weekly run read the calendars these venues' listings come from and found nothing ahead." },
+  { state: "failed", heading: "Calendar could not be read", note: "The last weekly run could not read the calendars these venues' listings come from, so something may be on." },
+  { state: "not-read", heading: "Calendar not read", note: "The weekly run reads no calendar for these venues, so something may be on. Each one's page links its own site, when it has one." },
+  { state: undefined, heading: NOTHING_LISTED },
+];
+
+/** `quiet`: a group of venues with nothing coming up, which the page folds. */
+export type DirectoryGroup = { heading: string; note?: string; quiet?: true; venues: { venue: PublishedVenue; events: number }[] };
 
 /**
  * The venue directory, /venues: every venue page, under its region in the config's order, by slug within it (so "The
- * Truman" sorts as Truman), each with how many published events it has; then the venues with none.
+ * Truman" sorts as Truman), each with how many published events it has; then the venues with none, by why (QUIET_GROUPS).
  */
 export function venueDirectory(venues: readonly PublishedVenue[], events: readonly PublishedEvent[], regions: readonly string[]): DirectoryGroup[] {
   const counts = new Map<string, number>();
   for (const e of events) counts.set(venueSlug(e.venue), (counts.get(venueSlug(e.venue)) ?? 0) + 1);
   const entries = [...venues].sort((a, b) => a.slug.localeCompare(b.slug)).map((venue) => ({ venue, events: counts.get(venue.slug) ?? 0 }));
-  const groups = regions.map((heading) => ({ heading, venues: entries.filter((x) => x.events > 0 && x.venue.region === heading) }));
-  groups.push({ heading: NOTHING_LISTED, venues: entries.filter((x) => x.events === 0) });
+  const groups: DirectoryGroup[] = regions.map((heading) => ({ heading, venues: entries.filter((x) => x.events > 0 && x.venue.region === heading) }));
+  for (const { state, heading, note } of QUIET_GROUPS) {
+    groups.push({ heading, ...(note !== undefined && { note }), quiet: true, venues: entries.filter((x) => x.events === 0 && x.venue.calendar?.state === state) });
+  }
   return groups.filter((g) => g.venues.length > 0);
 }
 

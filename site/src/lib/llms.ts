@@ -32,6 +32,7 @@ export const EVENTS_JSON_FIELDS: Record<keyof DatasetEvent, string> = {
   days: "a limited run's weekdays, 0 for Sunday, when it does not play every day of its span",
   daysLine: "those days in words (\"Fri–Sun\"), present exactly when days is",
   venueDays: "true when those days are the venue's regular open ones rather than the run's own page's",
+  closed: "dates within the run its venue is closed on one of those days, a holiday or a break; only what the venue's own site names",
   kind: "one of the kinds under Lists",
   recurrence: "one-off, limited-run, or recurring",
   dontMiss: "true for a pick",

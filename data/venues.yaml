@@ -4,9 +4,11 @@
 # the venue's own site, and neighborhood, one the config's regions list (never the catch-all), which places every
 # event at the venue there each run whatever its page says; give one only when the pages keep placing the venue
 # wrongly or nowhere. A district with no one street address gives lat and lng alone. Check a row by opening the map
-# link on its page, /v/<slug>. A museum or gallery with exhibitions can also give openDays, the weekdays it is open, read
-# from its own visit page (source) on a day (read), with through, the last day they hold, where its hours change with a
-# season; a holiday closure is not a weekday, so it stays out. A venue with no row still has a page, with its events alone, and the run report lists
+# link on its page, /v/<slug>. A museum or gallery with exhibitions can also give hours: open, each weekday it opens with
+# its hours on the 24-hour clock; closed, the dates it is shut on a day it would open, one date or the first and last of
+# several ("2026-12-24/2027-01-04"), left out where its site names none; source, its own page they were read from; read,
+# the day; and through, the last day the hours hold, where they change with a season. Read them again when closed runs
+# out. A venue with no row still has a page, with its events alone, and the run report lists
 # it under "Venues without a row" while it has events.
 #
 # Drafted 2026-10-14 from each venue's own site (or, where it states none, a listing that agrees with OpenStreetMap),
@@ -48,13 +50,22 @@
   lat: 39.044966
   lng: -94.580958
   url: https://www.nelson-atkins.org/
-  openDays: { days: [Mon, Thu, Fri, Sat, Sun], source: https://www.nelson-atkins.org/plan-your-visit/, read: 2026-12-26 }
+  # Closed on July 4, Thanksgiving, Christmas Eve and Day, and New Year's Day (nelson-atkins.org/visit/dates-hours).
+  hours:
+    open: { Mon: 10:00-17:00, Thu: 10:00-21:00, Fri: 10:00-21:00, Sat: 10:00-17:00, Sun: 10:00-17:00 }
+    closed: [2027-01-01, 2027-07-04, 2027-11-25, 2027-12-24, 2027-12-25, 2028-01-01]
+    source: https://www.nelson-atkins.org/plan-your-visit/
+    read: 2026-12-31
 - name: Kemper Museum of Contemporary Art
   address: 4420 Warwick Blvd, Kansas City, MO 64111
   lat: 39.046324
   lng: -94.585064
   url: https://www.kemperart.org/
-  openDays: { days: [Wed, Thu, Fri, Sat, Sun], source: https://www.kemperart.org/visit, read: 2026-12-26 }
+  # Its site names no holiday closures.
+  hours:
+    open: { Wed: 10:00-16:00, Thu: 10:00-21:00, Fri: 10:00-16:00, Sat: 10:00-16:00, Sun: 10:00-16:00 }
+    source: https://www.kemperart.org/hours
+    read: 2026-12-31
 - name: Crown Center
   address: 2450 Grand Blvd, Kansas City, MO 64108
   lat: 39.082555
@@ -91,8 +102,13 @@
   lat: 39.080675
   lng: -94.586076
   url: https://www.theworldwar.org/
-  # Open every day from Memorial Day to Labor Day.
-  openDays: { days: [Mon, Wed, Thu, Fri, Sat, Sun], source: https://theworldwar.org/visit, read: 2026-12-26, through: 2027-05-31 }
+  # Open every day from Memorial Day to Labor Day (theworldwar.org/visit).
+  hours:
+    open: { Mon: 10:00-17:00, Wed: 10:00-17:00, Thu: 10:00-17:00, Fri: 10:00-17:00, Sat: 10:00-17:00, Sun: 10:00-17:00 }
+    closed: [2026-12-31/2027-01-01, 2027-11-25, 2027-12-24/2027-12-25, 2027-12-31]
+    source: https://theworldwar.org/holiday-hours
+    read: 2026-12-31
+    through: 2027-05-31
 - name: Kansas City Convention Center
   address: 301 W 13th St, Kansas City, MO 64105
   lat: 39.097424
@@ -103,7 +119,12 @@
   lat: 38.924956
   lng: -94.726820
   url: https://www.nermanmuseum.org/
-  openDays: { days: [Tue, Wed, Thu, Fri, Sat, Sun], source: https://www.nermanmuseum.org/, read: 2026-12-26 }
+  # Closed on the college's holidays; those after winter break are from its academic calendar (jccc.edu), Mondays left out.
+  hours:
+    open: { Tue: 10:00-17:00, Wed: 10:00-20:00, Thu: 10:00-20:00, Fri: 10:00-17:00, Sat: 10:00-17:00, Sun: 12:00-17:00 }
+    closed: [2026-12-24/2027-01-04, 2027-06-18]
+    source: https://www.nermanmuseum.org/
+    read: 2026-12-31
 - name: Stray Cat Film Center
   address: 1662 Broadway Blvd, Kansas City, MO 64108
   lat: 39.093171
