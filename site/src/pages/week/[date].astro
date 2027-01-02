@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import Edition from "../../components/Edition.astro";
+import { editions } from "../../generated/editions";
+import { formatLong } from "../../lib/dates";
+import type { PublishedEdition } from "../../lib/types";
+
+// An edition's own page: the whole of its week, days gone included. Not for a search engine: its events' own pages
+// leave the results as they pass (ADR 0017), and the front page is this week's.
+export function getStaticPaths() {
+  return editions.map((edition) => ({ params: { date: edition.date }, props: { edition } }));
+}
+const { edition } = Astro.props as { edition: PublishedEdition };
+---
+<Base title={`The week of ${formatLong(edition.date)}`} description={`What was on in Kansas City in the week of ${formatLong(edition.date)}.`} wide noindex masthead>
+  <Edition edition={edition} />
+</Base>

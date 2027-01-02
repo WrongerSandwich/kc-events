@@ -1,0 +1,26 @@
+---
+import { dayLine, dayName, DAY_ROWS, LEAD_ROWS, rowPlace, type EditionDay } from "../lib/edition";
+import { formatLong } from "../lib/dates";
+
+// A day of the edition: the same markup whether it leads the page or is one of the rest, since the day that leads moves
+// on with the visitor's clock (edition-live.ts). Every event of the day is here; the stylesheet shows the first
+// DAY_ROWS of its order of showing (rank), or LEAD_ROWS where it leads, and the link under them has all.
+interface Props { day: EditionDay; unlinked: ReadonlySet<string>; whole?: boolean }
+const { day, unlinked, whole = false } = Astro.props;
+const name = dayName(day.date);
+const line = dayLine(day);
+const long = formatLong(day.date);
+---
+<section class="day" data-day={day.date} aria-labelledby={`day-${day.date}`}>
+  <h3 id={`day-${day.date}`}>{name && <><span class="name">{name}</span><span class="visually-hidden">, </span></>}<span class="date">{long}</span></h3>
+  {line && <p class="line">{line}</p>}
+  <ul>
+    {day.rows.map(({ event, time, start, rank }) => (
+      <li class:list={[!whole && rank >= DAY_ROWS && "more", !whole && rank >= LEAD_ROWS && "most"]} data-start={start} data-rank={rank}>
+        <span class="time">{time ?? <>–<span class="visually-hidden">no time given</span></>}</span>
+        <span>{unlinked.has(event.id) ? <b>{event.title}</b> : <a href={`/e/${event.id}`}>{event.title}</a>} <span class="place">{rowPlace(event)}</span></span>
+      </li>
+    ))}
+  </ul>
+  {!whole && day.rows.length > DAY_ROWS && <p class:list={["all", day.rows.length <= LEAD_ROWS && "rest-only"]}><a href={`/explore?when=${day.date}..${day.date}`}>All {day.rows.length} on {long.split(",")[0]}</a></p>}
+</section>

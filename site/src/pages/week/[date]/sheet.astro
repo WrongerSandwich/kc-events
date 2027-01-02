@@ -1,0 +1,64 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/sheet.css";
+import Mark from "../../../components/Mark.astro";
+import { editions } from "../../../generated/editions";
+import { addDays, formatDay, formatLong, isDateOnly } from "../../../lib/dates";
+import { editionNumber, editionPath, hour, rowDays } from "../../../lib/edition";
+import { firstDay, isMultiDay, lastDay, shortVenueLine } from "../../../lib/events";
+import { closingPlace, sheetOf, sheetPlace } from "../../../lib/sheet";
+import type { PublishedEdition, PublishedEvent } from "../../../lib/types";
+
+// The edition on one side of letter paper, to print and pin up. A page of its own, outside the site's layout, so that
+// what is on the screen is what the printer gets; a selection, since a busy week has more than the sheet holds.
+export function getStaticPaths() {
+  return editions.map((edition) => ({ params: { date: edition.date }, props: { edition } }));
+}
+const { edition } = Astro.props as { edition: PublishedEdition };
+const { date } = edition;
+const number = editionNumber(date);
+const { picks, days, closing, listed } = sheetOf(edition);
+const shown = picks.length + closing.length + days.reduce((n, d) => n + d.rows.length, 0);
+
+function pickWhen(e: PublishedEvent): string {
+  const first = firstDay(e);
+  if (e.recurrence !== "limited-run") return rowDays(e);
+  if (first === undefined || first < date) return `Closes ${formatDay(lastDay(e)!)}`;
+  return `Opens ${formatDay(first)}${isDateOnly(e.start!) ? "" : ` at ${hour(e.start!)}`}${isMultiDay(e) ? `, through ${formatDay(lastDay(e)!)}` : ""}`;
+}
+---
+<Base title={`Printed sheet, ${formatLong(date)}`} description="This week’s edition on one page, to print." noindex plain>
+  <nav class="tools" aria-label="Sheet">
+    <button type="button" class="control" data-print hidden>Print</button>
+    <a class="control" href={editionPath(date)}>Back to the edition</a>
+  </nav>
+  <main class="sheet">
+    <h1><Mark /><span>KC This Week</span></h1>
+    <p class="dateline"><time datetime={date}>{formatLong(date)}, {date.slice(0, 4)}</time>{number !== undefined && <span>No. {number}</span>}<span>kcthisweek.com</span></p>
+    <div class="columns">
+      {picks.length > 0 && <section>
+        <h2>{picks.length === 1 ? "This week’s pick" : "This week’s picks"}</h2>
+        {picks.map((e) => <p class="pick"><b>{e.title}</b><span>{pickWhen(e)}, {shortVenueLine(e)}</span></p>)}
+      </section>}
+      {days.map((d) => (
+        <section>
+          <h2>{d.heading}</h2>
+          <ul>{d.rows.map((r) => <li><b>{r.event.title}</b>{sheetPlace(r)}</li>)}</ul>
+        </section>
+      ))}
+      {closing.length > 0 && <section>
+        <h2>Last chance</h2>
+        <ul>{closing.map((e) => <li><b>{e.title}</b>{closingPlace(e)}</li>)}</ul>
+      </section>}
+    </div>
+    <p class="close">{shown < listed && `A selection from ${listed} events this week. `}All of them, with prices, are at kcthisweek.com. Times change, so check before you go. Next edition: {formatLong(addDays(date, 7))}.</p>
+  </main>
+  <script>
+    // The button needs script to print, so it is only there with it.
+    const button = document.querySelector<HTMLButtonElement>("[data-print]");
+    if (button) {
+      button.hidden = false;
+      button.onclick = () => window.print();
+    }
+  </script>
+</Base>

@@ -17,7 +17,7 @@ function exported(path: string): any {
 }
 
 describe("writeGenerated", () => {
-  it("writes four modules, the don't-miss one holding only flagged events, and publishes the projection with descriptions", () => {
+  it("writes the modules the pages read, and publishes the projection with descriptions", () => {
     const dir = tempDir("kc-generate-");
     const datasetPath = join(dir, "events.json");
     const configPath = join(dir, "research.config.yaml");
@@ -43,9 +43,8 @@ describe("writeGenerated", () => {
     expect(meta.buildToday).toBe("2026-10-05");
     expect(meta).not.toHaveProperty("events");
     expect(exported(join(outDir, "events.ts")).map((e: { id: string }) => e.id)).toEqual(["evt_000000000001", "evt_000000000002"]);
-    expect(exported(join(outDir, "dont-miss.ts")).map((e: { id: string }) => e.id)).toEqual(["evt_000000000001"]);
     // A pick's reason goes everywhere its why-line does (#272); a non-pick carries none.
-    expect(exported(join(outDir, "dont-miss.ts"))[0]).toMatchObject({ pickReason: "rare", whyLine: "A rare occasion." });
+    expect(exported(join(outDir, "events.ts"))[0]).toMatchObject({ pickReason: "rare", whyLine: "A rare occasion." });
     expect(exported(join(outDir, "events.ts"))[1]).not.toHaveProperty("pickReason");
     expect(exported(join(outDir, "descriptions.ts"))).toEqual({ evt_000000000002: "A three-piece playing their first record." });
     // The about page's user agent, the footer's geography, and the landing pages' horizon and neighborhoods come from
@@ -124,7 +123,7 @@ describe("writeGenerated", () => {
 
     expect(result.eventCount).toBe(1);
     expect(exported(join(outDir, "events.ts")).map((e: { id: string }) => e.id)).toEqual(["evt_000000000001"]);
-    expect(exported(join(outDir, "dont-miss.ts"))).toEqual([]);
+    expect(JSON.stringify(exported(join(outDir, "editions.ts")))).not.toMatch(/evt_00000000000[23]/);
     expect(exported(join(outDir, "descriptions.ts"))).toEqual({});
     const published = readFileSync(join(publicDir, "events.json"), "utf8");
     expect(JSON.parse(published).events.map((e: { id: string }) => e.id)).toEqual(["evt_000000000001"]);

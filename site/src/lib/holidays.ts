@@ -1,6 +1,4 @@
-import { addDays, formatDay, weekday } from "./dates";
-import { firstDay, lastDay } from "./events";
-import type { PublishedEvent } from "./types";
+import { addDays, weekday } from "./dates";
 
 /** The third Monday of January, the federal holiday's date. */
 function mlkDay(year: string): string {
@@ -21,20 +19,3 @@ export const HOLIDAYS: readonly { name: string; day: (year: string) => string }[
   { name: "Halloween", day: (y) => `${y}-10-31` },
   { name: "New Year's Eve", day: (y) => `${y}-12-31` },
 ];
-
-/** How many days ahead the front page names a holiday: the week in which plans for it are made. */
-export const HOLIDAY_AHEAD = 7;
-
-/**
- * The front page's line for a holiday today or in the next week that has something on: its words and the explorer's
- * link to that one day. Said only when a one-off is on that day, since a run open every day is no holiday's event.
- */
-export function holidayAhead(events: readonly PublishedEvent[], today: string): { text: string; href: string } | undefined {
-  for (const { name, day } of HOLIDAYS) {
-    const date = day(today.slice(0, 4));
-    if (date < today || date > addDays(today, HOLIDAY_AHEAD)) continue;
-    if (!events.some((e) => e.recurrence === "one-off" && firstDay(e)! <= date && lastDay(e)! >= date)) continue;
-    return { text: `${name}, ${date === today ? "today" : formatDay(date)}: what's on`, href: `/explore?when=${date}..${date}` };
-  }
-  return undefined;
-}

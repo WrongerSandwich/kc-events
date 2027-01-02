@@ -125,8 +125,9 @@ export const BUDGETS: { page: string; budget: number; build: "real" | "fixture" 
   // of the sheet, and on a section added without a look. And 300 for the diagrams' Deco dress (#310): the thick and thin
   // rule heading each figure, the double hairline between the run's phases, the labels in the display capitals, the
   // phases as a list of lists, and a swatch on each line of the spend key (measured 280 against a 29,815 build). And 200 for the
-  // saves store the header reads in a file of its own, now that the lists' Save reads it too (measured 142 against a 30,273 build).
-  { page: "about/how-it-works.html", budget: 30_500, build: "fixture" },
+  // saves store the header reads in a file of its own, now that the lists' Save reads it too (measured 142 against a 30,273 build). And 200 for
+  // the header and layout taking a page that sets the site's name itself, and the stylesheets split for it (measured 173 over 30,473).
+  { page: "about/how-it-works.html", budget: 30_700, build: "fixture" },
 ];
 
 function main(): void {

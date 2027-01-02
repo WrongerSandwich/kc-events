@@ -87,7 +87,7 @@ const located = venue?.address === undefined ? undefined : { venue, name: venue.
       <div class="passed" hidden><p role="status"></p><a class="control go" href="/explore">See what's on this week</a></div>
     )}
     <header class:list={["head", { dated: isDated(event) }]}>
-      {/* The same tile as the front page's card, by the same view-transition name, so one glides into the other. */}
+      {/* A tile carries its event's view-transition name, so one in More like this glides into the next page's. */}
       {isDated(event) && <DateTile tile={dateTile(event, meta.buildToday)} id={event.id} large />}
       <div>
         <p class="kind"><KindChip kind={event.kind} href={kindPath(event.kind)} />{event.dontMiss && <PickTag reason={event.pickReason} />}</p>

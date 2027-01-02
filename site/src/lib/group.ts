@@ -36,7 +36,7 @@ export type RowDate = { line: string; datetime?: string };
  * multi-day one-off, under its first day "8:30 pm · through Sat Oct 10" (or "Through Sat Oct 10" with no time), under a
  * later one "Through Sat Oct 10", and under its last "Last day" (spanDetail, as on a tile; `day` is the day it is listed
  * under); a recurring event's
- * schedule phrase. Kept short so the explorer's date column stays narrow; the front page's cards say more (closingLine).
+ * schedule phrase. Kept short so the explorer's date column stays narrow; a pick on the front page says more (closingLine).
  * With `withDay` (the venue sort, which has no day headings), the day comes first: "Fri Oct 9 · 7:00 pm",
  * "Fri Oct 9 · no time listed", "Tue Oct 20–Sat Nov 14", with no time beside a span, since the one it has is the first
  * day's alone. A dash joins two days only, never an hour and a day, which reads as a time range.

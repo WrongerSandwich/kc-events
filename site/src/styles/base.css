@@ -145,7 +145,7 @@ a.chip:hover { text-decoration: underline; }
   padding: 0.2em 0 2px; box-shadow: 0 1px 0 var(--rule);
 }
 .section-heading.group::before, .section-heading.group::after { display: none; }
-/* Today's group in the explorer leads with the crown, as today's tile in the week strip sits under it. Only there:
+/* Today's group in the explorer leads with the crown. Only there:
    the explorer follows the visitor's day, where the other lists are built once a day. */
 .section-heading.group.today::before { content: ""; display: inline-block; width: 20px; height: 10px; margin-right: var(--space-2); background: var(--fg); clip-path: var(--crown); transform: none; }
 /* After the rule above, which it must outrank: the same selector, and a media query adds no weight. */

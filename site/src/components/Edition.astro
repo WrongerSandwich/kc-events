@@ -1,0 +1,146 @@
+---
+import EditionDay from "./EditionDay.astro";
+import EditionNew from "./EditionNew.astro";
+import ListSaves from "./ListSaves.astro";
+import Mark from "./Mark.astro";
+import PickTag from "./PickTag.svelte";
+import SaveButton from "./SaveButton.svelte";
+import UiIcon from "./UiIcon.svelte";
+import { closingLine } from "../lib/horizon";
+import { addDays, formatDay, formatLong, isDateOnly, weekday } from "../lib/dates";
+import { editionDays, editionEnd, editionNumber, editionPath, editionPicks, hour, laterPicks, LAST_ROWS, lastChance, LEAD_ROWS, rowDays, rowPlace } from "../lib/edition";
+import { daysSaid, firstDay, isMultiDay, lastDay, shortVenueLine } from "../lib/events";
+import { venueSlug } from "../lib/venues";
+import type { PublishedEdition, PublishedEvent } from "../lib/types";
+import "../styles/edition.css";
+
+// The weekly edition: the front page (`today`, the build's day: what is left of its week, kept to the visitor's clock by
+// edition-live.ts), and an edition's own page, which has the whole of its week as it stood and no clock.
+// `drawn`: the venues whose drawings' symbols the page carries (VenueArtSymbols).
+interface Props { edition: PublishedEdition; today?: string; drawn?: readonly string[] }
+const { edition, today, drawn = [] } = Astro.props;
+const { date, events, fresh } = edition;
+const live = today !== undefined;
+const from = today ?? date;
+const end = editionEnd(date);
+const number = editionNumber(date);
+const unlinked = new Set(edition.unlinked);
+
+const week = editionDays(events, from, end);
+// Monday to Wednesday little of the week is left, and plans are for the weekend after it: its days so far, which the
+// next edition has in full. With them here, the page still leads with a day should that edition be late.
+const ahead = live && weekday(from) >= 1 && weekday(from) <= 3 ? editionDays(events, addDays(end, 1), addDays(end, 4)) : [];
+const lead = live ? (week[0] ?? ahead[0]) : week[0];
+const rest = week.filter((d) => d !== lead);
+const coming = ahead.filter((d) => d !== lead);
+const kicker = lead === undefined ? undefined : !live ? undefined : lead.date === from ? "Today" : lead.date === addDays(from, 1) ? "Tomorrow" : "Next up";
+
+const picks = editionPicks(events, date, from);
+const later = live ? laterPicks(events, date) : [];
+const closing = lastChance(events, date, from).filter((e) => !picks.week.includes(e)); // a pick says its own close
+const art = (e: PublishedEvent) => (drawn.includes(venueSlug(e.venue)) ? `venue-art-${venueSlug(e.venue)}` : undefined);
+// New to the list goes in the shorter column, in rows by rough count: the lead day's stand two abreast, a pick is about
+// five, and the drawing three.
+const leftRows = Math.min(lead?.rows.length ?? 1, LEAD_ROWS) / 2 + Math.min(closing.length, LAST_ROWS);
+const rightRows = picks.week.length * 5 + picks.on.length + (picks.week.some((e) => art(e)) ? 3 : 0);
+const newLeft = fresh.length > 0 && (picks.week.length > 2 || leftRows < rightRows);
+// One drawing in the edition, as a paper has one picture: the first pick's at a venue that has one.
+const pictured = picks.week.find(art);
+
+/** When a pick can be gone to, in the card's words: a run's opening or close, else its day and hour. */
+function pickWhen(e: PublishedEvent): string {
+  const first = firstDay(e);
+  if (e.recurrence !== "limited-run" || first === undefined) return rowDays(e);
+  if (first < from) return closingLine(e, from);
+  return `Opens ${formatDay(first)}${isDateOnly(e.start!) ? "" : ` at ${hour(e.start!)}`}${isMultiDay(e) ? `, through ${formatDay(lastDay(e)!)}` : ""}`;
+}
+---
+<div class="edition" data-edition={live ? date : undefined}>
+  <div class="masthead">
+    <Mark class="mark" />
+    <h1>KC This Week</h1>
+    <p class="dateline"><time datetime={date}>{formatLong(date)}, {date.slice(0, 4)}</time>{number !== undefined && <span>No. {number}</span>}<span>{live ? "New every Thursday" : `Through ${formatLong(end)}`}</span></p>
+  </div>
+
+  <div class="opening">
+    <div class="main">
+      <section class="lead" aria-labelledby="lead">
+        <h2 id="lead" class:list={["kicker", kicker === undefined && "visually-hidden"]}>{kicker ?? "The first day"}</h2>
+        {lead === undefined ? <p class="none">Nothing with a date is listed for the rest of this week.</p> : <EditionDay day={lead} unlinked={unlinked} whole={!live} />}
+      </section>
+      {(closing.length > 0 || newLeft) && <div class="pair">
+        {closing.length > 0 && <section data-empties aria-labelledby="last">
+          <h2 id="last">Last chance</h2>
+          <ul class="rows">
+            {closing.slice(0, LAST_ROWS).map((e) => <li data-last={lastDay(e)}>{unlinked.has(e.id) ? <b>{e.title}</b> : <a href={`/e/${e.id}`}>{e.title}</a>}<span class="place"><strong class="closes">Closes {formatDay(lastDay(e)!)}</strong> · {rowPlace(e)}</span></li>)}
+          </ul>
+          {closing.length > LAST_ROWS && <details>
+            <summary><UiIcon name="chevron-right" />{closing.length - LAST_ROWS} more closing</summary>
+            <ul class="rows">
+              {closing.slice(LAST_ROWS).map((e) => <li data-last={lastDay(e)}>{unlinked.has(e.id) ? <b>{e.title}</b> : <a href={`/e/${e.id}`}>{e.title}</a>}<span class="place"><strong class="closes">Closes {formatDay(lastDay(e)!)}</strong> · {rowPlace(e)}</span></li>)}
+            </ul>
+          </details>}
+        </section>}
+        {newLeft && <EditionNew fresh={fresh} unlinked={unlinked} live={live} />}
+      </div>}
+    </div>
+    <div class="side">
+      <section class="picks" aria-labelledby="picks">
+        <h2 id="picks">{picks.week.length === 1 ? "This week’s pick" : "This week’s picks"}</h2>
+        {picks.week.length === 0 && <p class="none">No picks {picks.on.length > 0 ? "open or close" : "fall"} in {live && from > date ? "what is left of this week" : "this week"}.{live && later.length > 0 && <>{" "}<a href="#later">The next ones</a> are below.</>}</p>}
+        {picks.week.map((e) => (
+          <article data-last={lastDay(e)} data-start={isMultiDay(e) ? undefined : e.start}>
+            {e === pictured && <svg class="venue-art" viewBox="0 0 134 124" aria-hidden="true" focusable="false"><use href={`#${art(e)}`} /></svg>}
+            <PickTag reason={e.pickReason} />
+            <h3>{unlinked.has(e.id) ? e.title : <a href={`/e/${e.id}`}>{e.title}</a>}</h3>
+            <p class="place">{pickWhen(e)}<br />{rowPlace(e)}</p>
+            <p class="why">{e.whyLine}</p>
+            {live && <SaveButton id={e.id} title={e.title} last={lastDay(e)} when={daysSaid(e)} plain />}
+          </article>
+        ))}
+        {picks.on.length > 0 && <>
+          <h3 class="sub">Picks on all week</h3>
+          <ul class="rows">
+            {picks.on.map((e) => <li data-last={lastDay(e)}>{unlinked.has(e.id) ? <b>{e.title}</b> : <a href={`/e/${e.id}`}>{e.title}</a>}<span class="place">{closingLine(e, from)} · {shortVenueLine(e)}</span></li>)}
+          </ul>
+        </>}
+      </section>
+      {fresh.length > 0 && !newLeft && <EditionNew fresh={fresh} unlinked={unlinked} live={live} />}
+    </div>
+  </div>
+
+  {rest.length > 0 && <section class="rest" data-empties aria-labelledby="rest">
+    <h2 id="rest">The rest of the week</h2>
+    <div class="days">{rest.map((day) => <EditionDay day={day} unlinked={unlinked} whole={!live} />)}</div>
+  </section>}
+
+  {coming.length > 0 && <section class="rest" data-empties aria-labelledby="coming">
+    <h2 id="coming">Next weekend so far</h2>
+    <div class="days">{coming.map((day) => <EditionDay day={day} unlinked={unlinked} />)}</div>
+  </section>}
+
+  {later.length > 0 && <section class="later" aria-labelledby="later">
+    <h2 id="later">Picks further ahead</h2>
+    <ul class="rows">
+      {later.map((e) => <li><a href={`/e/${e.id}`}>{e.title}</a><span class="place">{rowDays(e)} · {shortVenueLine(e)}</span><PickTag reason={e.pickReason} /></li>)}
+    </ul>
+  </section>}
+
+  <div class="foot">
+    <p>{live
+      ? <>Next edition: {formatLong(addDays(date, 7))}. Every date is read from the venue’s or organizer’s own page; <a href="/about">here’s how</a>.</>
+      : <>This week as the records have it now: dates since corrected are the corrected ones, and events since called off are left out.</>}</p>
+    <p class="ways">
+      <a class="control print" href={`${editionPath(date)}/sheet`}>Print this edition</a>
+      <a class="control" href="/week">Past editions</a>
+      {live ? <a class="control" href="/explore?when=all&recurring=1">Search everything listed</a> : <a class="control" href="/">This week’s edition</a>}
+    </p>
+  </div>
+</div>
+{live && <ListSaves />}
+{live && <script>
+  import { keepEdition } from "./edition-live";
+
+  const edition = document.querySelector<HTMLElement>("[data-edition]");
+  if (edition) keepEdition(edition);
+</script>}

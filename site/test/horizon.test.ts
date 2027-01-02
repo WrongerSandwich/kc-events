@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anchorDate, bucketDontMiss, closingLine, horizon, horizonBounds, horizonHeading, HORIZONS } from "../src/lib/horizon";
-import { isOnNowPick, onNowPicks, rowWhen } from "../src/lib/front-rows";
+import { anchorDate, bucketDontMiss, closingLine, horizon, horizonBounds, HORIZONS } from "../src/lib/horizon";
 import { events } from "../src/generated/events";
 import { meta } from "../src/generated/meta";
 import { isDated, isPast } from "../src/lib/events";
@@ -16,30 +15,6 @@ describe("horizon", () => {
     expect(horizonBounds("2026-12-30")).toEqual({ sunday: "2027-01-03", twoWeeks: "2027-01-13" });
     // The DST Sunday: clocks fall back at 2:00 on 2026-11-01; date arithmetic must not shift a day.
     expect(horizonBounds("2026-11-01")).toEqual({ sunday: "2026-11-01", twoWeeks: "2026-11-15" });
-  });
-
-  it("heads the first bucket by weekday, every day of the week, always with dates", () => {
-    expect(horizonHeading("through-sunday", "2026-10-05")).toBe("This week, Oct 5–11"); // Mon
-    expect(horizonHeading("through-sunday", "2026-10-06")).toBe("This week, Oct 6–11"); // Tue
-    expect(horizonHeading("through-sunday", "2026-10-07")).toBe("This week, Oct 7–11"); // Wed
-    expect(horizonHeading("through-sunday", "2026-10-08")).toBe("This weekend, Oct 8–11"); // Thu
-    expect(horizonHeading("through-sunday", "2026-10-09")).toBe("This weekend, Oct 9–11"); // Fri
-    expect(horizonHeading("through-sunday", "2026-10-10")).toBe("This weekend, Oct 10–11"); // Sat
-    expect(horizonHeading("through-sunday", "2026-10-11")).toBe("This weekend, Oct 11"); // Sun
-    expect(horizonHeading("through-sunday", "2026-11-01")).toBe("This weekend, Nov 1"); // the DST Sunday
-    expect(horizonHeading("through-sunday", "2026-12-30")).toBe("This week, Dec 30, 2026–Jan 3, 2027"); // across the year, which formatRange now names
-    expect(horizonHeading("next-two-weeks", "2026-10-05")).toBe("Next two weeks, through Oct 19");
-    expect(horizonHeading("next-two-weeks", "2026-11-01")).toBe("Next two weeks, through Nov 15");
-    expect(horizonHeading("further-out", "2026-10-05")).toBe("Later, after Oct 19");
-  });
-
-  it("dates the first bucket from tomorrow when today is done, and says Tomorrow when that is Sunday", () => {
-    expect(horizonHeading("through-sunday", "2026-10-09", true)).toBe("This weekend, Oct 10–11"); // Fri night
-    expect(horizonHeading("through-sunday", "2026-10-10", true)).toBe("Tomorrow, Sun Oct 11"); // Sat night
-    expect(horizonHeading("through-sunday", "2026-10-11", true)).toBe("This weekend, Oct 11"); // Sun: no tomorrow in it
-    expect(horizonHeading("through-sunday", "2026-10-06", true)).toBe("This week, Oct 7–11"); // Tue night
-    expect(horizonHeading("through-sunday", "2026-10-07", true)).toBe("This weekend, Oct 8–11"); // Wed night: from Thursday
-    expect(horizonHeading("next-two-weeks", "2026-10-10", true)).toBe("Next two weeks, through Oct 24");
   });
 
   it("buckets around the DST Sunday by local date", () => {
@@ -187,28 +162,5 @@ describe("horizon", () => {
     expect(closingLine(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-10" }), today)).toBe("8:30 pm · through Sat Oct 10");
     // The hour is the first day's alone.
     expect(closingLine(event({ start: "2026-10-09T20:30:00-05:00", end: "2026-10-11" }), "2026-10-10")).toBe("Through Sun Oct 11");
-  });
-});
-
-describe("On now and the rows' spans (the front page critique of 2026-11-24)", () => {
-  const run = (start: string, end: string) => event({ recurrence: "limited-run", start, end, dontMiss: true });
-
-  it("takes a run open today and past the coming Sunday, never one that opens or closes by then, nor a one-off", () => {
-    // Monday Oct 5; the week's Sunday is Oct 11.
-    expect(isOnNowPick(run("2026-09-01", "2026-10-12"), "2026-10-05")).toBe(true);
-    expect(isOnNowPick(run("2026-09-01", "2026-10-11"), "2026-10-05")).toBe(false); // closes Sunday: this week's news
-    expect(isOnNowPick(run("2026-10-08", "2026-12-01"), "2026-10-05")).toBe(false); // opens Thursday
-    expect(isOnNowPick(event({ start: "2026-10-01", end: "2026-10-20", dontMiss: true }), "2026-10-05")).toBe(false);
-  });
-
-  it("lists them soonest to close first", () => {
-    const a = { ...run("2026-09-01", "2026-12-01"), id: "a", title: "A" };
-    const b = { ...run("2026-09-01", "2026-11-01"), id: "b", title: "B" };
-    expect(onNowPicks([a, b, run("2026-10-08", "2026-12-01")], "2026-10-05").map((e) => e.id)).toEqual(["b", "a"]);
-  });
-
-  it("gives a one-off's span its last day alone within a month", () => {
-    expect(rowWhen(event({ start: "2026-12-04", end: "2026-12-06" }), "2026-11-24")).toBe("Fri Dec 4–6");
-    expect(rowWhen(event({ start: "2026-12-30", end: "2027-01-02" }), "2026-11-24")).toBe("Wed Dec 30–Jan 2");
   });
 });

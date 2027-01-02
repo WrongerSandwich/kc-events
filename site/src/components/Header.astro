@@ -5,6 +5,10 @@ import { siteConfig } from "../site.config";
 import Mark from "./Mark.astro";
 import SavedLink from "./SavedLink.astro";
 
+// On the front page the edition's masthead is the name (Edition.astro), so the header is the links alone, Past editions
+// among them where the name leaves room.
+interface Props { masthead?: boolean }
+const { masthead = false } = Astro.props;
 // One width on every page (#181): the explorer's wide column, so the name and nav sit in the same place wherever the
 // reader goes, and a measure page's text sits centred under them.
 const runDay = localDate(meta.lastSuccessfulRun);
@@ -13,18 +17,19 @@ const runDay = localDate(meta.lastSuccessfulRun);
 const path = Astro.url.pathname.replace(/\.html$/, "");
 const aboutCurrent = path === "/about" ? "page" : path.startsWith("/about/") ? "true" : undefined;
 ---
-<header class="site-header">
+<header class:list={["site-header", masthead && "bare"]}>
   <a class="skip" href="#main">Skip to content</a>
   <div class="inner wide">
     <div class="top">
-      <a class="name" href="/"><Mark class="mark" /><span class="words">{siteConfig.name}</span></a>
+      {!masthead && <a class="name" href="/"><Mark class="mark" /><span class="words">{siteConfig.name}</span></a>}
       <nav aria-label="Site">
         <a href="/explore" aria-current={path === "/explore" ? "page" : undefined}>Explore</a>
         <SavedLink />
+        {masthead && <a href="/week">Past editions</a>}
         <a href="/about" aria-current={aboutCurrent}>About</a>
       </nav>
     </div>
-    <p class="stamp">Researched weekly, last on <time datetime={runDay}>{formatDay(runDay)}</time></p>
+    {!masthead && <p class="stamp">Researched weekly, last on <time datetime={runDay}>{formatDay(runDay)}</time></p>}
   </div>
   <!-- The staleness banner, when the run is old: inside the header so it sits right under the site's name. -->
   <slot />
@@ -33,7 +38,10 @@ const aboutCurrent = path === "/about" ? "page" : path.startsWith("/about/") ? "
 <style>
   /* The header closes on a thick and thin rule, the page's width, under the staleness banner when there is one (#293). */
   .site-header::after { content: ""; display: block; height: 7px; border-top: 3px solid var(--fg); border-bottom: 1px solid var(--fg); }
+  .bare::after { height: 1px; border: 0; background: var(--rule); }
   .inner { padding-block: var(--space-3); }
+  .bare .inner { padding-block: 0; }
+  .bare .top { justify-content: flex-end; }
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-4); }
   /* The name: the fountain mark, then the words in the display face's tracked capitals. */
   .name { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg); padding-block: var(--space-2); }

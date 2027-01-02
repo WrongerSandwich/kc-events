@@ -6,11 +6,9 @@ import { isOnNow, nextRunDay, playsOn } from "../src/lib/events";
 import { matches } from "../src/lib/filter";
 import { groupResults, rowDate } from "../src/lib/group";
 import { anchorDate, bucketDontMiss, closingLine } from "../src/lib/horizon";
-import { rowWhen } from "../src/lib/front-rows";
 import { toIcs } from "../src/lib/ics";
 import { DEFAULT_FILTERS, EVERY_DATE } from "../src/lib/query";
 import { dateTile } from "../src/lib/tile";
-import { weekDays } from "../src/lib/week";
 import { event } from "./fixtures/event";
 
 /** Electric Poe (#143): Wed Oct 14 through Sun Nov 1, playing Fridays through Sundays. */
@@ -36,12 +34,6 @@ describe("a limited run that plays only some weekdays (#143)", () => {
     expect(daysPhrase(["Tue", "Thu", "Sat"])).toBe("Tue, Thu & Sat");
     expect(daysPhrase(["Wed"])).toBe("Wed");
     expect(daysPhrase(["Mon", "Wed", "Thu", "Fri"])).toBe("Mon, Wed–Fri");
-  });
-
-  it("is in the week view's running band only on its weekdays", () => {
-    const week = weekDays([poe], "2026-10-12", "2026-10-18");
-    expect(week.map((d) => d.running.map((e) => e.id))).toEqual([[], [], [], [], ["poe"], ["poe"], ["poe"]]);
-    expect(weekDays([everyDay], "2026-10-12", "2026-10-18").map((d) => d.running.length)).toEqual([0, 0, 1, 1, 1, 1, 1]);
   });
 
   it("says its days on the date line", () => {
@@ -152,17 +144,11 @@ describe("a run whose span outlasts its last listed weekday", () => {
     }
   });
 
-  it("says the day it waits for on a front page row, never an opening that has passed", () => {
-    // Saturdays only, through Thu Nov 19. On a Sunday its next day is after the week, so it waits in the rows.
+  it("waits in the picks for the next day it plays, never an opening that has passed", () => {
+    // Saturdays only, through Thu Nov 19. On a Sunday its next day is after the week.
     const sat = { ...beacon, id: "sat", end: "2026-11-19", days: [6], daysLine: "Sat" };
     expect(bucketDontMiss([sat], "2026-11-08")["next-two-weeks"].map((e) => e.id)).toEqual(["sat"]);
-    expect(rowWhen(sat, "2026-11-08")).toBe("Sat Nov 14");
     expect(bucketDontMiss([sat], "2026-11-15")["next-two-weeks"].map((e) => e.id)).toEqual(["sat"]);
-    expect(rowWhen(sat, "2026-11-15")).toBe("Closes Thu Nov 19");
-    // Still to open: from the first day it plays, which without days is the day it opens.
-    expect(rowWhen(poe, "2026-10-05")).toBe("From Fri Oct 16");
-    expect(rowWhen(everyDay, "2026-10-05")).toBe("From Wed Oct 14");
-    expect(rowWhen(event({ start: "2026-10-17" }), "2026-10-05")).toBe("Sat Oct 17");
   });
 });
 
@@ -189,7 +175,6 @@ describe("a run read after it opened that plays only some weekdays", () => {
     expect(longDateLine(glowild, MON30)).toBe("Wed–Sun each week, through Sunday, December 27");
     expect(dateTile(glowild, MON30)).toMatchObject({ top: "Closes", day: "27", month: "Dec", detail: "Wed–Sun" });
     expect(closingLine(glowild, MON30)).toBe("Wed–Sun each week, closes Sun Dec 27");
-    expect(rowWhen(glowild, MON30)).not.toMatch(/undefined|Invalid/);
     expect(anchorDate(glowild, MON30)).toBe(WED2);
   });
 

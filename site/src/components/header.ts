@@ -24,7 +24,7 @@ function visitorToday(): string {
 }
 
 /** Calls fn now and whenever the tab comes back into view; returns a stop. */
-function onEachLook(fn: () => void): () => void {
+export function onEachLook(fn: () => void): () => void {
   fn();
   document.addEventListener("visibilitychange", fn);
   return () => document.removeEventListener("visibilitychange", fn);
