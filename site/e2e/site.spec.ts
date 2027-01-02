@@ -7,45 +7,53 @@ async function on(page: Page, when: Date, path: string) {
   await page.goto(path);
 }
 
-test("the front page buckets the fixture's don't-miss events", async ({ page }) => {
+// The fixture's Monday, October 5, is in the edition dated Thursday, October 1; an edition before the first has no number.
+test("the front page is the week's edition: the next day first, the week's picks, and the rest by day (ADR 0019)", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("What's on in Kansas City");
-  // The lede says where a date comes from (the venue's list, as the event page's verified line says) and names no one
-  // as making the picks, a model or a person: the About page says who, behind the lede's link.
-  await expect(page.locator(".lede")).toHaveText("The picks worth going out of your way for, each with its reason. Every date is read from the venue's or organizer's own page; here's how.");
-  await expect(page.locator(".lede").getByRole("link", { name: "here's how" })).toHaveAttribute("href", "/about");
-  const sections = page.getByRole("region");
-  await expect(sections.nth(0)).toHaveAccessibleName("This week, Oct 5–11");
-  // The exhibition is on now, so it sorts as today, ahead of Tuesday's show.
-  await expect(sections.nth(0).getByRole("heading", { level: 3 })).toHaveText(["Closing exhibition", "Fabio Frizzi plays Fulci"]);
-  // A week with fewer than four picks fills in with its other events, by date and with no pick tag.
-  await expect(sections.nth(1)).toHaveAccessibleName("Also this week");
-  await expect(sections.nth(1).getByRole("listitem")).toHaveText([/^Thu Oct.8 6:30.pm.*County fair talk/, /Friday night jazz/, /Saturday comedy hour/]);
-  await expect(sections.nth(1).getByRole("link", { name: "Everything this week" })).toHaveAttribute("href", "/explore");
-  // After this week, picks are one line each, not cards (#184).
-  await expect(sections.nth(2).locator("article")).toHaveCount(0);
-  await expect(sections.nth(2).getByRole("listitem")).toHaveText([/Mid-month reading/]);
-  await expect(sections.nth(3)).toHaveAccessibleName("Later, after Oct 19");
-  await expect(sections.nth(3).getByRole("listitem")).toHaveText([/November festival/]);
-  // One link to the explorer's picks on the page, under this week's (#184).
-  await expect(page.getByRole("link", { name: /in the explorer/ })).toHaveText(["This week's picks in the explorer"]);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("KC This Week");
+  await expect(page.locator(".dateline")).toHaveText("Thursday, October 1, 2026New every Thursday");
+  // Nothing is on today, so tomorrow leads.
+  const lead = page.locator(".lead");
+  await expect(lead.locator(".kicker")).toHaveText("Tomorrow");
+  await expect(lead.getByRole("heading", { level: 3 })).toHaveText("Tuesday, October 6");
+  await expect(lead.getByRole("listitem")).toHaveText([/7 pm\s*Fabio Frizzi plays Fulci\s*recordBar.*\$20–\$25/]);
+  const picks = page.getByRole("region", { name: "This week’s pick" });
+  await expect(picks.getByRole("article").getByRole("heading")).toHaveText(["Fabio Frizzi plays Fulci"]);
+  await expect(picks.getByRole("button", { name: /Save/ })).toBeVisible();
+  // The exhibition is open all week and closes after it.
+  await expect(picks.getByRole("listitem")).toHaveText([/Closing exhibition/]);
+  // Early in the week, the weekend after it is what plans are for.
+  const coming = page.getByRole("region", { name: "Next weekend so far" });
+  await expect(coming.getByRole("heading", { level: 3 })).toHaveText(["Thursday, October 8", "Friday, October 9", "Saturday, October 10"]);
+  await expect(coming).toContainText("County fair talk");
+  await expect(page.getByRole("region", { name: "Picks further ahead" }).getByRole("listitem")).toHaveText([/Mid-month reading/, /November festival/]);
   // No hand-kept Always there pick matches the fixture, so the section is left out rather than shown empty.
   await expect(page.getByRole("heading", { name: "Always there" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Browse all 10 events" })).toHaveAttribute("href", "/explore?when=all&recurring=1");
-  // On a Monday the week strip runs today through Sunday; a day with a pick jumps to its card.
-  const week = page.getByRole("navigation", { name: "This week by day" });
-  await expect(week.locator(".day")).toHaveCount(7);
-  await week.getByRole("link", { name: "Tue 6: 1 pick" }).click();
-  await expect(page).toHaveURL(/#pick-evt_e2e000000001$/);
-  // Each card can go straight to a calendar.
-  await expect(page.getByRole("link", { name: "Add to calendar: Fabio Frizzi plays Fulci" })).toHaveAttribute("href", "/e/evt_e2e000000001.ics");
+  await expect(page.getByRole("link", { name: "Search everything listed" })).toHaveAttribute("href", "/explore?when=all&recurring=1");
+  await expect(page.getByRole("link", { name: "here’s how" })).toHaveAttribute("href", "/about");
 });
 
-test("on a phone the front page's h1 stays a step above its section headings (#184)", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
+test("an edition keeps its own page and a sheet to print, and Past editions lists it", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
-  const size = (selector: string) => page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  expect(await size("h1")).toBeGreaterThan(await size("h2.section-heading"));
+  await page.getByRole("link", { name: "Past editions" }).last().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Past editions");
+  await page.getByRole("link", { name: "Thursday, October 1, 2026" }).click();
+  await expect(page).toHaveURL(/\/week\/2026-10-01$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // The whole week, Saturday's show that is over by now included.
+  await expect(page.getByText("Already happened")).toBeVisible();
+  await page.getByRole("link", { name: "Print this edition" }).click();
+  await expect(page).toHaveURL(/\/week\/2026-10-01\/sheet$/);
+  await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+  await expect(page.locator(".sheet")).toContainText("Fabio Frizzi plays Fulci");
+  await expect(page.locator(".site-footer")).toHaveCount(0);
+});
+
+test("the sheet prints on one letter page", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium makes a PDF");
+  await on(page, BUILD_DAY, "/week/2026-10-01/sheet");
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 });
 
 test("at 320 px the event page sets its tile above the title, which gets the whole width (#184)", async ({ page }) => {
@@ -61,24 +69,27 @@ test.describe("a visitor's browser in Tokyo", () => {
   // Already Wednesday there; the page still goes by Kansas City time.
   test.use({ timezoneId: "Asia/Tokyo" });
 
-  test("a pick today reads Today, then folds into the started line once its start has passed", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
+  test("the day that leads is today until its last event has begun, then the next", async ({ page }) => {
     await page.clock.install({ time: new Date("2026-10-06T23:00:00Z") }); // 6:00 pm Tuesday in Chicago
     await page.goto("/");
-    const card = page.locator("#pick-evt_e2e000000001");
-    await expect(card.locator(".tile .top")).toHaveText("Today");
-    await expect(card).not.toHaveClass(/started/);
-    await expect(card).toContainText("7:00 pm");
+    const lead = page.locator(".lead");
+    await expect(lead.locator(".kicker")).toHaveText("Today");
+    await expect(lead.getByRole("heading", { level: 3 })).toHaveText("Tuesday, October 6");
     await page.clock.setFixedTime(new Date("2026-10-07T00:05:00Z")); // 7:05 pm
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-    // No longer a card: a row in the fold at the section's end, which the week strip's Today opens.
-    await expect(card).not.toHaveClass(/card/);
-    const fold = page.locator("details.started");
-    await expect(fold.locator("summary")).toHaveText("1 earlier today");
-    await expect(card).toBeHidden();
-    await page.goto("/#pick-evt_e2e000000001"); // a link straight to it opens the fold
-    await expect(card).toBeVisible();
-    await expect(card).toContainText("7:00 pm");
+    await expect(lead.locator(".kicker")).toHaveText("Next up");
+    await expect(lead.getByRole("heading", { level: 3 })).toHaveText("Thursday, October 8");
+    await expect(page.locator(".picks article")).toBeHidden();
+  });
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the front page is the build day's edition, whole", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".lead .kicker")).toHaveText("Tomorrow");
+    await expect(page.locator(".lead")).toContainText("Fabio Frizzi plays Fulci");
   });
 });
 
@@ -103,68 +114,6 @@ test("the about page's coffee badge links to the support page and is served from
   const img = badge.locator("img");
   await expect(img).toHaveAttribute("src", "/buy-me-a-coffee.png");
   expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-});
-
-test.describe("a section's kind filter", () => {
-  test.describe("without JavaScript", () => {
-    test.use({ javaScriptEnabled: false });
-
-    test("is a link to the explorer", async ({ page }) => {
-      await page.goto("/");
-      const kinds = page.getByRole("region").nth(0).getByRole("list", { name: "Picks by kind" });
-      await expect(kinds.getByRole("link", { name: "1 Music" })).toHaveAttribute("href", "/explore?when=weekend&kind=music&picks=1");
-      await expect(kinds.getByRole("button")).toHaveCount(0);
-    });
-  });
-
-  test("hydrated, narrows its section in place, carries the kind to the explorer link, and says so", async ({ page }) => {
-    await on(page, BUILD_DAY, "/");
-    const week = page.getByRole("region").nth(0);
-    const music = week.getByRole("button", { name: "1 Music" });
-    await expect(music).toHaveAttribute("aria-pressed", "false");
-    await music.click();
-    await expect(music).toHaveAttribute("aria-pressed", "true");
-    await expect(week.getByRole("heading", { level: 3 })).toHaveText(["Fabio Frizzi plays Fulci"]);
-    await expect(week.getByRole("status")).toHaveText("Showing 1 music pick");
-    await expect(week.getByRole("link", { name: "This week's picks in the explorer" })).toHaveAttribute("href", "/explore?when=weekend&kind=music&picks=1");
-    await expect(page.getByRole("region", { name: /^Next two weeks/ }).getByRole("listitem")).toHaveText([/Mid-month reading/]);
-    await music.click();
-    await expect(week.getByRole("heading", { level: 3 })).toHaveText(["Closing exhibition", "Fabio Frizzi plays Fulci"]);
-    await expect(week.getByRole("link", { name: "This week's picks in the explorer" })).toHaveAttribute("href", "/explore?when=weekend&picks=1");
-  });
-
-  /**
-   * Presses the week's music chip, then watches frame by frame until the cards have changed: the most animations seen
-   * running and the week's cards. A view transition updates the list a frame or two after the press, not at it.
-   */
-  async function pressMusic(page: Page): Promise<{ animations: number; cards: number }> {
-    await on(page, BUILD_DAY, "/");
-    // Pressed and measured in the page, so nothing has a chance to finish between the press and the count.
-    return page.getByRole("region").nth(0).getByRole("button", { name: "1 Music" }).evaluate(async (music) => {
-      const section = music.closest("section")!;
-      const before = section.querySelectorAll("article").length;
-      (music as HTMLButtonElement).click();
-      // Half a second at most; and a few frames past the change, since the transition's animations start after it.
-      const maxFrames = 30;
-      const settleFrames = 3;
-      let animations = 0;
-      for (let frame = 0; frame < maxFrames; frame++) {
-        await new Promise(requestAnimationFrame);
-        animations = Math.max(animations, document.getAnimations().length);
-        if (section.querySelectorAll("article").length !== before && frame >= settleFrames) break;
-      }
-      return { animations, cards: section.querySelectorAll("article").length };
-    });
-  }
-
-  test("reflows with motion by default", async ({ page }) => {
-    expect((await pressMusic(page)).animations).toBeGreaterThan(0);
-  });
-
-  test("changes at once for a visitor who asks for reduced motion", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(await pressMusic(page)).toEqual({ animations: 0, cards: 1 });
-  });
 });
 
 test("the explorer honors the URL and writes it back", async ({ page }) => {
@@ -636,12 +585,12 @@ test("an event page says the pick's reason in the explorer's words, written in s
   await expect(tag).toHaveCSS("text-transform", "uppercase");
 });
 
-// The pick tag carries the reason on the front page's card (leading the why-line), the explorer's row and the event
+// The pick tag carries the reason on the front page's pick, the explorer's row and the event
 // page, one carmine diamond before all six words; the About page explains the six (#273).
 test("the pick tag says the reason on the card, the row and the event page, and the About page names the six", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
-  const card = page.locator("#pick-evt_e2e000000001");
-  const tag = card.locator(".why .dont-miss");
+  const card = page.locator(".picks article").first();
+  const tag = card.locator(".dont-miss");
   await expect(tag).toHaveText("Pick: Rare");
   await expect(card.locator(".why")).toContainText("A rare touring occasion for a Kansas City stage.");
   // One mark for every reason (A-Pick-Is-A-Point): the card's Rare and the row's Major run lead with the same carmine
@@ -719,9 +668,9 @@ test("the front page draws the ten venues, each to its page, in one color each, 
   await expect(page).toHaveURL(/\/v\/folly-theater$/);
 });
 
-test("the price and age limit an own page gave show on the card and the event page, and in its offers (#133)", async ({ page }) => {
+test("the price an own page gave shows on the front page, with the age limit on the event page, and in its offers (#133)", async ({ page }) => {
   await on(page, BUILD_DAY, "/");
-  await expect(page.locator("#pick-evt_e2e000000001 .admission")).toHaveText("$20–$25 · 21+");
+  await expect(page.locator(".picks article .place")).toContainText("$20–$25");
   await on(page, BUILD_DAY, "/e/evt_e2e000000001");
   await expect(page.locator(".admission")).toHaveText("$20–$25 · 21+");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
@@ -738,12 +687,11 @@ test("an event with no page of its own links its primary page and says so", asyn
 });
 
 // The explorer row leaves the source to the event page, which links it (#182).
-test("the front page card links the event's own page too", async ({ page }) => {
-  await on(page, BUILD_DAY, "/");
-  await expect(page.locator("#pick-evt_e2e000000001 a.primary")).toHaveAttribute("href", "https://tickets.example.com/frizzi");
+test("an explorer row does not link the event's own page", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await on(page, BUILD_DAY, "/explore");
   const row = page.locator("article.row", { has: page.getByRole("heading", { name: "Fabio Frizzi plays Fulci" }) });
+  await expect(row).toBeVisible();
   await expect(row.locator('a[href="https://tickets.example.com/frizzi"]')).toHaveCount(0);
 });
 
@@ -785,6 +733,8 @@ test("on a phone a section heading's words start beside its crown, however long"
   await page.setViewportSize({ width: 320, height: 800 });
   await on(page, BUILD_DAY, "/");
   await expect(page.locator(".section-heading").first()).toBeVisible();
+  // Longer than a line at this width, whatever the page's own headings are.
+  await page.locator(".section-heading").first().evaluate((el) => { el.textContent = "A heading too long for one line of a phone"; });
   const headings = await page.locator(".section-heading:not(.group)").evaluateAll((els) =>
     els.map((el) => {
       const words = document.createRange();
@@ -793,7 +743,7 @@ test("on a phone a section heading's words start beside its crown, however long"
       return { text: el.textContent, lines: lines.length, indent: Math.round(lines[0]!.left - el.getBoundingClientRect().left) };
     }),
   );
-  expect(headings.some((h) => h.lines > 1)).toBe(true); // the fixture has a heading that wraps at this width
+  expect(headings.some((h) => h.lines > 1)).toBe(true);
   expect(headings.filter((h) => h.indent < 26)).toEqual([]);
 });
 
@@ -1232,7 +1182,7 @@ for (const path of ["/", "/explore?kind=music", "/e/evt_e2e000000001"]) {
   });
 }
 
-for (const path of ["/", "/explore", "/e/evt_e2e000000001", "/v/recordbar", "/v/kauffman-center-for-the-performing-arts", "/venues", "/changes", "/about", "/about/how-it-works", "/404"]) {
+for (const path of ["/", "/week", "/week/2026-10-01", "/week/2026-10-01/sheet", "/explore", "/e/evt_e2e000000001", "/v/recordbar", "/v/kauffman-center-for-the-performing-arts", "/venues", "/changes", "/about", "/about/how-it-works", "/404"]) {
   test(`${path} makes no third-party requests and does not scroll sideways at 320px`, async ({ page }) => {
     const foreign: string[] = [];
     page.on("request", (r) => { if (!r.url().startsWith("http://localhost:4321")) foreign.push(r.url()); });

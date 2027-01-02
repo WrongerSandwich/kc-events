@@ -19,8 +19,10 @@ import display from "../fonts/display-700.woff2?url";
 /** image: what a link to the page shows in a chat; the site's card unless the page has its own (an event's). */
 /** dataset: link /events.json as the page's JSON alternate, for crawlers and agents (#304). The front page and /about
     alone: on every page it would spend what the largest pages' size budgets have left, and llms.txt names it too. */
-interface Props { title: string; description: string; canonical?: string; jsonLd?: object | object[]; wide?: boolean; noindex?: boolean; dataset?: boolean; image?: ShareImage }
-const { title, description, canonical, jsonLd, wide = false, noindex = false, dataset = false, image = shareImage } = Astro.props;
+/** masthead: the page sets the site's name itself, large (the front page), so the header is its links alone. */
+/** plain: the page is all its own, with no header, footer or main of the site's (an edition's printed sheet). */
+interface Props { title: string; description: string; canonical?: string; jsonLd?: object | object[]; wide?: boolean; noindex?: boolean; dataset?: boolean; masthead?: boolean; plain?: boolean; image?: ShareImage }
+const { title, description, canonical, jsonLd, wide = false, noindex = false, dataset = false, masthead = false, plain = false, image = shareImage } = Astro.props;
 const ldBlocks = jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
 // build.format "file" yields /e/<id>.html and /index.html; the public URLs are extensionless.
@@ -63,14 +65,16 @@ const url = canonical ?? new URL(publicPath, origin).toString();
     {ldBlocks.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />)}
   </head>
   <body>
+    {plain ? <slot /> : <>
     <IconSprite />
-    <Header><StalenessBanner /></Header>
+    <Header masthead={masthead}><StalenessBanner /></Header>
     {/* Focusable, so the skip link moves focus here in every browser, not only where it moves the sequential start
         point (audit 2026-10-21, A13); base.css draws it no ring. */}
     <main id="main" class={wide ? "wide" : "measure"} tabindex="-1">
       <slot />
     </main>
     <Footer />
+    </>}
     <!-- Vercel Web Analytics: cookieless page views; its script is served from the deployment, so local and e2e builds
          send nothing. In the body, not the head: its custom element would end the head early, and with it the CSP meta
          Astro appends there. -->

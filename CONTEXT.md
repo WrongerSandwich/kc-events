@@ -60,7 +60,7 @@ _Avoid_: special, deal
 How a recurring event repeats, in a few words from its page ("Every Tuesday, 7pm"). A recurring event carries it instead of a start and end date. A sports team's home game is a one-off, one per game; a season as a whole is not an event (#159).
 
 **Don't-miss flag**:
-The editorial call that a one-off or limited run belongs on the front page, made under one named **reason** (ADR 0014). Never applied to recurring events. The curation prompt names a density, on the order of 25 to 35 picks across an eight-week horizon of about 400 eligible events, and about twice as many close calls: a calibration for the threshold, never a quota for a batch, corrected on 2026-11-20 to what the first two runs under it gave (it had said 50 to 80 of 450, and as many close calls). The domain's and the code's term (`dontMiss`, with `pickReason`); a reader sees a flagged event called a **pick**, tagged "Don't miss" (#185).
+The editorial call that a one-off or limited run belongs among the front page's picks, made under one named **reason** (ADR 0014). Never applied to recurring events. The curation prompt names a density, on the order of 25 to 35 picks across an eight-week horizon of about 400 eligible events, and about twice as many close calls: a calibration for the threshold, never a quota for a batch, corrected on 2026-11-20 to what the first two runs under it gave (it had said 50 to 80 of 450, and as many close calls). The domain's and the code's term (`dontMiss`, with `pickReason`); a reader sees a flagged event called a **pick**, tagged "Don't miss" (#185).
 _Avoid_: featured, top pick, interest score, rating
 
 **Pick**:
@@ -259,6 +259,14 @@ _Avoid_: venue list, venue database
 **Calendar feed**:
 A calendar file the build rewrites for a reader's calendar app to subscribe to (#136): `/calendar/picks.ics`, the picks from today through the horizon; `/calendar.ics`, every dated event; and `/calendar/<kind>.ics` by the explorer's slug. Each asks to be refreshed daily and links every event's event page; an event keeps its UID, so a moved date moves in the calendar and an expired one drops out. Offered two ways from the front page and the methods page (#188): the webcal link, which opens Apple Calendar's subscribe dialog, and the https address for an app that asks for a URL (Google Calendar, Outlook); the front page has a copy button beside its Subscribe link and the picks' address behind a "Which to use" disclosure, and the methods page says each feed's https address is its webcal one with `https://` in place of `webcal://`. Not the explorer's Export, a one-time file of a view.
 _Avoid_: feed alone (the published dataset is not one), subscription (the reader's, not the file)
+
+**Edition**:
+The front page as a weekly paper (ADR 0019): dated the Thursday on or before today, running through the next Wednesday, numbered from No. 1 on 2026-12-31. It holds the week by day, the week's picks, **last chance** (runs already open that close in it), **new to the list** (first seen in the seven days through its date, and on after its week) and the picks further ahead. Worked out from the records at each build, never stored: on the front page it shows what is left of its week, on the visitor's clock; a **past edition**, at `/week/<Thursday>` for a year and listed at `/week`, shows the whole of its week as the records have it now. A day that holds more than it shows is a selection by rule (the picks, one a venue, the evening first), not a judgment.
+_Avoid_: issue (a GitHub issue), newsletter, digest
+
+**Printed sheet**:
+An edition on one side of letter paper, at `/week/<Thursday>/sheet`: its picks, its last chances and, from each day in turn, as many events as fit.
+_Avoid_: poster, flyer
 
 **Changes page**:
 The page at `/changes` listing what the last run changed against the run before it: new picks (active and flagged, not flagged before), moved events (active before and now, the start on another day or time, from a start not yet passed), events gone (active before, expired as cancelled or two-strike), and events new this week (first seen in the seven days through the run).

@@ -1,4 +1,4 @@
-import { addDays, comingSunday, formatDay, formatRange, formatShort, formatTime, isDateOnly, weekday } from "./dates";
+import { addDays, comingSunday, formatDay, formatTime, isDateOnly } from "./dates";
 import { firstDay, isDated, isOpen, isPast, isUnderway, lastDay, nextRunDay, startOn } from "./events";
 import type { PublishedEvent } from "./types";
 
@@ -33,28 +33,6 @@ export function horizon(e: PublishedEvent, today: string): Horizon | undefined {
   if (anchor <= sunday) return "through-sunday";
   if (anchor <= twoWeeks) return "next-two-weeks";
   return "further-out";
-}
-
-/**
- * "This weekend" Thursday to Sunday, "This week" Monday to Wednesday, always with the dates. `doneToday`: nothing
- * picked for today is still to come (its timed picks have all begun), so the first bucket's dates start tomorrow, and
- * with Sunday tomorrow it is "Tomorrow, Sun Oct 25": on a Saturday night the section is about the day still ahead.
- */
-export function horizonHeading(h: Horizon, today: string, doneToday = false): string {
-  const { sunday, twoWeeks } = horizonBounds(today);
-  switch (h) {
-    case "through-sunday": {
-      const from = doneToday && today < sunday ? addDays(today, 1) : today;
-      if (from !== today && from === sunday) return `Tomorrow, ${formatDay(sunday)}`;
-      // By the day the dates start: a Wednesday night's Thursday to Sunday is a weekend, as every other one is.
-      const label = weekday(from) === 0 || weekday(from) >= 4 ? "This weekend" : "This week";
-      return from === sunday ? `${label}, ${formatShort(from)}` : `${label}, ${formatRange(from, sunday)}`;
-    }
-    case "next-two-weeks":
-      return `Next two weeks, through ${formatShort(twoWeeks)}`;
-    case "further-out":
-      return `Later, after ${formatShort(twoWeeks)}`;
-  }
 }
 
 /**

@@ -13,8 +13,9 @@ import { genericVenueName, streetAddress, throughDuplicates, venueAndRoom } from
 import { optedOutVenue, outsidePlace, regionOf } from "../../../src/taxonomy.ts";
 import { toLocalDate } from "../../../src/time.ts";
 import { addDays, daysBetween, isDateOnly, isValidDate, localDate } from "../lib/dates";
+import { editionDates, editionEnd, newToTheList } from "../lib/edition";
 import { firstDay, isPast, lastDay, playsOn } from "../lib/events";
-import type { MovedVenues, PickReason, Published, PublishedDescriptions, PublishedEvent, PublishedRedirects } from "../lib/types";
+import type { MovedVenues, PickReason, Published, PublishedDescriptions, PublishedEdition, PublishedEvent, PublishedRedirects } from "../lib/types";
 import { venuePath, venueSlug } from "../lib/venues";
 import { publishedChanges, readRunChanges } from "./changes.ts";
 import { howItWorks } from "./how-it-works.ts";
@@ -299,6 +300,22 @@ function movedVenuePages(records: readonly Event[], config: RunConfig, today: st
 }
 
 /**
+ * The editions with a page (editionDates), each from the records as they stand: what is published, and what once was and
+ * has passed. An event called off since is no past event (oncePublished), so it is in none.
+ */
+function publishedEditions(opts: { events: readonly PublishedEvent[]; past: readonly PublishedEvent[]; records: readonly Event[]; hasUrl: (id: string) => boolean; today: string }): PublishedEdition[] {
+  const all = [...opts.events, ...opts.past];
+  const firstSeen = new Map(opts.records.map((e) => [e.id, localDate(e.firstSeen)]));
+  return editionDates(opts.today).map((date, i) => {
+    const open = all.filter((e) => !isPast(e, date));
+    // A past edition lists its own week, its new ones and its picks ahead, so no more of a year's events than that.
+    const events = i === 0 ? open : open.filter((e) => e.dontMiss || (firstDay(e) ?? date) <= editionEnd(date));
+    const fresh = newToTheList(open, date, (id) => firstSeen.get(id));
+    return { date, events, fresh, unlinked: [...new Set([...events, ...fresh].map((e) => e.id))].filter((id) => !opts.hasUrl(id)) };
+  });
+}
+
+/**
  * `venuesPath`: the venue table (#137); with none, or no file there, every venue page has its events alone.
  * `registryPath`: the job's source registry, which with the newest weekly report says what became of a quiet venue's
  * calendar (venueCalendars); with neither, its page says only that nothing is listed.
@@ -401,11 +418,13 @@ export function loadPublished(opts: { datasetPath: string; configPath: string; v
   });
 
   const venueSlugs = new Set(venues.map((v) => v.slug));
+  const redirects = pastRedirects(records, past, pages, venueSlugs);
 
   return {
     events,
     ended,
-    redirects: pastRedirects(records, past, pages, venueSlugs),
+    redirects,
+    editions: publishedEditions({ events, past: past.map(({ out }) => out), records, hasUrl: (id) => pages.has(id) || id in redirects, today }),
     descriptions,
     changes,
     venues,

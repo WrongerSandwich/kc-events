@@ -1,0 +1,16 @@
+---
+import { rowDays } from "../lib/edition";
+import { shortVenueLine } from "../lib/events";
+import type { PublishedEvent } from "../lib/types";
+
+// New to the list, in whichever column of the edition has room for it. `live`: the front page's, which links the rest.
+interface Props { fresh: readonly PublishedEvent[]; unlinked: ReadonlySet<string>; live: boolean }
+const { fresh, unlinked, live } = Astro.props;
+---
+<section class="fresh" aria-labelledby="new">
+  <h2 id="new">New to the list</h2>
+  <ul class="rows">
+    {fresh.map((e) => <li>{unlinked.has(e.id) ? <b>{e.title}</b> : <a href={`/e/${e.id}`}>{e.title}</a>}<span class="place">{rowDays(e)} · {shortVenueLine(e)}</span></li>)}
+  </ul>
+  {live && <p class="all"><a href="/changes#new-this-week">Everything new this week</a></p>}
+</section>

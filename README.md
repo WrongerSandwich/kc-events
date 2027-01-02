@@ -2,7 +2,7 @@
 
 A weekly researched, ad-free list of what's worth doing in Kansas City: **[www.kcthisweek.com](https://www.kcthisweek.com)**
 
-The front page is the picks (one-offs and limited runs worth going out of the way for, each with a one-line reason), grouped by horizon, with the always-there events below. The explorer slices every active event by date, kind, region, and search, and every slice is a shareable URL. Events can be saved in the browser and exported to a calendar. No ads, no accounts, no cookies.
+The front page is a weekly edition, dated and numbered each Thursday: what is on by day, the picks (one-offs and limited runs worth going out of the way for, each with a one-line reason), and what is about to close, with the always-there events below. Past editions keep their pages, and each has a one-page sheet to print. The explorer slices every active event by date, kind, region, and search, and every slice is a shareable URL. Events can be saved in the browser and exported to a calendar. No ads, no accounts, no cookies.
 
 ## How a week's list is made
 

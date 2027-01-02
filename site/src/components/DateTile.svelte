@@ -2,7 +2,7 @@
   import type { Tile } from "../lib/tile";
 
   // The calendar tile, in the kind's tint (a .kind-<slug> class on an ancestor sets it). `id` is the event's, and names
-  // the tile for the browser's view transition, so the card's tile glides into the event page's and back.
+  // the tile for the browser's view transition, so a tile under More like this glides into the next page's and back.
   let { tile, id, large = false }: { tile: Tile; id: string; large?: boolean } = $props();
 </script>
 

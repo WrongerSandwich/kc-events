@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { editions } from "../generated/editions";
+import { editionDays, editionEnd, editionNumber, editionPath, editionPicks } from "../lib/edition";
+import { formatLong } from "../lib/dates";
+
+// The editions there are, newest first, each to its own page.
+const rows = editions.map(({ date, events }) => {
+  const count = new Set(editionDays(events, date, editionEnd(date)).flatMap((d) => d.rows.map((r) => r.event.id))).size;
+  const number = editionNumber(date);
+  return { date, name: number === undefined ? undefined : `No. ${number}`, count, picks: editionPicks(events, date).week.map((e) => e.title) };
+});
+---
+<Base title="Past editions" description="Every weekly edition of KC This Week, newest first: what was on in Kansas City, by the week." >
+  <h1>Past editions</h1>
+  <p class="lede">A new one comes out every Thursday. Each shows its week as the records have it now.</p>
+  <ul>
+    {rows.map((r, i) => (
+      <li>
+        <a href={editionPath(r.date)}>{formatLong(r.date)}, {r.date.slice(0, 4)}</a>
+        <span class="detail">{[r.name, i === 0 && "out now", `${r.count} ${r.count === 1 ? "event" : "events"}`].filter(Boolean).join(" · ")}</span>
+        {r.picks.length > 0 && <span class="detail">{r.picks.length === 1 ? "Pick" : "Picks"}: {r.picks.join("; ")}</span>}
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  h1 { margin-top: var(--space-8); }
+  .lede { color: var(--fg-muted); margin-top: var(--space-4); }
+  ul { list-style: none; padding: 0; margin: var(--space-6) 0 0; }
+  li { display: grid; gap: 2px; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+  li a { color: var(--fg); font-weight: var(--weight-medium); }
+  .detail { font-size: var(--text-sm); color: var(--fg-muted); }
+</style>
